@@ -16,7 +16,8 @@ export async function preloadLocalModel(onProgress?: (pct: number) => void): Pro
   try {
     modelStatus = 'loading';
     if (!embedderPromise) {
-      const { pipeline, env } = await import('@huggingface/transformers');
+      const modUrl = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.0/+esm';
+      const { pipeline, env } = await import(/* @vite-ignore */ modUrl);
       env.allowLocalModels = false;
       embedderPromise = pipeline('feature-extraction', 'Xenova/all-MiniLM-L6-v2', {
         progress_callback: (info: any) => {
