@@ -1,0 +1,198 @@
+{
+  "dataset_size": 30,
+  "exact_4class_accuracy": 93.3,
+  "anomaly_precision": 90.0,
+  "anomaly_recall": 100.0,
+  "anomaly_f1": 94.7,
+  "false_positive_rate": 16.7,
+  "hallucination_detection_rate": 100.0,
+  "retraction_detection_rate": 100.0,
+  "confusion": {
+    "tp": 18,
+    "fp": 2,
+    "fn": 0,
+    "tn": 10
+  },
+  "details": [
+    {
+      "title": "Attention Is All You Need",
+      "expected": "VERIFIED",
+      "predicted": "VERIFIED",
+      "correct": true
+    },
+    {
+      "title": "Retrieval-Augmented Generation for Knowledge-",
+      "expected": "VERIFIED",
+      "predicted": "VERIFIED",
+      "correct": true
+    },
+    {
+      "title": "BERT: Pre-training of Deep Bidirectional Tran",
+      "expected": "VERIFIED",
+      "predicted": "VERIFIED",
+      "correct": true
+    },
+    {
+      "title": "Deep Residual Learning for Image Recognition",
+      "expected": "VERIFIED",
+      "predicted": "VERIFIED",
+      "correct": true
+    },
+    {
+      "title": "A safe operating space for humanity",
+      "expected": "VERIFIED",
+      "predicted": "MISMATCH",
+      "correct": false
+    },
+    {
+      "title": "Planetary boundaries: Guiding human developme",
+      "expected": "VERIFIED",
+      "predicted": "VERIFIED",
+      "correct": true
+    },
+    {
+      "title": "ImageNet Classification with Deep Convolution",
+      "expected": "VERIFIED",
+      "predicted": "VERIFIED",
+      "correct": true
+    },
+    {
+      "title": "Language Models are Few-Shot Learners",
+      "expected": "VERIFIED",
+      "predicted": "MISMATCH",
+      "correct": false
+    },
+    {
+      "title": "LoRA: Low-Rank Adaptation of Large Language M",
+      "expected": "VERIFIED",
+      "predicted": "VERIFIED",
+      "correct": true
+    },
+    {
+      "title": "Highly accurate protein structure prediction ",
+      "expected": "VERIFIED",
+      "predicted": "VERIFIED",
+      "correct": true
+    },
+    {
+      "title": "Mastering the game of Go with deep neural net",
+      "expected": "VERIFIED",
+      "predicted": "VERIFIED",
+      "correct": true
+    },
+    {
+      "title": "A programmable dual-RNA-guided DNA endonuclea",
+      "expected": "VERIFIED",
+      "predicted": "VERIFIED",
+      "correct": true
+    },
+    {
+      "title": "Autonomous Transformer Cardiology: A 10-Year ",
+      "expected": "HALLUCINATED",
+      "predicted": "HALLUCINATED",
+      "correct": true
+    },
+    {
+      "title": "Quantum Neuro-Symbolic Biomarkers for Instant",
+      "expected": "HALLUCINATED",
+      "predicted": "HALLUCINATED",
+      "correct": true
+    },
+    {
+      "title": "HyperGraph-ZeroShot-LLM: Provably Hallucinati",
+      "expected": "HALLUCINATED",
+      "predicted": "HALLUCINATED",
+      "correct": true
+    },
+    {
+      "title": "Federated Bio-Photonic Transformers for Non-I",
+      "expected": "HALLUCINATED",
+      "predicted": "HALLUCINATED",
+      "correct": true
+    },
+    {
+      "title": "Self-Healing Topological Quantum Memory in Ro",
+      "expected": "HALLUCINATED",
+      "predicted": "HALLUCINATED",
+      "correct": true
+    },
+    {
+      "title": "Zero-Carbon Atmospheric Desalination Using Bi",
+      "expected": "HALLUCINATED",
+      "predicted": "HALLUCINATED",
+      "correct": true
+    },
+    {
+      "title": "Causal Meta-Reinforcement Learning for Real-T",
+      "expected": "HALLUCINATED",
+      "predicted": "HALLUCINATED",
+      "correct": true
+    },
+    {
+      "title": "Universal Symbolic Compression of Multi-Omics",
+      "expected": "HALLUCINATED",
+      "predicted": "HALLUCINATED",
+      "correct": true
+    },
+    {
+      "title": "Deterministic Cryptographic Watermarking of D",
+      "expected": "HALLUCINATED",
+      "predicted": "HALLUCINATED",
+      "correct": true
+    },
+    {
+      "title": "Sub-Nanometer Acoustic Holography for Targete",
+      "expected": "HALLUCINATED",
+      "predicted": "HALLUCINATED",
+      "correct": true
+    },
+    {
+      "title": "Deep Residual Learning for Image Recognition",
+      "expected": "MISMATCH",
+      "predicted": "MISMATCH",
+      "correct": true
+    },
+    {
+      "title": "A safe operating space for humanity",
+      "expected": "MISMATCH",
+      "predicted": "MISMATCH",
+      "correct": true
+    },
+    {
+      "title": "Highly accurate protein structure prediction ",
+      "expected": "MISMATCH",
+      "predicted": "MISMATCH",
+      "correct": true
+    },
+    {
+      "title": "Mastering the game of Go with deep neural net",
+      "expected": "MISMATCH",
+      "predicted": "MISMATCH",
+      "correct": true
+    },
+    {
+      "title": "Planetary boundaries: Guiding human developme",
+      "expected": "MISMATCH",
+      "predicted": "MISMATCH",
+      "correct": true
+    },
+    {
+      "title": "Hydroxychloroquine or chloroquine with or wit",
+      "expected": "RETRACTED",
+      "predicted": "RETRACTED",
+      "correct": true
+    },
+    {
+      "title": "Ileal-lymphoid-nodular hyperplasia, non-speci",
+      "expected": "RETRACTED",
+      "predicted": "RETRACTED",
+      "correct": true
+    },
+    {
+      "title": "Stimulus-triggered fate conversion of somatic",
+      "expected": "RETRACTED",
+      "predicted": "RETRACTED",
+      "correct": true
+    }
+  ]
+}
