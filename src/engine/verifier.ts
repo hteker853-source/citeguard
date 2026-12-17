@@ -90,7 +90,7 @@ export function stripDiacritics(s: string): string {
 }
 
 function normalizeTitle(t: string): string {
-  return stripDiacritics(t).toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  return stripDiacritics(t).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
 }
 
 export function titleTokenJaccard(a: string, b: string): number {
@@ -313,7 +313,7 @@ export function listedSurnames(authors: string): string[] {
   const out: string[] = [];
   pieces.forEach((piece, i) => {
     const tokens = piece.split(/\s+/).filter((t) => !/^\p{Lu}\.?$/u.test(t) || false);
-    const trailing = piece.match(/^(.+?)\s+\p{Lu}{1,4}$/u); // Vancouver "Smith JA"
+    const trailing = piece.match(/^(.+?)\s+\p{Lu}{1,3}\p{Ll}?$/u); // Vancouver "Smith JA", "Smith VYu"
     const surname = trailing ? trailing[1] : tokens[tokens.length - 1];
     if (!surname) return;
     if (i === 0) out.push(trailing ? trailing[1] : piece.replace(/,$/, '').split(/\s+/).pop() || piece);
@@ -564,7 +564,9 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
   if (everyAuthor.length) {
     const unknown = listedSurnames(cit.authors)
       .slice(1)
-      .filter((n) => !hasName(everyAuthor, n.split(' ').pop() || n));
+      .filter((n) => !hasName(everyAuthor, n.split(' ').pop() || n))
+      // A record that spells a name in another script (Cyrillic, Arabic, CJK) cannot be compared with a Latin spelling.
+      .filter(() => !everyAuthor.some((a) => /[^\u0000-\u024f\u1e00-\u1eff\s.,'’\-]/.test(a)));
     if (unknown.length) issues.push(`Author not on the record: ${unknown.slice(0, 3).join(', ')}.`);
   }
 

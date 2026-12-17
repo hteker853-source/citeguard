@@ -53,3 +53,17 @@ test('a heading is not glued onto the claim sentence', () => {
   const [c] = extractCitations('My short review title\nSequence models need no recurrence (Keller, 2019) and this is the claim.\n\nReferences\nKeller, R. (2019). A study of the slow river bank. Journal of Water.');
   assert.ok(c.claimSentence.startsWith('Sequence models'));
 });
+
+test('Vancouver reference with a bracketed year inside the title', () => {
+  const [c] = extractCitations('References\nGilman C. Luis Harss y su coda a Los nuestros (1969). Cuadernos LIRICO 2016;15. https://doi.org/10.4000/lirico.2747.');
+  assert.equal(c.year, 2016);
+  assert.ok(c.title.startsWith('Luis Harss'));
+});
+test('non-Latin title survives normalisation', () => {
+  const [c] = extractCitations('References\nزینهم, مروة. “التصمیم التفاعلى کمصدر لتطویر عناصر التصمیم الداخلى.” مجلة العمارة, vol. 5, 2020. https://doi.org/10.21608/x.2020.1');
+  assert.ok(c.title.includes('التصمیم'));
+});
+
+test('Vancouver initials with a lowercase letter are not a surname', () => {
+  assert.deepEqual(listedSurnames('Alekseev PS, Dmitriev AP, Kachorovskii VYu'), ['Alekseev', 'Dmitriev', 'Kachorovskii']);
+});

@@ -89,7 +89,10 @@ export function parseReference(raw: string): { authors: string; year: number | n
 
   const vancouver = noUrl.match(/^((?:[^.,;()]+ \p{Lu}{1,4})(?:, [^.,;()]+ \p{Lu}{1,4})*(?:, et al)?)\.\s+/u);
 
-  if (!quoted && !parenYear && vancouver) {
+  // A year in brackets inside the title must not hide a Vancouver reference ("Title (1969). Journal 2016;15").
+  const vancouverWins = Boolean(vancouver && (!parenYear || (vancouverYear && (parenYear.index ?? 0) > vancouver[0].length)));
+  if (!quoted && vancouverWins && vancouver) {
+    if (parenYear && vancouverYear) year = vancouverYear[1];
     authors = vancouver[1];
     rest = noUrl.slice(vancouver[0].length);
   } else if (quoted && quoted.index !== undefined) {

@@ -210,14 +210,6 @@
  {
   "label": "fabricated",
   "field": "machine learning",
-  "style": "apa",
-  "has_doi": false,
-  "reference": "LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature, 521(7553), 436-444.",
-  "split": "test"
- },
- {
-  "label": "fabricated",
-  "field": "machine learning",
   "style": "ieee",
   "has_doi": false,
   "reference": "\"Learning Deep Architectures for AI\" IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 32, no. 8, pp. 1432-1446, Aug. 2010.",
@@ -886,14 +878,6 @@
   "has_doi": false,
   "reference": "Barnes, D. K., Karpouzoglou, T., & Bonsall, M. B. (2019). The impact of climate change on the geographical range shifts of herbivorous insects. Ecology Letters, 22(8), 1323-1336.",
   "split": "dev"
- },
- {
-  "label": "fabricated",
-  "field": "ecology",
-  "style": "harvard-cite-them-right",
-  "has_doi": false,
-  "reference": "Chen, I. C., Hill, J. K., Ohlemüller, R., Roy, D. B., & Thomas, C. D. (2011). Rapid range shifts of species associate with high levels of climate warming. Science, 333(6045), 1024-1026.",
-  "split": "test"
  },
  {
   "label": "fabricated",

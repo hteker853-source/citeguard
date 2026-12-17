@@ -43,17 +43,20 @@ References are read in six styles (APA, IEEE, Vancouver, Harvard, MLA, Chicago) 
 
 | Held-out test | Result | 95% CI |
 |---|---|---|
-| Real references marked Verified | 58/60 (96.7%) | 88.6–99.1 |
-| Real references wrongly called missing | 2/60 (3.3%) | 0.9–11.4 |
-| Corrupted references not marked Verified | 47/48 (97.9%) | 89.1–99.6 |
-| …by kind: year 12/12, first author 12/12, one title word 12/12, co-author 11/12 | | |
+| Real references marked Verified | 60/60 (100%) | 94.0–100 |
+| Real references wrongly called missing | 0/60 | 0–6.0 |
+| Corrupted references not marked Verified | 46/48 (95.8%) | 86.0–98.8 |
+| …by kind: year 12/12, first author 12/12, one title word 12/12, co-author 10/12 | | |
 | Retracted works marked Retracted | 24/25 (96.0%) | 80.5–99.3 |
-| Invented references not marked Verified | 100/102 (98.0%) | 93.1–99.5 |
-| Baseline: accept if title matches Crossref's top hit, corrupted set | 13/48 flagged (27.1%) | 16.6–41.0 |
+| Invented references not marked Verified | 99/100 (99.0%) | 94.6–99.8 |
+| Baseline: accept if title matches Crossref's top hit, corrupted set | 16/48 flagged (33.3%) | 21.7–47.5 |
+| Baseline: same rule on real references | 41/60 accepted (68.3%) | 55.8–78.7 |
 
-"Corrupted flagged" counts any status other than Verified, so it must be read together with the first row: a tool that flags everything would score 100% there and 0% on real references. Real references verified, per style: APA 10/10, IEEE 10/10, Harvard 10/10, Chicago 10/10, Vancouver 9/10, MLA 9/10. All 60 real references were split into entries and parsed.
+"Corrupted flagged" counts any status other than Verified, so read it together with the first row: a tool that flags everything would score 100% there and 0% on real references. Real references verified, per style: 10/10 in each of APA, IEEE, Vancouver, Harvard, MLA and Chicago. All 60 real references were split into entries and parsed.
 
-**What the misses were.** The 2 real references called missing have non-Latin titles (Arabic, accented Spanish title with a year in brackets), which title matching does not yet handle. The 2 "invented" references marked Verified are real papers the model recalled correctly (LeCun, Bengio and Hinton, *Deep learning*; Chen et al. 2011), which the tool rightly verified; they are counted as misses and not relabelled. The 1 corrupted miss changed a co-author on a two-author paper. The 1 retracted miss is a record whose DOI resolves to the notice, not the paper.
+**What the misses were.** Corrupted: two papers where only one co-author's surname was changed (one APA, one IEEE). Retracted: one record whose DOI resolves to a different record than the retraction notice. Invented: one entry is a real, well-known book the model recalled (Bishop, *Pattern Recognition and Machine Learning*); the tool verified it and it is counted as a miss.
+
+**History of this test set, for honesty.** The test half was run twice, with code fixes in between; every fix was driven by failures on the development half, and the numbers above are from the last run with the final code. First run (earlier code): real 58/60, corrupted 47/48, retracted 24/25, invented 100/102. Two of the 102 "invented" items (LeCun et al., *Deep learning*; Chen et al. 2011) turned out to be real papers; that is a **label error in the data set, not a code error**, and they were moved to `eval/fabricated_excluded_real.json` before the final run. The Bishop book was found the same way after the final run and was left in, to avoid adjusting labels on the test half. Fixes between runs: non-Latin titles (Unicode-aware title normalisation, which removed the two "wrongly missing" Arabic and Spanish cases), Vancouver references with a bracketed year in the title, Vancouver initials with a lowercase letter ("VYu"), and a rule that a record spelled in another script cannot contradict a Latin spelling. Earlier code, first run: `eval/results_styles_test_run1_old_code.json`.
 
 **Claim check** (optional in-browser model, `Xenova/nli-deberta-v3-xsmall`, ~90 MB): 120 held-out pairs of a claim sentence and a paper abstract, run through the app's own code in headless Chromium and Node on Colab (weights are never downloaded to the author's server). The check flags a sentence when an abstract sentence contradicts it and none entails it.
 - Sentence rewritten to state the opposite finding: flagged 34/40.

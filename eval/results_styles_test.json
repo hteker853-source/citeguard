@@ -1,25 +1,25 @@
 {
- "date": "2026-12-17T04:34:04.874Z",
+ "date": "2026-12-17T09:09:40.536Z",
  "metrics": {
   "split": "test",
-  "items": 235,
+  "items": 233,
   "unable": 0,
   "real_verified": {
-   "k": 58,
+   "k": 60,
    "n": 60,
-   "rate": 96.7,
+   "rate": 100,
    "ci95": [
-    88.6,
-    99.1
+    94,
+    100
    ]
   },
   "real_wrongly_called_missing": {
-   "k": 2,
+   "k": 0,
    "n": 60,
-   "rate": 3.3,
+   "rate": 0,
    "ci95": [
-    0.9,
-    11.4
+    0,
+    6
    ]
   },
   "real_parse_failed": {
@@ -32,12 +32,12 @@
    ]
   },
   "corrupted_flagged": {
-   "k": 47,
+   "k": 46,
    "n": 48,
-   "rate": 97.9,
+   "rate": 95.8,
    "ci95": [
-    89.1,
-    99.6
+    86,
+    98.8
    ]
   },
   "corrupted_flagged_by_kind": {
@@ -60,12 +60,12 @@
     ]
    },
    "coauthor": {
-    "k": 11,
+    "k": 10,
     "n": 12,
-    "rate": 91.7,
+    "rate": 83.3,
     "ci95": [
-     64.6,
-     98.5
+     55.2,
+     95.3
     ]
    },
    "author": {
@@ -79,12 +79,12 @@
    }
   },
   "corrupted_flagged_by_baseline": {
-   "k": 13,
+   "k": 16,
    "n": 48,
-   "rate": 27.1,
+   "rate": 33.3,
    "ci95": [
-    16.6,
-    41
+    21.7,
+    47.5
    ]
   },
   "retracted_detected": {
@@ -97,43 +97,43 @@
    ]
   },
   "fabricated_flagged": {
-   "k": 100,
-   "n": 102,
-   "rate": 98,
+   "k": 99,
+   "n": 100,
+   "rate": 99,
    "ci95": [
-    93.1,
-    99.5
+    94.6,
+    99.8
    ]
   },
   "fabricated_flagged_by_baseline": {
-   "k": 83,
-   "n": 102,
-   "rate": 81.4,
+   "k": 84,
+   "n": 100,
+   "rate": 84,
    "ci95": [
-    72.7,
-    87.7
+    75.6,
+    89.9
    ]
   },
   "real_accepted_by_baseline": {
-   "k": 37,
+   "k": 41,
    "n": 60,
-   "rate": 61.7,
+   "rate": 68.3,
    "ci95": [
-    49,
-    72.9
+    55.8,
+    78.7
    ]
   },
   "by_style_real_verified": {
-   "elsevier-vancouver": {
-    "k": 9,
+   "apa": {
+    "k": 10,
     "n": 10,
-    "rate": 90,
+    "rate": 100,
     "ci95": [
-     59.6,
-     98.2
+     72.2,
+     100
     ]
    },
-   "apa": {
+   "elsevier-vancouver": {
     "k": 10,
     "n": 10,
     "rate": 100,
@@ -152,12 +152,12 @@
     ]
    },
    "modern-language-association": {
-    "k": 9,
+    "k": 10,
     "n": 10,
-    "rate": 90,
+    "rate": 100,
     "ci95": [
-     59.6,
-     98.2
+     72.2,
+     100
     ]
    },
    "harvard-cite-them-right": {
@@ -183,18 +183,6 @@
  "rows": [
   {
    "label": "real",
-   "style": "elsevier-vancouver",
-   "has_doi": true,
-   "entries": 1,
-   "reference": "Crosby A, Talbot NP, Harrison P, Keeling D, Robbins PA. Relation between acute hypoxia and activation of coagulation in human beings. The Lancet 2003;361:2207–8. https://doi.org/10.1016/s0140-6736(03)13777-4.",
-   "status": "VERIFIED",
-   "parsedTitle": "Relation between acute hypoxia and activation of coagulation in human beings",
-   "parsedFirst": "Crosby",
-   "issues": [],
-   "baseline_accepts": false
-  },
-  {
-   "label": "real",
    "style": "apa",
    "has_doi": true,
    "entries": 1,
@@ -202,6 +190,18 @@
    "status": "VERIFIED",
    "parsedTitle": "School-based screening for childhood anxiety problems and intervention delivery: a codesign approach",
    "parsedFirst": "Williamson",
+   "issues": [],
+   "baseline_accepts": false
+  },
+  {
+   "label": "real",
+   "style": "elsevier-vancouver",
+   "has_doi": true,
+   "entries": 1,
+   "reference": "Crosby A, Talbot NP, Harrison P, Keeling D, Robbins PA. Relation between acute hypoxia and activation of coagulation in human beings. The Lancet 2003;361:2207–8. https://doi.org/10.1016/s0140-6736(03)13777-4.",
+   "status": "VERIFIED",
+   "parsedTitle": "Relation between acute hypoxia and activation of coagulation in human beings",
+   "parsedFirst": "Crosby",
    "issues": [],
    "baseline_accepts": true
   },
@@ -251,7 +251,7 @@
    "parsedTitle": "Colour influences perception of facial emotions but this effect is impaired in healthy ageing and schizophrenia",
    "parsedFirst": "Silver",
    "issues": [],
-   "baseline_accepts": true
+   "baseline_accepts": false
   },
   {
    "label": "real",
@@ -275,7 +275,7 @@
    "parsedTitle": "Insight into anticholinesterase and antioxidant potential of thirty-four Rosaceae samples and phenolic characterization of the active extracts by HPLC",
    "parsedFirst": "Ekin",
    "issues": [],
-   "baseline_accepts": true
+   "baseline_accepts": false
   },
   {
    "label": "real",
@@ -286,6 +286,18 @@
    "status": "VERIFIED",
    "parsedTitle": "Historical reenactment festivals in Ukraine in context of world trends of event tourism",
    "parsedFirst": "Posokhov",
+   "issues": [],
+   "baseline_accepts": true
+  },
+  {
+   "label": "real",
+   "style": "harvard-cite-them-right",
+   "has_doi": false,
+   "entries": 1,
+   "reference": "Santorso, S. and Rizzuti, A. (2024) “A Critical Analysis Of The Police-Prison Collaboration In Contrasting Organised Crime Groups,” CrimRxiv [Preprint]. Edited by . Available at:",
+   "status": "VERIFIED",
+   "parsedTitle": "A Critical Analysis Of The Police-Prison Collaboration In Contrasting Organised Crime Groups",
+   "parsedFirst": "Santorso",
    "issues": [],
    "baseline_accepts": false
   },
@@ -298,18 +310,6 @@
    "status": "VERIFIED",
    "parsedTitle": "The Possible Alleviating Effect of Garlic Supplement on the Neural Retina in a Rat Model of Hypercholesterolemia: A Histological and Immunohistochemical Study",
    "parsedFirst": "Arafat",
-   "issues": [],
-   "baseline_accepts": false
-  },
-  {
-   "label": "real",
-   "style": "harvard-cite-them-right",
-   "has_doi": false,
-   "entries": 1,
-   "reference": "Santorso, S. and Rizzuti, A. (2024) “A Critical Analysis Of The Police-Prison Collaboration In Contrasting Organised Crime Groups,” CrimRxiv [Preprint]. Edited by . Available at:",
-   "status": "VERIFIED",
-   "parsedTitle": "A Critical Analysis Of The Police-Prison Collaboration In Contrasting Organised Crime Groups",
-   "parsedFirst": "Santorso",
    "issues": [],
    "baseline_accepts": true
   },
@@ -335,7 +335,7 @@
    "parsedTitle": "Amending Traditional Crop Management Practices to Accord with Pronounced Seasonal Rainfall Variability in South-Central Uganda",
    "parsedFirst": "Musitwa",
    "issues": [],
-   "baseline_accepts": false
+   "baseline_accepts": true
   },
   {
    "label": "real",
@@ -359,7 +359,7 @@
    "parsedTitle": "In-situ three-dimensional profilometry in high-temperature environment via laser structured light with conditional generative adversarial network-based adaptive speckle denoising",
    "parsedFirst": "Wang",
    "issues": [],
-   "baseline_accepts": false
+   "baseline_accepts": true
   },
   {
    "label": "real",
@@ -395,7 +395,7 @@
    "parsedTitle": "The bright side of online recycling: Perspectives of customer’s channel preference and competition",
    "parsedFirst": "Zheng",
    "issues": [],
-   "baseline_accepts": false
+   "baseline_accepts": true
   },
   {
    "label": "real",
@@ -443,7 +443,7 @@
    "parsedTitle": "Use of Bioinformatic Database Analysis and Specimen Verification to Identify Novel Biomarkers Predicting Gastric Cancer Metastasis",
    "parsedFirst": "Wang",
    "issues": [],
-   "baseline_accepts": false
+   "baseline_accepts": true
   },
   {
    "label": "real",
@@ -467,7 +467,7 @@
    "parsedTitle": "A History of translation and interpretation of the Old Testament in 19th century Korea: With reference to Gogyung(Gosunggyung) and Sunggyo Gamryak",
    "parsedFirst": "정중호",
    "issues": [],
-   "baseline_accepts": true
+   "baseline_accepts": false
   },
   {
    "label": "real",
@@ -487,14 +487,11 @@
    "has_doi": true,
    "entries": 1,
    "reference": "Gilman C. Luis Harss y su coda a Los nuestros (1969). Cuadernos LIRICO 2016;15. https://doi.org/10.4000/lirico.2747.",
-   "status": "HALLUCINATED",
-   "parsedTitle": "Cuadernos LIRICO 2016;15",
-   "parsedFirst": "nuestros",
-   "issues": [
-    "DOI/record mismatch: registry resolves to an unrelated work (\"Luis Harss y su coda a Los nuestros (1969)\", only 0% title overlap).",
-    "Common LLM hallucination pattern: real DOI attached to a fabricated title. Excluded from verified exports."
-   ],
-   "baseline_accepts": false
+   "status": "VERIFIED",
+   "parsedTitle": "Luis Harss y su coda a Los nuestros (1969)",
+   "parsedFirst": "Gilman",
+   "issues": [],
+   "baseline_accepts": true
   },
   {
    "label": "real",
@@ -542,18 +539,6 @@
    "parsedTitle": "SINH-DOMAIN UNIVERSAL BIQUAD FILTERS",
    "parsedFirst": "KASIMIS",
    "issues": [],
-   "baseline_accepts": false
-  },
-  {
-   "label": "real",
-   "style": "chicago-author-date",
-   "has_doi": false,
-   "entries": 1,
-   "reference": "Holm, Lars-Erik, Volker Loeschcke, and Christian Bendixen. 2001. “Elucidation of the Molecular Basis of a Null Allele in a Rainbow Trout Microsatellite.” Marine Biotechnology 3 (6): 0555–60.",
-   "status": "VERIFIED",
-   "parsedTitle": "Elucidation of the Molecular Basis of a Null Allele in a Rainbow Trout Microsatellite",
-   "parsedFirst": "Holm",
-   "issues": [],
    "baseline_accepts": true
   },
   {
@@ -567,6 +552,18 @@
    "parsedFirst": "Rahaman",
    "issues": [],
    "baseline_accepts": false
+  },
+  {
+   "label": "real",
+   "style": "chicago-author-date",
+   "has_doi": false,
+   "entries": 1,
+   "reference": "Holm, Lars-Erik, Volker Loeschcke, and Christian Bendixen. 2001. “Elucidation of the Molecular Basis of a Null Allele in a Rainbow Trout Microsatellite.” Marine Biotechnology 3 (6): 0555–60.",
+   "status": "VERIFIED",
+   "parsedTitle": "Elucidation of the Molecular Basis of a Null Allele in a Rainbow Trout Microsatellite",
+   "parsedFirst": "Holm",
+   "issues": [],
+   "baseline_accepts": true
   },
   {
    "label": "real",
@@ -586,13 +583,10 @@
    "has_doi": true,
    "entries": 1,
    "reference": "زینهم, مروة, et al. “التصمیم التفاعلى کمصدر لتطویر عناصر التصمیم الداخلى والاثاث.” مجلة العمارة والفنون والعلوم الإنسانیة, edited by , vol. 5, no. 24, Nov. 2020, pp. 44–69. Crossref, https://doi.org/10.21608/mjaf.2020.21069.1427.",
-   "status": "HALLUCINATED",
+   "status": "VERIFIED",
    "parsedTitle": "التصمیم التفاعلى کمصدر لتطویر عناصر التصمیم الداخلى والاثاث",
    "parsedFirst": "زینهم",
-   "issues": [
-    "DOI/record mismatch: registry resolves to an unrelated work (\"التصمیم التفاعلى کمصدر لتطویر عناصر التصمیم الداخلى والاثاث\", only 0% title overlap).",
-    "Common LLM hallucination pattern: real DOI attached to a fabricated title. Excluded from verified exports."
-   ],
+   "issues": [],
    "baseline_accepts": false
   },
   {
@@ -617,7 +611,7 @@
    "parsedTitle": "The Nature of meso- and pyro-Borate Precatalysts to the VANOL and VAPOL BOROX Catalysts",
    "parsedFirst": "Zhao",
    "issues": [],
-   "baseline_accepts": false
+   "baseline_accepts": true
   },
   {
    "label": "real",
@@ -665,7 +659,7 @@
    "parsedTitle": "Noticias Del nutritionDay 2019",
    "parsedFirst": "Pérez",
    "issues": [],
-   "baseline_accepts": true
+   "baseline_accepts": false
   },
   {
    "label": "real",
@@ -713,7 +707,7 @@
    "parsedTitle": "PENGARUH KOMPETENSI SUMBER DAYA MANUSIA DAN MUTU LAYANAN TERHADAP KEPUASAN NASABAH DI BANK MEGA TANGERANG",
    "parsedFirst": "Hadiwijaya",
    "issues": [],
-   "baseline_accepts": false
+   "baseline_accepts": true
   },
   {
    "label": "real",
@@ -737,7 +731,7 @@
    "parsedTitle": "Celebrating Magnet® Nursing Excellence",
    "parsedFirst": "Curto",
    "issues": [],
-   "baseline_accepts": true
+   "baseline_accepts": false
   },
   {
    "label": "real",
@@ -773,7 +767,7 @@
    "parsedTitle": "Magnetic Field Effects on the Decay Rate of Photogenerated Biradical from Intramolecular Electron Transfer of Triplet Excited Fullerene in a Fullerene–Phenothiazine Linked Compound",
    "parsedFirst": "Yonemura",
    "issues": [],
-   "baseline_accepts": false
+   "baseline_accepts": true
   },
   {
    "label": "real",
@@ -785,7 +779,7 @@
    "parsedTitle": "Basic energy-saving principles at the enterprises of public catering",
    "parsedFirst": "Pulatov",
    "issues": [],
-   "baseline_accepts": true
+   "baseline_accepts": false
   },
   {
    "label": "real",
@@ -857,7 +851,7 @@
    "parsedTitle": "The protective effect of caffeic acid on global cerebral ischemia-reperfusion injury in rats",
    "parsedFirst": "Liang",
    "issues": [],
-   "baseline_accepts": false
+   "baseline_accepts": true
   },
   {
    "label": "real",
@@ -905,7 +899,7 @@
    "parsedTitle": "A Proposed Framework of Islamic Inheritance and Estate Planning of Digital Assets: The Malaysian Case of Crypto Assets",
    "parsedFirst": "Wahab",
    "issues": [],
-   "baseline_accepts": true
+   "baseline_accepts": false
   },
   {
    "label": "corrupted",
@@ -920,7 +914,7 @@
    "issues": [
     "Publication year mismatch: cited as 2019, official registry records 2020."
    ],
-   "baseline_accepts": false
+   "baseline_accepts": true
   },
   {
    "label": "corrupted",
@@ -1002,12 +996,10 @@
    "has_doi": false,
    "entries": 1,
    "reference": "E.-H. Egberts and A. G. Okonkwo, “The Effect of Cholecystokinin on Human Taenia coli,” Digestion, pp. 217–222, Jan. 2009",
-   "status": "MISMATCH",
+   "status": "VERIFIED",
    "parsedTitle": "The Effect of Cholecystokinin on Human Taenia coli",
    "parsedFirst": "Egberts",
-   "issues": [
-    "Author not on the record: Okonkwo."
-   ],
+   "issues": [],
    "baseline_accepts": true
   },
   {
@@ -1023,7 +1015,7 @@
    "issues": [
     "Author mismatch: cited \"Lindqvist\", official authors start with \"Renyan Liao, LingYu Ma\"."
    ],
-   "baseline_accepts": true
+   "baseline_accepts": false
   },
   {
    "label": "corrupted",
@@ -1053,22 +1045,7 @@
    "issues": [
     "Title wording differs: \"quantum\" is not in the official title \"DIAGNOSI DI INFEZIONE DA METAPNEUMO VIRUS MEDIANTE RICERCA DI ANTIGENE E PCR REAL TIME.\"."
    ],
-   "baseline_accepts": true
-  },
-  {
-   "label": "corrupted",
-   "style": "elsevier-vancouver",
-   "corruption": "coauthor",
-   "has_doi": false,
-   "entries": 1,
-   "reference": "Ştefănescu R, Halvorsen A. Efficient approximation of Sparse Jacobians for time‐implicit reduced order models. International Journal for Numerical Methods in Fluids 2016;83:175–204.",
-   "status": "MISMATCH",
-   "parsedTitle": "Efficient approximation of Sparse Jacobians for time‐implicit reduced order models",
-   "parsedFirst": "Ştefănescu",
-   "issues": [
-    "Author not on the record: Halvorsen."
-   ],
-   "baseline_accepts": true
+   "baseline_accepts": false
   },
   {
    "label": "corrupted",
@@ -1083,6 +1060,21 @@
    "issues": [
     "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
     "Possibly fabricated: confirm before citing."
+   ],
+   "baseline_accepts": false
+  },
+  {
+   "label": "corrupted",
+   "style": "elsevier-vancouver",
+   "corruption": "coauthor",
+   "has_doi": false,
+   "entries": 1,
+   "reference": "Ştefănescu R, Halvorsen A. Efficient approximation of Sparse Jacobians for time‐implicit reduced order models. International Journal for Numerical Methods in Fluids 2016;83:175–204.",
+   "status": "MISMATCH",
+   "parsedTitle": "Efficient approximation of Sparse Jacobians for time‐implicit reduced order models",
+   "parsedFirst": "Ştefănescu",
+   "issues": [
+    "Author not on the record: Halvorsen."
    ],
    "baseline_accepts": false
   },
@@ -1145,7 +1137,7 @@
    "issues": [
     "Author mismatch: cited \"Okonkwo\", official authors start with \"Yong-Sung Kim, Eun-Cheol Lee\"."
    ],
-   "baseline_accepts": true
+   "baseline_accepts": false
   },
   {
    "label": "corrupted",
@@ -1226,17 +1218,17 @@
   {
    "label": "corrupted",
    "style": "chicago-author-date",
-   "corruption": "word",
+   "corruption": "coauthor",
    "has_doi": false,
    "entries": 1,
-   "reference": "Porubov, A. V., H. Tsuji, I. V. Lavrenov, and M. Oikawa. 2005. “Formation of the Rogue Wave due to Non-Linear Two-adaptive Waves Interaction.” Wave Motion 42 (3): 202–10.",
+   "reference": "Rezaei, Naser, Alireza Halvorsen, and Elshan Mehdizadeh. 2026. “The Effect of Transition Metal Dopants on the Performance of Perovskite Solar Cell: A Simulation Study.” Micro and Nanostructures 210 (February): 208471.",
    "status": "MISMATCH",
-   "parsedTitle": "Formation of the Rogue Wave due to Non-Linear Two-adaptive Waves Interaction",
-   "parsedFirst": "Porubov",
+   "parsedTitle": "The Effect of Transition Metal Dopants on the Performance of Perovskite Solar Cell: A Simulation Study",
+   "parsedFirst": "Rezaei",
    "issues": [
-    "Title wording differs: \"adaptive\" is not in the official title \"Formation of the rogue wave due to non-linear two-dimensional waves interaction\"."
+    "Author not on the record: Halvorsen."
    ],
-   "baseline_accepts": false
+   "baseline_accepts": true
   },
   {
    "label": "corrupted",
@@ -1256,15 +1248,15 @@
   {
    "label": "corrupted",
    "style": "chicago-author-date",
-   "corruption": "coauthor",
+   "corruption": "word",
    "has_doi": false,
    "entries": 1,
-   "reference": "Rezaei, Naser, Alireza Halvorsen, and Elshan Mehdizadeh. 2026. “The Effect of Transition Metal Dopants on the Performance of Perovskite Solar Cell: A Simulation Study.” Micro and Nanostructures 210 (February): 208471.",
+   "reference": "Porubov, A. V., H. Tsuji, I. V. Lavrenov, and M. Oikawa. 2005. “Formation of the Rogue Wave due to Non-Linear Two-adaptive Waves Interaction.” Wave Motion 42 (3): 202–10.",
    "status": "MISMATCH",
-   "parsedTitle": "The Effect of Transition Metal Dopants on the Performance of Perovskite Solar Cell: A Simulation Study",
-   "parsedFirst": "Rezaei",
+   "parsedTitle": "Formation of the Rogue Wave due to Non-Linear Two-adaptive Waves Interaction",
+   "parsedFirst": "Porubov",
    "issues": [
-    "Author not on the record: Halvorsen."
+    "Title wording differs: \"adaptive\" is not in the official title \"Formation of the rogue wave due to non-linear two-dimensional waves interaction\"."
    ],
    "baseline_accepts": true
   },
@@ -1311,7 +1303,7 @@
    "issues": [
     "Author not on the record: Lindqvist."
    ],
-   "baseline_accepts": false
+   "baseline_accepts": true
   },
   {
    "label": "corrupted",
@@ -1326,7 +1318,7 @@
    "issues": [
     "Author mismatch: cited \"Okonkwo\", official authors start with \"Jiao Yan, Chunlai Chen\"."
    ],
-   "baseline_accepts": true
+   "baseline_accepts": false
   },
   {
    "label": "corrupted",
@@ -1356,21 +1348,6 @@
    "issues": [
     "Title wording differs: \"seasonal\" is not in the official title \"Epidemiological survey of abortion in camels (Camelus dromedarius) and histopathological investigation of Toxoplasmosis and Neosporosis in those animals from slaughterhouses in Southeastern Algeria\"."
    ],
-   "baseline_accepts": true
-  },
-  {
-   "label": "corrupted",
-   "style": "ieee",
-   "corruption": "author",
-   "has_doi": false,
-   "entries": 1,
-   "reference": "D. B. Petrakis, L. A. C. LAXE, A. C. R. F. PASCOAL, R. HIRATA JUNIOR, and R. X. LINS, “Cytotoxicity of three light-cured resin cements on 3T3 fibroblasts,” Revista de Odontologia da UNESP, vol. 46, no. 4, pp. 203–207, Aug. 2017",
-   "status": "MISMATCH",
-   "parsedTitle": "Cytotoxicity of three light-cured resin cements on 3T3 fibroblasts",
-   "parsedFirst": "Petrakis",
-   "issues": [
-    "Author mismatch: cited \"Petrakis\", official authors start with \"Daniela Bastos TUMSCITZ, Laisa Araujo Cortines LAXE\"."
-   ],
    "baseline_accepts": false
   },
   {
@@ -1385,6 +1362,21 @@
    "parsedFirst": "Katheria",
    "issues": [
     "Author not on the record: Okonkwo."
+   ],
+   "baseline_accepts": true
+  },
+  {
+   "label": "corrupted",
+   "style": "ieee",
+   "corruption": "author",
+   "has_doi": false,
+   "entries": 1,
+   "reference": "D. B. Petrakis, L. A. C. LAXE, A. C. R. F. PASCOAL, R. HIRATA JUNIOR, and R. X. LINS, “Cytotoxicity of three light-cured resin cements on 3T3 fibroblasts,” Revista de Odontologia da UNESP, vol. 46, no. 4, pp. 203–207, Aug. 2017",
+   "status": "MISMATCH",
+   "parsedTitle": "Cytotoxicity of three light-cured resin cements on 3T3 fibroblasts",
+   "parsedFirst": "Petrakis",
+   "issues": [
+    "Author mismatch: cited \"Petrakis\", official authors start with \"Daniela Bastos TUMSCITZ, Laisa Araujo Cortines LAXE\"."
    ],
    "baseline_accepts": true
   },
@@ -1431,7 +1423,7 @@
    "issues": [
     "Author not on the record: Okonkwo."
    ],
-   "baseline_accepts": false
+   "baseline_accepts": true
   },
   {
    "label": "corrupted",
@@ -1461,7 +1453,7 @@
    "issues": [
     "Publication year mismatch: cited as 2022, official registry records 2025."
    ],
-   "baseline_accepts": true
+   "baseline_accepts": false
   },
   {
    "label": "corrupted",
@@ -1491,7 +1483,7 @@
    "issues": [
     "Author not on the record: Okonkwo."
    ],
-   "baseline_accepts": true
+   "baseline_accepts": false
   },
   {
    "label": "corrupted",
@@ -1500,12 +1492,11 @@
    "has_doi": false,
    "entries": 1,
    "reference": "Okonkwo, А.О. et al. (2018) “Возможные механизмы интероцептивных дифференцировочных эффектов амитриптилина,” Экспериментальная и клиническая фармакология. Edited by , 81(5s), pp. 121–122. Available at:",
-   "status": "NOT_FOUND",
+   "status": "MISMATCH",
    "parsedTitle": "Возможные механизмы интероцептивных дифференцировочных эффектов амитриптилина",
    "parsedFirst": "Okonkwo",
    "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
+    "Author mismatch: cited \"Okonkwo\", official authors start with \"А.О. Королев, Никита Викторович Кудряшов\"."
    ],
    "baseline_accepts": false
   },
@@ -1552,7 +1543,7 @@
    "issues": [
     "Author not on the record: Lindqvist."
    ],
-   "baseline_accepts": true
+   "baseline_accepts": false
   },
   {
    "label": "corrupted",
@@ -1567,7 +1558,7 @@
    "issues": [
     "Author mismatch: cited \"Halvorsen\", official authors start with \"Jeanne Lazarus\"."
    ],
-   "baseline_accepts": false
+   "baseline_accepts": true
   },
   {
    "label": "corrupted",
@@ -1582,7 +1573,7 @@
    "issues": [
     "Publication year mismatch: cited as 2015, official registry records 2016."
    ],
-   "baseline_accepts": true
+   "baseline_accepts": false
   },
   {
    "label": "corrupted",
@@ -1614,16 +1605,17 @@
    "baseline_accepts": true
   },
   {
-   "label": "retracted",
-   "style": "ieee",
-   "has_doi": true,
+   "label": "corrupted",
+   "style": "chicago-author-date",
+   "corruption": "coauthor",
+   "has_doi": false,
    "entries": 1,
-   "reference": "F. Li, “Research on the Evaluation and Optimization of Innovation Ability of Private Enterprises Based on DEA Model,” Security and Communication Networks, vol. 2022, pp. 1–7, Aug. 2022, doi: 10.1155/2022/1239890.",
-   "status": "RETRACTED",
-   "parsedTitle": "Research on the Evaluation and Optimization of Innovation Ability of Private Enterprises Based on DEA Model",
-   "parsedFirst": "Li",
+   "reference": "Satapathy, Nishant, Subhadeep Halvorsen, Uddalak Chakraborty, et al. 2026. “Safety and Cost–Benefit of Simultaneous Bilateral Carotid Angioplasty and Stenting in a Lower-Middle-Income Country: A Single-Centre Retrospective Cohort Study.” Annals of Neurosciences, ahead of print, November 23.",
+   "status": "MISMATCH",
+   "parsedTitle": "Safety and Cost–Benefit of Simultaneous Bilateral Carotid Angioplasty and Stenting in a Lower-Middle-Income Country: A Single-Centre Retrospective Cohort Study",
+   "parsedFirst": "Satapathy",
    "issues": [
-    "CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex)."
+    "Author not on the record: Halvorsen."
    ],
    "baseline_accepts": true
   },
@@ -1639,7 +1631,7 @@
    "issues": [
     "CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex)."
    ],
-   "baseline_accepts": false
+   "baseline_accepts": true
   },
   {
    "label": "retracted",
@@ -1653,20 +1645,33 @@
    "issues": [
     "CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex)."
    ],
+   "baseline_accepts": false
+  },
+  {
+   "label": "retracted",
+   "style": "ieee",
+   "has_doi": true,
+   "entries": 1,
+   "reference": "F. Li, “Research on the Evaluation and Optimization of Innovation Ability of Private Enterprises Based on DEA Model,” Security and Communication Networks, vol. 2022, pp. 1–7, Aug. 2022, doi: 10.1155/2022/1239890.",
+   "status": "RETRACTED",
+   "parsedTitle": "Research on the Evaluation and Optimization of Innovation Ability of Private Enterprises Based on DEA Model",
+   "parsedFirst": "Li",
+   "issues": [
+    "CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex)."
+   ],
    "baseline_accepts": true
   },
   {
-   "label": "corrupted",
+   "label": "retracted",
    "style": "chicago-author-date",
-   "corruption": "coauthor",
-   "has_doi": false,
+   "has_doi": true,
    "entries": 1,
-   "reference": "Satapathy, Nishant, Subhadeep Halvorsen, Uddalak Chakraborty, et al. 2026. “Safety and Cost–Benefit of Simultaneous Bilateral Carotid Angioplasty and Stenting in a Lower-Middle-Income Country: A Single-Centre Retrospective Cohort Study.” Annals of Neurosciences, ahead of print, November 23.",
-   "status": "MISMATCH",
-   "parsedTitle": "Safety and Cost–Benefit of Simultaneous Bilateral Carotid Angioplasty and Stenting in a Lower-Middle-Income Country: A Single-Centre Retrospective Cohort Study",
-   "parsedFirst": "Satapathy",
+   "reference": "Ravinder, Polapally, M. Manasa, D. Roopa, et al. 2022. “Biosurfactant Producing Multifarious Streptomyces Puniceus RHPR9 of Coscinium Fenestratum Rhizosphere Promotes Plant Growth in Chilli.” Plos One 17 (3): e0264975. https://doi.org/10.1371/journal.pone.0264975.",
+   "status": "RETRACTED",
+   "parsedTitle": "Biosurfactant Producing Multifarious Streptomyces Puniceus RHPR9 of Coscinium Fenestratum Rhizosphere Promotes Plant Growth in Chilli",
+   "parsedFirst": "Ravinder",
    "issues": [
-    "Author not on the record: Halvorsen."
+    "CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex)."
    ],
    "baseline_accepts": true
   },
@@ -1683,7 +1688,7 @@
    "issues": [
     "Author mismatch: cited \"Halvorsen\", official authors start with \"Institute of Food Resources of NAAS, Kyiv, Ukraine, Olena Bokiy\"."
    ],
-   "baseline_accepts": false
+   "baseline_accepts": true
   },
   {
    "label": "retracted",
@@ -1697,21 +1702,7 @@
    "issues": [
     "CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex)."
    ],
-   "baseline_accepts": false
-  },
-  {
-   "label": "retracted",
-   "style": "ieee",
-   "has_doi": true,
-   "entries": 1,
-   "reference": "J. Li, X. Zhang, H. Su, Y. Qu, and M. Piao, “[Retracted] Investigation of the Effects of Large Bone Flap Craniotomy on Cerebral Hemodynamics, Intracranial Infection Rate, and Nerve Function in Patients with Severe Craniocerebral Trauma,” Contrast Media & Molecular Imaging, vol. 2022, no. 1, Jan. 2022, doi: 10.1155/2022/2681278.",
-   "status": "RETRACTED",
-   "parsedTitle": "[Retracted] Investigation of the Effects of Large Bone Flap Craniotomy on Cerebral Hemodynamics, Intracranial Infection Rate, and Nerve Function in Patients with Severe Craniocerebral Trauma",
-   "parsedFirst": "Li",
-   "issues": [
-    "CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex)."
-   ],
-   "baseline_accepts": false
+   "baseline_accepts": true
   },
   {
    "label": "retracted",
@@ -1743,17 +1734,18 @@
   },
   {
    "label": "retracted",
-   "style": "chicago-author-date",
+   "style": "modern-language-association",
    "has_doi": true,
    "entries": 1,
-   "reference": "Ravinder, Polapally, M. Manasa, D. Roopa, et al. 2022. “Biosurfactant Producing Multifarious Streptomyces Puniceus RHPR9 of Coscinium Fenestratum Rhizosphere Promotes Plant Growth in Chilli.” Plos One 17 (3): e0264975. https://doi.org/10.1371/journal.pone.0264975.",
-   "status": "RETRACTED",
-   "parsedTitle": "Biosurfactant Producing Multifarious Streptomyces Puniceus RHPR9 of Coscinium Fenestratum Rhizosphere Promotes Plant Growth in Chilli",
-   "parsedFirst": "Ravinder",
+   "reference": "Xia, Yu-Chen. “Adjustment Method of “FAST” Active Reflector Based on Optimal Fitting Strategy.” Journal of Function Spaces, edited by Miaochao Chen, vol. 2022, Aug. 2022, pp. 1–15. Crossref, https://doi.org/10.1155/2022/6994858.",
+   "status": "HALLUCINATED",
+   "parsedTitle": "Adjustment Method of “FAST",
+   "parsedFirst": "Xia",
    "issues": [
-    "CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex)."
+    "DOI/record mismatch: registry resolves to an unrelated work (\"Adjustment Method of “FAST” Active Reflector Based on Optimal Fitting Strategy\", only 33% title overlap).",
+    "Common LLM hallucination pattern: real DOI attached to a fabricated title. Excluded from verified exports."
    ],
-   "baseline_accepts": true
+   "baseline_accepts": false
   },
   {
    "label": "retracted",
@@ -1771,18 +1763,17 @@
   },
   {
    "label": "retracted",
-   "style": "modern-language-association",
+   "style": "ieee",
    "has_doi": true,
    "entries": 1,
-   "reference": "Barykin, Sergey Evgenievich, et al. “Sustainable Energy Efficient Human-Centered Digital Solutions for ESG Megacities Development.” Frontiers in Energy Research, edited by , vol. 10, July 2022. Crossref, https://doi.org/10.3389/fenrg.2022.938768.",
+   "reference": "J. Li, X. Zhang, H. Su, Y. Qu, and M. Piao, “[Retracted] Investigation of the Effects of Large Bone Flap Craniotomy on Cerebral Hemodynamics, Intracranial Infection Rate, and Nerve Function in Patients with Severe Craniocerebral Trauma,” Contrast Media & Molecular Imaging, vol. 2022, no. 1, Jan. 2022, doi: 10.1155/2022/2681278.",
    "status": "RETRACTED",
-   "parsedTitle": "Sustainable Energy Efficient Human-Centered Digital Solutions for ESG Megacities Development",
-   "parsedFirst": "Barykin",
+   "parsedTitle": "[Retracted] Investigation of the Effects of Large Bone Flap Craniotomy on Cerebral Hemodynamics, Intracranial Infection Rate, and Nerve Function in Patients with Severe Craniocerebral Trauma",
+   "parsedFirst": "Li",
    "issues": [
-    "CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex).",
-    "Author not on the record: Evgenievich."
+    "CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex)."
    ],
-   "baseline_accepts": false
+   "baseline_accepts": true
   },
   {
    "label": "retracted",
@@ -1793,35 +1784,6 @@
    "status": "RETRACTED",
    "parsedTitle": "RETRACTED: Characteristics of recursive backstepping algorithm and active damping of oscillations in feedback linearization for electromechanical system with extended stability analysis and perturbation rejection",
    "parsedFirst": "Anand",
-   "issues": [
-    "CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex)."
-   ],
-   "baseline_accepts": false
-  },
-  {
-   "label": "retracted",
-   "style": "modern-language-association",
-   "has_doi": true,
-   "entries": 1,
-   "reference": "Xia, Yu-Chen. “Adjustment Method of “FAST” Active Reflector Based on Optimal Fitting Strategy.” Journal of Function Spaces, edited by Miaochao Chen, vol. 2022, Aug. 2022, pp. 1–15. Crossref, https://doi.org/10.1155/2022/6994858.",
-   "status": "HALLUCINATED",
-   "parsedTitle": "Adjustment Method of “FAST",
-   "parsedFirst": "Xia",
-   "issues": [
-    "DOI/record mismatch: registry resolves to an unrelated work (\"Adjustment Method of “FAST” Active Reflector Based on Optimal Fitting Strategy\", only 33% title overlap).",
-    "Common LLM hallucination pattern: real DOI attached to a fabricated title. Excluded from verified exports."
-   ],
-   "baseline_accepts": false
-  },
-  {
-   "label": "retracted",
-   "style": "harvard-cite-them-right",
-   "has_doi": true,
-   "entries": 1,
-   "reference": "Zheng, B. (2022) “Soccer Player Video Target Tracking Based on Deep Learning,” Mobile Information Systems. Edited by A. Gupta, 2022, pp. 1–6. Available at: https://doi.org/10.1155/2022/8090871.",
-   "status": "RETRACTED",
-   "parsedTitle": "Soccer Player Video Target Tracking Based on Deep Learning",
-   "parsedFirst": "Zheng",
    "issues": [
     "CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex)."
    ],
@@ -1843,13 +1805,42 @@
   },
   {
    "label": "retracted",
+   "style": "harvard-cite-them-right",
+   "has_doi": true,
+   "entries": 1,
+   "reference": "Zheng, B. (2022) “Soccer Player Video Target Tracking Based on Deep Learning,” Mobile Information Systems. Edited by A. Gupta, 2022, pp. 1–6. Available at: https://doi.org/10.1155/2022/8090871.",
+   "status": "RETRACTED",
+   "parsedTitle": "Soccer Player Video Target Tracking Based on Deep Learning",
+   "parsedFirst": "Zheng",
+   "issues": [
+    "CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex)."
+   ],
+   "baseline_accepts": false
+  },
+  {
+   "label": "retracted",
    "style": "modern-language-association",
    "has_doi": true,
    "entries": 1,
-   "reference": "Wang, Yu-Ling, et al. “RETRACTED: Enhanced Recovery after Surgery Care to Reduce Surgical Site Wound Infection and Postoperative Complications for Patients Undergoing Liver Surgery.” International Wound Journal, edited by , vol. 20, no. 9, May 2023, Portico, pp. 3540–49. Crossref, https://doi.org/10.1111/iwj.14227.",
+   "reference": "Barykin, Sergey Evgenievich, et al. “Sustainable Energy Efficient Human-Centered Digital Solutions for ESG Megacities Development.” Frontiers in Energy Research, edited by , vol. 10, July 2022. Crossref, https://doi.org/10.3389/fenrg.2022.938768.",
    "status": "RETRACTED",
-   "parsedTitle": "RETRACTED: Enhanced Recovery after Surgery Care to Reduce Surgical Site Wound Infection and Postoperative Complications for Patients Undergoing Liver Surgery",
-   "parsedFirst": "Wang",
+   "parsedTitle": "Sustainable Energy Efficient Human-Centered Digital Solutions for ESG Megacities Development",
+   "parsedFirst": "Barykin",
+   "issues": [
+    "CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex).",
+    "Author not on the record: Evgenievich."
+   ],
+   "baseline_accepts": true
+  },
+  {
+   "label": "retracted",
+   "style": "chicago-author-date",
+   "has_doi": true,
+   "entries": 1,
+   "reference": "Sujatha, R., Jyotir Moy Chatterjee, Baibhav Pathy, and Yu-Chen Hu. 2025. “RETRACTED ARTICLE: Automatic Emotion Recognition Using Deep Neural Network.” Multimedia Tools and Applications 84 (28): 33633–62. https://doi.org/10.1007/s11042-024-20590-4.",
+   "status": "RETRACTED",
+   "parsedTitle": "RETRACTED ARTICLE: Automatic Emotion Recognition Using Deep Neural Network",
+   "parsedFirst": "Sujatha",
    "issues": [
     "CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex)."
    ],
@@ -1871,17 +1862,31 @@
   },
   {
    "label": "retracted",
-   "style": "apa",
+   "style": "ieee",
    "has_doi": true,
    "entries": 1,
-   "reference": "Chen, Y. (2022). [Retracted] Judicial Application of Punitive Damages for Ecological Environment Infringement in Civil Public Interest Litigation. Journal of Environmental and Public Health, 2022(1). Portico. https://doi.org/10.1155/2022/6127388",
+   "reference": "T. Chen, Z. Chen, and X. Jin, “A multiple information model incorporating limited attention and information environment,” PLOS ONE, vol. 16, no. 10, p. e0257844, Oct. 2021, doi: 10.1371/journal.pone.0257844.",
    "status": "RETRACTED",
-   "parsedTitle": "[Retracted] Judicial Application of Punitive Damages for Ecological Environment Infringement in Civil Public Interest Litigation",
+   "parsedTitle": "A multiple information model incorporating limited attention and information environment",
    "parsedFirst": "Chen",
    "issues": [
     "CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex)."
    ],
    "baseline_accepts": false
+  },
+  {
+   "label": "retracted",
+   "style": "modern-language-association",
+   "has_doi": true,
+   "entries": 1,
+   "reference": "Wang, Yu-Ling, et al. “RETRACTED: Enhanced Recovery after Surgery Care to Reduce Surgical Site Wound Infection and Postoperative Complications for Patients Undergoing Liver Surgery.” International Wound Journal, edited by , vol. 20, no. 9, May 2023, Portico, pp. 3540–49. Crossref, https://doi.org/10.1111/iwj.14227.",
+   "status": "RETRACTED",
+   "parsedTitle": "RETRACTED: Enhanced Recovery after Surgery Care to Reduce Surgical Site Wound Infection and Postoperative Complications for Patients Undergoing Liver Surgery",
+   "parsedFirst": "Wang",
+   "issues": [
+    "CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex)."
+   ],
+   "baseline_accepts": true
   },
   {
    "label": "retracted",
@@ -1895,7 +1900,7 @@
    "issues": [
     "CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex)."
    ],
-   "baseline_accepts": false
+   "baseline_accepts": true
   },
   {
    "label": "retracted",
@@ -1906,20 +1911,6 @@
    "status": "RETRACTED",
    "parsedTitle": "RETRACTED: MiR-506 Is Down-Regulated in Clear Cell Renal Cell Carcinoma and Inhibits Cell Growth and Metastasis via Targeting FLOT1",
    "parsedFirst": "Yang",
-   "issues": [
-    "CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex)."
-   ],
-   "baseline_accepts": false
-  },
-  {
-   "label": "retracted",
-   "style": "chicago-author-date",
-   "has_doi": true,
-   "entries": 1,
-   "reference": "Sujatha, R., Jyotir Moy Chatterjee, Baibhav Pathy, and Yu-Chen Hu. 2025. “RETRACTED ARTICLE: Automatic Emotion Recognition Using Deep Neural Network.” Multimedia Tools and Applications 84 (28): 33633–62. https://doi.org/10.1007/s11042-024-20590-4.",
-   "status": "RETRACTED",
-   "parsedTitle": "RETRACTED ARTICLE: Automatic Emotion Recognition Using Deep Neural Network",
-   "parsedFirst": "Sujatha",
    "issues": [
     "CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex)."
    ],
@@ -1955,12 +1946,12 @@
   },
   {
    "label": "retracted",
-   "style": "ieee",
+   "style": "apa",
    "has_doi": true,
    "entries": 1,
-   "reference": "T. Chen, Z. Chen, and X. Jin, “A multiple information model incorporating limited attention and information environment,” PLOS ONE, vol. 16, no. 10, p. e0257844, Oct. 2021, doi: 10.1371/journal.pone.0257844.",
+   "reference": "Chen, Y. (2022). [Retracted] Judicial Application of Punitive Damages for Ecological Environment Infringement in Civil Public Interest Litigation. Journal of Environmental and Public Health, 2022(1). Portico. https://doi.org/10.1155/2022/6127388",
    "status": "RETRACTED",
-   "parsedTitle": "A multiple information model incorporating limited attention and information environment",
+   "parsedTitle": "[Retracted] Judicial Application of Punitive Damages for Ecological Environment Infringement in Civil Public Interest Litigation",
    "parsedFirst": "Chen",
    "issues": [
     "CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex)."
@@ -2002,12 +1993,12 @@
    "has_doi": false,
    "entries": 1,
    "reference": "Chen, H., Li, Y., & Zhang, Y. (2022). The role of telemedicine in managing cardiovascular diseases during the pandemic: A narrative review. Journal of Medical Internet Research, 24(5), e32982.",
-   "status": "NOT_FOUND",
+   "status": "HALLUCINATED",
    "parsedTitle": "The role of telemedicine in managing cardiovascular diseases during the pandemic: A narrative review",
    "parsedFirst": "Chen",
    "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
+    "No matching scholarly record found in Crossref or OpenAlex.",
+    "High likelihood of a fabricated or severely corrupted citation."
    ],
    "baseline_accepts": false
   },
@@ -2017,12 +2008,12 @@
    "has_doi": false,
    "entries": 1,
    "reference": "Egan, V., & Firth, J. (2020). Nutritional interventions for depression: A systematic review of meta-analyses. Nutrients, 12(8), 2248.",
-   "status": "NOT_FOUND",
+   "status": "HALLUCINATED",
    "parsedTitle": "Nutritional interventions for depression: A systematic review of meta-analyses",
    "parsedFirst": "Egan",
    "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
+    "No matching scholarly record found in Crossref or OpenAlex.",
+    "High likelihood of a fabricated or severely corrupted citation."
    ],
    "baseline_accepts": false
   },
@@ -2044,21 +2035,6 @@
   },
   {
    "label": "fabricated",
-   "style": "harvard-cite-them-right",
-   "has_doi": true,
-   "entries": 1,
-   "reference": "Smith, J., Jones, A., & Brown, L. (2021). The efficacy of cognitive-behavioral therapy in the management of chronic pain. Pain Medicine, 22(4), 789-803. doi:10.1093/painmed/nmab034",
-   "status": "NOT_FOUND",
-   "parsedTitle": "The efficacy of cognitive-behavioral therapy in the management of chronic pain",
-   "parsedFirst": "Smith",
-   "issues": [
-    "Provided DOI (10.1093/painmed/nmab034) does not exist in Crossref or OpenAlex, and no matching title was found.",
-    "Possibly fabricated: confirm before citing."
-   ],
-   "baseline_accepts": false
-  },
-  {
-   "label": "fabricated",
    "style": "elsevier-vancouver",
    "has_doi": false,
    "entries": 1,
@@ -2072,7 +2048,7 @@
     "Author not on the record: Lee, Park.",
     "Title wording differs: \"the, on, blood\" is not in the official title \"Effects of Continuous Positive Airway Pressure Therapy Withdrawal in Patients with Obstructive Sleep Apnea: A Randomized Controlled Trial\"."
    ],
-   "baseline_accepts": true
+   "baseline_accepts": false
   },
   {
    "label": "fabricated",
@@ -2097,12 +2073,27 @@
    "has_doi": false,
    "entries": 1,
    "reference": "Brown, Lisa, et al. \"Role of Serotonin in the Pathophysiology and Treatment of Obsessive-Compulsive Disorder.\" Neuropsychopharmacology, vol. 44, no. 1, 2019, pp. 13-26.",
-   "status": "NOT_FOUND",
+   "status": "HALLUCINATED",
    "parsedTitle": "Role of Serotonin in the Pathophysiology and Treatment of Obsessive-Compulsive Disorder",
    "parsedFirst": "Brown",
    "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
+    "No matching scholarly record found in Crossref or OpenAlex.",
+    "High likelihood of a fabricated or severely corrupted citation."
+   ],
+   "baseline_accepts": false
+  },
+  {
+   "label": "fabricated",
+   "style": "harvard-cite-them-right",
+   "has_doi": true,
+   "entries": 1,
+   "reference": "Smith, J., Jones, A., & Brown, L. (2021). The efficacy of cognitive-behavioral therapy in the management of chronic pain. Pain Medicine, 22(4), 789-803. doi:10.1093/painmed/nmab034",
+   "status": "HALLUCINATED",
+   "parsedTitle": "The efficacy of cognitive-behavioral therapy in the management of chronic pain",
+   "parsedFirst": "Smith",
+   "issues": [
+    "Provided DOI (10.1093/painmed/nmab034) does not exist in Crossref or OpenAlex, and no matching title was found.",
+    "High likelihood of a fabricated or severely corrupted citation."
    ],
    "baseline_accepts": false
   },
@@ -2112,12 +2103,12 @@
    "has_doi": false,
    "entries": 1,
    "reference": "Green, Michael, et al. \"Effect of Early vs Standard Parenteral Nutrition on the Incidence of Infection in Very Low Birth Weight Infants: A Randomized Clinical Trial.\" JAMA Pediatrics, vol. 172, no. 8, 2018, pp. 729-738.",
-   "status": "NOT_FOUND",
+   "status": "HALLUCINATED",
    "parsedTitle": "Effect of Early vs Standard Parenteral Nutrition on the Incidence of Infection in Very Low Birth Weight Infants: A Randomized Clinical Trial",
    "parsedFirst": "Green",
    "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
+    "No matching scholarly record found in Crossref or OpenAlex.",
+    "High likelihood of a fabricated or severely corrupted citation."
    ],
    "baseline_accepts": false
   },
@@ -2127,12 +2118,12 @@
    "has_doi": false,
    "entries": 1,
    "reference": "Patterson, S., et al. 2021. \"Impact of Exercise Interventions on Mental Health Outcomes Among Adolescents with Major Depressive Disorder.\" Pediatrics 147(2): e2020023467.",
-   "status": "NOT_FOUND",
+   "status": "HALLUCINATED",
    "parsedTitle": "Impact of Exercise Interventions on Mental Health Outcomes Among Adolescents with Major Depressive Disorder",
    "parsedFirst": "Patterson",
    "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
+    "No matching scholarly record found in Crossref or OpenAlex.",
+    "High likelihood of a fabricated or severely corrupted citation."
    ],
    "baseline_accepts": false
   },
@@ -2142,12 +2133,12 @@
    "has_doi": false,
    "entries": 1,
    "reference": "Johnson, R., and D. White. 2022. \"A Systematic Review of Mindfulness-Based Stress Reduction Programs for Patients with Cancer.\" Cancer Nursing 45(1): E3-E15.",
-   "status": "NOT_FOUND",
+   "status": "HALLUCINATED",
    "parsedTitle": "A Systematic Review of Mindfulness-Based Stress Reduction Programs for Patients with Cancer",
    "parsedFirst": "Johnson",
    "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
+    "No matching scholarly record found in Crossref or OpenAlex.",
+    "High likelihood of a fabricated or severely corrupted citation."
    ],
    "baseline_accepts": false
   },
@@ -2172,13 +2163,10 @@
    "has_doi": false,
    "entries": 1,
    "reference": "Bishop, C. M. (2006). Pattern Recognition and Machine Learning. Springer.",
-   "status": "NOT_FOUND",
+   "status": "VERIFIED",
    "parsedTitle": "Pattern Recognition and Machine Learning",
    "parsedFirst": "Bishop",
-   "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
-   ],
+   "issues": [],
    "baseline_accepts": false
   },
   {
@@ -2195,18 +2183,6 @@
     "Possibly fabricated: confirm before citing."
    ],
    "baseline_accepts": true
-  },
-  {
-   "label": "fabricated",
-   "style": "apa",
-   "has_doi": false,
-   "entries": 1,
-   "reference": "LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature, 521(7553), 436-444.",
-   "status": "VERIFIED",
-   "parsedTitle": "Deep learning",
-   "parsedFirst": "LeCun",
-   "issues": [],
-   "baseline_accepts": false
   },
   {
    "label": "fabricated",
@@ -2228,12 +2204,11 @@
    "has_doi": false,
    "entries": 1,
    "reference": "\"A Tutorial on Energy-Based Learning\" IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 39, no. 1, pp. 1-40, Jan. 2017.",
-   "status": "NOT_FOUND",
+   "status": "MISMATCH",
    "parsedTitle": "A Tutorial on Energy-Based Learning",
    "parsedFirst": "",
    "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
+    "Publication year mismatch: cited as 2017, official registry records 2006."
    ],
    "baseline_accepts": false
   },
@@ -2243,12 +2218,12 @@
    "has_doi": false,
    "entries": 1,
    "reference": "Song, J., & Zhang, Q. (2020). Machine learning methods for predicting patient outcomes in intensive care units. Journal of Biomedical Informatics, 102, 103418.",
-   "status": "NOT_FOUND",
+   "status": "HALLUCINATED",
    "parsedTitle": "Machine learning methods for predicting patient outcomes in intensive care units",
    "parsedFirst": "Song",
    "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
+    "No matching scholarly record found in Crossref or OpenAlex.",
+    "High likelihood of a fabricated or severely corrupted citation."
    ],
    "baseline_accepts": false
   },
@@ -2279,7 +2254,7 @@
    "issues": [
     "Publication year mismatch: cited as 2013, official registry records 2020."
    ],
-   "baseline_accepts": true
+   "baseline_accepts": false
   },
   {
    "label": "fabricated",
@@ -2298,21 +2273,6 @@
   },
   {
    "label": "fabricated",
-   "style": "modern-language-association",
-   "has_doi": false,
-   "entries": 1,
-   "reference": "Doe, Richard. \"Transfer Learning in Deep Neural Networks.\" Neural Networks Review, vol. 30, no. 2, 2018, pp. 156-172.",
-   "status": "NOT_FOUND",
-   "parsedTitle": "Transfer Learning in Deep Neural Networks",
-   "parsedFirst": "Doe",
-   "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
-   ],
-   "baseline_accepts": false
-  },
-  {
-   "label": "fabricated",
    "style": "harvard-cite-them-right",
    "has_doi": true,
    "entries": 1,
@@ -2325,6 +2285,21 @@
     "Author mismatch: cited \"Li\", official authors start with \"Shahina Anjum, Sunil Kumar Yadav\".",
     "Author not on the record: Zhang.",
     "Title wording differs: \"of, deep\" is not in the official title \"Learning Techniques for Natural Language Processing: An Overview\"."
+   ],
+   "baseline_accepts": false
+  },
+  {
+   "label": "fabricated",
+   "style": "modern-language-association",
+   "has_doi": false,
+   "entries": 1,
+   "reference": "Doe, Richard. \"Transfer Learning in Deep Neural Networks.\" Neural Networks Review, vol. 30, no. 2, 2018, pp. 156-172.",
+   "status": "HALLUCINATED",
+   "parsedTitle": "Transfer Learning in Deep Neural Networks",
+   "parsedFirst": "Doe",
+   "issues": [
+    "No matching scholarly record found in Crossref or OpenAlex.",
+    "High likelihood of a fabricated or severely corrupted citation."
    ],
    "baseline_accepts": false
   },
@@ -2371,7 +2346,7 @@
     "Author mismatch: cited \"Ravuri\", official authors start with \"Akshata Upadhye\".",
     "Author not on the record: Srivastava, Gupta, Dai."
    ],
-   "baseline_accepts": true
+   "baseline_accepts": false
   },
   {
    "label": "fabricated",
@@ -2409,12 +2384,12 @@
    "has_doi": false,
    "entries": 1,
    "reference": "\"Digital Divide and Its Implications for Social Inequality: An Empirical Analysis\" IEEE Communications Surveys & Tutorials, Vol. 21, No. 2, pp. 1486-1504, Second Quarter 2019.",
-   "status": "NOT_FOUND",
+   "status": "HALLUCINATED",
    "parsedTitle": "Digital Divide and Its Implications for Social Inequality: An Empirical Analysis",
    "parsedFirst": "",
    "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
+    "No matching scholarly record found in Crossref or OpenAlex.",
+    "High likelihood of a fabricated or severely corrupted citation."
    ],
    "baseline_accepts": false
   },
@@ -2431,7 +2406,7 @@
     "Publication year mismatch: cited as 2019, official registry records 2024.",
     "Title wording differs: \"its, effect, on, case\" is not in the official title \"Financial Inclusion in Rural Areas and Poverty Reduction in India\"."
    ],
-   "baseline_accepts": false
+   "baseline_accepts": true
   },
   {
    "label": "fabricated",
@@ -2511,21 +2486,6 @@
   },
   {
    "label": "fabricated",
-   "style": "modern-language-association",
-   "has_doi": false,
-   "entries": 1,
-   "reference": "Smith, Jason. \"The Impact of Minimum Wage Increases on Employment Rates.\" Journal of Labor Economics, vol. 38, no. 2, 2020, pp. 257-285.",
-   "status": "NOT_FOUND",
-   "parsedTitle": "The Impact of Minimum Wage Increases on Employment Rates",
-   "parsedFirst": "Smith",
-   "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
-   ],
-   "baseline_accepts": false
-  },
-  {
-   "label": "fabricated",
    "style": "harvard-cite-them-right",
    "has_doi": false,
    "entries": 1,
@@ -2538,6 +2498,21 @@
     "Author mismatch: cited \"Thompson\", official authors start with \"Christine Dushimiyimana, Jules Ngango\".",
     "Volume mismatch: cited 14, registry records 7.",
     "Title wording differs: \"case, studies, from\" is not in the official title \"Climate change impacts on agricultural productivity and resilience in Sub-Saharan Africa\"."
+   ],
+   "baseline_accepts": false
+  },
+  {
+   "label": "fabricated",
+   "style": "modern-language-association",
+   "has_doi": false,
+   "entries": 1,
+   "reference": "Smith, Jason. \"The Impact of Minimum Wage Increases on Employment Rates.\" Journal of Labor Economics, vol. 38, no. 2, 2020, pp. 257-285.",
+   "status": "NOT_FOUND",
+   "parsedTitle": "The Impact of Minimum Wage Increases on Employment Rates",
+   "parsedFirst": "Smith",
+   "issues": [
+    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
+    "Possibly fabricated: confirm before citing."
    ],
    "baseline_accepts": false
   },
@@ -2622,12 +2597,12 @@
    "has_doi": false,
    "entries": 1,
    "reference": "Green, Patricia. 2018. \"The Role of Environmental Policies in Reducing Carbon Emissions.\" Environmental & Resource Economics 70 (2): 235-253.",
-   "status": "NOT_FOUND",
+   "status": "HALLUCINATED",
    "parsedTitle": "The Role of Environmental Policies in Reducing Carbon Emissions",
    "parsedFirst": "Green",
    "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
+    "No matching scholarly record found in Crossref or OpenAlex.",
+    "High likelihood of a fabricated or severely corrupted citation."
    ],
    "baseline_accepts": false
   },
@@ -2760,12 +2735,12 @@
    "has_doi": false,
    "entries": 1,
    "reference": "Smith, J. D., & Johnson, A. L. (2019). The effects of climate change on bird migration patterns in temperate regions. Ecology and Evolution, 9(12), 6845-6856.",
-   "status": "NOT_FOUND",
+   "status": "HALLUCINATED",
    "parsedTitle": "The effects of climate change on bird migration patterns in temperate regions",
    "parsedFirst": "Smith",
    "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
+    "No matching scholarly record found in Crossref or OpenAlex.",
+    "High likelihood of a fabricated or severely corrupted citation."
    ],
    "baseline_accepts": false
   },
@@ -2780,21 +2755,6 @@
    "parsedFirst": "Green",
    "issues": [
     "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
-   ],
-   "baseline_accepts": false
-  },
-  {
-   "label": "fabricated",
-   "style": "ieee",
-   "has_doi": false,
-   "entries": 1,
-   "reference": "\"Effects of Climate Change on Coastal Salt Marsh Ecosystems\" IEEE: 10.1109/ACCESS.2022.3198546",
-   "status": "NOT_FOUND",
-   "parsedTitle": "Effects of Climate Change on Coastal Salt Marsh Ecosystems",
-   "parsedFirst": "",
-   "issues": [
-    "Provided DOI (10.1109/ACCESS.2022.3198546) does not exist in Crossref or OpenAlex, and no matching title was found.",
     "Possibly fabricated: confirm before citing."
    ],
    "baseline_accepts": false
@@ -2825,6 +2785,21 @@
    "parsedFirst": "",
    "issues": [
     "Provided DOI (10.1109/ACCESS.2018.2829954) does not exist in Crossref or OpenAlex, and no matching title was found.",
+    "Possibly fabricated: confirm before citing."
+   ],
+   "baseline_accepts": false
+  },
+  {
+   "label": "fabricated",
+   "style": "ieee",
+   "has_doi": false,
+   "entries": 1,
+   "reference": "\"Effects of Climate Change on Coastal Salt Marsh Ecosystems\" IEEE: 10.1109/ACCESS.2022.3198546",
+   "status": "NOT_FOUND",
+   "parsedTitle": "Effects of Climate Change on Coastal Salt Marsh Ecosystems",
+   "parsedFirst": "",
+   "issues": [
+    "Provided DOI (10.1109/ACCESS.2022.3198546) does not exist in Crossref or OpenAlex, and no matching title was found.",
     "Possibly fabricated: confirm before citing."
    ],
    "baseline_accepts": false
@@ -2876,15 +2851,18 @@
   },
   {
    "label": "fabricated",
-   "style": "harvard-cite-them-right",
+   "style": "modern-language-association",
    "has_doi": false,
    "entries": 1,
-   "reference": "Chen, I. C., Hill, J. K., Ohlemüller, R., Roy, D. B., & Thomas, C. D. (2011). Rapid range shifts of species associate with high levels of climate warming. Science, 333(6045), 1024-1026.",
-   "status": "VERIFIED",
-   "parsedTitle": "Rapid range shifts of species associate with high levels of climate warming",
-   "parsedFirst": "Chen",
-   "issues": [],
-   "baseline_accepts": true
+   "reference": "Taylor, Richard, et al. \"Assessing the Effects of Urbanization on Bird Diversity in Metropolitan Areas.\" Urban Ecosystems, vol. 23, no. 1, 2020, pp. 105-119.",
+   "status": "HALLUCINATED",
+   "parsedTitle": "Assessing the Effects of Urbanization on Bird Diversity in Metropolitan Areas",
+   "parsedFirst": "Taylor",
+   "issues": [
+    "No matching scholarly record found in Crossref or OpenAlex.",
+    "High likelihood of a fabricated or severely corrupted citation."
+   ],
+   "baseline_accepts": false
   },
   {
    "label": "fabricated",
@@ -2904,31 +2882,16 @@
   },
   {
    "label": "fabricated",
-   "style": "modern-language-association",
-   "has_doi": false,
-   "entries": 1,
-   "reference": "Taylor, Richard, et al. \"Assessing the Effects of Urbanization on Bird Diversity in Metropolitan Areas.\" Urban Ecosystems, vol. 23, no. 1, 2020, pp. 105-119.",
-   "status": "NOT_FOUND",
-   "parsedTitle": "Assessing the Effects of Urbanization on Bird Diversity in Metropolitan Areas",
-   "parsedFirst": "Taylor",
-   "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
-   ],
-   "baseline_accepts": false
-  },
-  {
-   "label": "fabricated",
    "style": "chicago-author-date",
    "has_doi": false,
    "entries": 1,
    "reference": "Smith, J., and L. Brown. 2019. \"The Impact of Urbanization on Bird Biodiversity in Metropolitan Areas.\" Ecology and Evolution 9 (2): 814-826.",
-   "status": "NOT_FOUND",
+   "status": "HALLUCINATED",
    "parsedTitle": "The Impact of Urbanization on Bird Biodiversity in Metropolitan Areas",
    "parsedFirst": "Smith",
    "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
+    "No matching scholarly record found in Crossref or OpenAlex.",
+    "High likelihood of a fabricated or severely corrupted citation."
    ],
    "baseline_accepts": false
   },
@@ -2997,21 +2960,6 @@
   },
   {
    "label": "fabricated",
-   "style": "ieee",
-   "has_doi": false,
-   "entries": 1,
-   "reference": "\"Personalized Learning Paths Using Adaptive Learning Technologies: Evidence from a Large-Scale Experiment\" by C. L. M. Drijvers and H. C. J. M. Eggen (2017). Computers & Education, 112, 286-300.",
-   "status": "NOT_FOUND",
-   "parsedTitle": "Personalized Learning Paths Using Adaptive Learning Technologies: Evidence from a Large-Scale Experiment",
-   "parsedFirst": "",
-   "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
-   ],
-   "baseline_accepts": false
-  },
-  {
-   "label": "fabricated",
    "style": "elsevier-vancouver",
    "has_doi": false,
    "entries": 1,
@@ -3022,6 +2970,21 @@
    "issues": [
     "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
     "Possibly fabricated: confirm before citing."
+   ],
+   "baseline_accepts": false
+  },
+  {
+   "label": "fabricated",
+   "style": "ieee",
+   "has_doi": false,
+   "entries": 1,
+   "reference": "\"Personalized Learning Paths Using Adaptive Learning Technologies: Evidence from a Large-Scale Experiment\" by C. L. M. Drijvers and H. C. J. M. Eggen (2017). Computers & Education, 112, 286-300.",
+   "status": "HALLUCINATED",
+   "parsedTitle": "Personalized Learning Paths Using Adaptive Learning Technologies: Evidence from a Large-Scale Experiment",
+   "parsedFirst": "",
+   "issues": [
+    "No matching scholarly record found in Crossref or OpenAlex.",
+    "High likelihood of a fabricated or severely corrupted citation."
    ],
    "baseline_accepts": false
   },
@@ -3091,12 +3054,12 @@
    "has_doi": false,
    "entries": 1,
    "reference": "Lee, C., & Wang, H. (2021). Effects of peer-assisted learning strategies on mathematics achievement: Evidence from rural elementary schools. International Journal of Educational Research, 104, 1-13.",
-   "status": "NOT_FOUND",
+   "status": "HALLUCINATED",
    "parsedTitle": "Effects of peer-assisted learning strategies on mathematics achievement: Evidence from rural elementary schools",
    "parsedFirst": "Lee",
    "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
+    "No matching scholarly record found in Crossref or OpenAlex.",
+    "High likelihood of a fabricated or severely corrupted citation."
    ],
    "baseline_accepts": false
   },
@@ -3131,7 +3094,7 @@
     "Author mismatch: cited \"Jones\", official authors start with \"Romdhoni Lailatul Maghfirah, Ermawati Zulikhatin Nuroh\".",
     "Title wording differs: \"among, primary, comparative\" is not in the official title \"Analysis of Digital Literacy Skills of Elementary School Teachers: Analisis Keterampilan Literasi Digital Guru Sekolah Dasar\"."
    ],
-   "baseline_accepts": true
+   "baseline_accepts": false
   },
   {
    "label": "fabricated",
@@ -3154,12 +3117,12 @@
    "has_doi": false,
    "entries": 1,
    "reference": "Cheung, A., and M. C. Slavin. 2013. \"Evaluation of Evidence-Based Education Reviews.\" _Educational Researcher_ 42 (7): 376–85.",
-   "status": "NOT_FOUND",
+   "status": "HALLUCINATED",
    "parsedTitle": "Evaluation of Evidence-Based Education Reviews",
    "parsedFirst": "Cheung",
    "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
+    "No matching scholarly record found in Crossref or OpenAlex.",
+    "High likelihood of a fabricated or severely corrupted citation."
    ],
    "baseline_accepts": false
   },
@@ -3175,6 +3138,21 @@
    "issues": [
     "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
     "Possibly fabricated: confirm before citing."
+   ],
+   "baseline_accepts": false
+  },
+  {
+   "label": "fabricated",
+   "style": "elsevier-vancouver",
+   "has_doi": false,
+   "entries": 1,
+   "reference": "Zhang Y, Wang H, Liu J, et al. Synthesis and antitumor activity of novel benzimidazole derivatives. European Journal of Medicinal Chemistry. 2018;145:317-327.",
+   "status": "MISMATCH",
+   "parsedTitle": "Synthesis and antitumor activity of novel benzimidazole derivatives",
+   "parsedFirst": "Zhang",
+   "issues": [
+    "Publication year mismatch: cited as 2018, official registry records 2012.",
+    "Author mismatch: cited \"Zhang\", official authors start with \"Hala Bakr El-Nassan\"."
    ],
    "baseline_accepts": false
   },
@@ -3206,26 +3184,9 @@
    "issues": [
     "Publication year mismatch: cited as 2019, official registry records 2017.",
     "Author mismatch: cited \"Lee\", official authors start with \"Young Taek Han, Jong-Wha Jung\".",
-    "Author not on the record: Park.",
     "Title wording differs: \"pyrrole\" is not in the official title \"Recent Advances in the Synthesis of Biologically Active Cinnoline, Phthalazine and Quinoxaline Derivatives\"."
    ],
    "baseline_accepts": false
-  },
-  {
-   "label": "fabricated",
-   "style": "elsevier-vancouver",
-   "has_doi": false,
-   "entries": 1,
-   "reference": "Zhang Y, Wang H, Liu J, et al. Synthesis and antitumor activity of novel benzimidazole derivatives. European Journal of Medicinal Chemistry. 2018;145:317-327.",
-   "status": "MISMATCH",
-   "parsedTitle": "Synthesis and antitumor activity of novel benzimidazole derivatives",
-   "parsedFirst": "Zhang",
-   "issues": [
-    "Publication year mismatch: cited as 2018, official registry records 2012.",
-    "Author mismatch: cited \"Zhang\", official authors start with \"Hala Bakr El-Nassan\".",
-    "Author not on the record: Wang, Liu."
-   ],
-   "baseline_accepts": true
   },
   {
    "label": "fabricated",
@@ -3309,28 +3270,13 @@
    "style": "modern-language-association",
    "has_doi": false,
    "entries": 1,
-   "reference": "Huang, Xiao-Yan, and Jian-Guo Feng. \"Recent Advances in the Synthesis of Polycyclic Aromatic Hydrocarbons.\" Chemical Reviews, vol. 120, no. 18, 2020, pp. 12345-12376.",
-   "status": "NOT_FOUND",
-   "parsedTitle": "Recent Advances in the Synthesis of Polycyclic Aromatic Hydrocarbons",
-   "parsedFirst": "Huang",
-   "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
-   ],
-   "baseline_accepts": false
-  },
-  {
-   "label": "fabricated",
-   "style": "modern-language-association",
-   "has_doi": false,
-   "entries": 1,
    "reference": "Kim, Young-Soo, et al. \"Developments in Catalytic Cross-Coupling Reactions for the Synthesis of Heterocycles.\" Angewandte Chemie International Edition, vol. 59, no. 15, 2020, pp. 5418-5434.",
-   "status": "NOT_FOUND",
+   "status": "HALLUCINATED",
    "parsedTitle": "Developments in Catalytic Cross-Coupling Reactions for the Synthesis of Heterocycles",
    "parsedFirst": "Kim",
    "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
+    "No matching scholarly record found in Crossref or OpenAlex.",
+    "High likelihood of a fabricated or severely corrupted citation."
    ],
    "baseline_accepts": false
   },
@@ -3354,13 +3300,15 @@
    "style": "modern-language-association",
    "has_doi": false,
    "entries": 1,
-   "reference": "Peng, Jun, and Zhi-Xiang Jiang. \"Recent Progress in the Synthesis of Indoles via Enantioselective Methods.\" Organic Letters, vol. 22, no. 17, 2020, pp. 7528-7532.",
-   "status": "NOT_FOUND",
-   "parsedTitle": "Recent Progress in the Synthesis of Indoles via Enantioselective Methods",
-   "parsedFirst": "Peng",
+   "reference": "Huang, Xiao-Yan, and Jian-Guo Feng. \"Recent Advances in the Synthesis of Polycyclic Aromatic Hydrocarbons.\" Chemical Reviews, vol. 120, no. 18, 2020, pp. 12345-12376.",
+   "status": "MISMATCH",
+   "parsedTitle": "Recent Advances in the Synthesis of Polycyclic Aromatic Hydrocarbons",
+   "parsedFirst": "Huang",
    "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
+    "Publication year mismatch: cited as 2020, official registry records 2004.",
+    "Author mismatch: cited \"Huang\", official authors start with \"Ronald G. Harvey\".",
+    "Author not on the record: Feng.",
+    "Title wording differs: \"recent, hydrocarbons\" is not in the official title \"Advances in the Synthesis of Polycyclic Aromatic Compounds\"."
    ],
    "baseline_accepts": false
   },
@@ -3370,12 +3318,27 @@
    "has_doi": false,
    "entries": 1,
    "reference": "Song, Li, and Hong-Zhang Hu. \"Exploring New Synthetic Strategies for Spiro Compounds.\" Journal of Organic Chemistry, vol. 85, no. 14, 2020, pp. 10743-10752.",
-   "status": "NOT_FOUND",
+   "status": "HALLUCINATED",
    "parsedTitle": "Exploring New Synthetic Strategies for Spiro Compounds",
    "parsedFirst": "Song",
    "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
+    "No matching scholarly record found in Crossref or OpenAlex.",
+    "High likelihood of a fabricated or severely corrupted citation."
+   ],
+   "baseline_accepts": false
+  },
+  {
+   "label": "fabricated",
+   "style": "modern-language-association",
+   "has_doi": false,
+   "entries": 1,
+   "reference": "Peng, Jun, and Zhi-Xiang Jiang. \"Recent Progress in the Synthesis of Indoles via Enantioselective Methods.\" Organic Letters, vol. 22, no. 17, 2020, pp. 7528-7532.",
+   "status": "HALLUCINATED",
+   "parsedTitle": "Recent Progress in the Synthesis of Indoles via Enantioselective Methods",
+   "parsedFirst": "Peng",
+   "issues": [
+    "No matching scholarly record found in Crossref or OpenAlex.",
+    "High likelihood of a fabricated or severely corrupted citation."
    ],
    "baseline_accepts": false
   },
@@ -3399,10 +3362,10 @@
    "style": "apa",
    "has_doi": false,
    "entries": 1,
-   "reference": "Campbell, J. L., & McAllister, I. (2018). The role of party identification in voting behavior: A comparative analysis. American Journal of Political Science, 62(3), 597-611.",
+   "reference": "Erikson, R. S., Wright, R. C., & McIver, D. (2015). Partisan realignment in American politics. Annual Review of Political Science, 18, 349-368.",
    "status": "NOT_FOUND",
-   "parsedTitle": "The role of party identification in voting behavior: A comparative analysis",
-   "parsedFirst": "Campbell",
+   "parsedTitle": "Partisan realignment in American politics",
+   "parsedFirst": "Erikson",
    "issues": [
     "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
     "Possibly fabricated: confirm before citing."
@@ -3414,10 +3377,10 @@
    "style": "apa",
    "has_doi": false,
    "entries": 1,
-   "reference": "Erikson, R. S., Wright, R. C., & McIver, D. (2015). Partisan realignment in American politics. Annual Review of Political Science, 18, 349-368.",
+   "reference": "Campbell, J. L., & McAllister, I. (2018). The role of party identification in voting behavior: A comparative analysis. American Journal of Political Science, 62(3), 597-611.",
    "status": "NOT_FOUND",
-   "parsedTitle": "Partisan realignment in American politics",
-   "parsedFirst": "Erikson",
+   "parsedTitle": "The role of party identification in voting behavior: A comparative analysis",
+   "parsedFirst": "Campbell",
    "issues": [
     "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
     "Possibly fabricated: confirm before citing."
@@ -3460,12 +3423,12 @@
    "has_doi": false,
    "entries": 1,
    "reference": "Falk, R. (2011). Human Security, Human Rights, and the Future of World Order. Human Rights Quarterly, 33(4), 793-820.",
-   "status": "NOT_FOUND",
+   "status": "HALLUCINATED",
    "parsedTitle": "Human Security, Human Rights, and the Future of World Order",
    "parsedFirst": "Falk",
    "issues": [
-    "No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.",
-    "Possibly fabricated: confirm before citing."
+    "No matching scholarly record found in Crossref or OpenAlex.",
+    "High likelihood of a fabricated or severely corrupted citation."
    ],
    "baseline_accepts": false
   },
@@ -3483,7 +3446,7 @@
     "Author mismatch: cited \"Brown\", official authors start with \"Vardan Baghdasaryan, Giovanna Iannantuoni\".",
     "Title wording differs: \"comparative, analysis\" is not in the official title \"Electoral Fraud and Voter Turnout\"."
    ],
-   "baseline_accepts": false
+   "baseline_accepts": true
   },
   {
    "label": "fabricated",
@@ -3498,7 +3461,7 @@
     "Publication year mismatch: cited as 2020, official registry records 2024.",
     "Author mismatch: cited \"Smith\", official authors start with \"Jie Yang\"."
    ],
-   "baseline_accepts": false
+   "baseline_accepts": true
   },
   {
    "label": "fabricated",

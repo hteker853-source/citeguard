@@ -362,8 +362,7 @@ export default function App() {
               })}
             </div>
             <p className="mt-3 text-sm text-slate-700">
-              Two of the 102 "fabricated" references turned out to be real papers the model recalled correctly (for example LeCun, Bengio and Hinton, <em>Deep learning</em>); the tool correctly verified them, and they are counted as misses here. Both real references wrongly called missing have non-Latin titles, which title matching does not yet handle.
-            </p>
+              One of the 100 "fabricated" references is a real book the model recalled correctly (Bishop, <em>Pattern Recognition and Machine Learning</em>); the tool correctly verified it and it is counted as a miss here. Two earlier real papers of this kind were removed as label errors before the final run (see the README). Corrupted references where only one co-author was changed are the weakest case.</p>
             <h3 className="mt-6 font-serif text-lg font-bold">Claim check (optional model)</h3>
             <p className="mt-1 text-sm text-slate-600">120 held-out pairs of a claim sentence and a paper. The check flags a sentence when a sentence of the abstract contradicts it. Thresholds were chosen on separate development pairs.</p>
             <ul className="mt-2 list-disc pl-5 text-sm">

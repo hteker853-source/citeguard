@@ -56,7 +56,9 @@ function parseReference(raw) {
   let title = "";
   let year = parenYear?.[1] ?? vancouverYear?.[1] ?? bareYears[bareYears.length - 1]?.[1];
   const vancouver = noUrl.match(/^((?:[^.,;()]+ \p{Lu}{1,4})(?:, [^.,;()]+ \p{Lu}{1,4})*(?:, et al)?)\.\s+/u);
-  if (!quoted && !parenYear && vancouver) {
+  const vancouverWins = Boolean(vancouver && (!parenYear || vancouverYear && (parenYear.index ?? 0) > vancouver[0].length));
+  if (!quoted && vancouverWins && vancouver) {
+    if (parenYear && vancouverYear) year = vancouverYear[1];
     authors = vancouver[1];
     rest = noUrl.slice(vancouver[0].length);
   } else if (quoted && quoted.index !== void 0) {
@@ -133,7 +135,7 @@ function stripDiacritics(s) {
   return (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[‐-―−]/g, "-").replace(/[‘’]/g, "'");
 }
 function normalizeTitle(t) {
-  return stripDiacritics(t).toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+  return stripDiacritics(t).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
 }
 var crossrefQueue = Promise.resolve();
 var compact = (t) => normalizeTitle(t).replace(/ /g, "");
@@ -150,7 +152,7 @@ function listedSurnames(authors) {
   const out = [];
   pieces.forEach((piece, i) => {
     const tokens = piece.split(/\s+/).filter((t) => !/^\p{Lu}\.?$/u.test(t) || false);
-    const trailing = piece.match(/^(.+?)\s+\p{Lu}{1,4}$/u);
+    const trailing = piece.match(/^(.+?)\s+\p{Lu}{1,3}\p{Ll}?$/u);
     const surname = trailing ? trailing[1] : tokens[tokens.length - 1];
     if (!surname) return;
     if (i === 0) out.push(trailing ? trailing[1] : piece.replace(/,$/, "").split(/\s+/).pop() || piece);
@@ -207,4 +209,16 @@ test("co-author surnames are read from every style", () => {
 test("a heading is not glued onto the claim sentence", () => {
   const [c] = extractCitations("My short review title\nSequence models need no recurrence (Keller, 2019) and this is the claim.\n\nReferences\nKeller, R. (2019). A study of the slow river bank. Journal of Water.");
   assert.ok(c.claimSentence.startsWith("Sequence models"));
+});
+test("Vancouver reference with a bracketed year inside the title", () => {
+  const [c] = extractCitations("References\nGilman C. Luis Harss y su coda a Los nuestros (1969). Cuadernos LIRICO 2016;15. https://doi.org/10.4000/lirico.2747.");
+  assert.equal(c.year, 2016);
+  assert.ok(c.title.startsWith("Luis Harss"));
+});
+test("non-Latin title survives normalisation", () => {
+  const [c] = extractCitations("References\n\u0632\u06CC\u0646\u0647\u0645, \u0645\u0631\u0648\u0629. \u201C\u0627\u0644\u062A\u0635\u0645\u06CC\u0645 \u0627\u0644\u062A\u0641\u0627\u0639\u0644\u0649 \u06A9\u0645\u0635\u062F\u0631 \u0644\u062A\u0637\u0648\u06CC\u0631 \u0639\u0646\u0627\u0635\u0631 \u0627\u0644\u062A\u0635\u0645\u06CC\u0645 \u0627\u0644\u062F\u0627\u062E\u0644\u0649.\u201D \u0645\u062C\u0644\u0629 \u0627\u0644\u0639\u0645\u0627\u0631\u0629, vol. 5, 2020. https://doi.org/10.21608/x.2020.1");
+  assert.ok(c.title.includes("\u0627\u0644\u062A\u0635\u0645\u06CC\u0645"));
+});
+test("Vancouver initials with a lowercase letter are not a surname", () => {
+  assert.deepEqual(listedSurnames("Alekseev PS, Dmitriev AP, Kachorovskii VYu"), ["Alekseev", "Dmitriev", "Kachorovskii"]);
 });
