@@ -73,14 +73,36 @@ function surnameOf(authors: string): string {
 }
 
 /** Splits one reference into authors, year and title for APA, MLA, IEEE, Vancouver, Harvard and Chicago shapes. */
-export function parseReference(raw: string): { authors: string; year: number | null; title: string } {
+/** PMC-style lists glue initials to the surname ("BohmD", "LeeJ YoonW KimS"). Re-space them so the usual parsers apply. */
+export function unglueInitials(s: string): string {
+  const tokens = s.trim().split(/\s+/);
+  const out: { sur: string; ini: string }[] = [];
+  let i = 0;
+  for (; i < tokens.length; i++) {
+    const g = tokens[i].match(/^(\p{Lu}[\p{L}'’\-]*\p{Ll})(\p{Lu}{1,3})[.,;]?$/u);
+    if (g) { out.push({ sur: g[1], ini: g[2] }); continue; }
+    if (out.length && /^\p{Lu}\.?$/u.test(tokens[i]) && tokens[i + 1] && /^(?:\p{Lu}[\p{L}'’\-]*\p{Ll}\p{Lu}{1,3}|\.|\(|\p{Lu})/u.test(tokens[i + 1])) { out[out.length - 1].ini += tokens[i][0]; continue; }
+    if (out.length && tokens[i] === '.') continue;
+    break;
+  }
+  if (!out.length) return s;
+  const rest = tokens.slice(i).join(' ').replace(/^[.\s]+/, '');
+  return out.map(a => `${a.sur} ${a.ini}`).join(', ') + '. ' + rest;
+}
+
+export function parseReference(raw0: string): { authors: string; year: number | null; title: string } {
+  const raw = unglueInitials(raw0);
   const noUrl = raw.replace(/https?:\/\/\S+/gi, '').replace(/\bdoi:\s*\S+/gi, '').replace(DOI_RE, '').trim();
   const parenYear = noUrl.match(/\((?:[A-Za-z]+\.?\s+)?((?:19|20)\d{2})[a-z]?(?:,[^)]*)?\)/);
   const bareYears = [...noUrl.matchAll(/(?<![\d–\-/.])((?:19|20)\d{2})(?![\d–\-/])/g)];
-  const vancouverYear = noUrl.match(/\b((?:19|20)\d{2})(?:\s+[A-Z][a-z]{2}(?:\s+\d{1,2})?)?\s*[;:]/);
+  const vancouverYear = [...noUrl.matchAll(/\b((?:19|20)\d{2})(?:\s+[A-Z][a-z]{2}(?:\s+\d{1,2})?)?\s*[;:]/g)].pop() ?? null;
 
   // A quoted title (IEEE, MLA, Chicago) or a single-quoted one right after the year (Harvard) is unambiguous.
-  const quoted = noUrl.match(/["“]([^"”]{4,300}?)[,.]?["”]/) || noUrl.match(/(?:\)|\b(?:19|20)\d{2}[a-z]?[.,]?)\s*[‘']((?:[^’']|[’'](?=\p{L})){4,300}?)[,.]?[’'](?=[\s,.]|$)/u);
+  const quoted0 = noUrl.match(/["“]([^"”]{4,300}?)[,.]?["”]/) || noUrl.match(/(?:\)|\b(?:19|20)\d{2}[a-z]?[.,]?)\s*[‘']((?:[^’']|[’'](?=\p{L})){4,300}?)[,.]?[’'](?=[\s,.]|$)/u);
+
+  const quoted = quoted0 && quoted0.index !== undefined && /[.,)\d]$/.test(noUrl.slice(0, quoted0.index).trimEnd()) ? quoted0 : null;
+  // Nature style: "Surname, A. B., Surname, C. & Surname, D. Title. Journal vol, pages (year)."
+  const nature = noUrl.match(/^((?:[\p{L}'’\- ]+?, (?:\p{Lu}\.[ \-]?)+)(?:(?:,| &|, &| and) [\p{L}'’\- ]+?, (?:\p{Lu}\.[ \-]?)+)*(?: et al\.)?)\s+(?=\p{Lu})/u);
 
   let authors = '';
   let rest = noUrl;
@@ -90,11 +112,16 @@ export function parseReference(raw: string): { authors: string; year: number | n
   const vancouver = noUrl.match(/^((?:[^.,;()]+ \p{Lu}{1,4})(?:, [^.,;()]+ \p{Lu}{1,4})*(?:, et al)?)\.\s+/u);
 
   // A year in brackets inside the title must not hide a Vancouver reference ("Title (1969). Journal 2016;15").
-  const vancouverWins = Boolean(vancouver && (!parenYear || (vancouverYear && (parenYear.index ?? 0) > vancouver[0].length)));
+  const vancouverWins = Boolean(vancouver && (!parenYear || (vancouverYear && (parenYear.index ?? 0) > vancouver[0].length)
+    // PMC style: "Authors. Title. Journal. (2023) 20:123" — the bracketed year closes the journal part.
+    || (!vancouverYear && (parenYear.index ?? 0) > vancouver[0].length + 12 && /^[^.]{8,}\.\s+[^.]{3,}\.\s*$/.test(noUrl.slice(vancouver[0].length, parenYear.index).replace(/\b\p{Lu}\./gu, '')))));
   if (!quoted && vancouverWins && vancouver) {
     if (parenYear && vancouverYear) year = vancouverYear[1];
     authors = vancouver[1];
     rest = noUrl.slice(vancouver[0].length);
+  } else if (!quoted && nature) {
+    authors = nature[1];
+    rest = noUrl.slice(nature[0].length);
   } else if (quoted && quoted.index !== undefined) {
     authors = noUrl.slice(0, quoted.index).replace(/\((?:19|20)\d{2}[a-z]?\)\.?/, '').replace(/\b(?:19|20)\d{2}[a-z]?\.?\s*$/, '');
     title = quoted[1];

@@ -1,0 +1,4 @@
+axe-core 4.x, wcag2a/2aa/21aa/22aa, results view after a live verification run (4 references)
+1280 px: violations []  | live region text: 'Checked 0 of 4' at capture time | filter buttons toggle aria-pressed with Enter
+390 px: violations [] | same
+Console during run: Crossref CORS/429 errors appear when the public API rate-limits the headless run (handled in the UI as unchecked/retry); not an accessibility finding.

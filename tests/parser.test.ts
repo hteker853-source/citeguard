@@ -67,3 +67,19 @@ test('non-Latin title survives normalisation', () => {
 test('Vancouver initials with a lowercase letter are not a surname', () => {
   assert.deepEqual(listedSurnames('Alekseev PS, Dmitriev AP, Kachorovskii VYu'), ['Alekseev', 'Dmitriev', 'Kachorovskii']);
 });
+
+import { parseReference } from '../src/engine/citationParser';
+const real: [string, string, number, string][] = [
+  ['Nature style', 'Dudgeon, D. & Strayer, D. L. Bending the curve of global freshwater biodiversity loss: what are the prospects?. Biol. Rev.100, 205–226 (2024). https://doi.org/10.1111/brv.13137', 2024, 'Bending the curve of global freshwater biodiversity loss: what are the prospects?'],
+  ['Vancouver with a year inside the title', 'Hermoso V, Carvalho SB, Giakoumi S, et al. The EU Biodiversity Strategy for 2030: Opportunities and challenges. Environ Sci Policy. 2022;127:263–71.', 2022, 'The EU Biodiversity Strategy for 2030: Opportunities and challenges'],
+  ['initials glued to the surname', 'BohmD. (1990). A new theory of the relationship of mind and matter. Philos Psychol. 3, 271–286.', 1990, 'A new theory of the relationship of mind and matter'],
+  ['glued initials without punctuation', 'ZhaoH LuC YiC . Physical activity and sleep quality association in different populations: a meta-analysis. Int J Environ Res Public Health. (2023) 20:5', 2023, 'Physical activity and sleep quality association in different populations: a meta-analysis'],
+  ['quoted word inside the title', 'Seely KD, Higgs JA, Nigh A. Utilizing the “teach-back” method to improve surgical informed consent. Patient Saf Surg. (2022) 16:12', 2022, 'Utilizing the “teach-back” method to improve surgical informed consent'],
+];
+for (const [name, text, year, title] of real) {
+  test(`real-bibliography format: ${name}`, () => {
+    const p = parseReference(text);
+    assert.equal(p.year, year);
+    assert.equal(p.title, title);
+  });
+}
