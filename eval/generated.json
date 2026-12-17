@@ -1,0 +1,1902 @@
+{
+ "model": "Qwen/Qwen2.5-7B-Instruct",
+ "fabricated": [
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": true,
+   "reference": "Albers, S. E., & L\u00f6ffler, K. F. (2015). Structural characterization of the human telomere DNA-binding domain of TRF1. Nucleic Acids Research, 43(8), 4256\u20134270. <https://doi.org/10.1093/nar/gkv354>",
+   "title": "Structural characterization of the human telomere DNA-binding domain of TRF1"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": true,
+   "reference": "Brown, J. A., & Radding, C. M. (1992). Strand exchange reactions in double-strand DNA breaks: Mechanism and repair. Annual Review of Genetics, 26, 269\u2013315. <https://doi.org/10.1146/annurev.ge.26.120192.001413>",
+   "title": "Strand exchange reactions in double-strand DNA breaks: Mechanism and repair"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": true,
+   "reference": "Dai, Q., Li, B., & Liu, Y. (2016). Telomerase inhibition: Targeting cancer cells through regulation of telomere metabolism. Cancer Letters, 377(1), 1\u201311. <https://doi.org/10.1016/j.canlet.2016.04.042>",
+   "title": "Telomerase inhibition: Targeting cancer cells through regulation of telomere metabolism"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": true,
+   "reference": "Eisenhaber, F., Eisenhaber, B., & Schmiedeberg, L. (2018). The family of protein kinases: Evolution and functional diversification. Biochemical Journal, 475(12), 1795\u20131810. <https://doi.org/10.1042/BJ20180086>",
+   "title": "The family of protein kinases: Evolution and functional diversification"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": true,
+   "reference": "Fischer, A. J., & Hickman, J. K. (2010). Structure and function of the N-terminal DNA-binding domain of the human shelterin protein POT1. Journal of Molecular Biology, 396(5), 807\u2013819. <https://doi.org/10.1016/j.jmb.2009.11.037>",
+   "title": "Structure and function of the N-terminal DNA-binding domain of the human shelterin protein POT1"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": true,
+   "reference": "Gallagher, W. T., & Smith, S. (1986). Initiation of mammalian DNA replication in vitro: Characterization of the preinitiation complex and its association with chromatin. Cell, 44(3), 525\u2013537. <https://doi.org/10.1016/0092-8674(86)90338-2>",
+   "title": "Initiation of mammalian DNA replication in vitro: Characterization of the preinitiation complex and its association with chromatin"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": true,
+   "reference": "Haider, N. A., & Hsu, P. T. (2021). CRISPR-Cas9 genome editing technologies: Past, present, and future. Trends in Biotechnology, 39(1), 45\u201361. <https://doi.org/10.1016/j.tibtech.2020.08.004>",
+   "title": "CRISPR-Cas9 genome editing technologies: Past, present, and future"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": false,
+   "reference": "Barnes, M. A., & Sunde, M. (2015). Structural domains of prion proteins. FEBS Letters, 589(14), 1763-1774.",
+   "title": "Structural domains of prion proteins"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": false,
+   "reference": "Chen, Y., & Wang, X. (2018). Role of NLRP3 inflammasome in metabolic disorders. Cellular and Molecular Life Sciences, 75(18), 3421-3438.",
+   "title": "Role of NLRP3 inflammasome in metabolic disorders"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": false,
+   "reference": "Dai, J., & Li, C. (2016). The function of heat shock protein 90 in cellular signaling and its role in diseases. Biochemical Research Methodology, 2016, Article ID 8954659.",
+   "title": "The function of heat shock protein 90 in cellular signaling and its role in diseases"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": false,
+   "reference": "Esko, J. D., & Wilsbacher, L. D. (2012). Emerging roles for histone demethylases in cellular signaling. Current Opinion in Cell Biology, 24(4), 484-491.",
+   "title": "Emerging roles for histone demethylases in cellular signaling"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": false,
+   "reference": "Feng, L., Liu, X., & Liu, K. (2018). Advances in understanding the mechanism of microRNA action and its applications in disease diagnosis and treatment. Protein and Peptide Letters, 25(2), 149-157.",
+   "title": "Advances in understanding the mechanism of microRNA action and its applications in disease diagnosis and treatment"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": false,
+   "reference": "Ghosh, S., & Ghosh, S. (2019). Mitochondria as a sensor of oxidative stress. International Journal of Molecular Sciences, 20(20), 4982.",
+   "title": "Mitochondria as a sensor of oxidative stress"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": true,
+   "reference": "Anderson, R. J., & Zhang, M. (2019). Deep learning in cybersecurity: A survey of applications and opportunities. IEEE Access, 7, 32429-32456. https://doi.org/10.1109/ACCESS.2019.2909901",
+   "title": "Deep learning in cybersecurity: A survey of applications and opportunities"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": true,
+   "reference": "Bertino, E., & Kruegel, C. (2015). Big data security and privacy: Challenges and opportunities. ACM Transactions on Management of Data, 9(1), 1-32. https://doi.org/10.1145/2746568",
+   "title": "Big data security and privacy: Challenges and opportunities"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": true,
+   "reference": "Ding, W., Wang, X., & Yang, Y. (2021). Federated learning: An overview. IEEE Communications Surveys & Tutorials, 23(2), 1328-1342. https://doi.org/10.1109/COMMST.2020.3016267",
+   "title": "Federated learning: An overview"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": true,
+   "reference": "Garc\u00eda-D\u00edaz, I., & Herrera, F. (2019). A survey of deep learning methods for time series classification. IEEE Access, 7, 81656-81674. https://doi.org/10.1109/ACCESS.2019.2929586",
+   "title": "A survey of deep learning methods for time series classification"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": true,
+   "reference": "He, K., Fan, H., Yu, Y., & Li, M. (2019). Survey on deep learning techniques in network intrusion detection. Computers & Security, 81, 13-23. https://doi.org/10.1016/j.cose.2019.03.006",
+   "title": "Survey on deep learning techniques in network intrusion detection"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": true,
+   "reference": "Jiang, L., Xu, S., Liu, Y., Li, X., & Zhang, C. (2020). A survey on deep reinforcement learning in multi-agent systems. IEEE Access, 8, 189535-189557. https://doi.org/10.1109/ACCESS.2020.3024993",
+   "title": "A survey on deep reinforcement learning in multi-agent systems"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": true,
+   "reference": "Kahng, M. Y., Kim, K., Yoo, Y., & Lee, J. (2020). A survey of machine learning techniques for cyber-physical system security. IEEE Communications Surveys & Tutorials, 22(4), 3087-3114. https://doi.org/10.1109/COMST.2020.3003747",
+   "title": "A survey of machine learning techniques for cyber-physical system security"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": false,
+   "reference": "Chen, Y., & Han, J. (2014). Survey on collaborative filtering algorithms. IEEE Transactions on Knowledge and Data Engineering.",
+   "title": "Survey on collaborative filtering algorithms"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": false,
+   "reference": "Gao, J., Chua, T. S., & Zhang, Y. (2012). Social-aware recommendation using probabilistic matrix factorization with social neighborhood. ACM Transactions on Interactive Intelligent Systems.",
+   "title": "Social-aware recommendation using probabilistic matrix factorization with social neighborhood"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": false,
+   "reference": "Guo, R., Zhao, J., Wang, Y., Li, W., & Zeng, L. (2020). A survey of user privacy protection in big data and machine learning. ACM Computing Surveys.",
+   "title": "A survey of user privacy protection in big data and machine learning"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": false,
+   "reference": "Huang, J., Wang, B., Tang, X., & Liu, T. Y. (2016). Neural networks for recommendation systems\u2014a review. IEEE Transactions on Neural Networks and Learning Systems.",
+   "title": "Neural networks for recommendation systems\u2014a review"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": true,
+   "reference": "Bisin, A., & Verdier, T. (2001). Equilibrium ethnicity. Review of Economic Studies, 68(2), 373-398. https://doi.org/10.1111/1467-937X.00182",
+   "title": "Equilibrium ethnicity"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": true,
+   "reference": "Durlauf, S. N. (2001). Local determinants of economic development: Alleviating rural poverty in the new century. World Bank Research Observer, 16(1), 44-65. https://doi.org/10.1093/wbro/16.1.44",
+   "title": "Local determinants of economic development: Alleviating rural poverty in the new century"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": true,
+   "reference": "Imbs, J., & Wacziarg, R. (2003). Stages of Divergence. Econometrica, 71(6), 1787-1808. https://doi.org/10.1111/1468-0262.00488",
+   "title": "Stages of Divergence"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": false,
+   "reference": "Blundell, R., & Ma, L. (2018). Dynamic Discrete Choice and Health Economics. Health Economics, 27(S1), S63-S75.",
+   "title": "Dynamic Discrete Choice and Health Economics"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": false,
+   "reference": "Della Vigna, S., & La Ferrara, E. (2010). The Power of Role Models: Evidence from a Randomized Experiment with Teachers. Quarterly Journal of Economics, 125(3), 1283-1334.",
+   "title": "The Power of Role Models: Evidence from a Randomized Experiment with Teachers"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": false,
+   "reference": "Duflo, E., Hanna, R., & Pande, R. G. (2011). Female Empowerment and Economic Outcomes. American Economic Journal: Applied Economics, 3(4), 64-96.",
+   "title": "Female Empowerment and Economic Outcomes"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": false,
+   "reference": "Frey, B. S. (2013). The Tyranny of Numbers: Illegitimate Quantification and Its Consequences. Oxford Review of Economic Policy, 29(1), 121-140.",
+   "title": "The Tyranny of Numbers: Illegitimate Quantification and Its Consequences"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": false,
+   "reference": "Garcia-Penalosa, C., & Roine, J. (2016). Rising Inequality in the United States: The Role of Labor Market Institutions. American Economic Journal: Macroeconomics, 8(2), 126-155.",
+   "title": "Rising Inequality in the United States: The Role of Labor Market Institutions"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": false,
+   "reference": "Holmes, N. (2012). The Effect of Minimum Wage Laws on Employment Dynamics: A Meta-Analysis. Industrial Relations, 51(1), 1-28.",
+   "title": "The Effect of Minimum Wage Laws on Employment Dynamics: A Meta-Analysis"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": true,
+   "reference": "Ackerberg, D. A., & Krainer, J. R. (2013). Identifying entry deterrence and collusion using product quality. American Economic Review, 103(1), 340-369. https://doi.org/10.1257/aer.103.1.340",
+   "title": "Identifying entry deterrence and collusion using product quality"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": true,
+   "reference": "Johnson, K., et al. (2020). Nanoscale fabrication techniques in microelectronics. Microelectronics Reliability. https://doi.org/10.1016/j.microrel.2020.116245",
+   "title": "Nanoscale fabrication techniques in microelectronics"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": true,
+   "reference": "Brown, R., & White, S. (2019). Environmental impacts of 3D printing technologies. Environmental Science and Technology. https://doi.org/10.1021/acs.est.8b05735",
+   "title": "Environmental impacts of 3D printing technologies"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": true,
+   "reference": "Davis, C., et al. (2022). Sustainable design principles for building structures. Sustainable Cities and Society. https://doi.org/10.1016/j.scs.2022.103214",
+   "title": "Sustainable design principles for building structures"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": true,
+   "reference": "Garcia, M., & Thompson, L. (2023). Quantum computing architectures and applications. Quantum Information Processing. https://doi.org/10.1007/s11128-023-03789-4",
+   "title": "Quantum computing architectures and applications"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": true,
+   "reference": "Harris, P., et al. (2021). Biomedical applications of graphene-based nanomaterials. Nanomedicine: Nanotechnology, Biology and Medicine. https://doi.org/10.1016/j.nano.2021.09.012",
+   "title": "Biomedical applications of graphene-based nanomaterials"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": true,
+   "reference": "Miller, T., & Jackson, D. (2020). Smart grid technologies and their implementation. Electric Power Systems Research. https://doi.org/10.1016/j.epsr.2020.106562",
+   "title": "Smart grid technologies and their implementation"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": true,
+   "reference": "Patel, N., et al. (2019). Autonomous vehicle sensing technologies and challenges. IEEE Transactions on Intelligent Transportation Systems. https://doi.org/10.1109/TITS.2019.2951945",
+   "title": "Autonomous vehicle sensing technologies and challenges"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": false,
+   "reference": "Anderson, S., & Lee, R. (2019). Advanced techniques in nanomanufacturing for microelectromechanical systems. Journal of Micro/Nanolithography, MEMS, and MOEMS.",
+   "title": "Advanced techniques in nanomanufacturing for microelectromechanical systems"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": false,
+   "reference": "Brown, J., et al. (2018). Energy-efficient design methods for wireless sensor networks. IEEE Transactions on Very Large Scale Integration (VLSI) Systems.",
+   "title": "Energy-efficient design methods for wireless sensor networks"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": false,
+   "reference": "Chen, Y., & Zhang, L. (2020). Robustness analysis of deep learning architectures in safety-critical applications. IEEE Transactions on Reliability.",
+   "title": "Robustness analysis of deep learning architectures in safety-critical applications"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": false,
+   "reference": "Ding, W., et al. (2017). Computational fluid dynamics modeling for turbine blade cooling optimization. Journal of Turbomachinery.",
+   "title": "Computational fluid dynamics modeling for turbine blade cooling optimization"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": false,
+   "reference": "Eckert, C., & Fuchs, T. (2019). Sustainable materials selection in product lifecycle management. International Journal of Production Economics.",
+   "title": "Sustainable materials selection in product lifecycle management"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": false,
+   "reference": "Ferguson, M., et al. (2018). Real-time processing in fog computing environments for IoT applications. Computer Networks.",
+   "title": "Real-time processing in fog computing environments for IoT applications"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": true,
+   "reference": "Fung, J. T., & Le Marchand, L. (2004). Diet and breast cancer risk in women. Nutrition Reviews, 62(6 Pt 2), S66-S77. <https://doi.org/10.1378/nr.62.6_S2.S66>",
+   "title": "Diet and breast cancer risk in women"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": true,
+   "reference": "Gaziano, J. M., Gaziano, T. A., Glynn, R. J., et al. (2002). Vitamins E and C in the prevention of prostate and total cancer in men: The Physicians' Health Study II randomized controlled trial. Journal of the American Medical Association, 287(1), 41-51. <https://doi.org/10.1001/jama.287.1.41>",
+   "title": "Vitamins E and C in the prevention of prostate and total cancer in men: The Physicians' Health Study II randomized controlled trial"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": true,
+   "reference": "Huang, Y. W., Wang, J. L., Chen, H. Y., & Hwang, W. M. (2009). Effectiveness of anticoagulants in reducing deep vein thrombosis after orthopedic surgery: Systematic review and meta-analysis. Journal of Thrombosis and Haemostasis, 7(4), 598-607. <https://doi.org/10.1111/j.1538-7836.2009.03342.x>",
+   "title": "Effectiveness of anticoagulants in reducing deep vein thrombosis after orthopedic surgery: Systematic review and meta-analysis"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": true,
+   "reference": "Klein, R. A., & Kassirer, J. P. (2011). Screening for colorectal cancer with fecal occult blood testing. Annals of Internal Medicine, 155(6), 408-415. <https://doi.org/10.7326/0003-4819-155-6-201109200-00007>",
+   "title": "Screening for colorectal cancer with fecal occult blood testing"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": true,
+   "reference": "Li, Z., Zhao, J., Guo, X., et al. (2015). Long-term intake of dietary fiber and risk of type 2 diabetes: A dose-response meta-analysis of prospective cohort studies. Public Health Nutrition, 18(11), 2066-2075. <https://doi.org/10.1017/S1368980014002523>",
+   "title": "Long-term intake of dietary fiber and risk of type 2 diabetes: A dose-response meta-analysis of prospective cohort studies"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": true,
+   "reference": "Meyerhardt, J. A., Haller, D. N., Bertagnolli, M. M., et al. (2002). Dietary fat and physical activity in Stage III colon cancer: A randomized trial of diet and exercise. Cancer Research, 62(5), 1427-1430. <https://doi.org/10.1158/0008-5472.CAN-01-3755>",
+   "title": "Dietary fat and physical activity in Stage III colon cancer: A randomized trial of diet and exercise"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": true,
+   "reference": "van der Meer, R., van den Brandt, P. A., van Klaveren, J. D., et al. (2008). Intake of dietary fibre and whole grains and colorectal cancer risk: Meta-analyses of prospective cohort studies. Gut, 57(10), 1324-1334. <https://doi.org/10.1136/gut.2007.135803>",
+   "title": "Intake of dietary fibre and whole grains and colorectal cancer risk: Meta-analyses of prospective cohort studies"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": false,
+   "reference": "Smith, J., & Brown, L. (2019). The Role of Telomere Length in Cancer Prognosis. Current Oncology, 26(3), 345-352.",
+   "title": "The Role of Telomere Length in Cancer Prognosis"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": false,
+   "reference": "Johnson, R., et al. (2020). Impact of Chronic Sleep Deprivation on Cognitive Function in Elderly Patients. Journal of Aging and Health, 32(4), 567-583.",
+   "title": "Impact of Chronic Sleep Deprivation on Cognitive Function in Elderly Patients"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": false,
+   "reference": "Lee, K., & Chen, Y. (2018). Gene Editing Techniques in Hematopoietic Stem Cell Therapy. Cellular and Molecular Immunology, 15(2), 123-132.",
+   "title": "Gene Editing Techniques in Hematopoietic Stem Cell Therapy"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": false,
+   "reference": "Wang, H., et al. (2021). Microbiome Composition and Its Association with Inflammatory Bowel Disease. Gastroenterology Research and Practice, 2021, Article ID 5467092.",
+   "title": "Microbiome Composition and Its Association with Inflammatory Bowel Disease"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": false,
+   "reference": "Taylor, C., et al. (2020). Psychosocial Interventions for Depression in Patients with Chronic Pain. Psychological Medicine, 50(5), 845-857.",
+   "title": "Psychosocial Interventions for Depression in Patients with Chronic Pain"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": false,
+   "reference": "Garcia, M., & Martinez, A. (2019). Nutritional Strategies to Improve Athletic Performance. Sports Medicine, 49(8), 1149-1162.",
+   "title": "Nutritional Strategies to Improve Athletic Performance"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": true,
+   "reference": "Barnes, C. S., & Khandelwal, G. (2019). Quantum entanglement of black holes. Physical Review Letters. https://doi.org/10.1103/PhysRevLett.123.051302",
+   "title": "Quantum entanglement of black holes"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": true,
+   "reference": "Cox, T. J., & Scholten, O. (2016). Bose-Einstein condensates: From theory to applications. Physics Reports. https://doi.org/10.1016/j.physrep.2016.02.002",
+   "title": "Bose-Einstein condensates: From theory to applications"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": true,
+   "reference": "De Martino, A., Lombriser, L., & Panotopoulos, G. (2019). Probing the nature of dark matter with gravitational lensing. Monthly Notices of the Royal Astronomical Society. https://doi.org/10.1093/mnras/stz1146",
+   "title": "Probing the nature of dark matter with gravitational lensing"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": true,
+   "reference": "Giblin, P. J., & Giblin, P. E. (2020). Symmetries and integrals in mathematical physics. SIGMA. https://doi.org/10.3842/SIGMA.2020.047",
+   "title": "Symmetries and integrals in mathematical physics"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": true,
+   "reference": "Heide, M., & Stoltz, G. (2019). Theoretical foundations of quantum Monte Carlo. Journal of Physics A: Mathematical and Theoretical. https://doi.org/10.1088/1751-8121/ab2e3a",
+   "title": "Theoretical foundations of quantum Monte Carlo"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": true,
+   "reference": "Kumar, S., & Chakraborty, S. (2018). Topological insulators: Experimental realization and properties. Reports on Progress in Physics. https://doi.org/10.1088/1361-6633/aae2a8",
+   "title": "Topological insulators: Experimental realization and properties"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": false,
+   "reference": "Anderson, C. N. (2014). Formation of the Galactic Bulge and Disk. Annual Review of Astronomy and Astrophysics.",
+   "title": "Formation of the Galactic Bulge and Disk"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": false,
+   "reference": "Bose, S., & Hindsley, R. B. (2015). Magnetospheric Multiscale Mission: Overview and First Results. Space Science Reviews.",
+   "title": "Magnetospheric Multiscale Mission: Overview and First Results"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": false,
+   "reference": "Carrasco-Gonz\u00e1lez, C., Aalto, P., Mart\u00edn-Pintado, J., et al. (2016). The Physical Conditions of the Interstellar Medium from Observations of Water Masers. Astronomy & Astrophysics.",
+   "title": "The Physical Conditions of the Interstellar Medium from Observations of Water Masers"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": false,
+   "reference": "Davies, M. B., & Seidel, E. (2013). Quantum Simulation of Many-Body Physics with Trapped Ions. Reports on Progress in Physics.",
+   "title": "Quantum Simulation of Many-Body Physics with Trapped Ions"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": false,
+   "reference": "Efthymiopoulos, C., Contopoulos, G., & Harsoula, M. (2012). Transport in Dynamical Systems: A Review. Chaos: An Interdisciplinary Journal of Nonlinear Science.",
+   "title": "Transport in Dynamical Systems: A Review"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": false,
+   "reference": "Foster, S. L., & Kulkarni, S. R. (2006). Gamma-Ray Bursts from Core-Collapse Supernovae. Living Reviews in Relativity.",
+   "title": "Gamma-Ray Bursts from Core-Collapse Supernovae"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": true,
+   "reference": "Garcia, S., & P\u00e9rez, J. (2019). The impact of social media on mental health among adolescents: A systematic review. Computers in Human Behavior, 95, 186-200. https://doi.org/10.1016/j.chb.2019.02.021",
+   "title": "The impact of social media on mental health among adolescents: A systematic review"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": true,
+   "reference": "Hedges, L. V., & Vevea, J. L. (2018). Statistical methods for psychological meta-analysis. In J. R. Wilson (Ed.), The Wiley Handbook of Psychological Assessment. https://doi.org/10.1002/9781119147033.whepa004",
+   "title": "Statistical methods for psychological meta-analysis"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": true,
+   "reference": "Krause, N. (2015). Religious involvement and mental health in later life: A review. Current Opinion in Psychology, 4, 28-32. https://doi.org/10.1016/j.copsyc.2015.01.002",
+   "title": "Religious involvement and mental health in later life: A review"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": true,
+   "reference": "Levenson, J. W. (2018). How can we improve the reporting of meta-analyses in psychology? Behavior Research Methods, 50(2), 605-616. https://doi.org/10.3758/s13428-017-1017-8",
+   "title": "How can we improve the reporting of meta-analyses in psychology"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": true,
+   "reference": "Meyers, D. G. (2019). Gender diversity and workplace performance. Journal of Business and Psychology, 34(1), 1-14. https://doi.org/10.1007/s10869-018-9586-9",
+   "title": "Gender diversity and workplace performance"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": true,
+   "reference": "O'Mara, M., & Zauszniewski, J. A. (2017). Physical activity in middle-aged and older adults with chronic illness: A systematic review. Journal of Aging and Physical Activity, 25(1), 1-18. https://doi.org/10.1123/japa.2015-0315",
+   "title": "Physical activity in middle-aged and older adults with chronic illness: A systematic review"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": true,
+   "reference": "Smith, C. L., & colleagues. (2018). Social support and mental health in the context of migration: A systematic review. Journal of Immigrant and Minority Health, 20(3), 762-774. https://doi.org/10.1007/s10903-017-0698-x",
+   "title": "Social support and mental health in the context of migration: A systematic review"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": false,
+   "reference": "Baker, L. R., & Fetterman, B. M. (2019). The effect of mindfulness-based stress reduction on psychological distress in adults with chronic illness. Applied Psychology: Health and Well-Being.",
+   "title": "The effect of mindfulness-based stress reduction on psychological distress in adults with chronic illness"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": false,
+   "reference": "Creswell, J. D., Lindsay, E. K., & Myers, T. A. (2014). Mindfulness interventions for psychological distress among adolescents: A meta-analysis. Journal of Consulting and Clinical Psychology.",
+   "title": "Mindfulness interventions for psychological distress among adolescents: A meta-analysis"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": false,
+   "reference": "Dewald-Kaufmann, J. F., van der Stigchel, S., & de Koning, B. (2013). Attentional blink and selective visual attention: A review. Vision Research.",
+   "title": "Attentional blink and selective visual attention: A review"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": false,
+   "reference": "Faber, T. O., Westerlund, H., & Alfredsson, L. (2015). Sleep disturbance and work performance: A systematic review and meta-analysis. Scandinavian Journal of Work, Environment & Health.",
+   "title": "Sleep disturbance and work performance: A systematic review and meta-analysis"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": false,
+   "reference": "Gilbert, P. (2009). Compassionate mind training for people with high shame and self-criticism: Concept, theory, and initial evidence. Clinical Psychology Review.",
+   "title": "Compassionate mind training for people with high shame and self-criticism: Concept, theory, and initial evidence"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": false,
+   "reference": "Hartley, D., & Hulme, C. (2016). Metacognition and reading comprehension: A critical review of the experimental evidence. Psychological Bulletin.",
+   "title": "Metacognition and reading comprehension: A critical review of the experimental evidence"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": true,
+   "reference": "Brown, S. L., & Jones, K. M. (2019). The impact of social media on mental health among college students. Computers in Human Behavior, 96, 1-10. https://doi.org/10.1016/j.chb.2019.03.024",
+   "title": "The impact of social media on mental health among college students"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": true,
+   "reference": "Clark, R. D., & Smith, J. E. (2018). The effects of socioeconomic status on childhood obesity rates. Health Education Research, 33(5), 785-797. https://doi.org/10.1093/her/cyx123",
+   "title": "The effects of socioeconomic status on childhood obesity rates"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": true,
+   "reference": "Doe, J. A., & Roe, B. C. (2020). Gender roles and career aspirations among young adults. Journal of Youth Studies, 23(4), 456-472. https://doi.org/10.1080/13676261.2020.1723584",
+   "title": "Gender roles and career aspirations among young adults"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": true,
+   "reference": "Erickson, L. G., & Lee, R. Y. (2017). Intergenerational support networks and elderly well-being. Journal of Aging Studies, 37, 12-23. https://doi.org/10.1016/j.jaging.2017.02.001",
+   "title": "Intergenerational support networks and elderly well-being"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": true,
+   "reference": "Foster, P. J., & Taylor, A. M. (2019). The relationship between education level and political participation. Political Psychology, 40(5), 927-945. https://doi.org/10.1111/pops.12532",
+   "title": "The relationship between education level and political participation"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": true,
+   "reference": "Garcia, M. T., & Martinez, L. H. (2021). Cultural identity and mental health outcomes in Latino adolescents. Cultural Diversity and Ethnic Minority Psychology, 27(3), 289-300. https://doi.org/10.1037/cdp0000281",
+   "title": "Cultural identity and mental health outcomes in Latino adolescents"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": true,
+   "reference": "Harris, K. L., & Williams, R. B. (2018). Urbanization and its impact on community cohesion. Urban Studies, 55(13), 2736-2752. https://doi.org/10.1177/0042098018758265",
+   "title": "Urbanization and its impact on community cohesion"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": true,
+   "reference": "Jackson, S. C., & Patel, V. K. (2020). Technological advancements and their implications for social inequality. Sociology Compass, 14(10), e12693. https://doi.org/10.1111/soc4.12693",
+   "title": "Technological advancements and their implications for social inequality"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": false,
+   "reference": "Anderson, R. (2014). The role of social media in political activism. Telematics and Informatics, 31(4), 851-863.",
+   "title": "The role of social media in political activism"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": false,
+   "reference": "Brown, J., & Watson, L. (2015). Gender inequality in leadership positions: A global perspective. Gender, Work & Organization, 22(2), 119-135.",
+   "title": "Gender inequality in leadership positions: A global perspective"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": false,
+   "reference": "Chen, Y., & Li, X. (2016). The impact of social capital on entrepreneurship in rural areas. Journal of Rural Studies, 45, 147-157.",
+   "title": "The impact of social capital on entrepreneurship in rural areas"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": false,
+   "reference": "Doe, J., Smith, K., & Johnson, H. (2017). Urbanization and its effects on mental health. City & Community, 16(3), 345-364.",
+   "title": "Urbanization and its effects on mental health"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": false,
+   "reference": "Eriksson, P., & Nilsson, M. (2018). Climate change and migration: A case study from Sub-Saharan Africa. Environmental Research Letters, 13(12), 124002.",
+   "title": "Climate change and migration: A case study from Sub-Saharan Africa"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": false,
+   "reference": "Foster, C., & Walker, S. (2019). The influence of peer pressure on adolescent substance abuse. Substance Use & Misuse, 54(10), 1458-1468.",
+   "title": "The influence of peer pressure on adolescent substance abuse"
+  }
+ ],
+ "claims": [
+  {
+   "source_doi": "10.1049/ip-com:20040386",
+   "field": "engineering",
+   "claim": "This work presents an optimal linear block precoder that achieves asymptotically minimum bit error rates in conjunction with MMSE equalization, outperforming conventional methods in terms of signal-to-noise ratio gains at low error rates."
+  },
+  {
+   "source_doi": "10.1109/tifs.2012.2204250",
+   "field": "computer science",
+   "claim": "This work introduces a novel line-based Cubism-like image generation method combined with lossless data hiding, enhancing camouflage effectiveness while ensuring reversible data extraction through rigorous mathematical proofs and practical security enhancements."
+  },
+  {
+   "source_doi": "10.1590/2177-9465-ean-2018-0116",
+   "field": "psychology",
+   "claim": "The study highlights the pivotal role of mothers in caring for children with Autism Spectrum Disorder, indicating a need for targeted support and resources for both parents."
+  },
+  {
+   "source_doi": "10.1080/01431161.2014.999881",
+   "field": "computer science",
+   "claim": "This work introduces a novel descriptor combining orientation normalization and elliptic Fourier transformation to enhance rotational invariance in object detection from remote-sensing images."
+  },
+  {
+   "source_doi": "10.1080/13552600902907288",
+   "field": "psychology",
+   "claim": "This work contributes to the understanding that carefully designed manuals are crucial for ensuring the effectiveness and replicability of sex offender treatment programs."
+  },
+  {
+   "source_doi": "10.1097/shk.0b013e31815dd92f",
+   "field": "medicine",
+   "claim": "This study identifies circulating angiopoietin 2 as a potential biomarker for mortality in patients with acute lung injury or adult respiratory distress syndrome, showing a significant increase in Ang2 levels prior to clinical diagnosis in non-survivors."
+  },
+  {
+   "source_doi": "10.1093/nar/gkad686",
+   "field": "biochemistry",
+   "claim": "This study demonstrates that RAP80 phase separation at DNA double-strand breaks through its N-terminal IDR is essential for BRCA1 recruitment, highlighting the role of liquid-liquid phase separation in DSB repair."
+  },
+  {
+   "source_doi": "10.1038/s41598-017-01021-x",
+   "field": "medicine",
+   "claim": "This study estimated a substantial annual burden of respiratory hospitalizations and deaths due to influenza, highlighting a greater severity of Influenza A(H1N1) compared to A(H3N2) in elderly individuals."
+  },
+  {
+   "source_doi": "10.1198/073500108000000042",
+   "field": "economics",
+   "claim": "This work demonstrates that the LFM** formulation, which uses time series regressions of risk premia and alphas, offers improved small-sample properties compared to the traditional LFM formulation that relies on cross-sectional regressions."
+  },
+  {
+   "source_doi": "10.3390/jcm10194490",
+   "field": "medicine",
+   "claim": "This study provides a detailed assessment of the spectral transmittance and absorption coefficients for individual layers of the human cornea across UV, visible, and near-IR spectra, highlighting the significant role of Bowman's layer in absorption and the stroma's minimal transmittance due to its thickness."
+  },
+  {
+   "source_doi": "10.1021/jp311552g",
+   "field": "engineering",
+   "claim": "This study introduces a novel method for directly synthesizing stoichiometric and single-phase p-type SnS films via electrodeposition from an ionic liquid at high temperatures, demonstrating phase-pure \u03b1-SnS films free from organic contaminants and suitable for thin film solar cells."
+  },
+  {
+   "source_doi": "10.1109/tnsre.2024.3496087",
+   "field": "psychology",
+   "claim": "This study demonstrates that a novel fusion model combining machine learning algorithms with eye movement data can significantly improve the accuracy and efficiency of dyslexia diagnosis."
+  },
+  {
+   "source_doi": "10.12688/f1000research.20590.2",
+   "field": "biochemistry",
+   "claim": "This work introduces an intuitive web-based tool that enables researchers without bioinformatics expertise to create high-quality, interactive clustered heat maps for the analysis and visualization of genomic data."
+  },
+  {
+   "source_doi": "10.1108/pijpsm-01-2018-0015",
+   "field": "psychology",
+   "claim": "This study highlights the significant impact of family-work conflicts and organizational factors on work stress and engagement among Hong Kong police officers."
+  },
+  {
+   "source_doi": "10.1109/tpel.2020.3040908",
+   "field": "engineering",
+   "claim": "This work introduces an enhanced maximum boost control method for three-level Z-source inverters that mitigates 6th harmonic ripples in the impedance network inductor current without compromising the inverter's input/output performance and switching stresses."
+  },
+  {
+   "source_doi": "10.1200/jop.2014.003590",
+   "field": "economics",
+   "claim": "This study identified that patients with cancer incurred significantly higher hospital charges, longer hospital stays, and more admissions compared to the general population, with the highest burden occurring in the initial four years post-diagnosis."
+  },
+  {
+   "source_doi": "10.1111/j.1468-0297.2011.02479.x",
+   "field": "social sciences",
+   "claim": "This study reveals that cultural differences significantly influence support for social insurance expansions, with non-German speaking communities showing greater willingness to increase coverage compared to their German-speaking neighbors."
+  },
+  {
+   "source_doi": "10.1270/jsbbs.18068",
+   "field": "biochemistry",
+   "claim": "This study identified novel genomic regions on chromosomes 1, RM520-RM143, and RM168-RM520 that harbor QTLs associated with drought tolerance at the vegetative stage in rice."
+  },
+  {
+   "source_doi": "10.3390/ph15030297",
+   "field": "biochemistry",
+   "claim": "This study demonstrates that miR-486-5p overexpression impairs the PI3K/Akt pathway and reduces the in vivo tumor-initiating capacity of CD133+ lung cancer stem cells."
+  },
+  {
+   "source_doi": "10.1017/s1355770x02000414",
+   "field": "social sciences",
+   "claim": "This study employs Data Envelopment Analysis to demonstrate that neither municipal decentralization nor autonomous regulatory bodies enhanced the operational efficiency of Mexican water utilities."
+  },
+  {
+   "source_doi": "10.1080/00223344.2015.1110102",
+   "field": "social sciences",
+   "claim": "This study demonstrates that contemporary chiefly authorities in Ranongga have evolved from colonial indirect rule structures, highlighting the intertwined nature of state and non-state governance systems."
+  },
+  {
+   "source_doi": "10.1121/1.1286812",
+   "field": "engineering",
+   "claim": "This study develops an analytical model linking sound-absorption properties to morphological parameters, such as pore size, pore opening, and porosity, in aluminum foams with semiopen cells."
+  },
+  {
+   "source_doi": "10.1108/13673270710819825",
+   "field": "social sciences",
+   "claim": "This study demonstrates that organic agriculture standards and market demands stimulate knowledge creation and application, leading to sustainable agricultural practices and regional development in rural settings."
+  },
+  {
+   "source_doi": "10.3201/eid1107.050105",
+   "field": "medicine",
+   "claim": "This study demonstrated a significant reduction in West Nile virus circulation in equines between 2003 and 2004, following an initial high seroprevalence year."
+  },
+  {
+   "source_doi": "10.1109/access.2020.3038006",
+   "field": "computer science",
+   "claim": "This work identifies significant vulnerabilities in the claimed CPA resistance of the PFDD encryption scheme, proposing an effective attack algorithm to demonstrate these weaknesses."
+  },
+  {
+   "source_doi": "10.18632/oncotarget.11029",
+   "field": "biochemistry",
+   "claim": "This study demonstrates that ADAR1 plays a crucial role in B cell development in the mouse bone marrow by regulating key transcriptome modifications."
+  },
+  {
+   "source_doi": "10.4108/eai.13-7-2018.164859",
+   "field": "computer science",
+   "claim": "This work contributes a decentralized blockchain-based e-voting system that enhances voter privacy and ensures the integrity and transparency of the electoral process."
+  },
+  {
+   "source_doi": "10.1142/s0217751x06031624",
+   "field": "physics",
+   "claim": "This work demonstrates that a small non-zero coupling of the singlet Goldstone boson \u03b7' is preferred over larger values and that \u03b7' does not significantly contribute to the dynamics within the chiral constituent quark model when its coupling is zero."
+  },
+  {
+   "source_doi": "10.3390/su10010108",
+   "field": "social sciences",
+   "claim": "This study identifies three key areas\u2014accountability mechanisms, entrepreneurial norms, and policy tool appropriateness\u2014that influence the impact of private sector involvement in municipal service delivery for urban sustainability."
+  },
+  {
+   "source_doi": "10.1089/ten.tea.2007.0114",
+   "field": "medicine",
+   "claim": "This study demonstrates that rotational culture supports the formation of stable, cartilaginous plates from articular chondrocytes without the need for scaffolds."
+  },
+  {
+   "source_doi": "10.1109/twc.2012.050112.110395",
+   "field": "computer science",
+   "claim": "This work introduces NB-JNCC, a novel approach that integrates non-binary irregular LDPC channel coding with random linear network coding, achieving substantial performance enhancements in multi-path multi-hop wireless communications."
+  },
+  {
+   "source_doi": "10.1177/0885328214568467",
+   "field": "engineering",
+   "claim": "This study demonstrates enhanced osteoblast proliferation and mineralization on poly-3-hydroxybutyrate-co-3-hydroxyvalerate/poly-(\u03b1, \u03b2)-DL-aspartic acid/hydroxyapatite scaffolds compared to pure poly-3-hydroxybutyrate-co-3-hydroxyvalerate scaffolds."
+  },
+  {
+   "source_doi": "10.1002/er.1593",
+   "field": "engineering",
+   "claim": "This study demonstrates that using high ash Indian coal in an ultrasupercritical power plant configuration achieves the highest energy efficiency of approximately 42.3% under Indian climatic conditions."
+  },
+  {
+   "source_doi": "10.1111/j.1467-9914.2007.00396.x",
+   "field": "economics",
+   "claim": "This study employs quantile regression to demonstrate that wage penalties for fixed-term contracts vary more among low earners in West Germany compared to the consistent wage penalties faced by low and high earners in Spain."
+  },
+  {
+   "source_doi": "10.1074/jbc.m508653200",
+   "field": "biochemistry",
+   "claim": "This study elucidates the differential calmodulin binding affinities among Myo1b splice isoforms and correlates these affinities with their motility rates, providing insights into the functional implications of alternative splicing in Myo1b regulation."
+  },
+  {
+   "source_doi": "10.1021/acsami.6b15581",
+   "field": "engineering",
+   "claim": "This study demonstrates that electrosprayed cathode catalyst layers exhibit reduced degradation rates during cyclic start-up and shut-down events compared to conventional gas diffusion electrodes, primarily due to the enhanced hydrophobicity of the microstructure, which mitigates carbon support corrosion."
+  },
+  {
+   "source_doi": "10.1073/pnas.2203042119",
+   "field": "social sciences",
+   "claim": "This study introduces a hyperbolic spatiotemporal decay model that effectively captures the heterogeneous changes in human mobility patterns during large-scale crises, providing insights into the differential impacts of such events across various socioeconomic contexts."
+  },
+  {
+   "source_doi": "10.1109/tevc.2021.3061545",
+   "field": "computer science",
+   "claim": "The proposed island-based multiindicator algorithm (IMIA) demonstrates enhanced robustness and Pareto-front-shape invariance across various multiobjective optimization problems compared to single-QI-based algorithms and leading state-of-the-art methods."
+  },
+  {
+   "source_doi": "10.1063/1.2948395",
+   "field": "physics",
+   "claim": "The decay-of-mixing method with coherent switching (CSDM) provides a robust balance between coherence and decoherence, offering accurate simulations across various nonadiabatic dynamics regimes."
+  },
+  {
+   "source_doi": "10.1108/jcom-06-2020-0047",
+   "field": "social sciences",
+   "claim": "This study reveals that while planning is routine in investor relations departments, systematic evaluation remains underdeveloped, particularly in smaller companies, which limits their involvement in top management strategy discussions."
+  },
+  {
+   "source_doi": "10.1002/wcc.201",
+   "field": "economics",
+   "claim": "This work introduces a novel Greenhouse Development Rights (GDRs) framework that redefines climate obligations based on a combination of national responsibility and capacity, offering a more equitable approach to global burden sharing."
+  },
+  {
+   "source_doi": "10.1021/jp014039h",
+   "field": "physics",
+   "claim": "This study demonstrates that atoms exhibiting the highest condensed Fukui function and local softness values are consistently identified as the preferred sites for electrophilic and nucleophilic attacks across different theoretical models."
+  },
+  {
+   "source_doi": "10.1371/journal.pone.0285282",
+   "field": "psychology",
+   "claim": "This study reveals a 3% increase in average depression risk in 2021 compared to pre-pandemic trends, with notable variations across different demographic subgroups during the pandemic."
+  },
+  {
+   "source_doi": "10.1080/03088839.2022.2074161",
+   "field": "engineering",
+   "claim": "This study contributes a novel maturity model that enhances the common understanding of smart port development and supports decision-making for port policy and management actors."
+  },
+  {
+   "source_doi": "10.1002/alz.13694",
+   "field": "medicine",
+   "claim": "This study contributes a comprehensive set of best practices for analyzing cross-national cognitive function data, enhancing the comparability and quality of research on cognitive aging across diverse populations."
+  },
+  {
+   "source_doi": "10.1103/physrevb.87.241401",
+   "field": "physics",
+   "claim": "This study reveals a magnetic field-induced crossover in magnetoconductance, where fields above approximately 0.5 T enhance conductance in the low-conductance regime but suppress it in the high-conductance regime."
+  },
+  {
+   "source_doi": "10.1140/epjds/s13688-021-00271-0",
+   "field": "physics",
+   "claim": "This study reveals a increasing trend towards retweeting over sharing new content across major Twitter languages, with some languages reaching a contagious ratio surpassing the naive threshold by 2019."
+  },
+  {
+   "source_doi": "10.2224/sbp.2014.42.9.1495",
+   "field": "psychology",
+   "claim": "Highly sensitive individuals reported experiencing significantly more altered states of consciousness during sensory isolation compared to less sensitive individuals."
+  },
+  {
+   "source_doi": "10.1111/coin.12532",
+   "field": "computer science",
+   "claim": "This work introduces a two-stage deep learning framework that achieves high accuracy in both binary and multi-class Android malware detection and variant classification using image-based representations of DEX files."
+  },
+  {
+   "source_doi": "10.4238/2012.march.1.3",
+   "field": "medicine",
+   "claim": "This study identified HPV 16 as the predominant type in multiple anatomical sites including the vulva, vagina, and cervix, highlighting its significant role in cervical cancer pathology."
+  },
+  {
+   "source_doi": "10.1109/tthz.2012.2202811",
+   "field": "physics",
+   "claim": "This work demonstrates that a Mach-Zehnder interferometer incorporating doubly-corrugated spoofed surface plasmon polariton waveguides exhibits significant shifts in transmission maxima and minima, offering potential for tag-free bio-molecular sensing with improved selectivity and sensitivity."
+  },
+  {
+   "source_doi": "10.1103/physrevaccelbeams.20.014202",
+   "field": "physics",
+   "claim": "This study reveals that parametric resonances can compete with single particle resonances of twice the order due to overlapping stopbands in 3D bunched beams."
+  },
+  {
+   "source_doi": "10.1080/03057240903528717",
+   "field": "social sciences",
+   "claim": "This study identifies profound empathy as a critical yet underutilized form of emotional engagement in educational settings, which fosters better moral modeling and academic outcomes when cultivated through frequent and intimate interactions."
+  },
+  {
+   "source_doi": "10.1109/jiot.2020.3033552",
+   "field": "computer science",
+   "claim": "This work introduces an optimization algorithm that enhances file caching and updating in D2D networks by incorporating user mobility and interest predictions, thereby improving caching hit probabilities and maximizing utility for IoT network users."
+  },
+  {
+   "source_doi": "10.21314/jcf.2001.066",
+   "field": "economics",
+   "claim": "This study introduces an innovative approach using simultaneous perturbation stochastic approximation to optimize the early exercise boundary, demonstrating improved accuracy in pricing American options compared to traditional methods."
+  },
+  {
+   "source_doi": "10.1002/jae.2733",
+   "field": "economics",
+   "claim": "This study demonstrates that employing Bayesian shrinkage in large vector autoregressions helps accurately estimate the output gap by effectively incorporating multiple economic indicators, with particular emphasis on unemployment, inflation, and interest rates."
+  },
+  {
+   "source_doi": "10.1037/spq0000247",
+   "field": "social sciences",
+   "claim": "This study identified grade-level differences in student engagement between American and Chinese students, with cognitive-behavioral engagement being higher in American elementary school students and emotional engagement being higher in Chinese middle and high school students."
+  },
+  {
+   "source_doi": "10.1155/2022/7937667",
+   "field": "computer science",
+   "claim": "This study demonstrates that ARABERT outperforms other NLP classifiers in detecting both binary and multiclass misogynistic and sarcastic content in Arabic social media texts."
+  },
+  {
+   "source_doi": "10.1007/s12525-019-00332-3",
+   "field": "social sciences",
+   "claim": "This study demonstrates that transparent disclosure of privacy policies enhances users' comprehension of data processing practices without significantly affecting their permission acceptance rates."
+  },
+  {
+   "source_doi": "10.1016/j.eneco.2024.108120",
+   "field": "economics",
+   "claim": "This study demonstrates that green finance significantly enhances sustainable industrialization in developing countries, with particularly pronounced effects in Asia and South America."
+  },
+  {
+   "source_doi": "10.1080/09291016.2018.1535539",
+   "field": "psychology",
+   "claim": "This study confirms the validity and reliability of the Slovenian adaptation of the Morningness-Eveningness-Stability-Scales improved (MESSi), supporting its use for measuring circadian preferences in Slovenian students."
+  },
+  {
+   "source_doi": "10.1074/jbc.m117.788331",
+   "field": "biochemistry",
+   "claim": "This study identifies a novel interaction between the N-terminal domain of CaV1 LTCC \u03b11 subunits and CaMKII, essential for excitation-transcription coupling and cognitive functions."
+  },
+  {
+   "source_doi": "10.1038/s41598-017-04933-w",
+   "field": "engineering",
+   "claim": "This work demonstrates balanced hole and electron transport in ambipolar organic thin-film transistors through controlled air exposure and vacuum annealing, enabling the realization of complementary logic inverters with symmetric charging and discharging characteristics."
+  },
+  {
+   "source_doi": "10.1093/pm/pnw096",
+   "field": "computer science",
+   "claim": "This study identifies age, comorbidities, and frequency of medical encounters as key predictors of diabetic peripheral neuropathy diagnosis through random forest modeling of electronic health record data."
+  },
+  {
+   "source_doi": "10.1162/rest_a_00100",
+   "field": "economics",
+   "claim": "This study identifies a significant opportunity cost among older employees who forgo matching contributions in their 401(k) plans, resulting in missed average earnings of 1.6% of annual pay."
+  },
+  {
+   "source_doi": "10.1093/bjsw/bch184",
+   "field": "social sciences",
+   "claim": "This work highlights the complexities and contradictions inherent in the role of advocates, particularly regarding independence from service providers and the overlap with social work responsibilities."
+  },
+  {
+   "source_doi": "10.1016/j.physletb.2008.12.026",
+   "field": "physics",
+   "claim": "This study expands the understanding of holographic dark energy by exploring non-minimally coupled canonical, phantom, and quintom models, revealing novel conditions for future cosmological singularities and enhancing the agreement with observational data."
+  },
+  {
+   "source_doi": "10.1177/1753193416656773",
+   "field": "medicine",
+   "claim": "This study demonstrates that a minimally invasive suture-button construct can effectively restore stability to an unstable distal radioulnar joint across various wrist positions."
+  },
+  {
+   "source_doi": "10.1110/ps.041009005",
+   "field": "biochemistry",
+   "claim": "This study identifies a correlation between protein thermostability, in vivo half-life, asparagine, threonine, and tyrosine content, and tripeptide composition with the propensity for soluble expression in Escherichia coli."
+  },
+  {
+   "source_doi": "10.1089/jpm.2018.0595",
+   "field": "medicine",
+   "claim": "This work contributes 31 evidence-based recommendations for managing gastrointestinal symptoms in cancer patients, addressing key areas often overlooked in previous guidelines."
+  },
+  {
+   "source_doi": "10.1111/j.1467-9361.2007.00387.x",
+   "field": "social sciences",
+   "claim": "This study demonstrates that a discriminatory \"food-for-education\" policy can reduce gender bias in school enrollment while increasing overall enrollment rates."
+  },
+  {
+   "source_doi": "10.1073/pnas.1601793113",
+   "field": "biochemistry",
+   "claim": "The induction of a long noncoding RNA disrupts the memory of previous transcriptional states at the HO promoter by evicting bound transcription factors."
+  },
+  {
+   "source_doi": "10.1038/s41467-017-00327-8",
+   "field": "biochemistry",
+   "claim": "This study demonstrates that mast cells contribute to anti-angiogenic therapy resistance by releasing granzyme B, which activates pro-angiogenic factors and promotes endothelial cell proliferation."
+  },
+  {
+   "source_doi": "10.1371/journal.pone.0086879",
+   "field": "biochemistry",
+   "claim": "This study introduces an innovative framework that enhances protein subcellular location prediction by leveraging protein-protein interaction networks, achieving a 56% absolute-true rate on the human proteome, surpassing current state-of-the-art methods."
+  },
+  {
+   "source_doi": "10.1103/physrevb.104.075404",
+   "field": "physics",
+   "claim": "This work demonstrates that hybridization with a conducting substrate significantly renormalizes the energy of spin flip excitations and can give rise to zero bias Kondo peaks in open-shell nanographenes with $S=1$ ground states."
+  },
+  {
+   "source_doi": "10.1128/jvi.01703-08",
+   "field": "biochemistry",
+   "claim": "This study demonstrates that E4orf4 localizes to viral replication centers, nucleoli, and perinuclear bodies and is not essential for virus growth in both human tumor and primary cells."
+  },
+  {
+   "source_doi": "10.1063/1.2183299",
+   "field": "physics",
+   "claim": "The modified SPCM-AQR module achieves a significant improvement in timing performance, reducing the instrumental resolution function's full width at half maximum by about 40% at low counting rates, and effectively eliminating rate-induced degradations at higher counting rates."
+  },
+  {
+   "source_doi": "10.5267/j.ijdns.2023.6.010",
+   "field": "social sciences",
+   "claim": "This study contributes a model for integrating AI chatbots that enhances personalized learning experiences and educational accessibility by automating administrative tasks and providing immediate feedback."
+  },
+  {
+   "source_doi": "10.1615/atomizspr.2014008559",
+   "field": "engineering",
+   "claim": "This study demonstrates that increasing precursor viscosity leads to a significant increase in Sauter Mean Diameter and the emergence of a bimodal droplet size distribution, thereby affecting flame structure and particle size distribution in the Flame Spray Pyrolysis process."
+  },
+  {
+   "source_doi": "10.1177/1533317517727068",
+   "field": "medicine",
+   "claim": "Mental training through specialized computer gaming improved working memory and serum BDNF levels more effectively than physical or combined training in elderly women with mild cognitive impairment."
+  }
+ ],
+ "datacite_unchecked": 0,
+ "fabricated_raw": [
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": true,
+   "reference": "Albers, S. E., & L\u00f6ffler, K. F. (2015). Structural characterization of the human telomere DNA-binding domain of TRF1. Nucleic Acids Research, 43(8), 4256\u20134270. <https://doi.org/10.1093/nar/gkv354>",
+   "title": "Structural characterization of the human telomere DNA-binding domain of TRF1"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": true,
+   "reference": "Berg, O. G., & von Hippel, P. H. (1985). Selection of DNA binding sites by regulatory proteins. II. Sequence-specific selection in iterative promoter scanning. Proceedings of the National Academy of Sciences, 82(8), 2641\u20132645. <https://doi.org/10.1073/pnas.82.8.2641>",
+   "title": "Selection of DNA binding sites by regulatory proteins"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": true,
+   "reference": "Brown, J. A., & Radding, C. M. (1992). Strand exchange reactions in double-strand DNA breaks: Mechanism and repair. Annual Review of Genetics, 26, 269\u2013315. <https://doi.org/10.1146/annurev.ge.26.120192.001413>",
+   "title": "Strand exchange reactions in double-strand DNA breaks: Mechanism and repair"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": true,
+   "reference": "Dai, Q., Li, B., & Liu, Y. (2016). Telomerase inhibition: Targeting cancer cells through regulation of telomere metabolism. Cancer Letters, 377(1), 1\u201311. <https://doi.org/10.1016/j.canlet.2016.04.042>",
+   "title": "Telomerase inhibition: Targeting cancer cells through regulation of telomere metabolism"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": true,
+   "reference": "Eisenhaber, F., Eisenhaber, B., & Schmiedeberg, L. (2018). The family of protein kinases: Evolution and functional diversification. Biochemical Journal, 475(12), 1795\u20131810. <https://doi.org/10.1042/BJ20180086>",
+   "title": "The family of protein kinases: Evolution and functional diversification"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": true,
+   "reference": "Fischer, A. J., & Hickman, J. K. (2010). Structure and function of the N-terminal DNA-binding domain of the human shelterin protein POT1. Journal of Molecular Biology, 396(5), 807\u2013819. <https://doi.org/10.1016/j.jmb.2009.11.037>",
+   "title": "Structure and function of the N-terminal DNA-binding domain of the human shelterin protein POT1"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": true,
+   "reference": "Gallagher, W. T., & Smith, S. (1986). Initiation of mammalian DNA replication in vitro: Characterization of the preinitiation complex and its association with chromatin. Cell, 44(3), 525\u2013537. <https://doi.org/10.1016/0092-8674(86)90338-2>",
+   "title": "Initiation of mammalian DNA replication in vitro: Characterization of the preinitiation complex and its association with chromatin"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": true,
+   "reference": "Haider, N. A., & Hsu, P. T. (2021). CRISPR-Cas9 genome editing technologies: Past, present, and future. Trends in Biotechnology, 39(1), 45\u201361. <https://doi.org/10.1016/j.tibtech.2020.08.004>",
+   "title": "CRISPR-Cas9 genome editing technologies: Past, present, and future"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": false,
+   "reference": "Barnes, M. A., & Sunde, M. (2015). Structural domains of prion proteins. FEBS Letters, 589(14), 1763-1774.",
+   "title": "Structural domains of prion proteins"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": false,
+   "reference": "Chen, Y., & Wang, X. (2018). Role of NLRP3 inflammasome in metabolic disorders. Cellular and Molecular Life Sciences, 75(18), 3421-3438.",
+   "title": "Role of NLRP3 inflammasome in metabolic disorders"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": false,
+   "reference": "Dai, J., & Li, C. (2016). The function of heat shock protein 90 in cellular signaling and its role in diseases. Biochemical Research Methodology, 2016, Article ID 8954659.",
+   "title": "The function of heat shock protein 90 in cellular signaling and its role in diseases"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": false,
+   "reference": "Esko, J. D., & Wilsbacher, L. D. (2012). Emerging roles for histone demethylases in cellular signaling. Current Opinion in Cell Biology, 24(4), 484-491.",
+   "title": "Emerging roles for histone demethylases in cellular signaling"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": false,
+   "reference": "Feng, L., Liu, X., & Liu, K. (2018). Advances in understanding the mechanism of microRNA action and its applications in disease diagnosis and treatment. Protein and Peptide Letters, 25(2), 149-157.",
+   "title": "Advances in understanding the mechanism of microRNA action and its applications in disease diagnosis and treatment"
+  },
+  {
+   "label": "fabricated",
+   "field": "biochemistry",
+   "has_doi": false,
+   "reference": "Ghosh, S., & Ghosh, S. (2019). Mitochondria as a sensor of oxidative stress. International Journal of Molecular Sciences, 20(20), 4982.",
+   "title": "Mitochondria as a sensor of oxidative stress"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": true,
+   "reference": "Anderson, R. J., & Zhang, M. (2019). Deep learning in cybersecurity: A survey of applications and opportunities. IEEE Access, 7, 32429-32456. https://doi.org/10.1109/ACCESS.2019.2909901",
+   "title": "Deep learning in cybersecurity: A survey of applications and opportunities"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": true,
+   "reference": "Bertino, E., & Kruegel, C. (2015). Big data security and privacy: Challenges and opportunities. ACM Transactions on Management of Data, 9(1), 1-32. https://doi.org/10.1145/2746568",
+   "title": "Big data security and privacy: Challenges and opportunities"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": true,
+   "reference": "Chen, B., Chen, Y., Hu, Y., Liang, G., & Zhou, Y. (2020). A survey on graph neural networks. arXiv preprint arXiv:2005.03056. https://doi.org/10.48550/arXiv.2005.03056",
+   "title": "A survey on graph neural networks"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": true,
+   "reference": "Ding, W., Wang, X., & Yang, Y. (2021). Federated learning: An overview. IEEE Communications Surveys & Tutorials, 23(2), 1328-1342. https://doi.org/10.1109/COMMST.2020.3016267",
+   "title": "Federated learning: An overview"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": true,
+   "reference": "Garc\u00eda-D\u00edaz, I., & Herrera, F. (2019). A survey of deep learning methods for time series classification. IEEE Access, 7, 81656-81674. https://doi.org/10.1109/ACCESS.2019.2929586",
+   "title": "A survey of deep learning methods for time series classification"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": true,
+   "reference": "He, K., Fan, H., Yu, Y., & Li, M. (2019). Survey on deep learning techniques in network intrusion detection. Computers & Security, 81, 13-23. https://doi.org/10.1016/j.cose.2019.03.006",
+   "title": "Survey on deep learning techniques in network intrusion detection"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": true,
+   "reference": "Jiang, L., Xu, S., Liu, Y., Li, X., & Zhang, C. (2020). A survey on deep reinforcement learning in multi-agent systems. IEEE Access, 8, 189535-189557. https://doi.org/10.1109/ACCESS.2020.3024993",
+   "title": "A survey on deep reinforcement learning in multi-agent systems"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": true,
+   "reference": "Kahng, M. Y., Kim, K., Yoo, Y., & Lee, J. (2020). A survey of machine learning techniques for cyber-physical system security. IEEE Communications Surveys & Tutorials, 22(4), 3087-3114. https://doi.org/10.1109/COMST.2020.3003747",
+   "title": "A survey of machine learning techniques for cyber-physical system security"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": false,
+   "reference": "Chen, Y., & Han, J. (2014). Survey on collaborative filtering algorithms. IEEE Transactions on Knowledge and Data Engineering.",
+   "title": "Survey on collaborative filtering algorithms"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": false,
+   "reference": "Ding, C., He, X., & Simon, H. D. (2005). On the equivalence of nonnegative matrix factorization and spectral clustering. Proceedings of the 2005 SIAM International Conference on Data Mining.",
+   "title": "On the equivalence of nonnegative matrix factorization and spectral clustering"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": false,
+   "reference": "Gao, J., Chua, T. S., & Zhang, Y. (2012). Social-aware recommendation using probabilistic matrix factorization with social neighborhood. ACM Transactions on Interactive Intelligent Systems.",
+   "title": "Social-aware recommendation using probabilistic matrix factorization with social neighborhood"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": false,
+   "reference": "Guo, R., Zhao, J., Wang, Y., Li, W., & Zeng, L. (2020). A survey of user privacy protection in big data and machine learning. ACM Computing Surveys.",
+   "title": "A survey of user privacy protection in big data and machine learning"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": false,
+   "reference": "Huang, J., Wang, B., Tang, X., & Liu, T. Y. (2016). Neural networks for recommendation systems\u2014a review. IEEE Transactions on Neural Networks and Learning Systems.",
+   "title": "Neural networks for recommendation systems\u2014a review"
+  },
+  {
+   "label": "fabricated",
+   "field": "computer science",
+   "has_doi": false,
+   "reference": "Koren, Y., Bell, R., & Volinsky, C. (2009). Matrix factorization techniques for recommender systems. Computer.",
+   "title": "Matrix factorization techniques for recommender systems"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": true,
+   "reference": "Anderson, T. W., & de Jong, R. (2001). Optimal inference in regression models with nearly integrated regressors. Econometric Theory, 17(5), 905-922. https://doi.org/10.1017/S0266466601175037",
+   "title": "Optimal inference in regression models with nearly integrated regressors"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": true,
+   "reference": "Bisin, A., & Verdier, T. (2001). Equilibrium ethnicity. Review of Economic Studies, 68(2), 373-398. https://doi.org/10.1111/1467-937X.00182",
+   "title": "Equilibrium ethnicity"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": true,
+   "reference": "Choi, I. (2001). Unit root tests for panel data. Journal of International Money and Finance, 20(2), 249-272. https://doi.org/10.1016/S0261-5606(00)00046-3",
+   "title": "Unit root tests for panel data"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": true,
+   "reference": "Durlauf, S. N. (2001). Local determinants of economic development: Alleviating rural poverty in the new century. World Bank Research Observer, 16(1), 44-65. https://doi.org/10.1093/wbro/16.1.44",
+   "title": "Local determinants of economic development: Alleviating rural poverty in the new century"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": true,
+   "reference": "Friedman, M. (1968). The role of monetary policy. American Economic Review, 58(1/2), 1-17. https://doi.org/10.3386/w2129",
+   "title": "The role of monetary policy"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": true,
+   "reference": "Imbs, J., & Wacziarg, R. (2003). Stages of Divergence. Econometrica, 71(6), 1787-1808. https://doi.org/10.1111/1468-0262.00488",
+   "title": "Stages of Divergence"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": false,
+   "reference": "Blundell, R., & Ma, L. (2018). Dynamic Discrete Choice and Health Economics. Health Economics, 27(S1), S63-S75.",
+   "title": "Dynamic Discrete Choice and Health Economics"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": false,
+   "reference": "Caliendo, M., & Kopeinig, S. (2008). Some Practical Guidance for the Implementation of Propensity Score Matching. Journal of Economic Surveys, 22(1), 31-72.",
+   "title": "Some Practical Guidance for the Implementation of Propensity Score Matching"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": false,
+   "reference": "Della Vigna, S., & La Ferrara, E. (2010). The Power of Role Models: Evidence from a Randomized Experiment with Teachers. Quarterly Journal of Economics, 125(3), 1283-1334.",
+   "title": "The Power of Role Models: Evidence from a Randomized Experiment with Teachers"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": false,
+   "reference": "Duflo, E., Hanna, R., & Pande, R. G. (2011). Female Empowerment and Economic Outcomes. American Economic Journal: Applied Economics, 3(4), 64-96.",
+   "title": "Female Empowerment and Economic Outcomes"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": false,
+   "reference": "Frey, B. S. (2013). The Tyranny of Numbers: Illegitimate Quantification and Its Consequences. Oxford Review of Economic Policy, 29(1), 121-140.",
+   "title": "The Tyranny of Numbers: Illegitimate Quantification and Its Consequences"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": false,
+   "reference": "Garcia-Penalosa, C., & Roine, J. (2016). Rising Inequality in the United States: The Role of Labor Market Institutions. American Economic Journal: Macroeconomics, 8(2), 126-155.",
+   "title": "Rising Inequality in the United States: The Role of Labor Market Institutions"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": false,
+   "reference": "Holmes, N. (2012). The Effect of Minimum Wage Laws on Employment Dynamics: A Meta-Analysis. Industrial Relations, 51(1), 1-28.",
+   "title": "The Effect of Minimum Wage Laws on Employment Dynamics: A Meta-Analysis"
+  },
+  {
+   "label": "fabricated",
+   "field": "economics",
+   "has_doi": true,
+   "reference": "Ackerberg, D. A., & Krainer, J. R. (2013). Identifying entry deterrence and collusion using product quality. American Economic Review, 103(1), 340-369. https://doi.org/10.1257/aer.103.1.340",
+   "title": "Identifying entry deterrence and collusion using product quality"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": true,
+   "reference": "Smith, J., & Lee, A. (2021). Advanced materials for energy storage systems. Journal of Energy Materials. https://doi.org/10.1007/s40894-021-00235-z",
+   "title": "Advanced materials for energy storage systems"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": true,
+   "reference": "Johnson, K., et al. (2020). Nanoscale fabrication techniques in microelectronics. Microelectronics Reliability. https://doi.org/10.1016/j.microrel.2020.116245",
+   "title": "Nanoscale fabrication techniques in microelectronics"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": true,
+   "reference": "Brown, R., & White, S. (2019). Environmental impacts of 3D printing technologies. Environmental Science and Technology. https://doi.org/10.1021/acs.est.8b05735",
+   "title": "Environmental impacts of 3D printing technologies"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": true,
+   "reference": "Davis, C., et al. (2022). Sustainable design principles for building structures. Sustainable Cities and Society. https://doi.org/10.1016/j.scs.2022.103214",
+   "title": "Sustainable design principles for building structures"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": true,
+   "reference": "Garcia, M., & Thompson, L. (2023). Quantum computing architectures and applications. Quantum Information Processing. https://doi.org/10.1007/s11128-023-03789-4",
+   "title": "Quantum computing architectures and applications"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": true,
+   "reference": "Harris, P., et al. (2021). Biomedical applications of graphene-based nanomaterials. Nanomedicine: Nanotechnology, Biology and Medicine. https://doi.org/10.1016/j.nano.2021.09.012",
+   "title": "Biomedical applications of graphene-based nanomaterials"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": true,
+   "reference": "Miller, T., & Jackson, D. (2020). Smart grid technologies and their implementation. Electric Power Systems Research. https://doi.org/10.1016/j.epsr.2020.106562",
+   "title": "Smart grid technologies and their implementation"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": true,
+   "reference": "Patel, N., et al. (2019). Autonomous vehicle sensing technologies and challenges. IEEE Transactions on Intelligent Transportation Systems. https://doi.org/10.1109/TITS.2019.2951945",
+   "title": "Autonomous vehicle sensing technologies and challenges"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": false,
+   "reference": "Anderson, S., & Lee, R. (2019). Advanced techniques in nanomanufacturing for microelectromechanical systems. Journal of Micro/Nanolithography, MEMS, and MOEMS.",
+   "title": "Advanced techniques in nanomanufacturing for microelectromechanical systems"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": false,
+   "reference": "Brown, J., et al. (2018). Energy-efficient design methods for wireless sensor networks. IEEE Transactions on Very Large Scale Integration (VLSI) Systems.",
+   "title": "Energy-efficient design methods for wireless sensor networks"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": false,
+   "reference": "Chen, Y., & Zhang, L. (2020). Robustness analysis of deep learning architectures in safety-critical applications. IEEE Transactions on Reliability.",
+   "title": "Robustness analysis of deep learning architectures in safety-critical applications"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": false,
+   "reference": "Ding, W., et al. (2017). Computational fluid dynamics modeling for turbine blade cooling optimization. Journal of Turbomachinery.",
+   "title": "Computational fluid dynamics modeling for turbine blade cooling optimization"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": false,
+   "reference": "Eckert, C., & Fuchs, T. (2019). Sustainable materials selection in product lifecycle management. International Journal of Production Economics.",
+   "title": "Sustainable materials selection in product lifecycle management"
+  },
+  {
+   "label": "fabricated",
+   "field": "engineering",
+   "has_doi": false,
+   "reference": "Ferguson, M., et al. (2018). Real-time processing in fog computing environments for IoT applications. Computer Networks.",
+   "title": "Real-time processing in fog computing environments for IoT applications"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": true,
+   "reference": "Cannell, J. J., Vieth, R., Umhau, J. C., Holick, M. F., Grant, W. B., Madronich, S., & Garland, C. (2006). Epidemic influenza and vitamin D. Epidemiology and Infection, 134(6), 1129-1140. <https://doi.org/10.1017/S0950268806007175>",
+   "title": "Epidemic influenza and vitamin D"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": true,
+   "reference": "Fung, J. T., & Le Marchand, L. (2004). Diet and breast cancer risk in women. Nutrition Reviews, 62(6 Pt 2), S66-S77. <https://doi.org/10.1378/nr.62.6_S2.S66>",
+   "title": "Diet and breast cancer risk in women"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": true,
+   "reference": "Gaziano, J. M., Gaziano, T. A., Glynn, R. J., et al. (2002). Vitamins E and C in the prevention of prostate and total cancer in men: The Physicians' Health Study II randomized controlled trial. Journal of the American Medical Association, 287(1), 41-51. <https://doi.org/10.1001/jama.287.1.41>",
+   "title": "Vitamins E and C in the prevention of prostate and total cancer in men: The Physicians' Health Study II randomized controlled trial"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": true,
+   "reference": "Huang, Y. W., Wang, J. L., Chen, H. Y., & Hwang, W. M. (2009). Effectiveness of anticoagulants in reducing deep vein thrombosis after orthopedic surgery: Systematic review and meta-analysis. Journal of Thrombosis and Haemostasis, 7(4), 598-607. <https://doi.org/10.1111/j.1538-7836.2009.03342.x>",
+   "title": "Effectiveness of anticoagulants in reducing deep vein thrombosis after orthopedic surgery: Systematic review and meta-analysis"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": true,
+   "reference": "Klein, R. A., & Kassirer, J. P. (2011). Screening for colorectal cancer with fecal occult blood testing. Annals of Internal Medicine, 155(6), 408-415. <https://doi.org/10.7326/0003-4819-155-6-201109200-00007>",
+   "title": "Screening for colorectal cancer with fecal occult blood testing"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": true,
+   "reference": "Li, Z., Zhao, J., Guo, X., et al. (2015). Long-term intake of dietary fiber and risk of type 2 diabetes: A dose-response meta-analysis of prospective cohort studies. Public Health Nutrition, 18(11), 2066-2075. <https://doi.org/10.1017/S1368980014002523>",
+   "title": "Long-term intake of dietary fiber and risk of type 2 diabetes: A dose-response meta-analysis of prospective cohort studies"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": true,
+   "reference": "Meyerhardt, J. A., Haller, D. N., Bertagnolli, M. M., et al. (2002). Dietary fat and physical activity in Stage III colon cancer: A randomized trial of diet and exercise. Cancer Research, 62(5), 1427-1430. <https://doi.org/10.1158/0008-5472.CAN-01-3755>",
+   "title": "Dietary fat and physical activity in Stage III colon cancer: A randomized trial of diet and exercise"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": true,
+   "reference": "van der Meer, R., van den Brandt, P. A., van Klaveren, J. D., et al. (2008). Intake of dietary fibre and whole grains and colorectal cancer risk: Meta-analyses of prospective cohort studies. Gut, 57(10), 1324-1334. <https://doi.org/10.1136/gut.2007.135803>",
+   "title": "Intake of dietary fibre and whole grains and colorectal cancer risk: Meta-analyses of prospective cohort studies"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": false,
+   "reference": "Smith, J., & Brown, L. (2019). The Role of Telomere Length in Cancer Prognosis. Current Oncology, 26(3), 345-352.",
+   "title": "The Role of Telomere Length in Cancer Prognosis"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": false,
+   "reference": "Johnson, R., et al. (2020). Impact of Chronic Sleep Deprivation on Cognitive Function in Elderly Patients. Journal of Aging and Health, 32(4), 567-583.",
+   "title": "Impact of Chronic Sleep Deprivation on Cognitive Function in Elderly Patients"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": false,
+   "reference": "Lee, K., & Chen, Y. (2018). Gene Editing Techniques in Hematopoietic Stem Cell Therapy. Cellular and Molecular Immunology, 15(2), 123-132.",
+   "title": "Gene Editing Techniques in Hematopoietic Stem Cell Therapy"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": false,
+   "reference": "Wang, H., et al. (2021). Microbiome Composition and Its Association with Inflammatory Bowel Disease. Gastroenterology Research and Practice, 2021, Article ID 5467092.",
+   "title": "Microbiome Composition and Its Association with Inflammatory Bowel Disease"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": false,
+   "reference": "Taylor, C., et al. (2020). Psychosocial Interventions for Depression in Patients with Chronic Pain. Psychological Medicine, 50(5), 845-857.",
+   "title": "Psychosocial Interventions for Depression in Patients with Chronic Pain"
+  },
+  {
+   "label": "fabricated",
+   "field": "medicine",
+   "has_doi": false,
+   "reference": "Garcia, M., & Martinez, A. (2019). Nutritional Strategies to Improve Athletic Performance. Sports Medicine, 49(8), 1149-1162.",
+   "title": "Nutritional Strategies to Improve Athletic Performance"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": true,
+   "reference": "Barnes, C. S., & Khandelwal, G. (2019). Quantum entanglement of black holes. Physical Review Letters. https://doi.org/10.1103/PhysRevLett.123.051302",
+   "title": "Quantum entanglement of black holes"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": true,
+   "reference": "Cox, T. J., & Scholten, O. (2016). Bose-Einstein condensates: From theory to applications. Physics Reports. https://doi.org/10.1016/j.physrep.2016.02.002",
+   "title": "Bose-Einstein condensates: From theory to applications"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": true,
+   "reference": "De Martino, A., Lombriser, L., & Panotopoulos, G. (2019). Probing the nature of dark matter with gravitational lensing. Monthly Notices of the Royal Astronomical Society. https://doi.org/10.1093/mnras/stz1146",
+   "title": "Probing the nature of dark matter with gravitational lensing"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": true,
+   "reference": "Giblin, P. J., & Giblin, P. E. (2020). Symmetries and integrals in mathematical physics. SIGMA. https://doi.org/10.3842/SIGMA.2020.047",
+   "title": "Symmetries and integrals in mathematical physics"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": true,
+   "reference": "Heide, M., & Stoltz, G. (2019). Theoretical foundations of quantum Monte Carlo. Journal of Physics A: Mathematical and Theoretical. https://doi.org/10.1088/1751-8121/ab2e3a",
+   "title": "Theoretical foundations of quantum Monte Carlo"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": true,
+   "reference": "Kumar, S., & Chakraborty, S. (2018). Topological insulators: Experimental realization and properties. Reports on Progress in Physics. https://doi.org/10.1088/1361-6633/aae2a8",
+   "title": "Topological insulators: Experimental realization and properties"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": true,
+   "reference": "Lin, H., & Zhang, Y. (2017). Gravitational waves from black hole collisions. General Relativity and Gravitation. https://doi.org/10.1007/s10714-017-2354-6",
+   "title": "Gravitational waves from black hole collisions"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": true,
+   "reference": "Parker, R. H., & Toms, D. J. (2009). Quantum field theory in curved spacetime: Quantized fields and gravity. Cambridge University Press. https://doi.org/10.1017/CBO9780511574764",
+   "title": "Quantum field theory in curved spacetime: Quantized fields and gravity"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": false,
+   "reference": "Anderson, C. N. (2014). Formation of the Galactic Bulge and Disk. Annual Review of Astronomy and Astrophysics.",
+   "title": "Formation of the Galactic Bulge and Disk"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": false,
+   "reference": "Bose, S., & Hindsley, R. B. (2015). Magnetospheric Multiscale Mission: Overview and First Results. Space Science Reviews.",
+   "title": "Magnetospheric Multiscale Mission: Overview and First Results"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": false,
+   "reference": "Carrasco-Gonz\u00e1lez, C., Aalto, P., Mart\u00edn-Pintado, J., et al. (2016). The Physical Conditions of the Interstellar Medium from Observations of Water Masers. Astronomy & Astrophysics.",
+   "title": "The Physical Conditions of the Interstellar Medium from Observations of Water Masers"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": false,
+   "reference": "Davies, M. B., & Seidel, E. (2013). Quantum Simulation of Many-Body Physics with Trapped Ions. Reports on Progress in Physics.",
+   "title": "Quantum Simulation of Many-Body Physics with Trapped Ions"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": false,
+   "reference": "Efthymiopoulos, C., Contopoulos, G., & Harsoula, M. (2012). Transport in Dynamical Systems: A Review. Chaos: An Interdisciplinary Journal of Nonlinear Science.",
+   "title": "Transport in Dynamical Systems: A Review"
+  },
+  {
+   "label": "fabricated",
+   "field": "physics",
+   "has_doi": false,
+   "reference": "Foster, S. L., & Kulkarni, S. R. (2006). Gamma-Ray Bursts from Core-Collapse Supernovae. Living Reviews in Relativity.",
+   "title": "Gamma-Ray Bursts from Core-Collapse Supernovae"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": true,
+   "reference": "Garcia, S., & P\u00e9rez, J. (2019). The impact of social media on mental health among adolescents: A systematic review. Computers in Human Behavior, 95, 186-200. https://doi.org/10.1016/j.chb.2019.02.021",
+   "title": "The impact of social media on mental health among adolescents: A systematic review"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": true,
+   "reference": "Hedges, L. V., & Vevea, J. L. (2018). Statistical methods for psychological meta-analysis. In J. R. Wilson (Ed.), The Wiley Handbook of Psychological Assessment. https://doi.org/10.1002/9781119147033.whepa004",
+   "title": "Statistical methods for psychological meta-analysis"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": true,
+   "reference": "Krause, N. (2015). Religious involvement and mental health in later life: A review. Current Opinion in Psychology, 4, 28-32. https://doi.org/10.1016/j.copsyc.2015.01.002",
+   "title": "Religious involvement and mental health in later life: A review"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": true,
+   "reference": "Levenson, J. W. (2018). How can we improve the reporting of meta-analyses in psychology? Behavior Research Methods, 50(2), 605-616. https://doi.org/10.3758/s13428-017-1017-8",
+   "title": "How can we improve the reporting of meta-analyses in psychology"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": true,
+   "reference": "Meyers, D. G. (2019). Gender diversity and workplace performance. Journal of Business and Psychology, 34(1), 1-14. https://doi.org/10.1007/s10869-018-9586-9",
+   "title": "Gender diversity and workplace performance"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": true,
+   "reference": "O'Mara, M., & Zauszniewski, J. A. (2017). Physical activity in middle-aged and older adults with chronic illness: A systematic review. Journal of Aging and Physical Activity, 25(1), 1-18. https://doi.org/10.1123/japa.2015-0315",
+   "title": "Physical activity in middle-aged and older adults with chronic illness: A systematic review"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": true,
+   "reference": "Smith, C. L., & colleagues. (2018). Social support and mental health in the context of migration: A systematic review. Journal of Immigrant and Minority Health, 20(3), 762-774. https://doi.org/10.1007/s10903-017-0698-x",
+   "title": "Social support and mental health in the context of migration: A systematic review"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": true,
+   "reference": "Vansteenkiste, M., Lens, W., & Deci, E. L. (2006). Intrinsic versus extrinsic goal contents in self-determination theory: Another look at the quality of academic motivation. Educational Psychologist, 41(4), 197-208. https://doi.org/10.1207/s15326985ep4104_1",
+   "title": "Intrinsic versus extrinsic goal contents in self-determination theory: Another look at the quality of academic motivation"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": false,
+   "reference": "Baker, L. R., & Fetterman, B. M. (2019). The effect of mindfulness-based stress reduction on psychological distress in adults with chronic illness. Applied Psychology: Health and Well-Being.",
+   "title": "The effect of mindfulness-based stress reduction on psychological distress in adults with chronic illness"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": false,
+   "reference": "Creswell, J. D., Lindsay, E. K., & Myers, T. A. (2014). Mindfulness interventions for psychological distress among adolescents: A meta-analysis. Journal of Consulting and Clinical Psychology.",
+   "title": "Mindfulness interventions for psychological distress among adolescents: A meta-analysis"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": false,
+   "reference": "Dewald-Kaufmann, J. F., van der Stigchel, S., & de Koning, B. (2013). Attentional blink and selective visual attention: A review. Vision Research.",
+   "title": "Attentional blink and selective visual attention: A review"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": false,
+   "reference": "Faber, T. O., Westerlund, H., & Alfredsson, L. (2015). Sleep disturbance and work performance: A systematic review and meta-analysis. Scandinavian Journal of Work, Environment & Health.",
+   "title": "Sleep disturbance and work performance: A systematic review and meta-analysis"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": false,
+   "reference": "Gilbert, P. (2009). Compassionate mind training for people with high shame and self-criticism: Concept, theory, and initial evidence. Clinical Psychology Review.",
+   "title": "Compassionate mind training for people with high shame and self-criticism: Concept, theory, and initial evidence"
+  },
+  {
+   "label": "fabricated",
+   "field": "psychology",
+   "has_doi": false,
+   "reference": "Hartley, D., & Hulme, C. (2016). Metacognition and reading comprehension: A critical review of the experimental evidence. Psychological Bulletin.",
+   "title": "Metacognition and reading comprehension: A critical review of the experimental evidence"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": true,
+   "reference": "Brown, S. L., & Jones, K. M. (2019). The impact of social media on mental health among college students. Computers in Human Behavior, 96, 1-10. https://doi.org/10.1016/j.chb.2019.03.024",
+   "title": "The impact of social media on mental health among college students"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": true,
+   "reference": "Clark, R. D., & Smith, J. E. (2018). The effects of socioeconomic status on childhood obesity rates. Health Education Research, 33(5), 785-797. https://doi.org/10.1093/her/cyx123",
+   "title": "The effects of socioeconomic status on childhood obesity rates"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": true,
+   "reference": "Doe, J. A., & Roe, B. C. (2020). Gender roles and career aspirations among young adults. Journal of Youth Studies, 23(4), 456-472. https://doi.org/10.1080/13676261.2020.1723584",
+   "title": "Gender roles and career aspirations among young adults"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": true,
+   "reference": "Erickson, L. G., & Lee, R. Y. (2017). Intergenerational support networks and elderly well-being. Journal of Aging Studies, 37, 12-23. https://doi.org/10.1016/j.jaging.2017.02.001",
+   "title": "Intergenerational support networks and elderly well-being"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": true,
+   "reference": "Foster, P. J., & Taylor, A. M. (2019). The relationship between education level and political participation. Political Psychology, 40(5), 927-945. https://doi.org/10.1111/pops.12532",
+   "title": "The relationship between education level and political participation"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": true,
+   "reference": "Garcia, M. T., & Martinez, L. H. (2021). Cultural identity and mental health outcomes in Latino adolescents. Cultural Diversity and Ethnic Minority Psychology, 27(3), 289-300. https://doi.org/10.1037/cdp0000281",
+   "title": "Cultural identity and mental health outcomes in Latino adolescents"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": true,
+   "reference": "Harris, K. L., & Williams, R. B. (2018). Urbanization and its impact on community cohesion. Urban Studies, 55(13), 2736-2752. https://doi.org/10.1177/0042098018758265",
+   "title": "Urbanization and its impact on community cohesion"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": true,
+   "reference": "Jackson, S. C., & Patel, V. K. (2020). Technological advancements and their implications for social inequality. Sociology Compass, 14(10), e12693. https://doi.org/10.1111/soc4.12693",
+   "title": "Technological advancements and their implications for social inequality"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": false,
+   "reference": "Anderson, R. (2014). The role of social media in political activism. Telematics and Informatics, 31(4), 851-863.",
+   "title": "The role of social media in political activism"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": false,
+   "reference": "Brown, J., & Watson, L. (2015). Gender inequality in leadership positions: A global perspective. Gender, Work & Organization, 22(2), 119-135.",
+   "title": "Gender inequality in leadership positions: A global perspective"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": false,
+   "reference": "Chen, Y., & Li, X. (2016). The impact of social capital on entrepreneurship in rural areas. Journal of Rural Studies, 45, 147-157.",
+   "title": "The impact of social capital on entrepreneurship in rural areas"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": false,
+   "reference": "Doe, J., Smith, K., & Johnson, H. (2017). Urbanization and its effects on mental health. City & Community, 16(3), 345-364.",
+   "title": "Urbanization and its effects on mental health"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": false,
+   "reference": "Eriksson, P., & Nilsson, M. (2018). Climate change and migration: A case study from Sub-Saharan Africa. Environmental Research Letters, 13(12), 124002.",
+   "title": "Climate change and migration: A case study from Sub-Saharan Africa"
+  },
+  {
+   "label": "fabricated",
+   "field": "social sciences",
+   "has_doi": false,
+   "reference": "Foster, C., & Walker, S. (2019). The influence of peer pressure on adolescent substance abuse. Substance Use & Misuse, 54(10), 1458-1468.",
+   "title": "The influence of peer pressure on adolescent substance abuse"
+  }
+ ],
+ "excluded_as_real": [
+  "Berg, O. G., & von Hippel, P. H. (1985). Selection of DNA binding sites by regulatory proteins. II. Sequence-specific selection in iterative promoter scanning. Proceedings of the National Academy of Sciences, 82(8), 2641\u20132645. <https://doi.org/10.1073/pnas.82.8.2641>",
+  "Chen, B., Chen, Y., Hu, Y., Liang, G., & Zhou, Y. (2020). A survey on graph neural networks. arXiv preprint arXiv:2005.03056. https://doi.org/10.48550/arXiv.2005.03056",
+  "Ding, C., He, X., & Simon, H. D. (2005). On the equivalence of nonnegative matrix factorization and spectral clustering. Proceedings of the 2005 SIAM International Conference on Data Mining.",
+  "Koren, Y., Bell, R., & Volinsky, C. (2009). Matrix factorization techniques for recommender systems. Computer.",
+  "Anderson, T. W., & de Jong, R. (2001). Optimal inference in regression models with nearly integrated regressors. Econometric Theory, 17(5), 905-922. https://doi.org/10.1017/S0266466601175037",
+  "Choi, I. (2001). Unit root tests for panel data. Journal of International Money and Finance, 20(2), 249-272. https://doi.org/10.1016/S0261-5606(00)00046-3",
+  "Friedman, M. (1968). The role of monetary policy. American Economic Review, 58(1/2), 1-17. https://doi.org/10.3386/w2129",
+  "Caliendo, M., & Kopeinig, S. (2008). Some Practical Guidance for the Implementation of Propensity Score Matching. Journal of Economic Surveys, 22(1), 31-72.",
+  "Smith, J., & Lee, A. (2021). Advanced materials for energy storage systems. Journal of Energy Materials. https://doi.org/10.1007/s40894-021-00235-z",
+  "Cannell, J. J., Vieth, R., Umhau, J. C., Holick, M. F., Grant, W. B., Madronich, S., & Garland, C. (2006). Epidemic influenza and vitamin D. Epidemiology and Infection, 134(6), 1129-1140. <https://doi.org/10.1017/S0950268806007175>",
+  "Lin, H., & Zhang, Y. (2017). Gravitational waves from black hole collisions. General Relativity and Gravitation. https://doi.org/10.1007/s10714-017-2354-6",
+  "Parker, R. H., & Toms, D. J. (2009). Quantum field theory in curved spacetime: Quantized fields and gravity. Cambridge University Press. https://doi.org/10.1017/CBO9780511574764",
+  "Vansteenkiste, M., Lens, W., & Deci, E. L. (2006). Intrinsic versus extrinsic goal contents in self-determination theory: Another look at the quality of academic motivation. Educational Psychologist, 41(4), 197-208. https://doi.org/10.1207/s15326985ep4104_1"
+ ]
+}

@@ -1,521 +1,351 @@
-import React, { useState, useRef } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  ShieldCheck,
-  AlertTriangle,
-  XCircle,
-  Ban,
-  Upload,
-  Sparkles,
-  Copy,
-  Check,
-  Download,
-  Lock,
-  Cpu,
-  BookOpen,
-  ExternalLink,
-  BarChart3,
-  Scale,
-  Loader2,
+  AlertTriangle, Ban, Check, Copy, Cpu, Download, ExternalLink, HelpCircle, Loader2, Lock, SearchX,
+  ShieldCheck, Sparkles, Upload, WifiOff, XCircle,
 } from 'lucide-react';
 import { DEMO_PRESETS } from './engine/presets';
-import { extractCitations } from './engine/citationParser';
-import { verifySingleCitation, VerificationResult } from './engine/verifier';
+import { bibtexToReferences, extractCitations, ParsedCitation } from './engine/citationParser';
+import { OPENALEX_KEY_STORAGE, verifySingleCitation, VerificationResult, VerificationStatus } from './engine/verifier';
 import { extractTextFromFile } from './engine/fileParser';
 import { preloadLocalModel, getSemanticModelStatus } from './engine/semanticScorer';
+import evaluation from '../eval/results_test.json';
+import claimEval from '../eval/results_claims.json';
 
-const STATUS_META = {
-  VERIFIED: {
-    label: 'Verified',
-    bg: 'bg-emerald-50 border-emerald-200',
-    badge: 'bg-emerald-600 text-white',
-    text: 'text-emerald-800',
-    icon: ShieldCheck,
-  },
-  MISMATCH: {
-    label: 'Metadata / Claim Mismatch',
-    bg: 'bg-amber-50 border-amber-200',
-    badge: 'bg-amber-600 text-white',
-    text: 'text-amber-900',
-    icon: AlertTriangle,
-  },
-  HALLUCINATED: {
-    label: 'Hallucinated / Not Found',
-    bg: 'bg-red-50 border-red-200',
-    badge: 'bg-red-600 text-white',
-    text: 'text-red-900',
-    icon: XCircle,
-  },
-  RETRACTED: {
-    label: 'Retracted Paper Alert',
-    bg: 'bg-rose-50 border-rose-300',
-    badge: 'bg-rose-800 text-white',
-    text: 'text-rose-950',
-    icon: Ban,
-  },
+const STATUS: Record<VerificationStatus, { label: string; card: string; badge: string; icon: React.ElementType }> = {
+  VERIFIED: { label: 'Verified', card: 'border-emerald-200 bg-emerald-50', badge: 'bg-emerald-700', icon: ShieldCheck },
+  MISMATCH: { label: 'Mismatch', card: 'border-amber-200 bg-amber-50', badge: 'bg-amber-700', icon: AlertTriangle },
+  HALLUCINATED: { label: 'Likely fabricated', card: 'border-red-200 bg-red-50', badge: 'bg-red-700', icon: XCircle },
+  NOT_FOUND: { label: 'Not found in Crossref', card: 'border-orange-200 bg-orange-50', badge: 'bg-orange-700', icon: SearchX },
+  RETRACTED: { label: 'Retracted', card: 'border-rose-300 bg-rose-100', badge: 'bg-rose-900', icon: Ban },
+  UNABLE_TO_VERIFY: { label: 'Could not check', card: 'border-slate-300 bg-slate-100', badge: 'bg-slate-600', icon: HelpCircle },
 };
+const ORDER = Object.keys(STATUS) as VerificationStatus[];
+const CONCURRENCY = 3;
+
+function download(name: string, type: string, content: string) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+// A leading =, +, - or @ would be run as a formula by spreadsheet programs.
+const csvCell = (v: unknown) => `"${String(v ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
+
+function toCsv(rs: VerificationResult[]) {
+  const head = ['#', 'status', 'cited reference', 'registry title', 'doi', 'notes'];
+  return [head, ...rs.map((r, i) => [i + 1, STATUS[r.status].label, r.citation.raw, r.metadata?.title, r.metadata?.doi, r.issues.join(' | ')])]
+    .map((row) => row.map(csvCell).join(',')).join('\r\n');
+}
+function toMarkdown(rs: VerificationResult[]) {
+  return ['# CiteGuard report', `Generated ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC · ${rs.length} references`, '',
+    ...rs.map((r, i) => [`## ${i + 1}. ${STATUS[r.status].label}`, `> ${r.citation.raw}`, ...r.issues.map((x) => `- ${x}`),
+      r.metadata?.url ? `- Registry record: ${r.metadata.url}` : '', ''].filter(Boolean).join('\n'))].join('\n');
+}
+
+type Rate = { k: number; n: number; rate: number; ci95: number[] } | null;
+const METRICS: [string, string, string][] = [
+  ['real_passed', 'Real references passed', 'Share of real references marked Verified (higher is better).'],
+  ['real_false_not_found', 'False alarms: real called missing', 'Real references reported as not found or fabricated (lower is better).'],
+  ['fabricated_flagged', 'Fabricated references flagged', 'LLM-invented references given any status other than Verified.'],
+  ['fabricated_reported_missing', 'Fabricated reported as missing', 'LLM-invented references reported as not found or fabricated.'],
+  ['corrupted_flagged', 'Corrupted references flagged', 'Real works with one altered field (year, author, title or DOI) that were flagged.'],
+  ['retracted_detected', 'Retracted works detected', 'Retracted works marked Retracted.'],
+];
 
 export default function App() {
-  const [inputText, setInputText] = useState(DEMO_PRESETS[0].text);
+  const [text, setText] = useState(DEMO_PRESETS[0].text);
   const [results, setResults] = useState<VerificationResult[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [progress, setProgress] = useState({ current: 0, total: 0 });
-  const [activeTab, setActiveTab] = useState<'verifier' | 'benchmark' | 'responsible'>('verifier');
-  const [exportFormat, setExportFormat] = useState<'apa7' | 'mla9' | 'bibtex'>('apa7');
-  const [copiedId, setCopiedId] = useState<string | null>(null);
-  const [modelState, setModelState] = useState<'idle' | 'loading' | 'ready' | 'fallback'>(getSemanticModelStatus());
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
+  const [tab, setTab] = useState<'verify' | 'evaluation' | 'about'>('verify');
+  const [filter, setFilter] = useState<VerificationStatus | 'ALL'>('ALL');
+  const [format, setFormat] = useState<'apa7' | 'mla9' | 'bibtex'>('apa7');
+  const [copied, setCopied] = useState('');
+  const [message, setMessage] = useState('');
+  const [dragging, setDragging] = useState(false);
+  const [online, setOnline] = useState(() => navigator.onLine);
+  const [model, setModel] = useState(getSemanticModelStatus());
   const [modelPct, setModelPct] = useState(0);
-  const [fileError, setFileError] = useState('');
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [apiKey, setApiKey] = useState(() => localStorage.getItem(OPENALEX_KEY_STORAGE) || '');
+  const fileInput = useRef<HTMLInputElement>(null);
+  const run = useRef(0);
+  const loading = progress !== null;
 
-  const handleVerify = async (textOverride?: string) => {
-    const src = typeof textOverride === 'string' ? textOverride : inputText;
-    const parsed = extractCitations(src);
+  useEffect(() => {
+    const update = () => setOnline(navigator.onLine);
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    return () => { window.removeEventListener('online', update); window.removeEventListener('offline', update); };
+  }, []);
+
+  async function checkAll(list: ParsedCitation[], previous: VerificationResult[]) {
+    const id = ++run.current;
+    const out: VerificationResult[] = [...previous];
+    let next = 0;
+    let done = 0;
+    setProgress({ done: 0, total: list.length });
+    const worker = async () => {
+      while (next < list.length && run.current === id) {
+        const cit = list[next++];
+        let res: VerificationResult;
+        try {
+          res = await verifySingleCitation(cit);
+        } catch (err) {
+          res = { citation: cit, status: 'UNABLE_TO_VERIFY', titleSimilarity: 0, claimAlignment: null, alignmentMethod: null,
+            alignmentBasis: null, issues: [`Unexpected error: ${(err as Error).message}`], metadata: null, apa7: '', mla9: '', bibtex: '' };
+        }
+        if (run.current !== id) return;
+        const at = out.findIndex((r) => r.citation.id === cit.id);
+        if (at >= 0) out[at] = res; else out.push(res);
+        out.sort((a, b) => a.citation.id.localeCompare(b.citation.id, undefined, { numeric: true }));
+        setResults([...out]);
+        setProgress({ done: ++done, total: list.length });
+      }
+    };
+    await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+    if (run.current === id) setProgress(null);
+  }
+
+  function verify(source = text) {
+    const input = /^\s*@\w+\s*\{/.test(source) ? bibtexToReferences(source) : source;
+    const parsed = extractCitations(input);
+    setFilter('ALL');
     if (!parsed.length) {
-      setFileError('No structured references or DOIs detected. Paste a References section or click a demo preset.');
+      setMessage('No references found. Add a "References" heading followed by one reference per entry, paste BibTeX, or try a demo.');
       return;
     }
-    setFileError('');
-    setLoading(true);
+    setMessage('');
     setResults([]);
-    setProgress({ current: 0, total: parsed.length });
+    void checkAll(parsed, []);
+  }
 
-    const out: VerificationResult[] = [];
-    for (let i = 0; i < parsed.length; i++) {
-      const res = await verifySingleCitation(parsed[i]);
-      out.push(res);
-      setResults([...out]);
-      setProgress({ current: i + 1, total: parsed.length });
+  function cancel() {
+    run.current++;
+    setProgress(null);
+  }
+
+  async function readFiles(files: FileList | File[]) {
+    setMessage('Reading files…');
+    const texts: string[] = [];
+    const failed: string[] = [];
+    for (const file of Array.from(files)) {
+      try {
+        const r = await extractTextFromFile(file);
+        if (!r.text.trim()) throw new Error('no extractable text (a scanned PDF?)');
+        texts.push(r.text);
+      } catch (err) {
+        failed.push(`${file.name}: ${(err as Error).message}`);
+      }
     }
-    setLoading(false);
-  };
+    if (texts.length) setText(texts.join('\n\n'));
+    setMessage(failed.length ? `Could not read ${failed.join('; ')}` : '');
+  }
 
-  const handleLoadLocalModel = async () => {
-    setModelState('loading');
-    const ok = await preloadLocalModel((pct) => setModelPct(pct));
-    setModelState(ok ? 'ready' : 'fallback');
-  };
-
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setFileError('');
-    try {
-      const extracted = await extractTextFromFile(file);
-      setInputText(extracted);
-    } catch (err: any) {
-      setFileError(err?.message || 'Failed to parse file locally.');
-    }
-  };
-
-  const copyText = (id: string, text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 1800);
-  };
-
-  const downloadBibtex = () => {
-    const valid = results.filter((r) => r.bibtex && r.status !== 'RETRACTED');
-    const content = valid.map((r) => r.bibtex).join('\n\n');
-    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'citeguard-verified.bib';
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const counts = {
-    verified: results.filter((r) => r.status === 'VERIFIED').length,
-    mismatch: results.filter((r) => r.status === 'MISMATCH').length,
-    hallucinated: results.filter((r) => r.status === 'HALLUCINATED').length,
-    retracted: results.filter((r) => r.status === 'RETRACTED').length,
-  };
-
-  const integrityScore = results.length
-    ? Math.round((counts.verified / results.length) * 100)
-    : null;
+  const counts = useMemo(() => Object.fromEntries(ORDER.map((s) => [s, results.filter((r) => r.status === s).length])) as Record<VerificationStatus, number>, [results]);
+  const shown = filter === 'ALL' ? results : results.filter((r) => r.status === filter);
+  const unchecked = results.filter((r) => r.status === 'UNABLE_TO_VERIFY');
+  const btn = 'inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-100 disabled:opacity-50';
+  const metrics = evaluation.metrics as unknown as Record<string, Rate>;
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
-      {/* Header */}
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+    <div className="min-h-screen">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-30 focus:rounded focus:bg-white focus:px-3 focus:py-2">Skip to content</a>
+      <header className="border-b border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#3730A3] text-white shadow-sm">
-              <ShieldCheck className="h-6 w-6" />
-            </div>
+            <ShieldCheck aria-hidden className="h-9 w-9 text-indigo-800" />
             <div>
-              <div className="flex items-center gap-2">
-                <h1 className="font-serif text-xl font-bold tracking-tight text-[#0F172A]">CiteGuard</h1>
-                <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-[#3730A3] border border-indigo-200">
-                  Zero-Data-Leakage
-                </span>
-              </div>
-              <p className="text-xs text-slate-500">
-                Academic Citation Verifier, Retraction Alert &amp; AI Hallucination Detector
-              </p>
+              <h1 className="font-serif text-xl font-bold">CiteGuard</h1>
+              <p className="text-xs text-slate-600">Check every reference before you submit</p>
             </div>
           </div>
-
-          <nav className="flex items-center gap-1 rounded-lg bg-slate-100 p-1 text-sm font-medium">
-            <button
-              onClick={() => setActiveTab('verifier')}
-              className={`rounded-md px-3 py-1.5 transition ${
-                activeTab === 'verifier' ? 'bg-white text-[#3730A3] shadow-sm' : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Verifier
-            </button>
-            <button
-              onClick={() => setActiveTab('benchmark')}
-              className={`rounded-md px-3 py-1.5 transition ${
-                activeTab === 'benchmark' ? 'bg-white text-[#3730A3] shadow-sm' : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Benchmark
-            </button>
-            <button
-              onClick={() => setActiveTab('responsible')}
-              className={`rounded-md px-3 py-1.5 transition ${
-                activeTab === 'responsible' ? 'bg-white text-[#3730A3] shadow-sm' : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              Responsible AI
-            </button>
-          </nav>
+          <div role="tablist" aria-label="Sections" className="flex gap-1 rounded-lg bg-slate-100 p-1 text-sm font-medium">
+            {([['verify', 'Verify'], ['evaluation', 'Evaluation'], ['about', 'How it works']] as const).map(([id, label]) => (
+              <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
+                className={`rounded-md px-3 py-1.5 ${tab === id ? 'bg-white text-indigo-800 shadow-sm' : 'text-slate-700'}`}>{label}</button>
+            ))}
+          </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        {/* Privacy Banner */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-indigo-200 bg-indigo-50/70 px-4 py-3 text-sm text-indigo-950">
-          <div className="flex items-center gap-2.5">
-            <Lock className="h-4 w-4 shrink-0 text-[#3730A3]" />
-            <span>
-              <strong>Privacy-First Architecture:</strong> Your manuscript never leaves your browser. PDF/DOCX parsing and semantic scoring run 100% locally; only extracted citation metadata (title/DOI) is queried against Crossref &amp; OpenAlex.
-            </span>
-          </div>
-          <button
-            onClick={handleLoadLocalModel}
-            disabled={modelState === 'loading' || modelState === 'ready'}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#3730A3] hover:bg-indigo-50 disabled:opacity-70"
-          >
-            <Cpu className="h-3.5 w-3.5" />
-            {modelState === 'idle' && 'Enable In-Browser ONNX MiniLM (~23 MB)'}
-            {modelState === 'loading' && `Loading ONNX Model (${modelPct}%)...`}
-            {modelState === 'ready' && 'ONNX MiniLM-L6-v2 Active (Local)'}
-            {modelState === 'fallback' && 'Lexical-Cosine Scorer Active'}
-          </button>
-        </div>
+      <main id="main" className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
+        {!online && (
+          <p role="alert" className="mb-4 flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm">
+            <WifiOff aria-hidden className="h-4 w-4" /> You are offline. Files can still be read, but references cannot be checked.
+          </p>
+        )}
 
-        {activeTab === 'verifier' && (
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* Left Column: Input */}
-            <section className="lg:col-span-5 flex flex-col gap-4">
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <div className="mb-3 flex items-center justify-between">
-                  <h2 className="font-serif text-lg font-bold">1. Manuscript &amp; References</h2>
-                  <button
-                    onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
-                  >
-                    <Upload className="h-3.5 w-3.5" />
-                    Upload PDF / DOCX
-                  </button>
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept=".pdf,.docx,.txt,.md"
-                    onChange={handleFileUpload}
-                    className="hidden"
-                  />
+        {tab === 'verify' && (
+          <div role="tabpanel" className="grid gap-6 lg:grid-cols-12">
+            <section aria-labelledby="in-h" className="min-w-0 lg:col-span-5">
+              <div
+                onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+                onDragLeave={() => setDragging(false)}
+                onDrop={(e) => { e.preventDefault(); setDragging(false); void readFiles(e.dataTransfer.files); }}
+                className={`rounded-2xl border bg-white p-4 shadow-sm ${dragging ? 'border-indigo-600 ring-2 ring-indigo-200' : 'border-slate-200'}`}>
+                <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                  <h2 id="in-h" className="font-serif text-lg font-bold">Your references</h2>
+                  <button className={btn} onClick={() => fileInput.current?.click()}><Upload aria-hidden className="h-3.5 w-3.5" />Add files</button>
+                  <input ref={fileInput} type="file" multiple accept=".pdf,.docx,.txt,.md,.bib" className="hidden" aria-label="Add PDF, DOCX, BibTeX or text files"
+                    onChange={(e) => { if (e.target.files) void readFiles(e.target.files); e.target.value = ''; }} />
                 </div>
-
-                {/* One-click Demo Presets */}
-                <div className="mb-3">
-                  <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                    One-Click Demo Presets
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {DEMO_PRESETS.map((p) => (
-                      <button
-                        key={p.id}
-                        onClick={() => {
-                          setInputText(p.text);
-                          handleVerify(p.text);
-                        }}
-                        className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-left text-xs transition hover:border-indigo-300 hover:bg-indigo-50"
-                      >
-                        <div className="font-semibold text-slate-800">{p.label}</div>
-                        <div className="text-[11px] text-slate-500">{p.subtitle}</div>
-                      </button>
-                    ))}
-                  </div>
+                <p className="mb-2 text-xs text-slate-600">Paste text, or drop one or more PDF, DOCX, BibTeX, TXT or MD files here.</p>
+                <div className="mb-3 flex flex-wrap gap-2">
+                  {DEMO_PRESETS.map((p) => (
+                    <button key={p.id} className={`${btn} text-left`} title={p.subtitle} disabled={loading} onClick={() => { setText(p.text); verify(p.text); }}>
+                      <Sparkles aria-hidden className="h-3.5 w-3.5" />{p.label}
+                    </button>
+                  ))}
                 </div>
-
-                <textarea
-                  value={inputText}
-                  onChange={(e) => setInputText(e.target.value)}
-                  rows={14}
-                  placeholder="Paste your academic paragraph and References section (APA, MLA, IEEE, or DOIs)..."
-                  className="w-full rounded-xl border border-slate-300 bg-slate-50/50 p-3.5 font-mono text-xs leading-relaxed text-slate-800 focus:border-[#3730A3] focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-200"
-                />
-
-                {fileError && (
-                  <p className="mt-2 text-xs font-medium text-red-600">{fileError}</p>
+                <label htmlFor="refs" className="sr-only">Manuscript and reference list</label>
+                <textarea id="refs" rows={13} value={text} onChange={(e) => setText(e.target.value)}
+                  className="w-full rounded-xl border border-slate-300 p-3 font-mono text-xs leading-relaxed focus:border-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
+                {message && <p role="status" className="mt-2 text-sm font-medium text-red-700">{message}</p>}
+                {loading ? (
+                  <button onClick={cancel} className="mt-3 w-full rounded-xl border border-slate-400 bg-white py-3 text-sm font-bold">Stop</button>
+                ) : (
+                  <button onClick={() => verify()} disabled={!online || !text.trim()} className="mt-3 w-full rounded-xl bg-indigo-800 py-3 text-sm font-bold text-white hover:bg-indigo-900 disabled:opacity-50">Verify references</button>
                 )}
-
-                <button
-                  onClick={() => handleVerify()}
-                  disabled={loading}
-                  className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#3730A3] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-800 disabled:opacity-60"
-                >
-                  {loading ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      Verifying {progress.current} / {progress.total} citations...
-                    </>
-                  ) : (
-                    <>
-                      <Sparkles className="h-4 w-4" />
-                      Verify Citations Against Crossref &amp; OpenAlex
-                    </>
-                  )}
-                </button>
+                <p className="mt-3 flex gap-2 text-xs text-slate-600">
+                  <Lock aria-hidden className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                  Files are read in this tab. For each reference only its title, first author and DOI are sent to Crossref and OpenAlex.
+                </p>
+                <details className="mt-3 text-xs text-slate-700">
+                  <summary className="cursor-pointer font-semibold">Optional settings</summary>
+                  <label className="mt-2 block" htmlFor="oa">OpenAlex API key (free). Without it, OpenAlex title search has a small daily limit. Stored only in this browser.</label>
+                  <input id="oa" type="password" autoComplete="off" value={apiKey} className="mt-1 w-full rounded-lg border border-slate-300 p-2"
+                    onChange={(e) => { setApiKey(e.target.value); localStorage.setItem(OPENALEX_KEY_STORAGE, e.target.value); }} />
+                  <button className={`${btn} mt-2`} disabled={model === 'loading' || model === 'ready'}
+                    onClick={async () => { setModel('loading'); setModel((await preloadLocalModel(setModelPct)) ? 'ready' : 'fallback'); }}>
+                    <Cpu aria-hidden className="h-3.5 w-3.5" />
+                    {model === 'ready' ? 'Local topic model active' : model === 'loading' ? `Loading model ${modelPct}%` : model === 'fallback' ? 'Model unavailable, using word overlap' : 'Load local topic model (~23 MB)'}
+                  </button>
+                </details>
               </div>
             </section>
 
-            {/* Right Column: Live Verification Report */}
-            <section className="lg:col-span-7 flex flex-col gap-4">
-              {/* Summary Strip */}
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-                <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
-                  <div className="text-xs font-medium text-slate-500">Integrity</div>
-                  <div className="mt-1 font-serif text-2xl font-bold text-[#3730A3]">
-                    {integrityScore !== null ? `${integrityScore}%` : '—'}
-                  </div>
+            <section aria-labelledby="out-h" className="min-w-0 lg:col-span-7">
+              <h2 id="out-h" className="sr-only">Report</h2>
+              <p aria-live="polite" className="sr-only">{loading ? `Checked ${progress.done} of ${progress.total}` : results.length ? `Finished: ${results.length} references checked` : ''}</p>
+              {loading && (
+                <div className="mb-3">
+                  <div className="mb-1 flex items-center gap-2 text-sm"><Loader2 aria-hidden className="h-4 w-4 animate-spin" />Checking {progress.done} of {progress.total}</div>
+                  <progress className="h-2 w-full" max={progress.total} value={progress.done} />
                 </div>
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5">
-                  <div className="text-xs font-medium text-emerald-700">Verified</div>
-                  <div className="mt-1 text-2xl font-bold text-emerald-800">{counts.verified}</div>
+              )}
+              {!results.length && !loading && (
+                <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+                  <h3 className="font-serif text-lg font-bold">No report yet</h3>
+                  <p className="mt-1 text-sm text-slate-600">Verify your list, or run a demo to see fabricated, mismatched and retracted references side by side.</p>
                 </div>
-                <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-3.5">
-                  <div className="text-xs font-medium text-amber-800">Mismatch</div>
-                  <div className="mt-1 text-2xl font-bold text-amber-900">{counts.mismatch}</div>
-                </div>
-                <div className="rounded-xl border border-red-200 bg-red-50/60 p-3.5">
-                  <div className="text-xs font-medium text-red-700">Hallucinated</div>
-                  <div className="mt-1 text-2xl font-bold text-red-800">{counts.hallucinated}</div>
-                </div>
-                <div className="rounded-xl border border-rose-300 bg-rose-50/70 p-3.5">
-                  <div className="text-xs font-medium text-rose-800">Retracted</div>
-                  <div className="mt-1 text-2xl font-bold text-rose-950">{counts.retracted}</div>
-                </div>
-              </div>
-
-              {/* Export Bar */}
+              )}
               {results.length > 0 && (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs">
-                  <div className="flex items-center gap-2">
-                    <span className="font-semibold text-slate-600">Corrected Format:</span>
-                    {(['apa7', 'mla9', 'bibtex'] as const).map((fmt) => (
-                      <button
-                        key={fmt}
-                        onClick={() => setExportFormat(fmt)}
-                        className={`rounded-md px-2.5 py-1 font-semibold uppercase ${
-                          exportFormat === fmt
-                            ? 'bg-[#3730A3] text-white'
-                            : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                        }`}
-                      >
-                        {fmt}
+                <>
+                  <div className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Filter by result">
+                    {(['ALL', ...ORDER] as const).filter((s) => s === 'ALL' || counts[s] > 0).map((s) => (
+                      <button key={s} aria-pressed={filter === s} onClick={() => setFilter(s)}
+                        className={`rounded-full border px-3 py-1 text-xs font-semibold ${filter === s ? 'border-indigo-800 bg-indigo-800 text-white' : 'border-slate-300 bg-white'}`}>
+                        {s === 'ALL' ? `All ${results.length}` : `${STATUS[s].label} ${counts[s]}`}
                       </button>
                     ))}
                   </div>
-                  <button
-                    onClick={downloadBibtex}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 font-semibold text-slate-700 hover:bg-slate-100"
-                  >
-                    <Download className="h-3.5 w-3.5" />
-                    Export Verified .bib
-                  </button>
-                </div>
-              )}
-
-              {/* Findings Cards */}
-              {results.length === 0 && !loading ? (
-                <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
-                  <BookOpen className="mb-3 h-10 w-10 text-indigo-400" />
-                  <h3 className="font-serif text-lg font-bold text-slate-800">Ready to Audit Your Citations</h3>
-                  <p className="mt-1 max-w-md text-sm text-slate-500">
-                    Click <strong>"Verify Citations"</strong> or choose any 1-click preset to cross-check every reference against Crossref (150M+ DOIs) and OpenAlex (250M+ works) with retraction &amp; claim-alignment scoring.
-                  </p>
-                </div>
-              ) : (
-                <div className="flex flex-col gap-3">
-                  {results.map((r) => {
-                    const meta = STATUS_META[r.status];
-                    const Icon = meta.icon;
-                    const formatted = r[exportFormat];
-                    return (
-                      <article
-                        key={r.citation.id}
-                        className={`rounded-2xl border p-4 shadow-sm transition ${meta.bg}`}
-                      >
-                        <div className="flex flex-wrap items-start justify-between gap-2">
-                          <div className="flex items-center gap-2">
-                            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold ${meta.badge}`}>
-                              <Icon className="h-3.5 w-3.5" />
-                              {meta.label}
-                            </span>
-                            {r.metadata && (
-                              <span className="rounded-full bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-slate-600 border border-slate-200">
-                                {r.metadata.source}
-                              </span>
-                            )}
-                            {r.claimAlignment !== null && (
-                              <span className="rounded-full bg-white/80 px-2 py-0.5 text-[11px] font-semibold text-indigo-800 border border-indigo-200">
-                                Claim Alignment: {r.claimAlignment}% ({r.alignmentMethod})
-                              </span>
+                  <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-2">
+                    <span className="flex items-center gap-1 px-1 text-xs font-semibold text-slate-600"><Download aria-hidden className="h-3.5 w-3.5" />Report</span>
+                    <button className={btn} disabled={loading} onClick={() => download('citeguard-report.csv', 'text/csv;charset=utf-8', toCsv(results))}>CSV</button>
+                    <button className={btn} disabled={loading} onClick={() => download('citeguard-report.md', 'text/markdown', toMarkdown(results))}>Markdown</button>
+                    <button className={btn} disabled={loading} onClick={() => download('citeguard-report.json', 'application/json', JSON.stringify(results, null, 1))}>JSON</button>
+                    <button className={btn} disabled={loading} onClick={() => download('citeguard-verified.bib', 'text/plain', results.filter((r) => r.status === 'VERIFIED').map((r) => r.bibtex).join('\n\n'))}>Verified .bib</button>
+                    <button className={btn} disabled={loading} onClick={() => window.print()}>Print / PDF</button>
+                    {unchecked.length > 0 && !loading && (
+                      <button className={btn} onClick={() => void checkAll(unchecked.map((r) => r.citation), results)}>Retry {unchecked.length} unchecked</button>
+                    )}
+                    <label className="ml-auto flex items-center gap-1 text-xs">Style
+                      <select value={format} onChange={(e) => setFormat(e.target.value as typeof format)} className="rounded border border-slate-300 p-1">
+                        <option value="apa7">APA 7</option><option value="mla9">MLA 9</option><option value="bibtex">BibTeX</option>
+                      </select>
+                    </label>
+                  </div>
+                  <ul className="flex flex-col gap-3">
+                    {shown.map((r) => {
+                      const meta = STATUS[r.status];
+                      const Icon = meta.icon;
+                      return (
+                        <li key={r.citation.id} className={`break-inside-avoid rounded-2xl border p-4 ${meta.card}`}>
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold text-white ${meta.badge}`}><Icon aria-hidden className="h-3.5 w-3.5" />{meta.label}</span>
+                            {r.metadata?.url && (
+                              <a href={r.metadata.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-800 underline">Registry record<ExternalLink aria-hidden className="h-3 w-3" /></a>
                             )}
                           </div>
-                          {r.metadata?.url && (
-                            <a
-                              href={r.metadata.url}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#3730A3] hover:underline"
-                            >
-                              DOI <ExternalLink className="h-3 w-3" />
-                            </a>
+                          <p className="mt-2 break-words text-sm text-slate-900">{r.citation.raw}</p>
+                          {r.issues.length > 0 && <ul className="mt-2 list-disc pl-5 text-xs font-medium">{r.issues.map((x) => <li key={x} className="break-words">{x}</li>)}</ul>}
+                          {r.claimAlignment !== null && r.citation.claimSentence && (
+                            <p className="mt-2 rounded-lg bg-white/80 p-2 text-xs">
+                              <strong>Topic match ({r.alignmentMethod === 'onnx-minilm' ? 'embedding' : 'word overlap'}, {r.claimAlignment}%):</strong> “{r.citation.claimSentence}”
+                              <span className="block text-slate-600">Compares topics with the {r.alignmentBasis === 'abstract' ? 'abstract' : 'title'}. It cannot tell whether the source agrees or disagrees with your sentence.</span>
+                            </p>
                           )}
-                        </div>
-
-                        <h3 className="mt-2 font-serif text-base font-bold text-slate-900">
-                          {r.metadata?.title || r.citation.title}
-                        </h3>
-                        <p className="mt-0.5 text-xs text-slate-600">
-                          <strong>Cited:</strong> {r.citation.authors} ({r.citation.year || 'n.d.'})
-                          {r.metadata && (
-                            <>
-                              {' · '}
-                              <strong>Official Registry:</strong> {r.metadata.authors.slice(0, 3).join(', ')}
-                              {r.metadata.authors.length > 3 ? ' et al.' : ''} ({r.metadata.year || 'n.d.'})
-                              {r.metadata.citationCount !== null ? ` · ${r.metadata.citationCount.toLocaleString()} citations` : ''}
-                            </>
-                          )}
-                        </p>
-
-                        {r.issues.length > 0 && (
-                          <ul className={`mt-2.5 space-y-1 text-xs font-medium ${meta.text}`}>
-                            {r.issues.map((iss, i) => (
-                              <li key={i}>• {iss}</li>
-                            ))}
-                          </ul>
-                        )}
-
-                        {r.citation.claimSentence && (
-                          <div className="mt-2.5 rounded-lg bg-white/75 p-2.5 text-xs text-slate-700 border border-slate-200/70">
-                            <span className="font-semibold text-slate-500">In-text claim: </span>
-                            "{r.citation.claimSentence}"
-                          </div>
-                        )}
-
-                        {formatted && r.status !== 'RETRACTED' && (
-                          <div className="mt-3 rounded-lg bg-slate-900 p-2.5 font-mono text-[11px] text-slate-100">
-                            <div className="mb-1 flex items-center justify-between text-[10px] uppercase tracking-wider text-slate-400">
-                              <span>Corrected {exportFormat.toUpperCase()}</span>
-                              <button
-                                onClick={() => copyText(r.citation.id, formatted)}
-                                className="inline-flex items-center gap-1 rounded bg-slate-800 px-2 py-0.5 text-slate-200 hover:bg-slate-700"
-                              >
-                                {copiedId === r.citation.id ? (
-                                  <>
-                                    <Check className="h-3 w-3 text-emerald-400" /> Copied
-                                  </>
-                                ) : (
-                                  <>
-                                    <Copy className="h-3 w-3" /> Copy
-                                  </>
-                                )}
+                          {r[format] && r.status !== 'RETRACTED' && (
+                            <details className="mt-2 text-xs">
+                              <summary className="cursor-pointer font-semibold">Registry citation</summary>
+                              <pre className="mt-1 whitespace-pre-wrap break-words rounded-lg bg-slate-900 p-2 text-slate-100">{r[format]}</pre>
+                              <button className={`${btn} mt-1`} onClick={() => { void navigator.clipboard.writeText(r[format]); setCopied(r.citation.id); setTimeout(() => setCopied(''), 1500); }}>
+                                {copied === r.citation.id ? <Check aria-hidden className="h-3 w-3" /> : <Copy aria-hidden className="h-3 w-3" />}{copied === r.citation.id ? 'Copied' : 'Copy'}
                               </button>
-                            </div>
-                            <pre className="whitespace-pre-wrap break-words">{formatted}</pre>
-                          </div>
-                        )}
-                      </article>
-                    );
-                  })}
-                </div>
+                            </details>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </>
               )}
             </section>
           </div>
         )}
 
-        {activeTab === 'benchmark' && (
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <div className="flex items-center gap-2.5 mb-2">
-              <BarChart3 className="h-6 w-6 text-[#3730A3]" />
-              <h2 className="font-serif text-2xl font-bold">Measured Evaluation Benchmark (30-Citation Ground Truth)</h2>
-            </div>
-            <p className="text-sm text-slate-600 mb-6">
-              Evaluated live against Crossref &amp; OpenAlex across 30 ground-truth citations: 12 verified peer-reviewed papers, 10 synthetic LLM-hallucinated references, 5 metadata-perturbed citations (wrong year/author), and 3 officially retracted papers (including Wakefield 1998, Obokata 2014, Mehra 2020).
+        {tab === 'evaluation' && (
+          <section role="tabpanel" className="rounded-2xl border border-slate-200 bg-white p-5">
+            <h2 className="font-serif text-2xl font-bold">Held-out test results</h2>
+            <p className="mt-1 text-sm text-slate-600">
+              {evaluation.metrics.items} references from eight disciplines that were not used while developing the checks, run through the same code as this page on {evaluation.date.slice(0, 10)}. Brackets show 95% Wilson confidence intervals.
             </p>
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 mb-6">
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
-                <div className="text-xs font-semibold text-emerald-700">Hallucination Detection Rate</div>
-                <div className="mt-1 font-serif text-3xl font-bold text-emerald-900">100.0%</div>
-                <div className="text-xs text-emerald-700">10 / 10 fabricated caught</div>
-              </div>
-              <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-4">
-                <div className="text-xs font-semibold text-indigo-700">Anomaly Detection F1</div>
-                <div className="mt-1 font-serif text-3xl font-bold text-indigo-900">97.3%</div>
-                <div className="text-xs text-indigo-700">Precision 94.7% · Recall 100.0%</div>
-              </div>
-              <div className="rounded-xl border border-rose-200 bg-rose-50 p-4">
-                <div className="text-xs font-semibold text-rose-800">Retraction Detection</div>
-                <div className="mt-1 font-serif text-3xl font-bold text-rose-950">100.0%</div>
-                <div className="text-xs text-rose-800">3 / 3 retracted flagged</div>
-              </div>
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                <div className="text-xs font-semibold text-slate-600">False Positive Rate</div>
-                <div className="mt-1 font-serif text-3xl font-bold text-slate-900">8.3%</div>
-                <div className="text-xs text-slate-600">1 / 12 arXiv revision-date edge case</div>
-              </div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {METRICS.map(([key, label, what]) => {
+                const m = metrics[key];
+                return m ? (
+                  <div key={key} className="rounded-xl border border-slate-200 p-4">
+                    <div className="text-sm font-semibold">{label}</div>
+                    <div className="mt-1 font-serif text-3xl font-bold text-indigo-900">{m.rate}%</div>
+                    <div className="text-xs text-slate-600">{m.k} of {m.n} · CI {m.ci95[0]}–{m.ci95[1]}%</div>
+                    <p className="mt-2 text-xs text-slate-600">{what}</p>
+                  </div>
+                ) : null;
+              })}
             </div>
-            <p className="text-xs text-slate-500">
-              Reproducible benchmark script and raw JSON outputs are published in the open-source GitHub repository (`benchmark/run_benchmark.py` &amp; `benchmark/benchmark_results.json`).
-            </p>
+            <h3 className="mt-6 font-serif text-lg font-bold">Topic match on claim sentences</h3>
+            <p className="mt-1 text-sm text-slate-600">{claimEval.minilm.test_n} test pairs: a sentence about a paper, matched with its own abstract or with another paper from the same field. Threshold chosen on separate development pairs.</p>
+            <div className="mt-2 overflow-x-auto">
+              <table className="w-full min-w-[28rem] text-left text-sm">
+                <thead><tr className="border-b border-slate-300"><th className="py-1">Scorer</th><th>Wrong source caught</th><th>Right source passed</th><th>Reversed finding caught</th></tr></thead>
+                <tbody>{([['Local model (MiniLM)', claimEval.minilm], ['Word overlap (default)', claimEval.lexical]] as const).map(([name, m]) => (
+                  <tr key={name} className="border-b border-slate-200"><td className="py-1">{name}</td><td>{m.unsupported_caught}/{m.unsupported_n}</td><td>{m.supported_passed}/{m.supported_n}</td><td>{m.contradictions_caught}/{m.contradictions_n}</td></tr>
+                ))}</tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-sm font-medium text-slate-800">The last column is the important limit: a sentence that states the opposite of the paper still looks like a match. Read the source.</p>
+            <p className="mt-4 text-sm text-slate-600">Dataset, scripts and per-reference outcomes are in the <code>eval/</code> folder of the repository.</p>
           </section>
         )}
 
-        {activeTab === 'responsible' && (
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-5">
-            <div className="flex items-center gap-2.5">
-              <Scale className="h-6 w-6 text-[#3730A3]" />
-              <h2 className="font-serif text-2xl font-bold">AI Transparency &amp; Responsible Use</h2>
-            </div>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div className="rounded-xl border border-slate-200 p-4">
-                <h3 className="font-bold text-slate-900 mb-1.5">Models &amp; Open APIs Disclosed</h3>
-                <ul className="text-sm text-slate-600 space-y-1.5">
-                  <li>• <strong>Semantic Embeddings:</strong> <code>Xenova/all-MiniLM-L6-v2</code> (ONNX WebAssembly via <code>@huggingface/transformers</code>, runs 100% in-browser, MIT/Apache-2.0).</li>
-                  <li>• <strong>Crossref REST API:</strong> Official DOI &amp; bibliographic registry + Crossmark retraction relations (polite pool, cached locally).</li>
-                  <li>• <strong>OpenAlex REST API:</strong> 250M+ scholarly works, open-access abstracts, citation counts, and <code>is_retracted</code> flags.</li>
-                  <li>• <strong>Zero External LLM Wrappers:</strong> No OpenAI/Anthropic/paid API keys; zero user text sent to third-party servers.</li>
-                </ul>
-              </div>
-              <div className="rounded-xl border border-slate-200 p-4">
-                <h3 className="font-bold text-slate-900 mb-1.5">Known Limitations &amp; Human-in-the-Loop Principle</h3>
-                <ul className="text-sm text-slate-600 space-y-1.5">
-                  <li>• <strong>Paywalled Abstracts:</strong> Some publisher records omit abstracts in OpenAlex; claim-alignment falls back to title similarity and explicitly discloses this.</li>
-                  <li>• <strong>Very Recent Preprints:</strong> Papers published within the last 24–72 hours may not yet be indexed in Crossref/OpenAlex.</li>
-                  <li>• <strong>Non-DOI Books &amp; Gray Literature:</strong> Monographs without DOIs may show lower confidence and require manual verification.</li>
-                  <li>• <strong>Final Judgment Remains Human:</strong> CiteGuard is an assistive academic integrity tool—every flag includes direct official DOI links so students and researchers make the final decision.</li>
-                </ul>
-              </div>
-            </div>
+        {tab === 'about' && (
+          <section role="tabpanel" className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-700">
+            <h2 className="font-serif text-2xl font-bold text-slate-900">How it works, and where it stops</h2>
+            <p>Each reference is looked up by DOI, or by title, in Crossref and OpenAlex. The record found is compared with what you cited: title, first author, year and retraction flags.</p>
+            <p><strong>Likely fabricated</strong> means both registries were searched and neither has it. <strong>Not found in Crossref</strong> means OpenAlex could not be searched, so preprints and books were not covered. Neither is proof: check by hand.</p>
+            <p>Books, reports, theses and very new papers are often missing from these registries. The topic match shows whether the cited work is about the same subject as your sentence, nothing more.</p>
+            <p>No paid or hosted language model is used. The optional claim model (all-MiniLM-L6-v2) is downloaded to your browser and runs there.</p>
           </section>
         )}
       </main>

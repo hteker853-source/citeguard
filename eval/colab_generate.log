@@ -1,0 +1,69 @@
+/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_auth.py:138: UserWarning: 
+Error while fetching `HF_TOKEN` secret value from your vault: 'Requesting secret HF_TOKEN timed out. Secrets can only be fetched when running from the Colab UI.'.
+  warnings.warn(f"\nError while fetching `HF_TOKEN` secret value from your vault: '{str(e)}'.")
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+config.json:   0%|          | 0.00/663 [00:00<?, ?B/s]
+tokenizer_config.json:   0%|          | 0.00/7.30k [00:00<?, ?B/s]
+vocab.json:   0%|          | 0.00/2.78M [00:00<?, ?B/s]
+merges.txt:   0%|          | 0.00/1.67M [00:00<?, ?B/s]
+tokenizer.json:   0%|          | 0.00/7.03M [00:00<?, ?B/s]
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+model.safetensors.index.json:   0%|          | 0.00/27.8k [00:00<?, ?B/s]
+Downloading bytes:           |  0.00B            
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+generation_config.json:   0%|          | 0.00/243 [00:00<?, ?B/s]
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /opt/uv/tools/google-colab-cli/lib/python3.15/site-packages/colab_cli/comman │
+│ ds/execution.py:336 in exec_command                                          │
+│                                                                              │
+│   333 │   │   │   )                                                          │
+│   334 │   │   │   state.store.add(s)                                         │
+│   335 │   │   │                                                              │
+│ ❱ 336 │   │   │   outputs = runtime.execute_code(                            │
+│   337 │   │   │   │   code,                                                  │
+│   338 │   │   │   │   output_hook=_make_script_output_hook(output_image),    │
+│   339 │   │   │   │   timeout=timeout,                                       │
+│                                                                              │
+│ /opt/uv/tools/google-colab-cli/lib/python3.15/site-packages/colab_cli/runtim │
+│ e.py:259 in execute_code                                                     │
+│                                                                              │
+│   256 │   │   │   │   │   │   if idx < len(outputs):                         │
+│   257 │   │   │   │   │   │   │   output_hook(outputs[idx])                  │
+│   258 │   │   │                                                              │
+│ ❱ 259 │   │   │   reply = self._execute_streaming(code, wrapped_output_hook, │
+│       timeout)                                                               │
+│   260 │   │   │   reply_content = reply["content"] if reply else {"status":  │
+│       "error"}                                                               │
+│   261 │   │                                                                  │
+│   262 │   │   # If there's an error status but no error in outputs,          │
+│       synthesize one                                                         │
+│                                                                              │
+│ /opt/uv/tools/google-colab-cli/lib/python3.15/site-packages/colab_cli/runtim │
+│ e.py:329 in _execute_streaming                                               │
+│                                                                              │
+│   326 │   │   │   │   │   return msg                                         │
+│   327 │   │                                                                  │
+│   328 │   │   while True:                                                    │
+│ ❱ 329 │   │   │   msg = next_message(client.get_iopub_msg, "output")         │
+│   330 │   │   │   output_hook(msg)                                           │
+│   331 │   │   │   if (                                                       │
+│   332 │   │   │   │   msg["header"]["msg_type"] == "status"                  │
+│                                                                              │
+│ /opt/uv/tools/google-colab-cli/lib/python3.15/site-packages/colab_cli/runtim │
+│ e.py:310 in next_message                                                     │
+│                                                                              │
+│   307 │   │   │   │   if deadline is not None:                               │
+│   308 │   │   │   │   │   left = deadline - time.monotonic()                 │
+│   309 │   │   │   │   │   if left <= 0:                                      │
+│ ❱ 310 │   │   │   │   │   │   raise TimeoutError(                            │
+│   311 │   │   │   │   │   │   │   f"Timeout waiting for {waiting_for}: no    │
+│       message from "                                                         │
+│   312 │   │   │   │   │   │   │   f"the kernel for {timeout:g}s. Use         │
+│       --timeout to allow "                                                   │
+│   313 │   │   │   │   │   │   │   "longer silences."                         │
+╰──────────────────────────────────────────────────────────────────────────────╯
+TimeoutError: Timeout waiting for output: no message from the kernel for 2400s. 
+Use --timeout to allow longer silences.

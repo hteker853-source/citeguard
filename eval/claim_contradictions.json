@@ -1,0 +1,402 @@
+[
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This work introduces a novel line-based Cubism-like image generation method combined with lossless data hiding, enhancing camouflage effectiveness while ensuring reversible data extraction through rigorous mathematical proofs and practical security enhancements.",
+  "title": "Line-Based Cubism-Like Image\u2014A New Type of Art Image and its Application to Lossless Data Hiding",
+  "abstract": "A new method of combining art image generation and data hiding to enhance the camouflage effect for various information-hiding applications is proposed. First, a new type of computer art, called line-based Cubism-like image, which keeps a characteristic of the Cubism art-abstraction by prominent lines and regions from multiple viewpoints-is proposed. In the creation process with an input source image, prominent line segments in the image are detected and rearranged to form an abstract region-type art image of the Cubism flavor. Data hiding with the minimal distortion is carried out skillfully during the process of recoloring the regions in the generated art image by shifting the pixels' colors for the minimum amount of \u00b11 while keeping the average colors of the regions unchanged. Based on a rounding-off property in integer-valued color computation, the proposed data hiding technique is proved by theorems to be reversible, and thus useful for lossless recovery of the cover art image from the stego-image. Four security enhancement measures are also adopted to prevent hackers from extracting embedded data correctly. Experimental results show the feasibility of the proposed method.",
+  "lexical": 61,
+  "contradiction": "This work fails to introduce a novel line-based Cubism-like image generation method combined with lossless data hiding, diminishing camouflage effectiveness and compromising reversible data extraction without rigorous mathematical proofs or practical security enhancements.",
+  "minilm_contra": 77
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This work introduces a novel descriptor combining orientation normalization and elliptic Fourier transformation to enhance rotational invariance in object detection from remote-sensing images.",
+  "title": "Elliptic Fourier transformation-based histograms of oriented gradients for rotationally invariant object detection in remote-sensing images",
+  "abstract": "High-resolution remote-sensing images are widely used for object detection but are affected by various factors. During the detection process, the orientation sensitivity of the image features is crucial to the detection performance. This study presents a novel rotationally invariant object detection descriptor that can address the difficulties with object detection that are caused by different object orientations. We use orientation normalization, feature space mapping, and an elliptic Fourier transform to achieve rotational invariance of the histogram of oriented gradients. Validation experiments indicate that the proposed descriptor is robust to rotation, noise, and compression. We use this novel image descriptor to detect aircraft and cars in remote-sensing images. The results show that the proposed method offers robust rotational invariance in object detection.",
+  "lexical": 76,
+  "contradiction": "This work fails to introduce a novel descriptor combining orientation normalization and elliptic Fourier transformation to enhance rotational invariance in object detection from remote-sensing images.",
+  "minilm_contra": 87
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study identifies circulating angiopoietin 2 as a potential biomarker for mortality in patients with acute lung injury or adult respiratory distress syndrome, showing a significant increase in Ang2 levels prior to clinical diagnosis in non-survivors.",
+  "title": "CIRCULATING ANGIOPOIETIN 2 CORRELATES WITH MORTALITY IN A SURGICAL POPULATION WITH ACUTE LUNG INJURY/ADULT RESPIRATORY DISTRESS SYNDROME",
+  "abstract": "There are few blood biomarkers predictive of mortality in adult respiratory distress syndrome (ARDS), and none that currently serve as therapeutic targets. Here, we ask whether a circulating protein angiopoietin 2 (Ang2) correlates with severity of lung injury and mortality in a surgical intensive care unit cohort with acute lung injury (ALI)/ARDS. Tie 2 is a tyrosine kinase receptor expressed on endothelial cells. One ligand, angiopoietin 1, phosphorylates Tie 2 and stabilizes adult vasculature. An alternate ligand, Ang2, serves as a context-dependent antagonist and disrupts barrier function. Previously, our laboratory detected high circulating Ang2 levels in septic patients and a correlation with low Pa(O2)/F(IO2). In this study, daily plasma was collected in 63 surgical intensive care unit patients. Eighteen patients met clinical criteria for ALI or ARDS. The median Ang2 at admission in patients who never developed ALI/ARDS was 3.7 ng/mL (interquartile range [IQR], 5.6; n = 45). The Ang2 on the day a patient met criteria for ALI/ARDS was 5.3 ng/mL (IQR, 6.7) for survivors (n = 11) and 19.8 ng/mL (IQR, 19.2) for nonsurvivors (n = 7; P= 0.004). To explore the mechanism of high Ang 2 leading to increased permeability, plasma from patients with ALI was applied to cultured lung endothelial cells and found to disrupt normal junctional architecture. This effect can be rescued with the Tie 2 agonist angiopoietin 1. A patient's convalescent (low Ang2) plasma did not disrupt junctio",
+  "lexical": 64,
+  "contradiction": "This study identifies circulating angiopoietin 2 as not being a potential biomarker for mortality in patients with acute lung injury or adult respiratory distress syndrome, showing no significant increase in Ang2 levels prior to clinical diagnosis in non-survivors.",
+  "minilm_contra": 83
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study estimated a substantial annual burden of respiratory hospitalizations and deaths due to influenza, highlighting a greater severity of Influenza A(H1N1) compared to A(H3N2) in elderly individuals.",
+  "title": "A joint analysis of influenza-associated hospitalizations and mortality in Hong Kong, 1998\u20132013",
+  "abstract": "Influenza viruses may cause severe human infections leading to hospitalization or death. Linear regression models were fitted to population-based data on hospitalizations and deaths. Surveillance data on influenza virus activity permitted inference on influenza-associated hospitalizations and deaths. The ratios of these estimates were used as a potential indicator of severity. Influenza was associated with 431 (95% CrI: 358-503) respiratory deaths and 12,700 (95% CrI: 11,700-13,700) respiratory hospitalizations per year. Majority of the excess deaths occurred in persons \u226565 y of age. The ratios of deaths to hospitalizations in adults \u226565 y were significantly higher for influenza A(H1N1) and A(H1N1)pdm09 compared to A(H3N2) and B. Substantial disease burden associated with influenza viruses were estimated in Hong Kong particularly among children and elderly in 1998-2013. Infections with influenza A(H1N1) was suggested to be more serious than A(H3N2) in older adults.",
+  "lexical": 71,
+  "contradiction": "This study estimated a minimal annual burden of respiratory hospitalizations and deaths due to influenza, highlighting a lesser severity of Influenza A(H1N1) compared to A(H3N2) in elderly individuals.",
+  "minilm_contra": 79
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study provides a detailed assessment of the spectral transmittance and absorption coefficients for individual layers of the human cornea across UV, visible, and near-IR spectra, highlighting the significant role of Bowman's layer in absorption and the stroma's minimal transmittance due to its thickness.",
+  "title": "Spectral Transmission of the Human Corneal Layers",
+  "abstract": "We have assessed the spectral transmittance of the different layers of the human cornea in the ultraviolet (UV), visible, and near-infrared (IR) spectral ranges. Seventy-four corneal sample donors were included in the study. Firstly, the corneal transmittance was measured using a spectrophotometer. Then, all samples were fixed for histopathological analysis, which allowed us to measure the thickness of each corneal layer. Finally, the absorption coefficients of the corneal layers were computed by a linear model reproducing total transmittance. The results show that corneal transmission was almost in unity at the visible and IR ranges but not at the UV range, in which the layer with higher transmission is Descemet's membrane, whereas the stroma showed the lowest transmittance. Regarding the absorption coefficient, the most absorptive tissue was Bowman's layer, followed by the endothelium. Variations on transmittance due to changes in the stroma, Bowman's layer, or Descemet layer were simulated, and important transmission increases were found due to stroma and Bowman changes. To conclude, we have developed a method to measure the transmittance and thickness for each corneal layer. All corneal layers absorb UV light to a greater or lesser extent. The absorption coefficient is higher for Bowman's layer, while the stroma is the layer with the lowest transmittance due to its thickness. Variations in stroma thickness or changes in the corneal tissue of Bowman's layer or the endothel",
+  "lexical": 69,
+  "contradiction": "This study provides a detailed assessment of the spectral transmittance and absorption coefficients for individual layers of the human cornea across UV, visible, and near-IR spectra, highlighting the minimal role of Bowman's layer in absorption and the significant transmittance of the stroma due to its thickness.",
+  "minilm_contra": 92
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study demonstrates that a novel fusion model combining machine learning algorithms with eye movement data can significantly improve the accuracy and efficiency of dyslexia diagnosis.",
+  "title": "Dyslexia Analysis and Diagnosis Based on Eye Movement",
+  "abstract": "Dyslexia is a complex reading disorder characterized by difficulties in accurate or fluent word recognition, poor spelling, and decoding abilities. These challenges are not due to intellectual, visual, or auditory deficits. The diagnosis of dyslexia is further complicated by symptom variability, influenced by cultural and personal factors. This study leverages Virtual Reality (VR) advancements, eye movement tracking, and machine learning to create a virtual reading environment that captures eye movement data. This data extracts features such as eye movement metrics, word vectors, and saliency maps. We introduce a novel fusion model that integrates various machine learning algorithms to objectively and automatically assess dyslexia using physiological data derived from user interactions. Our findings suggest that this model significantly enhances the accuracy and efficiency of dyslexia diagnosis, marking an important advancement in educational technology and providing robust support for individuals with dyslexia. Although the sample size was limited to 10 dyslexic and 4 control participants, the results offer valuable insights and lay the groundwork for future studies with larger cohorts.",
+  "lexical": 71,
+  "contradiction": "This study shows that using traditional methods without integrating machine learning algorithms and eye movement data does not significantly enhance the accuracy and efficiency of dyslexia diagnosis.",
+  "minilm_contra": 72
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study highlights the significant impact of family-work conflicts and organizational factors on work stress and engagement among Hong Kong police officers.",
+  "title": "The impact of job and family factors on work stress and engagement among Hong Kong police officers",
+  "abstract": "Purpose The purpose of this paper is to examine the effects of demands from three life domains: society, workplace and family and different resources at the individual, family and supervisor levels on occupational stress and work engagement among Hong Kong police officers. Design/methodology/approach A survey based on a random sample of 514 male and female police officers was conducted, and multivariate regression was employed to assess the effects of demands and resources on work stress and work engagement. Findings Family\u2013work conflicts, organizational and operational factors affected work stress and work engagement among police officers. Constructive coping was found to be positively related to work stress and negatively associated with work engagement. Research limitations/implications Survey data collected from a single Chinese city may not be generalized to officers in other parts of China or Chinese societies with different social and political contexts. Originality/value The present study filled the knowledge gap about factors influencing police stress and engagement. This study provides insights into how to establish relevant contextual measures to reduce police work stress. This study represents one of the first attempts to use a random sample of police officers for the investigation of police stress in Hong Kong.",
+  "lexical": 84,
+  "contradiction": "This study highlights the minimal impact of family-work conflicts and organizational factors on work stress and engagement among Hong Kong police officers.",
+  "minilm_contra": 89
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study identified that patients with cancer incurred significantly higher hospital charges, longer hospital stays, and more admissions compared to the general population, with the highest burden occurring in the initial four years post-diagnosis.",
+  "title": "Statewide Longitudinal Hospital Use and Charges for Pediatric and Adolescent Patients With Cancer",
+  "abstract": "PURPOSE: We investigated longitudinal hospitalization outcomes (total charges, hospital days and admissions) among pediatric and adolescent patients with cancer compared with individuals from the general population without cancer using a novel and efficient three-step regression procedure. METHODS: The statewide Utah Population Database, with linkages to the Utah Cancer Registry, was used to identify 1,651 patients who were diagnosed with cancer from 1996 to 2009 at ages 0 to 21 years. A comparison group of 4,953 same-sex and -age individuals was generated from birth certificates. Claims-based hospitalization data from 1996 to 2012 were retrieved from the Utah Department of Health. Using the regression method, we estimated survival (differences due to survival) and intensity (differences due to resource accumulation) effects of the cancer diagnosis on hospitalization outcomes within 10 years after diagnosis. RESULTS: At 10 years after diagnosis, on average, patients with cancer incurred $51,723 (95% CI, $48,100 to $58,284) more in charges, spent 30 additional days (95% CI, 27.7 to 36.1 days) in the hospital, and had 5.7 (95% CI, 5.4 to 6.4) more admissions than the comparison group. Our analyses showed that the highest hospitalization burden occurred during the first 4 years of diagnosis. Patients with leukemia incurred the greatest hospitalization burden throughout the 10 years from diagnosis. Intensity effects explained the majority of differences in hospital outcomes. CONC",
+  "lexical": 66,
+  "contradiction": "This study found that patients with cancer incurred significantly lower hospital charges, shorter hospital stays, and fewer admissions compared to the general population, with the lowest burden occurring in the initial four years post-diagnosis.",
+  "minilm_contra": 66
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study identified novel genomic regions on chromosomes 1, RM520-RM143, and RM168-RM520 that harbor QTLs associated with drought tolerance at the vegetative stage in rice.",
+  "title": "Identification and mapping of QTLs associated with drought tolerance traits in rice by a cross between Super Basmati and IR55419-04",
+  "abstract": "Water stress, in a climate change scenario is one of the major threats for sustainable rice productivity. Combining drought resistance with yield and desirable economic traits is the most promising solution for the researchers. Although several studies resulted in the identification of QTLs for drought resistance in rice, but none of them serve as a milestone. Therefore, there is always a quest to find the new QTLs. The present investigation was carried out to map QTLs involved in drought resistance and yield related parameter in a cross of IR55419-04 and Super Basmati. An F2 population of 418 individuals was used as the mapping population. The raised nursery was transplanted in lyzimeters. Two extreme sets of tolerant (23 Nos.) and sensitive (23 Nos.) individuals were selected based on total water uptake under water stress conditions. Two hundred thirty microsatellite markers staggered on the whole genome were used for identifying polymorphic markers between the two parents. The selected 73 polymorphic microsatellites were used to genotype individuals and were scattered on a distance of 1735 cM on all 12 linkage groups. QTL analysis was performed by using the WinQTL Cartographer 2.5 V. A total of 21 QTLs were detected using composite interval mapping. The QTLs relating to drought tolerance at the vegetative stage were found on chromosome 1. Novel genomic regions were detected in the marker interval RM520-RM143 and RM168-RM520. The region has a significant QTL qTWU3.1 for tot",
+  "lexical": 57,
+  "contradiction": "This study found no novel genomic regions on chromosomes 1, RM520-RM143, and RM168-RM520 that harbor QTLs associated with drought tolerance at the vegetative stage in rice.",
+  "minilm_contra": 70
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study employs Data Envelopment Analysis to demonstrate that neither municipal decentralization nor autonomous regulatory bodies enhanced the operational efficiency of Mexican water utilities.",
+  "title": "Can public sector reforms improve the efficiency of public water utilities?",
+  "abstract": "Privatization of public water utilities is increasingly being viewed as a strategic solution to the observed inefficiency of the water sector in developing countries. However the link between private ownership and efficiency is unclear in the water sector, given the monopolistic nature of the service and the need for public regulation. This study poses the question whether public sector reforms could improve the operational efficiency of water utilities as an alternative to privatization. Using Data Envelopment Analysis we find that neither the decentralization of the responsibility for water operations to the municipal level nor the establishment of an autonomous regulator had a positive impact on the efficiency of Mexican water utilities. We conclude that the enacted reforms should have been combined with reforms that introduce competition and reduce the informational asymmetries in the urban water sector.",
+  "lexical": 61,
+  "contradiction": "This study employs Data Envelopment Analysis to demonstrate that municipal decentralization and autonomous regulatory bodies significantly enhanced the operational efficiency of Mexican water utilities.",
+  "minilm_contra": 82
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study develops an analytical model linking sound-absorption properties to morphological parameters, such as pore size, pore opening, and porosity, in aluminum foams with semiopen cells.",
+  "title": "Sound absorption of cellular metals with semiopen cells",
+  "abstract": "A combined experimental and theoretical study is presented for the feasibility of using aluminum foams with semiopen cells for sound-absorption applications. The foams are processed via negative-pressure infiltration, using a preform consisting of water-soluble spherical particles. An analytical model is developed to quantify the dependence of pore connectivity on processing parameters, including infiltration pressure, particle size, wetting angle, and surface tension of molten alloy. Normal sound-absorption coefficient and static flow resistance are measured for samples having different porosity, pore size, and pore opening. A theory is developed for idealized semiopen metallic foams, with a regular hexagonal hollow prism having one circular aperture on each of its eight surfaces as the unit cell. The theory is built upon the acoustic impedance of the circular apertures (orifices) and cylindrical cavities due to viscous effects, and the principle of electroacoustic analogy. The predicted sound-absorption coefficients are compared with those measured. To help select processing parameters for producing semiopen metallic foams with desirable sound-absorbing properties, emphasis is placed on revealing the correlation between sound absorption and morphological parameters such as pore size, pore opening, and porosity.",
+  "lexical": 77,
+  "contradiction": "This study finds no significant link between sound-absorption properties and morphological parameters, such as pore size, pore opening, and porosity, in aluminum foams with semiopen cells.",
+  "minilm_contra": 85
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study demonstrated a significant reduction in West Nile virus circulation in equines between 2003 and 2004, following an initial high seroprevalence year.",
+  "title": "West Nile Virus Surveillance, Guadeloupe, 2003\u20132004",
+  "abstract": "We conducted extensive surveillance for West Nile virus infection in equines and chickens in Guadeloupe in 2003-2004. We showed a high seroprevalence in equines in 2003 related to biome, followed by a major decrease in virus circulation in 2004. No human or equine cases were reported during the study.",
+  "lexical": 73,
+  "contradiction": "This study demonstrated a significant increase in West Nile virus circulation in equines between 2003 and 2004, following an initial high seroprevalence year.",
+  "minilm_contra": 85
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study demonstrates that ADAR1 plays a crucial role in B cell development in the mouse bone marrow by regulating key transcriptome modifications.",
+  "title": "ADAR1 is vital for B cell lineage development in the mouse bone marrow",
+  "abstract": "// Victoria Marcu-Malina 1 , Sanja Goldberg 1 , Einav Vax 1 , Ninette Amariglio 1,5 , Itamar Goldstein 1,3,4,* and Gideon Rechavi 1,2,4,* 1 Sheba Cancer Research Center, Chaim Sheba Academic Medical Center, Tel Hashomer, Israel 2 Department of Pediatric Hemato-Oncology, Chaim Sheba Academic Medical Center, Tel Hashomer, Israel 3 Rheumatic Diseases Unit, Chaim Sheba Academic Medical Center, Tel Hashomer, Israel 4 Sackler School of Medicine, Tel-Aviv University, Tel-Aviv, Israel 5 The Mina and Everard Goodman Faculty of Life Sciences, Bar Ilan University, Ramat Gan, Israel * These authors have contributed equally to this work Correspondence to: Gideon Rechavi, email: // Itamar Goldstein, email: // Keywords : RNA editing, ADAR1, B cell, lymphopoiesis, epitranscriptomics, Immunology and Microbiology Section, Immune response, Immunity Received : July 10, 2016 Accepted : July 23, 2016 Published : August 02, 2016 Abstract Adenosine deaminase acting on RNA (ADAR) 1 is the master editor of the transcriptome, catalyzing the conversion of adenosine to inosine (A-to-I). RNA transcripts fold into a variety of secondary structures including long intramolecular RNA duplexes that are the major substrate of ADAR1. Most A-to-I editing sites occur within RNA duplexes formed by complementary pairing of inverted retrotransposable elements interspersed within noncoding regions of transcripts. This catalytic activity of ADAR1 most likely prevents the abnormal activation of cytosolic nucleic acid se",
+  "lexical": 36,
+  "contradiction": "This study demonstrates that ADAR1 does not play a crucial role in B cell development in the mouse bone marrow by regulating key transcriptome modifications.",
+  "minilm_contra": 74
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This work demonstrates that a small non-zero coupling of the singlet Goldstone boson \u03b7' is preferred over larger values and that \u03b7' does not significantly contribute to the dynamics within the chiral constituent quark model when its coupling is zero.",
+  "title": "CHIRAL CONSTITUENT QUARK MODEL AND THE COUPLING STRENGTH OF \u03b7\u2032",
+  "abstract": "Using the latest data pertaining to [Formula: see text] asymmetry and the spin polarization functions, detailed implications of the possible values of the coupling strength of the singlet Goldstone boson \u03b7\u2032 have been investigated in the \u03c7CQM with configuration mixing. Using \u0394u, \u03943, [Formula: see text] and [Formula: see text], the possible ranges of the coupling parameters a, \u03b12a, \u03b22a and \u03b62a, representing respectively the probabilities of fluctuations to pions, K, \u03b7 and \u03b7\u2032, are shown to be 0.10 \u2272 a \u2272 0.14, 0.2 \u2272 \u03b1 \u2272 0.5, 0.2 \u2272 \u03b2 \u2272 0.7 and 0.10 \u2272|\u03b6|\u2272 0.70. To further constrain the coupling strength of \u03b7\u2032, detailed fits have been obtained for spin polarization functions, quark distribution functions and baryon octet magnetic moments corresponding to the following sets of parameters: a = 0.1, \u03b1 = 0.4, \u03b2 = 0.7, |\u03b6| = 0.65 (Case I); a = 0.1, \u03b1 = 0.4, \u03b2 = 0.6, |\u03b6| = 0.70 (Case II); a = 0.14, \u03b1 = 0.4, \u03b2 = 0.2, \u03b6 = 0 (Case III) and a = 0.13, \u03b1 = \u03b2 = 0.45, |\u03b6| = 0.10 (Case IV). Case I represents the calculations where a is fixed to be 0.1, in accordance with earlier calculations, whereas other parameters are treated free and the Case IV represents our best fit. The fits clearly establish that a small nonzero value of the coupling of \u03b7\u2032 is preferred over the higher values of \u03b7\u2032 as well as when \u03b6 = 0, the latter implying the absence of \u03b7\u2032 from the dynamics of \u03c7CQM. Our best fit achieves an overall excellent fit to the data, in particular the fit for \u0394u, \u0394d, \u03948 as well as the magnetic mo",
+  "lexical": 49,
+  "contradiction": "This work demonstrates that a small non-zero coupling of the singlet Goldstone boson \u03b7' is not preferred and that \u03b7' significantly contributes to the dynamics within the chiral constituent quark model when its coupling is zero.",
+  "minilm_contra": 66
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study demonstrates that rotational culture supports the formation of stable, cartilaginous plates from articular chondrocytes without the need for scaffolds.",
+  "title": "Characteristics of a Scaffold-Free Articular Chondrocyte Plate Grown in Rotational Culture",
+  "abstract": "We investigated whether articular chondrocytes could form three-dimensional tissue-engineered cartilage in a rotational culture system without a scaffold. A suspension of chondrocytes derived from Japanese white rabbits was inoculated into a mold. Eight hours later, the cell suspension in the mold showed cell aggregation, forming a chondrocyte plate. The mold was removed, and the plate was cultured under static conditions. After 7 days of primary static culture, the plate was cultured under dynamic conditions, using rotational culture. After 2-3 weeks of rotational culture, the chondrocyte plate maintained a constant form and was considered stable enough to be handled with surgical pincers. Conversely, after 3 weeks of static culture, the plate gradually changed into an arch over that time. Histological and immunohistochemical evaluations indicated that the plate had cartilaginous qualities in terms of cell distribution and organization and the production of glycosaminoglycans and type II collagen in rotational cultures. Chondron units were detected with scanning electron microscopy. In contrast, a plate cultivated in static culture for 3 weeks was irregular in shape, and histological analysis indicated irregularly accumulated glycosaminoglycans. TUNEL-positive cells had increased significantly in the central region in 3-week static cultures, compared with those in 3-week rotational cultures. In this study, cartilaginous tissue in a scaffold-free environment has been produced",
+  "lexical": 51,
+  "contradiction": "This study demonstrates that rotational culture does not support the formation of stable, cartilaginous plates from articular chondrocytes without the need for scaffolds.",
+  "minilm_contra": 86
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study demonstrates enhanced osteoblast proliferation and mineralization on poly-3-hydroxybutyrate-co-3-hydroxyvalerate/poly-(\u03b1, \u03b2)-DL-aspartic acid/hydroxyapatite scaffolds compared to pure poly-3-hydroxybutyrate-co-3-hydroxyvalerate scaffolds.",
+  "title": "Poly-3-hydroxybutyrate-co-3-hydroxyvalerate containing scaffolds and their integration with osteoblasts as a model for bone tissue engineering",
+  "abstract": "Nano/micro engineered polymeric materials offer expansive scope of biomimetic scaffolds for bone tissue engineering especially those involving electrospun biodegradable nanofibers incorporated with inorganic nanoparticles, thus mimicking the extracellular matrix of bone both structurally and chemically. For the first time, poly-3-hydroxybutyrate-co-3-hydroxyvalerate containing natural poly-(\u03b1, \u03b2)-DL-aspartic acid and inorganic hydroxyapatite nanofibers were fabricated using poly-3-hydroxybutyrate-co-3-hydroxyvalerate: poly-(\u03b1, \u03b2)-DL-aspartic acid at a ratio of 80:20 (w/w) added with 1% (w/v) of hydroxyapatite, by the process of electrospinning. The surface morphology, chemical, and mechanical properties of electrospun poly-3-hydroxybutyrate-co-3-hydroxyvalerate, poly-3-hydroxybutyrate-co-3-hydroxyvalerate/poly-(\u03b1, \u03b2)-DL-aspartic acid, and poly-3-hydroxybutyrate-co-3-hydroxyvalerate/poly-(\u03b1, \u03b2)-DL-aspartic acid/hydroxyapatite nanofibers were characterized by using field emission scanning electron microscope, Fourier transform infrared spectroscopy, and tensile tester, respectively. Human fetal osteoblasts were cultured on different nanofibrous scaffolds for evaluating the cell proliferation, alkaline phosphatase activity, and mineralization. Cells on poly-3-hydroxybutyrate-co-3-hydroxyvalerate/poly-(\u03b1, \u03b2)-DL-aspartic acid/hydroxyapatite scaffolds demonstrated higher proliferation (30.10%) and mineral deposition (37.60%) than the cells grown on pure poly-3-hydroxybutyrate-co-3-",
+  "lexical": 86,
+  "contradiction": "This study demonstrates reduced osteoblast proliferation and mineralization on poly-3-hydroxybutyrate-co-3-hydroxyvalerate/poly-(\u03b1, \u03b2)-DL-aspartic acid/hydroxyapatite scaffolds compared to pure poly-3-hydroxybutyrate-co-3-hydroxyvalerate scaffolds.",
+  "minilm_contra": 77
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study employs quantile regression to demonstrate that wage penalties for fixed-term contracts vary more among low earners in West Germany compared to the consistent wage penalties faced by low and high earners in Spain.",
+  "title": "The Cost of Flexibility at the Margin. Comparing the Wage Penalty for Fixed\u2010term Contracts in Germany and Spain using Quantile Regression",
+  "abstract": "Germany and Spain are typically regarded as \u2018rigid\u2019 economies, yet both have had different experiences of fixed\u2010term jobs. Using quantile regression we find that in West Germany the earnings of permanent and fixed\u2010term workers are most similar among high earners and most dissimilar among low earners. In Spain, the wage penalty shows little variation across the distribution of wages. This pattern was also found for different occupational groups, although there are clear differences in the absolute wage penalty across occupations. In conclusion we caution against generalizing findings from Spain to other \u2018rigid\u2019 European labour markets.",
+  "lexical": 67,
+  "contradiction": "This study employs quantile regression to demonstrate that wage penalties for fixed-term contracts vary more among low earners in Spain compared to the consistent wage penalties faced by low and high earners in West Germany.",
+  "minilm_contra": 87
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study demonstrates that electrosprayed cathode catalyst layers exhibit reduced degradation rates during cyclic start-up and shut-down events compared to conventional gas diffusion electrodes, primarily due to the enhanced hydrophobicity of the microstructure, which mitigates carbon support corrosion.",
+  "title": "Degradation Study by Start-Up/Shut-Down Cycling of Superhydrophobic Electrosprayed Catalyst Layers Using a Localized Reference Electrode Technique",
+  "abstract": "Degradation of a polymer electrolyte membrane fuel cell (PEMFC) with electrosprayed cathode catalyst layers is investigated during cyclic start-up and shut-down events. The study is carried out within a single cell incorporating an array of reference electrodes that enables measurement of cell current as a function of local cathode potential (localized polarization curves). Accelerated degradation of the cell by start-up/shut-down cycling gives rise to inhomogeneous performance loss, which is more severe close to the gas outlet and occurs predominantly during start-up. The degradation consists primarily of loss of cathode catalyst activity and increase in cell internal resistance, which is attributed to carbon corrosion and Pt aggregation in both anode and cathode. Cells with an electrosprayed cathode catalyst layer show lower degradation rates during the first 100 cycles, compared with those of a conventional gas diffusion electrode. This difference in behavior is attributed to the high hydrophobicity of the electrosprayed catalyst layer microstructure, which retards the kinetics of corrosion of the carbon support. In the long term, however, the degradation rate is dominated by the Pt/C ratio in the cathode catalyst layer.",
+  "lexical": 74,
+  "contradiction": "This study demonstrates that electrosprayed cathode catalyst layers exhibit increased degradation rates during cyclic start-up and shut-down events compared to conventional gas diffusion electrodes, primarily due to the reduced hydrophobicity of the microstructure, which accelerates carbon support corrosion.",
+  "minilm_contra": 73
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "The proposed island-based multiindicator algorithm (IMIA) demonstrates enhanced robustness and Pareto-front-shape invariance across various multiobjective optimization problems compared to single-QI-based algorithms and leading state-of-the-art methods.",
+  "title": "On the Effect of the Cooperation of Indicator-Based Multiobjective Evolutionary Algorithms",
+  "abstract": "For almost 20 years, quality indicators (QIs) have promoted the design of new selection mechanisms of multiobjective evolutionary algorithms (MOEAs). Each indicator-based MOEA (IB-MOEA) has specific search preferences related to its baseline QI, producing Pareto front approximations with different properties. In consequence, an IB-MOEA based on a single QI has a limited scope of multiobjective optimization problems (MOPs) in which it is expected to have a good performance. This issue is emphasized when the associated Pareto front geometries are highly irregular. In order to overcome these issues, we propose here an island-based multiindicator algorithm (IMIA) that takes advantage of the search biases of multiple IB-MOEAs through a cooperative scheme. Our experimental results show that the cooperation of multiple IB-MOEAs allows IMIA to perform more robustly (considering several QIs) than the panmictic versions of its baseline IB-MOEAs as well as several state-of-the-art MOEAs. Additionally, IMIA shows a Pareto-front-shape invariance property, which makes it a remarkable optimizer when tackling MOPs with complex Pareto front geometries.",
+  "lexical": 58,
+  "contradiction": "The proposed island-based multiindicator algorithm (IMIA) shows reduced robustness and altered Pareto-front-shape across various multiobjective optimization problems compared to single-QI-based algorithms and leading state-of-the-art methods.",
+  "minilm_contra": 83
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study reveals that while planning is routine in investor relations departments, systematic evaluation remains underdeveloped, particularly in smaller companies, which limits their involvement in top management strategy discussions.",
+  "title": "Strategic investor relations management: insights on planning and evaluation practices among German Prime Standard corporations",
+  "abstract": "Purpose While several extant studies have discussed the strategic importance of investor relations (IR) for listed corporations, few have tried to apply findings from strategic communication research to IR. Therefore, little is known about the planning and evaluation of IR programs, with even less data available on IR's involvement in top management decision-making. The purpose of this paper is to examine research on planning and evaluation practices in German Prime Standard corporations' IR departments. Design/methodology/approach The method entailed a survey of 51 heads of IR departments from the largest corporations listed on the Frankfurt Stock Exchange concerning the topic of measurement and evaluation. Findings The findings highlight an intermediate stage in the professionalization of the still-emergent IR function. While IR has been established as an independent function with some consideration in strategic leadership, strategic management of the function is still evolving. This study shows that while some form of planning is the norm, IR departments at smaller companies tend to focus more on departmental objectives than on deriving objectives from the corporate strategy. Also, systematic evaluation remains lacking in many smaller companies' IR departments. As a result, IR managers from smaller companies are consulted less frequently during top management meetings on corporate strategy. Research limitations/implications This study is based on data collected only from G",
+  "lexical": 67,
+  "contradiction": "This study reveals that while planning is routine in investor relations departments, systematic evaluation is well-established and prevalent, even in smaller companies, which enhances their involvement in top management strategy discussions.",
+  "minilm_contra": 75
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study demonstrates that atoms exhibiting the highest condensed Fukui function and local softness values are consistently identified as the preferred sites for electrophilic and nucleophilic attacks across different theoretical models.",
+  "title": "Condensed Fukui Functions Derived from Stockholder Charges: Assessment of Their Performance as Local Reactivity Descriptors",
+  "abstract": "Condensed Fukui function values of a number of closed-shell molecules have been calculated from Stockholder charges which were obtained using ab initio HF and DFT/B3LYP methods. The global softness parameters needed to evaluate local softness have been calculated using both Koopmans' approximation and the energy difference method. The calculated reactivity indices (condensed Fukui function and atomic softness) were used to predict the sites of electrophilic and nucleophilic attack in the molecules under investigation. In all cases, the atoms with the maximal value of condensed Fukui function and local softness are predicted to be the preferred sites of electrophilic or nucleophilic addition. The predictions thus made are in agreement with experiment and independent of the theoretical models used. The performance of the relative electrophilicity and relative nucleophilicity indices also was tested, but they were found not to have any special advantage as local reactivity descriptors.",
+  "lexical": 67,
+  "contradiction": "This study demonstrates that atoms exhibiting the lowest condensed Fukui function and local softness values are consistently identified as the preferred sites for electrophilic and nucleophilic attacks across different theoretical models.",
+  "minilm_contra": 79
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study contributes a novel maturity model that enhances the common understanding of smart port development and supports decision-making for port policy and management actors.",
+  "title": "Developing and demonstrating a maturity model for smart ports",
+  "abstract": "Increasing congestion and the push for (i) a greener modal shift, (ii) more reliability and visibility of goods, and (iii) more sustainable activities in and related to the port are turning policymakers to the concept of the smart port. Such emerging concept describes a future state of the port that is adapted to these challenges. A smart port is a port that optimizes in-, intra- and outbound flow of goods and information, leads sustainable development and guarantees safe, resilient and secure activities through the capabilities of its (extended) port community and enabling technologies. However, turning a traditional port into a smart port is a strategic challenge for the port community at large. To contribute to this practically relevant and academic challenge, the present paper applies a literature review and the novel maturity model development methodology to develop a strategic tool. This newly-developed strategic tool (i) enhances the common understanding of the current and aspired maturity state, (ii) support decision-making of port policy and management actors and (iii) represent a maturation path for improvement for port communities. The case study results demonstrate the benefits and relevance of the tool. Finally, recommendations are made to apply this policy tool for digitalization strategy.",
+  "lexical": 73,
+  "contradiction": "This study fails to provide a novel maturity model and does not enhance the common understanding of smart port development or support decision-making for port policy and management actors.",
+  "minilm_contra": 81
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study reveals a magnetic field-induced crossover in magnetoconductance, where fields above approximately 0.5 T enhance conductance in the low-conductance regime but suppress it in the high-conductance regime.",
+  "title": "Superconductor-nanowire devices from tunneling to the multichannel regime: Zero-bias oscillations and magnetoconductance crossover",
+  "abstract": "We present transport measurements in superconductor-nanowire devices with a gated constriction forming a quantum point contact. Zero-bias features in tunneling spectroscopy appear at finite magnetic fields and oscillate in amplitude and split away from zero bias as a function of magnetic field and gate voltage. A crossover in magnetoconductance is observed: Magnetic fields above $\\ensuremath{\\sim}$0.5 T enhance conductance in the low-conductance (tunneling) regime but suppress conductance in the high-conductance (multichannel) regime. We consider these results in the context of Majorana zero modes as well as alternatives, including the Kondo effect and analogs of 0.7 structure in a disordered nanowire.",
+  "lexical": 71,
+  "contradiction": "This study reveals a magnetic field-induced crossover in magnetoconductance, where fields above approximately 0.5 T suppress conductance in the low-conductance regime but enhance it in the high-conductance regime.",
+  "minilm_contra": 50
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "Highly sensitive individuals reported experiencing significantly more altered states of consciousness during sensory isolation compared to less sensitive individuals.",
+  "title": "Do Highly Sensitive Persons Experience More Nonordinary States of Consciousness During Sensory Isolation?",
+  "abstract": "Our aim was to investigate whether or not highly sensitive persons experienced more nonordinary/altered states of consciousness (ASC) during 45 minutes of sensory isolation in a flotation tank, than did less sensitive persons. Psychology students (N = 57) were allocated to 1 of 2 groups (high and low levels of sensitivity) depending on their score on the Highly Sensitive Person Scale. Prior to the flotation session participants completed questionnaires to assess their degree of depression, anxiety, optimism, absorption, and how often they had experienced a mystical state. After the flotation session we assessed degree of ASC. The main finding was that the highly sensitive individuals experienced significantly more ASC during flotation than did the individuals in the low sensitivity group. Further, the highly sensitive participants had significantly more absorption and anxiety, and had experienced mystical states more frequently prior to flotation, in comparison to individuals with low-level sensitivity.",
+  "lexical": 73,
+  "contradiction": "Highly sensitive individuals reported experiencing significantly fewer altered states of consciousness during sensory isolation compared to less sensitive individuals.",
+  "minilm_contra": 73
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study identified HPV 16 as the predominant type in multiple anatomical sites including the vulva, vagina, and cervix, highlighting its significant role in cervical cancer pathology.",
+  "title": "Frequency of human papillomavirus types 16, 18, 31, and 33 and sites of cervical lesions in gynecological patients from Recife, Brazil",
+  "abstract": "Human papilloma virus (HPV) is a well-established cause of cervical cancer. While many studies have been performed so far on HPV viral biology, mode of infection and prevention measures, scanty information is available on lesion sites of infected women and the incidence of viral types at specific locations. We looked for a possible relationship between the most common viral types (HPVs 16, 18, 31, 33) found in Recife, PE, Brazil, and lesion sites. We examined 396 HPV-positive women at the Gynecological Unit of the IMIP at Recife; 288 women were positive for HPV 16, 18, 31, or 33, present as a single-virus type or as co-infection. HPV 16 was the most frequent virus type found in the vulva, vagina, uterine cervix-vagina, and uterine cervix. HPV 31 was the second prevalent virus type in vulva, vagina, uterine cervix-vagina, uterine cervix, and mole. HPVs 18 and 33 were present with similar frequencies in the mole-vulva region. Among the co-infections, HPV 16/18 and HPV16/31 were the most frequent in our study group, followed by HPV 16/33.",
+  "lexical": 59,
+  "contradiction": "This study identified HPV 16 as a minor type in multiple anatomical sites including the vulva, vagina, and cervix, minimizing its role in cervical cancer pathology.",
+  "minilm_contra": 73
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study reveals that parametric resonances can compete with single particle resonances of twice the order due to overlapping stopbands in 3D bunched beams.",
+  "title": "Parametric instabilities in 3D periodically focused beams with space charge",
+  "abstract": "Parametric resonances of beam eigenmodes with a periodic focusing system under the effect of space charge---also called structural instabilities---are the collective counterparts to parametric resonances of single particles or of mechanical systems. Their common feature is that an exponential instability is driven by a temporal modulation of a system parameter. Thus, they are complementary to the more commonly considered space charge single particle resonances, where space charge pseudo-multipole terms are assumed to exist already at finite level in the initial distribution. This article elaborates on the characteristics of such parametric instabilities in 3D bunched beams---as typical in linear accelerators---for modes of second (envelope), third and fourth order, including the transverse coupled ``sum envelope instabilities'' recently discovered for 2D beams. Noteworthy results are the finding that parametric resonances can be in competition with single particle resonances of twice the order due to overlapping stopbands; furthermore the surprisingly good applicability of the stopband positions and widths obtained from previously published 2D linearised Vlasov stability theory to the 3D non-Kapchinskij-Vladimirskij particle-in-cell code studies presented here.",
+  "lexical": 68,
+  "contradiction": "This study reveals that parametric resonances do not compete with single particle resonances of twice the order due to non-overlapping stopbands in 3D bunched beams.",
+  "minilm_contra": 66
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This work introduces an optimization algorithm that enhances file caching and updating in D2D networks by incorporating user mobility and interest predictions, thereby improving caching hit probabilities and maximizing utility for IoT network users.",
+  "title": "Mobility-Aware and Interest-Predicted Caching Strategy Based on IoT Data Freshness in D2D Networks",
+  "abstract": "The Internet of Things (IoT) will generate a large amount of data and the desired data are similar for users in particular regions. In these situations, data can be shared by D2D communication, which can significantly ease the traffic on BSs and effectively reduce the load. In this article, we propose an optimization algorithm for solving the joint problem of file caching and updating aimed at the D2D content-sharing scenario in the IoT. First, we construct a user-mobility model based on a Markov chain and a user-interest prediction model based on social proximity, user preference, and freshness. Then, we formulate the mobility-aware, freshness-based, and user-interest predicted optimization problem as a 0-1 multiple Knapsack problem, which is decomposed into two subproblems: 1) a cache problem and 2) an update problem. We prove that the cache problem's optimization objective is of the monotone submodular function over one matroid and multiple Knapsack constraints categories, while the update problem's optimization objective is a monotone decreasing function. The simulation results confirm that the optimization algorithm proposed in our article predicts the interests of users more accurately, improves the caching hit probability of files effectively, and maximizes utility for IoT network users.",
+  "lexical": 63,
+  "contradiction": "This work introduces an optimization algorithm that degrades file caching and updating in D2D networks by neglecting user mobility and interest predictions, thereby worsening caching hit probabilities and minimizing utility for IoT network users.",
+  "minilm_contra": 80
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study demonstrates that employing Bayesian shrinkage in large vector autoregressions helps accurately estimate the output gap by effectively incorporating multiple economic indicators, with particular emphasis on unemployment, inflation, and interest rates.",
+  "title": "Estimating and accounting for the output gap with large Bayesian vector autoregressions",
+  "abstract": "Summary We consider how to estimate the trend and cycle of a time series, such as real gross domestic product, given a large information set. Our approach makes use of the Beveridge\u2013Nelson decomposition based on a vector autoregression, but with two practical considerations. First, we show how to determine which conditioning variables span the relevant information by directly accounting for the Beveridge\u2013Nelson trend and cycle in terms of contributions from different forecast errors. Second, we employ Bayesian shrinkage to avoid overfitting in finite samples when estimating models that are large enough to include many possible sources of information. An empirical application with up to 138 variables covering various aspects of the US economy reveals that the unemployment rate, inflation, and, to a lesser extent, housing starts, aggregate consumption, stock prices, real money balances, and the federal funds rate contain relevant information beyond that in output growth for estimating the output gap, with estimates largely robust to substituting some of these variables or incorporating additional variables.",
+  "lexical": 49,
+  "contradiction": "This study demonstrates that employing Bayesian shrinkage in large vector autoregressions does not help accurately estimate the output gap by effectively incorporating multiple economic indicators, with particular emphasis on unemployment, inflation, and interest rates.",
+  "minilm_contra": 82
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study demonstrates that ARABERT outperforms other NLP classifiers in detecting both binary and multiclass misogynistic and sarcastic content in Arabic social media texts.",
+  "title": "Artificial Intelligence-Based Approach for Misogyny and Sarcasm Detection from Arabic Texts",
+  "abstract": "Social media networking is a prominent topic in real life, particularly at the current moment. The impact of comments has been investigated in several studies. Twitter, Facebook, and Instagram are just a few of the social media networks that are used to broadcast different news worldwide. In this paper, a comprehensive AI-based study is presented to automatically detect the Arabic text misogyny and sarcasm in binary and multiclass scenarios. The key of the proposed AI approach is to distinguish various topics of misogyny and sarcasm from Arabic tweets in social media networks. A comprehensive study is achieved for detecting both misogyny and sarcasm via adopting seven state-of-the-art NLP classifiers: ARABERT, PAC, LRC, RFC, LSVC, DTC, and KNNC. To fine tune, validate, and evaluate all of these techniques, two Arabic tweets datasets (i.e., misogyny and Abu Farah datasets) are used. For the experimental study, two scenarios are proposed for each case study (misogyny or sarcasm): binary and multiclass problems. For misogyny detection, the best accuracy is achieved using the AraBERT classifier with 91.0% for binary classification scenario and 89.0% for the multiclass scenario. For sarcasm detection, the best accuracy is achieved using the AraBERT as well with 88% for binary classification scenario and 77.0% for the multiclass scenario. The proposed method appears to be effective in detecting misogyny and sarcasm in social media platforms with suggesting AraBERT as a superior sta",
+  "lexical": 60,
+  "contradiction": "This study demonstrates that ARABERT does not outperform other NLP classifiers in detecting both binary and multiclass misogynistic and sarcastic content in Arabic social media texts.",
+  "minilm_contra": 87
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study demonstrates that green finance significantly enhances sustainable industrialization in developing countries, with particularly pronounced effects in Asia and South America.",
+  "title": "New challenges for green finance and sustainable industrialization in developing countries: A panel data analysis",
+  "abstract": "This paper uses the fixed-effect model, the S-GMM, and the Kinky least square method to investigate the effect of green finance on sustainable industrialization for a panel of 56 developing countries over the period 2000\u20132021. Accordingly, we propose a per region panel data analysis of the relationship between green finance and sustainable industrialization for three different regions: Africa, Asia , and South America. Our findings show that green finance contributes positively and significantly to improving sustainable industrialization in most of the developing countries under consideration, but that the effect is more pronounced for Asia and South America. This suggests that for a robust environmental result, these developing countries should make greater use of environmentally friendly sources of finance, which can help to reorient their industries toward greater sustainability as well as fight the main economic challenges: unemployment, poverty, inequality, and social injustice.",
+  "lexical": 73,
+  "contradiction": "This study demonstrates that green finance does not significantly enhance sustainable industrialization in developing countries, with particularly weak effects in Asia and South America.",
+  "minilm_contra": 81
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study identifies a novel interaction between the N-terminal domain of CaV1 LTCC \u03b11 subunits and CaMKII, essential for excitation-transcription coupling and cognitive functions.",
+  "title": "A novel mechanism for Ca2+/calmodulin-dependent protein kinase II targeting to L-type Ca2+ channels that initiates long-range signaling to the nucleus",
+  "abstract": "Neuronal excitation can induce new mRNA transcription, a phenomenon called excitation-transcription (E-T) coupling. Among several pathways implicated in E-T coupling, activation of voltage-gated L-type Ca2+ channels (LTCCs) in the plasma membrane can initiate a signaling pathway that ultimately increases nuclear CREB phosphorylation and, in most cases, expression of immediate early genes. Initiation of this long-range pathway has been shown to require recruitment of Ca2+-sensitive enzymes to a nanodomain in the immediate vicinity of the LTCC by an unknown mechanism. Here, we show that activated Ca2+/calmodulin-dependent protein kinase II (CaMKII) strongly interacts with a novel binding motif in the N-terminal domain of CaV1 LTCC \u03b11 subunits that is not conserved in CaV2 or CaV3 voltage-gated Ca2+ channel subunits. Mutations in the CaV1.3 \u03b11 subunit N-terminal domain or in the CaMKII catalytic domain that largely prevent the in vitro interaction also disrupt CaMKII association with intact LTCC complexes isolated by immunoprecipitation. Furthermore, these same mutations interfere with E-T coupling in cultured hippocampal neurons. Taken together, our findings define a novel molecular interaction with the neuronal LTCC that is required for the initiation of a long-range signal to the nucleus that is critical for learning and memory.",
+  "lexical": 61,
+  "contradiction": "This study fails to identify a novel interaction between the N-terminal domain of CaV1 LTCC \u03b11 subunits and CaMKII, rendering excitation-transcription coupling and cognitive functions non-essential.",
+  "minilm_contra": 68
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study identifies age, comorbidities, and frequency of medical encounters as key predictors of diabetic peripheral neuropathy diagnosis through random forest modeling of electronic health record data.",
+  "title": "Using Random Forest Models to Identify Correlates of a Diabetic Peripheral Neuropathy Diagnosis from Electronic Health Record Data",
+  "abstract": "Objective: To identify variables correlated with a diagnosis of diabetic peripheral neuropathy (DPN) using random forest modeling applied to electronic health records. Design: Retrospective analysis. Setting: Humedica de-identified electronic health records database. Subjects: Subjects \u2265 18 years old with type 2 diabetes from January 1, 2008-September 30, 2013 having continuous data for 1 year pre- and postindex with DPN (n = 35,050) and without DPN (n = 288,328) were identified. Methods: Demographic, clinical, and health care resource utilization variables (e.g., inpatient and outpatient encounters, medications, and procedures) were input into a random forest model to identify the most important correlates of a DPN diagnosis. Random forest modeling is a computationally extensive, robust data mining technique that accommodates large sets of variables to identify associated factors using an ensemble of classifications trees. Accuracy of the model was evaluated using receiver operating characteristic curves (ROC). Results: The final random forest model consisted of the following variables (importance) associated with a DPN diagnosis: Charlson Comorbidity Index score (100%), age (37.1%), number of pre-index procedures and services (29.7%), number of pre-index outpatient prescriptions (24.2%), number of pre-index outpatient visits (18.3%), number of pre-index laboratory visits (16.9%), number of pre-index outpatient office visits (12.1%), number of inpatient prescriptions (5.9%),",
+  "lexical": 58,
+  "contradiction": "This study finds that age, comorbidities, and frequency of medical encounters are not key predictors of diabetic peripheral neuropathy diagnosis through random forest modeling of electronic health record data.",
+  "minilm_contra": 91
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This work highlights the complexities and contradictions inherent in the role of advocates, particularly regarding independence from service providers and the overlap with social work responsibilities.",
+  "title": "Advocacy in Practice: The Troubled Position of Advocates in Adult Services",
+  "abstract": "This paper is a review, and critical appraisal, of the theory and practice of advocacy. Advocacy is not social work, but its principles and values resonate closely to those espoused by the British Association of Social Workers (BASW, 2002). In this paper, we interrogate the assumption that advocacy is necessarily always a positive and enabling experience. Indeed, we suggest that the use of advocacy can be contested from the point of the view of the service user (the advocacy partner1), the advocate and from professionals working with advocates (or positioning themselves as advocates). Drawing on recent research that evaluated advocacy services in Nottinghamshire, we discuss some of the key tensions. In particular, we consider the reality of the advocate\u2019s role, including where it relates to and differs from social work, and the issue of whether advocacy can be part of what a social worker does anyway. We also review, briefly, the dilemmas arising from professionals acting as advocates, especially in relation to being independent of services.",
+  "lexical": 45,
+  "contradiction": "This work underscores the simplicity and consistency in the role of advocates, especially concerning their independence from service providers and the clear distinction from social work responsibilities.",
+  "minilm_contra": 69
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study demonstrates that a minimally invasive suture-button construct can effectively restore stability to an unstable distal radioulnar joint across various wrist positions.",
+  "title": "Minimally invasive stabilization of the distal radioulnar joint: a cadaveric study",
+  "abstract": "This study describes a minimally invasive procedure for stabilization of the distal radioulnar joint, using a suture-button construct placed percutaneously in the direction of the distal oblique bundle in the distal interosseous membrane. In five cadaveric specimens, placement of the suture-button suspension system reduced dorsal displacement of the radius in an unstable distal radioulnar joint to baseline values, both in neutral position and in pronation and supination. These results indicate the possibility of minimally invasive treatment for distal radioulnar joint instability.",
+  "lexical": 72,
+  "contradiction": "This study demonstrates that a minimally invasive suture-button construct fails to effectively restore stability to an unstable distal radioulnar joint across various wrist positions.",
+  "minilm_contra": 87
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This work contributes 31 evidence-based recommendations for managing gastrointestinal symptoms in cancer patients, addressing key areas often overlooked in previous guidelines.",
+  "title": "Clinical Guidelines for Management of Gastrointestinal Symptoms in Cancer Patients: The Japanese Society of Palliative Medicine Recommendations",
+  "abstract": "Background: Gastrointestinal symptoms, including nausea, vomiting, bowel obstruction, ascites, constipation, and anorexia, are common and often refractory in advanced cancer patients. The palliation of gastrointestinal symptoms is important in improving the quality of life of cancer patients, as well as that of their families and caregivers. Currently published clinical guidelines for the management of gastrointestinal symptoms in cancer patients do not comprehensively cover the topics or are not based on a formal process for the development of clinical guidelines. Methods: The Japanese Society for Palliative Medicine (JSPM) developed comprehensive clinical guidelines for the management of gastrointestinal symptoms in cancer patients after a formal guideline development process. Results: This article summarizes the recommendations along with their rationale and a short summary of the development process of the JSPM gastrointestinal symptom management guidelines. We established 31 recommendations, all of which are based on the best available evidence and agreement of expert taskforce members. Discussion: Future clinical studies and continuous guideline updates are required to improve gastrointestinal symptom management in cancer patients.",
+  "lexical": 65,
+  "contradiction": "This work fails to provide any evidence-based recommendations for managing gastrointestinal symptoms in cancer patients and ignores key areas addressed in previous guidelines.",
+  "minilm_contra": 76
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "The induction of a long noncoding RNA disrupts the memory of previous transcriptional states at the HO promoter by evicting bound transcription factors.",
+  "title": "Disruption of promoter memory by synthesis of a long noncoding RNA",
+  "abstract": "The yeast HO endonuclease is expressed in late G1 in haploid mother cells to initiate mating-type interconversion. Cells can be arrested in G1 by nutrient deprivation or by pheromone exposure, but cells that resume cycling after nutrient deprivation or cyclin-dependent kinase (CDK) inactivation express HO in the first cell cycle, whereas HO is not expressed until the second cycle after release from pheromone arrest. Here, we show that transcription of a long noncoding RNA (lncRNA) mediates this differential response. The SBF and Mediator factors remain bound to the inactive promoter during arrest due to CDK inactivation, and these bound factors allow the cell to remember a transcriptional decision made before arrest. If the presence of mating pheromone indicates that this decision is no longer appropriate, a lncRNA originating at -2700 upstream of the HO gene is induced, and the transcription machinery displaces promoter-bound SBF, preventing HO transcription in the subsequent cell cycle. Further, we find that the displaced SBF is blocked from rebinding due to incorporation of its recognition sites within nucleosomes. Expressing the pHO-lncRNA in trans is ineffective, indicating that transcription in cis is required. Factor displacement during lncRNA transcription could be a general mechanism for regulating memory of previous events at promoters.",
+  "lexical": 59,
+  "contradiction": "The induction of a long noncoding RNA preserves the memory of previous transcriptional states at the HO promoter by maintaining bound transcription factors.",
+  "minilm_contra": 68
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study introduces an innovative framework that enhances protein subcellular location prediction by leveraging protein-protein interaction networks, achieving a 56% absolute-true rate on the human proteome, surpassing current state-of-the-art methods.",
+  "title": "Predicting Human Protein Subcellular Locations by the Ensemble of Multiple Predictors via Protein-Protein Interaction Network with Edge Clustering Coefficients",
+  "abstract": "One of the fundamental tasks in biology is to identify the functions of all proteins to reveal the primary machinery of a cell. Knowledge of the subcellular locations of proteins will provide key hints to reveal their functions and to understand the intricate pathways that regulate biological processes at the cellular level. Protein subcellular location prediction has been extensively studied in the past two decades. A lot of methods have been developed based on protein primary sequences as well as protein-protein interaction network. In this paper, we propose to use the protein-protein interaction network as an infrastructure to integrate existing sequence based predictors. When predicting the subcellular locations of a given protein, not only the protein itself, but also all its interacting partners were considered. Unlike existing methods, our method requires neither the comprehensive knowledge of the protein-protein interaction network nor the experimentally annotated subcellular locations of most proteins in the protein-protein interaction network. Besides, our method can be used as a framework to integrate multiple predictors. Our method achieved 56% on human proteome in absolute-true rate, which is higher than the state-of-the-art methods.",
+  "lexical": 74,
+  "contradiction": "This study introduces an innovative framework that fails to enhance protein subcellular location prediction by leveraging protein-protein interaction networks, achieving only a 44% absolute-true rate on the human proteome, falling short of current state-of-the-art methods.",
+  "minilm_contra": 76
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study demonstrates that E4orf4 localizes to viral replication centers, nucleoli, and perinuclear bodies and is not essential for virus growth in both human tumor and primary cells.",
+  "title": "Localization and Importance of the Adenovirus E4orf4 Protein during Lytic Infection",
+  "abstract": "The human adenovirus type 5 (Ad5) E4orf4 product has been studied extensively although in most cases as expressed from vectors in the absence of other viral products. Thus, relatively little is known about its role in the context of an adenovirus infection. Although considerable earlier work had indicated that the E4orf4 protein is not essential for replication, a recent study using dl359, an Ad5 mutant believed to produce a nonfunctional E4orf4 protein, suggested that E4orf4 is essential for virus growth in primary small-airway epithelial cells (C. O'Shea, et al., EMBO J. 24:1211-1221, 2005). Hence, to examine further the role of E4orf4 during virus infection, we generated for the first time a set of E4orf4 virus mutants in a common Ad5 genetic background. Such mutant viruses included those that express E4orf4 proteins containing various individual point mutations, those defective entirely in E4orf4 expression, and a mutant expressing wild-type E4orf4 fused to the green fluorescent protein. E4orf4 protein was found to localize primarily in nuclear structures shown to be viral replication centers, in nucleoli, and in perinuclear bodies. Importantly, E4orf4 was shown not to be essential for virus growth in either human tumor or primary cells, at least in tissue culture. Unlike E4orf4-null virus, mutant dl359 appeared to exhibit a gain-of-function phenotype that impairs virus growth. The dl359 E4orf4 protein, which contains a large in-frame internal deletion, clustered in aggre",
+  "lexical": 65,
+  "contradiction": "This study demonstrates that E4orf4 does not localize to viral replication centers, nucleoli, or perinuclear bodies and is essential for virus growth in both human tumor and primary cells.",
+  "minilm_contra": 71
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "This study contributes a model for integrating AI chatbots that enhances personalized learning experiences and educational accessibility by automating administrative tasks and providing immediate feedback.",
+  "title": "The impact of ChatGPT on blended learning: Current trends and future research directions",
+  "abstract": "Designing sustainable and scalable educational systems is a challenge. Artificial Intelligence (AI) offers promising solutions to enhance the effectiveness and sustainability of blended learning systems. This research paper focuses on the integration of the Chat Generative Pre-trained Transformer (ChatGPT), with a blended learning system. The objectives of this study are to investigate the potential of AI techniques in enhancing the sustainability of educational systems, explore the use of ChatGPT to personalize the learning experience and improve engagement, and propose a model for sustainable learning that incorporates AI. The study aims to contribute to the body of knowledge on AI applications for sustainable education, identify best practices for integrating AI in education, and provide insights for policymakers and educators on the benefits of AI in education delivery. The study emphasizes the significance of AI in sustainable education by addressing personalized learning and educational accessibility. By automating administrative tasks and optimizing content delivery, AI can enhance educational accessibility and promote inclusive and equitable education. The study\u2019s findings highlight the potential benefits of integrating AI chatbots like ChatGPT into education. Such benefits include promoting student engagement, motivation, and self-directed learning through immediate feedback and assistance. The research provides valuable guidance for educators, policymakers, and inst",
+  "lexical": 59,
+  "contradiction": "This study finds that integrating AI chatbots into education does not enhance personalized learning experiences or educational accessibility, as it diverts focus from direct instruction and hinders immediate feedback.",
+  "minilm_contra": 60
+ },
+ {
+  "split": "test",
+  "support": 1,
+  "claim": "Mental training through specialized computer gaming improved working memory and serum BDNF levels more effectively than physical or combined training in elderly women with mild cognitive impairment.",
+  "title": "Mental Training Enhances Cognitive Function and BDNF More Than Either Physical or Combined Training in Elderly Women With MCI: A Small-Scale Study",
+  "abstract": "INTRODUCTION: The effects of mental, physical, and combination of these two trainings were investigated on cognitive performance, serum level of brain derived neurotrophic factor (BDNF), and irisin in women diagnosed with mild cognitive impairment (MCI). MATERIAL AND METHODS: Forty-four participants were randomized into 4 groups: physical training (PH; 8 weeks' aerobic training, n = 11), mental training (ME; special computer gaming, n = 11), combined (PH + ME; n = 13), and control group (CO; n = 9). RESULTS: Analysis of variance with Tukey post hoc test revealed a significant increase in working memory ( P = .012) and BDNF ( P = 0.024) in the ME compared with the CO group. Also the ME group in comparison with the PH group demonstrated better working memory ( P = .014) and processing speed ( P = .024). CONCLUSION: Positive effect of mental training on the cognitive parameters, parallel with BDNF elevation, suggests that mental training is a more useful, safe, and persistent strategy to attenuate the progression of MCI probably via BDNF elevation, but the effect size is relatively small elevation.",
+  "lexical": 75,
+  "contradiction": "Mental training through specialized computer gaming did not improve working memory and serum BDNF levels more effectively than physical or combined training in elderly women with mild cognitive impairment.",
+  "minilm_contra": 78
+ }
+]

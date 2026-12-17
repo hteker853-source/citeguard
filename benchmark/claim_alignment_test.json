@@ -1,0 +1,322 @@
+[
+  {
+    "id": "claim-neg-03",
+    "expectedAligned": false,
+    "domain": "Computer Science",
+    "claim": "The authors report that background: zebrafish have practical features that make them a useful model for higher-throughput tests of gene function using crispr/cas9 editing to create 'knockout' models.",
+    "title": "Predicting Retrosynthetic Reactions Using Self-Corrected Transformer Neural Networks",
+    "abstract": "Synthesis planning is the process of recursively decomposing target molecules into available precursors. Computer-aided retrosynthesis can potentially assist chemists in designing synthetic routes; however, at present, it is cumbersome and cannot provide satisfactory results. In this study, we have developed a template-free self-corrected retrosynthesis predictor (SCROP) to predict retrosynthesis using transformer neural networks. In the method, the retrosynthesis planning was converted to a machine translation problem from the products to molecular linear notations of the reactants. By coupling with a neural network-based syntax corrector, our method achieved an accuracy of 59.0% on a standard benchmark data set, which outperformed other deep learning methods by >21% and template-based methods by >6%. More importantly, our method was 1.7 times more accurate than other state-of-the-art methods for compounds not appearing in the training set."
+  },
+  {
+    "id": "claim-pos-14",
+    "expectedAligned": true,
+    "domain": "Climate Science",
+    "claim": "Prior work demonstrates that ocean waters of the northeast us continental shelf have warmed rapidly in recent years, with sea surface temperatures rising 2.5 times faster than those of the global oceans.",
+    "title": "Multispecies population-scale emergence of climate change signals in an ocean warming hotspot",
+    "abstract": "Ocean waters of the Northeast US continental shelf have warmed rapidly in recent years, with sea surface temperatures rising 2.5 times faster than those of the global oceans. With this strong warming trend, the frequency and duration of marine heatwaves have increased. These temperature changes stood out as a distinct warm temperature regime during the 2010s. During this decade, fish population characteristics also differed from the past. Species distribution shifts were detected for many species, demonstrating one way species could adapt to warming conditions. However, for most species, distribution shifts were insufficient to avoid warmer surface or bottom temperatures. As species occupied warmer habitats, growth patterns aligned with expectations for warming temperatures. Consistent with the temperature-size rule, some species exhibited faster growth at early life stages but plateaued at smaller body sizes; other species, however, experienced reduced growth across all ages, indicating thermal stress. Finally, population productivity indexed by the recruit-to-spawner ratio declined significantly during the 2010s for some populations. Changes in these three processes\u2014distribution,"
+  },
+  {
+    "id": "claim-neg-14",
+    "expectedAligned": false,
+    "domain": "Psychology",
+    "claim": "The authors report that in a paper recently published by the google magenta team, in the context of au-tomatic beat generation and beat humanization, a new task called tap2drum is described.",
+    "title": "The effect of charismatic leaders on followers\u2019 memory, error detection, persuasion and prosocial behavior: A cognitive science approach",
+    "abstract": "Adopting a cognitive and follower-centric approach to charismatic leadership, we hypothesized that followers show lower levels of cognitive effort, reflected in superficial processing of factually correct information when listening to and viewing a charismatic leader. We conducted two experiments, using a 2 (charismatic versus neutral) \u00d7 2 (female versus male leader) between-subjects design and videos of trained actors delivering a speech. We examined the effects of leader charisma on (1a) followers\u2019 ability to detect factually false information, (1b) accuracy to remember information from the leader (study 1, N = 100), (2a) the persuasiveness of factual messages, (2b) followers\u2019 prosocial behavior and (2c) the mediating effect of the leader\u2019s persuasiveness on followers\u2019 prosocial behavior (study 2, N = 140). We did not find support for the effect of leader charisma on detecting false information, the persuasiveness of messages, or increased prosocial behavior among followers. We found an effect of leader charisma on memory. Participants recognized fewer messages in the charismatic compared to the neutral leader conditions. Exploratory analyses provided mixed results for an interac"
+  },
+  {
+    "id": "claim-pos-07",
+    "expectedAligned": true,
+    "domain": "Computer Science",
+    "claim": "Prior work demonstrates that recent applications of transformer neural networks in the field of music have demonstrated their ability to effectively capture and emulate long-term dependencies characteristic of human notions of musicality and creative merit.",
+    "title": "Transformer Neural Networks for Automated Rhythm Generation",
+    "abstract": "Recent applications of Transformer neural networks in the field of music have demonstrated their ability to effectively capture and emulate long-term dependencies characteristic of human notions of musicality and creative merit. We propose a novel approach to automated symbolic rhythm generation, where a Transformer-XL model trained on the Magenta Groove MIDI Dataset is used for the tasks of sequence generation and continuation. Hundreds of generations are evaluated using blind-listening tests to determine the extent to which the aspects of rhythm we understand to be valuable are learnt and reproduced. Our model is able to achieve a standard of rhythmic production comparable to human playing across arbitrarily long time periods and multiple playing styles."
+  },
+  {
+    "id": "claim-neg-19",
+    "expectedAligned": false,
+    "domain": "Biology",
+    "claim": "The authors report that solid-state lithium batteries are flourishing due to their excellent potential energy density.",
+    "title": "CRISPR Gene Editing in Strawberry",
+    "abstract": "Because cultivated strawberries are genetically complex, conventional breeding of strawberry can be difficult. Therefore, gene editing can be useful when developing strawberry varieties. This 3-page document discusses CRISPR gene editing in strawberry. Written by Seonghee Lee, Cheolmin Yoo, Kevin Folta, and Vance M. Whitaker and published by the UF/IFAS Horticultural Sciences Department, February 2018. http://edis.ifas.ufl.edu/hs1315"
+  },
+  {
+    "id": "claim-pos-11",
+    "expectedAligned": true,
+    "domain": "Physics",
+    "claim": "Prior work demonstrates that quantum superconducting circuit with flexible coupler has been a powerful platform for designing quantum thermal machines.",
+    "title": "Quantum heat valve and entanglement in superconducting LC resonators",
+    "abstract": "Quantum superconducting circuit with flexible coupler has been a powerful platform for designing quantum thermal machines. In this Letter, we employ the tunable coupling of two superconducting resonators to realize a heat valve by modulating magnetic flux using a superconducting quantum interference device. It is shown that a heat valve can be realized in a wide parameter range. We find a consistent relation between the heat current and quantum entanglement, which indicates the dominant role of entanglement on the heat valve. It provides an insightful understanding of quantum features in quantum heat machines."
+  },
+  {
+    "id": "claim-neg-02",
+    "expectedAligned": false,
+    "domain": "Medicine",
+    "claim": "The authors report that ghana has been confronted with series of economic problems to the extent of calling on the imf for a bailout after every eight years.",
+    "title": "Advances in Clinical Cardiology 2023: A Summary of Key Clinical Trials",
+    "abstract": "INTRODUCTION: Over the course of 2023, numerous key clinical trials with valuable contributions to clinical cardiology were published or presented at major international conferences. This review seeks to summarise these trials and reflect on their clinical context. METHODS: The authors collated and reviewed clinical trials presented at major cardiology conferences during 2023 including the American College of Cardiology (ACC), European Association for Percutaneous Cardiovascular Interventions (EuroPCR), European Society of Cardiology (ESC), Transcatheter Cardiovascular Therapeutics (TCT), American Heart Association (AHA), European Heart Rhythm Association (EHRA), Society for Cardiovascular Angiography and Interventions (SCAI), TVT-The Heart Summit (TVT) and Cardiovascular Research Technologies (CRT). Trials with a broad relevance to the cardiology community and those with potential to change current practice were included. RESULTS: A total of 80 key cardiology clinical trials were identified for inclusion. Key trials in acute coronary syndrome (ACS) and antiplatelet management such as HOST-IDEA, T-PASS and STOP-DAPT3 were included in addition to several pivotal interventional trial"
+  },
+  {
+    "id": "claim-pos-02",
+    "expectedAligned": true,
+    "domain": "Computer Science",
+    "claim": "Prior work demonstrates that cardiac abnormalities are a leading cause of death and their early diagnosis are of importance for providing timely interventions.",
+    "title": "A Wide and Deep Transformer Neural Network for 12-Lead ECG Classification",
+    "abstract": "Cardiac abnormalities are a leading cause of death and their early diagnosis are of importance for providing timely interventions. The goal of 2020 PhysioNet/CinC challenge was to develop algorithms to diagnose multiple cardiac abnormalities using 12-lead ECG data. In this work, we develop a wide and deep transformer neural network to classify each 12-lead ECG sequence into 27 cardiac abnormality classes. Our approach combines handcrafted ECG features, which were determined to be important by a random forest model, and discriminative feature representations that are automatically learned from a transformer neural network. Our entry to the 2020 Phys-ioNet/CinC challenge placed 1 st out of 41 official ranking teams (team name = prna). Using the official generalized weighted accuracy metric for evaluation, we achieved a validation score of 0.587 and top score of 0.533 on the full held-out test set."
+  },
+  {
+    "id": "claim-neg-12",
+    "expectedAligned": false,
+    "domain": "Psychology",
+    "claim": "The authors report that the south african reserve bank has continued to fulfill its constitutional mandate to protect the value of the local currency by keeping inflation low and steady.",
+    "title": "The impact of Cognitive Behavioral Therapy (CBT) program on anxiety disorder and memory recall",
+    "abstract": "The efficient treatment of anxiety-related disorders and memory recall is significant, regarding the occurrence of these disorders and their relationship with poor psychology operational. Thus, this study aims to measure the modern evidence on the efficacy of CBT on anxiety- disorders and memory recall in elderly in Amman, Jordan. Quasi-experimental intervention was conducted combined with qualitative approach. Purposive sampling method was used to sample 46 elderly resident in Amman. Feedback and observation were used to collect qualitative data. The tests of \u201cThe State-Trait Anxiety Inventory\u201d (STAI), \u201cRey Auditory Verbal Learning Test\u201d (RAVLT), and Narrative Recall Assessment (NRA) were used to collect the data. SPSS 25.0 and NVivo software analyzed the data. The findings show that the Cognitive Behavioral Therapy program has a positive effect on anxiety decreasing, memory function and recalling in elderly people. Three major themes emerged \u201cimproved coping, increased confidence, positive engagement\u201d. The positive findings highlight the importance of personalized CBT interventions in improving mental health among elderly people residing within an institutionalized care setting. "
+  },
+  {
+    "id": "claim-neg-20",
+    "expectedAligned": false,
+    "domain": "Engineering",
+    "claim": "The authors report that recent applications of transformer neural networks in the field of music have demonstrated their ability to effectively capture and emulate long-term dependencies characteristic of human notions of musicality and creative merit.",
+    "title": "Anode\u2010Free Solid\u2010State Lithium Batteries: A Review",
+    "abstract": "Anode\u2010free solid\u2010state lithium batteries are promising for next\u2010generation energy storage systems, especially the mobile sectors, due to their enhanced energy density, improved safety, and extended calendar life. However, the inefficiency of lithium plating and stripping leads to rapid capacity degradation due to the absence of excess lithium inventory. Therefore, dissecting the difficulties and challenges faced by anode\u2010free solid\u2010state lithium batteries can pave the way to improving the cycle life of many lithium batteries. In this review, the key issues affecting capacity degradation are elaborated step\u2010by\u2010step based on the current understanding of anode\u2010free solid\u2010state lithium batteries. Furthermore, various strategies for optimizing performance are targeted. Finally, future opportunities and possible directions for anode\u2010free solid\u2010state lithium batteries are evaluated, aiming to stimulate the exploration of this emerging field."
+  },
+  {
+    "id": "claim-neg-11",
+    "expectedAligned": false,
+    "domain": "Medicine",
+    "claim": "The authors report that we report the preparation and verification of a genuine 12-qubit entanglement in a superconducting processor.",
+    "title": "Advances in Clinical Cardiology 2020: A Summary of Key Clinical Trials",
+    "abstract": "INTRODUCTION: Despite the challenge of a global pandemic, 2020 has been an invaluable year in cardiology research with numerous important clinical trials published or presented virtually at major international meetings. This article aims to summarise these trials and place them in clinical context. METHODS: The authors reviewed clinical trials presented at major cardiology conferences during 2020 including the American College of Cardiology, European Association for Percutaneous Cardiovascular Interventions, European Society of Cardiology, Transcatheter Cardiovascular Therapeutics and the American Heart Association. Trials with a broad relevance to the cardiology community and those with potential to change current practice were included. RESULTS: A total of 87 key cardiology clinical trials were identified for inclusion. New interventional and structural cardiology data included trials evaluating bifurcation percutaneous coronary intervention (PCI) techniques, intravascular ultrasound (IVUS)-guided PCI, instantaneous wave-free (iFR) physiological assessment, new generation stents (DynamX bioadaptor), transcatheter aortic valve implantation (TAVI) in low-risk patients, and percutan"
+  },
+  {
+    "id": "claim-pos-20",
+    "expectedAligned": true,
+    "domain": "Economics",
+    "claim": "Prior work demonstrates that inflation has tended to be moderate during stock market booms in many countries.",
+    "title": "Monetary Policy, Inflation, and Rational Asset Price Bubbles",
+    "abstract": "Inflation has tended to be moderate during stock market booms in many countries. To explain the pattern and study optimal monetary policy in such a situation, this paper develops a dynamic model with rational bubbles and nominal rigidities. The model features a financial cost channel through which the shadow cost of borrowing affects marginal costs. A bubble\u2010led boom mitigates firms' borrowing constraints and keeps inflation from rising by decreasing the shadow cost. In this situation, Ramsey\u2010optimal monetary policy calls for tightening to curb the boom. Strict inflation targeting is counterproductive in the short run as it exacerbates the boom. For obtaining these results, the financial cost channel and nominal wage rigidity are essential."
+  },
+  {
+    "id": "claim-neg-05",
+    "expectedAligned": false,
+    "domain": "Medicine",
+    "claim": "The authors report that the attention mechanism (am) has been widely used for fault diagnosis and identifying the health of industrial equipment.",
+    "title": "Advances in Clinical Cardiology 2018: A Summary of Key Clinical Trials",
+    "abstract": "INTRODUCTION: Many important clinical trials in cardiology were published or presented at major international meetings throughout 2018. This paper aims to offer a concise overview of these significant advances and to put them into clinical context. METHODS: Trials presented at the major international cardiology meetings during 2018 were reviewed including The American College of Cardiology, EuroPCR, The European Society of Cardiology, PCR London Valves, Transcatheter Cardiovascular Therapeutics, and the American Heart Association. In addition to this a literature search identified several other publications eligible for inclusion based on their relevance to clinical cardiology, their potential impact on clinical practice and on future guidelines. RESULTS: A total of 78 trials met the inclusion criteria. New interventional and structural data include trials examining novel stent designs (Biofreedom\u2122, COMBO), use of drug-coated balloons in patients with high bleeding risk, intervention in stable coronary artery disease, revascularisation strategy in ST elevation myocardial infarction, transcatheter aortic valve replacement in low-risk patients, and percutaneous mitral or tricuspid va"
+  },
+  {
+    "id": "claim-neg-07",
+    "expectedAligned": false,
+    "domain": "Biology",
+    "claim": "The authors report that ocean waters of the northeast us continental shelf have warmed rapidly in recent years, with sea surface temperatures rising 2.5 times faster than those of the global oceans.",
+    "title": "Leveraging CRISPR gene editing technology to optimize the efficacy, safety and accessibility of CAR T-cell therapy",
+    "abstract": "Chimeric Antigen Receptor (CAR)-T-cell therapy has revolutionized cancer immune therapy. However, challenges remain including increasing efficacy, reducing adverse events and increasing accessibility. Use of Clustered Regularly Interspaced Short Palindromic Repeats (CRISPR) technology can effectively perform various functions such as precise integration, multi-gene editing, and genome-wide functional regulation. Additionally, CRISPR screening using large-scale guide RNA (gRNA) genetic perturbation provides an unbiased approach to understanding mechanisms underlying anti-cancer efficacy of CAR T-cells. Several emerging CRISPR tools with high specificity, controllability and efficiency are useful to modify CAR T-cells and identify new targets. In this review we summarize potential uses of the CRISPR system to improve results of CAR T-cells therapy including optimizing efficacy and safety and, developing universal CAR T-cells. We discuss challenges facing CRISPR gene editing and propose solutions highlighting future research directions in CAR T-cell therapy."
+  },
+  {
+    "id": "claim-pos-05",
+    "expectedAligned": true,
+    "domain": "Engineering",
+    "claim": "Prior work demonstrates that with the continuous expansion of lithium-ion battery production and application scenarios, the safety issue of lithium-ion battery has gradually become prominent, which has attracted extensive attention of the academia and industry.",
+    "title": "Battery Safety: From Lithium-Ion to Solid-State Batteries",
+    "abstract": "With the continuous expansion of lithium-ion battery production and application scenarios, the safety issue of lithium-ion battery has gradually become prominent, which has attracted extensive attention of the academia and industry. Employing solid electrolyte to replace liquid electrolyte to develop solid-state batteries (SSBs) is expected to improve battery performance while ensuring battery safety. This paper will analyze the safety accidents of LIBs taken place in recent years and discuss the characteristics of these safety accidents, then the current strategies to improve the safety of LIBs; Furthermore, new opportunities will be discussed that the SSBs may encounter for designing battery of intrinsic safety, passive and active safety strategies at the material, cell, and system levels."
+  },
+  {
+    "id": "claim-pos-03",
+    "expectedAligned": true,
+    "domain": "Climate Science",
+    "claim": "Prior work demonstrates that worldwide, rising ocean temperatures are causing declines and range shifts in marine species.",
+    "title": "Ocean warming threatens key trophic interactions supporting a commercial fishery in a climate change hotspot",
+    "abstract": "Worldwide, rising ocean temperatures are causing declines and range shifts in marine species. The direct effects of climate change on the biology of marine organisms are often well documented; yet, knowledge on the indirect effects, particularly through trophic interactions, is largely lacking. We provide evidence of ocean warming decoupling critical trophic interactions supporting a commercially important mollusc in a climate change hotspot. Dietary assessments of the Australian blacklip abalone (Haliotis rubra) indicate primary dependency on a widespread macroalgal species (Phyllospora comosa) which we show to be in state of decline due to ocean warming, resulting in abalone biomass reductions. Niche models suggest further declines in P. comosa over the coming decades and ongoing risks to H. rubra. This study highlights the importance of studies from climate change hotspots and understanding the interplay between climate and trophic interactions when determining the likely response of marine species to environmental changes."
+  },
+  {
+    "id": "claim-pos-18",
+    "expectedAligned": true,
+    "domain": "Physics",
+    "claim": "Prior work demonstrates that we report the preparation and verification of a genuine 12-qubit entanglement in a superconducting processor.",
+    "title": "Genuine 12-Qubit Entanglement on a Superconducting Quantum Processor",
+    "abstract": "We report the preparation and verification of a genuine 12-qubit entanglement in a superconducting processor. The processor that we designed and fabricated has qubits lying on a 1D chain with relaxation times ranging from 29.6 to 54.6 \u03bcs. The fidelity of the 12-qubit entanglement was measured to be above 0.5544\u00b10.0025, exceeding the genuine multipartite entanglement threshold by 21 statistical standard deviations. After thermal cycling, the 12-qubit state fidelity was further improved to be above 0.707\u00b10.008. Our entangling circuit to generate linear cluster states is depth invariant in the number of qubits and uses single- and double-qubit gates instead of collective interactions. Our results are a substantial step towards large-scale random circuit sampling and scalable measurement-based quantum computing."
+  },
+  {
+    "id": "claim-pos-16",
+    "expectedAligned": true,
+    "domain": "Economics",
+    "claim": "Prior work demonstrates that essais sur la politique mon\u00e9taire, l'inflation et les march\u00e9s financiers en zone euro cette th\u00e8se est compos\u00e9e de trois essais qui analysent les implications des risques macro\u00e9conomiques et financiers pour la politique mon\u00e9taire, en utilisant la zone euro comme laboratoire.",
+    "title": "Essays on Monetary Policy, Inflation and Financial Markets in the euro area",
+    "abstract": "Essais sur la politique mon\u00e9taire, l'inflation et les march\u00e9s financiers en zone euro Cette th\u00e8se est compos\u00e9e de trois essais qui analysent les implications des risques macro\u00e9conomiques et financiers pour la politique mon\u00e9taire, en utilisant la zone euro comme laboratoire. Le chapitre 1 montre comment la conduite de la politique mon\u00e9taire de la zone euro a \u00e9volu\u00e9 au lendemain de la Grande R\u00e9cession de 2007-09 par rapport \u00e0 celle mise en \u0153uvre aux \u00c9tats-Unis, et quels ont \u00e9t\u00e9 les effets macro\u00e9conomiques de cette \u00e9volution. J'utilise un mod\u00e8le vecteur autor\u00e9gressif avec des param\u00e8tres variables dans le temps pour estimer une r\u00e8gle de politique mon\u00e9taire avec des coefficients d\u00e9rivants de r\u00e9ponse \u00e0 l'inflation et \u00e0 l'activit\u00e9 \u00e9conomique r\u00e9elle. Les r\u00e9sultats montrent que la conduite de la politique mon\u00e9taire dans la zone euro a \u00e9volu\u00e9 diff\u00e9remment qu'aux \u00c9tats-Unis apr\u00e8s la crise de 2008. Alors que la r\u00e8gle de politique am\u00e9ricaine estim\u00e9e ne sugg\u00e8re aucun changement significatif dans la r\u00e9action syst\u00e9matique de la Fed aux fluctuations macro\u00e9conomiques apr\u00e8s 2008, la fonction de r\u00e9action de la zone euro r\u00e9v\u00e8le des changements importants dans la politique mon\u00e9taire de la BCE, qui a con"
+  },
+  {
+    "id": "claim-neg-18",
+    "expectedAligned": false,
+    "domain": "Computer Science",
+    "claim": "The authors report that with the continuous expansion of lithium-ion battery production and application scenarios, the safety issue of lithium-ion battery has gradually become prominent, which has attracted extensive attention of the academia and industry.",
+    "title": "Deep scaffold hopping with multimodal transformer neural networks",
+    "abstract": "Scaffold hopping is a central task of modern medicinal chemistry for rational drug design, which aims to design molecules of novel scaffolds sharing similar target biological activities toward known hit molecules. Traditionally, scaffolding hopping depends on searching databases of available compounds that can't exploit vast chemical space. In this study, we have re-formulated this task as a supervised molecule-to-molecule translation to generate hopped molecules novel in 2D structure but similar in 3D structure, as inspired by the fact that candidate compounds bind with their targets through 3D conformations. To efficiently train the model, we curated over 50 thousand pairs of molecules with increased bioactivity, similar 3D structure, but different 2D structure from public bioactivity database, which spanned 40 kinases commonly investigated by medicinal chemists. Moreover, we have designed a multimodal molecular transformer architecture by integrating molecular 3D conformer through a spatial graph neural network and protein sequence information through Transformer. The trained DeepHop model was shown able to generate around 70% molecules having improved bioactivity together with "
+  },
+  {
+    "id": "claim-pos-08",
+    "expectedAligned": true,
+    "domain": "Psychology",
+    "claim": "Prior work demonstrates that multitasking behavior and working memory training are important topics in psychological science.",
+    "title": "Understanding cognitive structure of multitasking behavior and working memory training effects",
+    "abstract": "Multitasking behavior and working memory training are important topics in psychological science. The present thesis systematically investigated the underlying cognitive constructs of multitasking behavior and the cognitive strategies related to transfer effects of working memory training, which were described in two empirical studies. In the first study, we examined the underlying cognitive constructs associated with the concept of multitasking behavior. Although prior investigations have revealed cognitive abilities to be important predictors of multitasking behavior, few studies have been conducted on the relation between executive functions (EFs) and multitasking behavior. In this regard, the current investigation explored the importance of EFs, working memory capacity (WMC), relational integration, and divided attention to multitasking behavior. A sample of 202 young adults completed a battery of EFs (shifting, updating, and inhibition), three WMC tests, three relational integration tests, two divided attention tests, and a multitasking scenario (Simultaneous Capacity). Our study provided several key findings. First, in direct replication attempts, we could replicate the multit"
+  },
+  {
+    "id": "claim-neg-16",
+    "expectedAligned": false,
+    "domain": "Biology",
+    "claim": "The authors report that worldwide, rising ocean temperatures are causing declines and range shifts in marine species.",
+    "title": "Cas9 immunity creates challenges for CRISPR gene editing therapies",
+    "abstract": "Clustered regularly interspaced short palindromic repeats (CRISPR)-Cas9 is a genome-editing technology1,2 that utilizes archaeal and bacterial Cas9 nucleases to introduce double-stranded breaks in DNA at targeted sites. These breaks can be used to remove, replace, or add pieces of DNA. While not the first genome editor, CRISPR-Cas9 is efficient and cost-effective because cutting is guided by a strand of RNA rather than a protein. The potential uses in health care are plentiful, from disrupting dominant genes that cause cancer3 to repairing mutated genes that cause genetic diseases, such as muscular dystrophy4. Therapeutic approaches based on this technology fill the preclinical pipeline, and rely on the use of viral vectors to deliver the Cas9 gene and guide RNA to a gene of interest. However, concerns regarding the safety and efficacy of CRISPR-Cas9 use in gene therapy remain. A pre-print released prior to peer review has recently underlined the question of whether immunological responses to Cas9 may negatively impact its clinical use5. Here we discuss the implications of this finding for the application of CRISPR/Cas in gene therapy."
+  },
+  {
+    "id": "claim-neg-17",
+    "expectedAligned": false,
+    "domain": "Computer Science",
+    "claim": "The authors report that why does the short-term slope of the yield curve predict recessions? we explore the economic forces underlying treasury yields\u2019 fluctuations and highlight the roles of a tight monetary policy stance and expectations of lower inflation in predicting downturns.",
+    "title": "Transforming the Language of Life: Transformer Neural Networks for Protein Prediction Tasks",
+    "abstract": "The scientific community is rapidly generating protein sequence information, but only a fraction of these proteins can be experimentally characterized. While promising deep learning approaches for protein prediction tasks have emerged, they have computational limitations or are designed to solve a specific task. We present a Transformer neural network that pre-trains task-agnostic sequence representations. This model is fine-tuned to solve two different protein prediction tasks: protein family classification and protein interaction prediction. Our method is comparable to existing state-of-the-art approaches for protein family classification while being much more general than other architectures. Further, our method outperforms all other approaches for protein interaction prediction. These results offer a promising framework for fine-tuning the pre-trained sequence representations for other protein prediction tasks."
+  },
+  {
+    "id": "claim-neg-08",
+    "expectedAligned": false,
+    "domain": "Climate Science",
+    "claim": "The authors report that introduction: hearing impairment affects all aspects of an individual's life, while applying cognitive rehabilitation program based on memory has been associated with practical outcomes.",
+    "title": "Recent hemispheric asymmetry in global ocean warming induced by climate change and internal variability",
+    "abstract": "Recent research shows that 90% of the net global ocean heat gain during 2005-2015 was confined to the southern hemisphere with little corresponding heat gain in the northern hemisphere ocean. We propose that this heating pattern of the ocean is driven by anthropogenic climate change and an asymmetric climate variation between the two hemispheres. This asymmetric variation is found in the pre-industrial control simulations from 11 climate models. While both layers (0-700 m and 700-2000 m) experience steady anthropogenic warming, the 0-700 m layer experiences large internal variability, which primarily drives the observed hemispheric asymmetry of global ocean heat gain in 0-2000 m layer. We infer that the rate of global ocean warming is consistent with the climate simulations for this period. However, the observed hemispheric asymmetry in heat gain can be explained by the Earth's internal climate variability without invoking alternate hypotheses, such as asymmetric aerosol loading."
+  },
+  {
+    "id": "claim-pos-06",
+    "expectedAligned": true,
+    "domain": "Engineering",
+    "claim": "Prior work demonstrates that solid-state lithium batteries are flourishing due to their excellent potential energy density.",
+    "title": "Solid-state lithium batteries: Safety and prospects",
+    "abstract": "Solid-state lithium batteries are flourishing due to their excellent potential energy density. Substantial efforts have been made to improve their electrochemical performance by increasing the conductivity of solid-state electrolytes (SEs) and designing a compatible battery configuration. The safety of a solid lithium battery has generally been taken for granted due to the nonflammability and strength of SEs. However, recent results have shown the release of dangerous gases and intense heat due to the formation of lithium dendrites, indicating the safety of solid-state lithium batteries may have been overestimated. In this review, we introduce a safety evaluation methodology, then focus on the garnet Li7La3Zr2O12 (LLZO) and sulfide-based SEs, summarizing their structure, conductivity, compatibility with a lithium metal anode, electrochemical/chemical stability, and mechanical/thermal stability, which correlate closely with battery safety. We also evaluate the safety of all-solid-state lithium batteries, then conclude by discussing future avenues for improving the safety of SE-based batteries."
+  },
+  {
+    "id": "claim-pos-04",
+    "expectedAligned": true,
+    "domain": "Economics",
+    "claim": "Prior work demonstrates that why does the short-term slope of the yield curve predict recessions? we explore the economic forces underlying treasury yields\u2019 fluctuations and highlight the roles of a tight monetary policy stance and expectations of lower inflation in predicting downturns.",
+    "title": "Monetary Policy, Inflation Outlook, and Recession Probabilities",
+    "abstract": "Why does the short-term slope of the yield curve predict recessions? We explore the economic forces underlying Treasury yields\u2019 fluctuations and highlight the roles of a tight monetary policy stance and expectations of lower inflation in predicting downturns. While the monetary policy stance is still accommodative, indicating a low recession probability, the negative inflation slope points to higher odds of a recession within a year. An aggressive removal of policy accommodation increases the recession probability to 60%."
+  },
+  {
+    "id": "claim-neg-01",
+    "expectedAligned": false,
+    "domain": "Medicine",
+    "claim": "The authors report that multitasking behavior and working memory training are important topics in psychological science.",
+    "title": "Advances in Clinical Cardiology 2021: A Summary of Key Clinical Trials",
+    "abstract": "INTRODUCTION: Over the course of 2021, numerous key clinical trials with valuable contributions to clinical cardiology were published or presented at major international conferences. This review seeks to summarise these trials and reflect on their clinical context. METHODS: The authors reviewed clinical trials presented at major cardiology conferences during 2021 including the American College of Cardiology (ACC), European Association for Percutaneous Cardiovascular Interventions (EuroPCR), European Society of Cardiology (ESC), Transcatheter Cardiovascular Therapeutics (TCT), American Heart Association (AHA), European Heart Rhythm Association (EHRA), Society for Cardiovascular Angiography and Interventions (SCAI), TVT-The Heart Summit (TVT) and Cardiovascular Research Technologies (CRT). Trials with a broad relevance to the cardiology community and those with potential to change current practice were included. RESULTS: A total of 150 key cardiology clinical trials were identified for inclusion. Interventional cardiology data included trials evaluating the use of new generation novel stent technology and new intravascular physiology strategies such as quantitative flow ratio (QFR) t"
+  },
+  {
+    "id": "claim-pos-17",
+    "expectedAligned": true,
+    "domain": "Climate Science",
+    "claim": "Prior work demonstrates that global warming is attributed to human activities that potentially cause record warm sea surface temperatures (ssts) worldwide.",
+    "title": "The Contribution of Climate Change to Increasing Extreme Ocean Warming Around Japan",
+    "abstract": "Global warming is attributed to human activities that potentially cause record warm sea surface temperatures (SSTs) worldwide. However, to what extent climate change has altered discrete extreme ocean warming (EOW) around Japan remains unclear. Here, we show the impact of global warming on EOW events (high SSTs less frequent than once per 20 years at the preindustrial level) surrounding Japan in each calendar month for 1982\u20132022 using climate models. In contrast to the gradually increasing occurrences of EOW events, the most frequent events occurred in approximately 1998 and the mid\u20102010s, especially in southern Japan. We found climate change was not yet dominant in the 1998 events but has multiplied the occurrence probability of most events by at least twice since 2000. Furthermore, we estimated that the possibility of the future normal climate exceeding record high SSTs can be sharply reduced by limiting global warming from 2\u00b0C to 1.5\u00b0C."
+  },
+  {
+    "id": "claim-neg-15",
+    "expectedAligned": false,
+    "domain": "Physics",
+    "claim": "The authors report that cardiac abnormalities are a leading cause of death and their early diagnosis are of importance for providing timely interventions.",
+    "title": "Error-Detected State Transfer and Entanglement in a Superconducting Quantum Network",
+    "abstract": "Microwave photons are used to wire up modular quantum processors, but mitigating the effects of loss between modules remains a crucial challenge. We use a low-loss bus resonator to couple bosonic qubits across a superconducting network with protocols made robust to photon loss in the bus. We transfer a multiphoton qubit and track loss events, improving the fidelity to the break-even point with respect to the best uncorrectable encoding. We also demonstrate a entanglement protocol using Hong-Ou-Mandel interference and error detection to prepare a two-photon Bell state with fidelity 94% and success probability 0.79, halving the error obtained with a single photon. This network link also presents new opportunities for resource-efficient direct gates between modules."
+  },
+  {
+    "id": "claim-pos-01",
+    "expectedAligned": true,
+    "domain": "Computer Science",
+    "claim": "Prior work demonstrates that in a paper recently published by the google magenta team, in the context of au-tomatic beat generation and beat humanization, a new task called tap2drum is described.",
+    "title": "Tap2Drum with Transformer Neural Networks",
+    "abstract": "In a paper recently published by the Google Magenta team, in the context of au-tomatic beat generation and beat humanization, a new task called Tap2Drum is described. In this task, the aim is to transform a tapped pattern into a full-fledged drum beat. This master thesis implements, trains and evaluates a Transformer Neural Network model for Tap2Drum beat generation, motivated by the creative possibilities of such a system for musicians and producers. The dataset used for training, as in our baseline (GrooVAE Seq2Seq), is the Groove MIDI Dataset. Sev-eral experiments have been carried out, of which the best models have been selected to be evaluated. The evaluation performed consists of a mixture of objective metrics and subjective observations based on our personal listening sessions. According to said evaluation, our model achieves competitive results, comparable to those of our baseline, although we cannot definitively claim it performs better."
+  },
+  {
+    "id": "claim-pos-09",
+    "expectedAligned": true,
+    "domain": "Economics",
+    "claim": "Prior work demonstrates that ghana has been confronted with series of economic problems to the extent of calling on the imf for a bailout after every eight years.",
+    "title": "The Game of Monetary Policy, Inflation and Economic Growth",
+    "abstract": "Ghana has been confronted with series of economic problems to the extent of calling on the IMF for a bailout after every eight years. This situation has persisted in spite of various monetary authority stabilization policies. This paper therefore focuses on investigating the games of monetary policy, inflation and economic growth of the Ghanaian economy for the period of 1982-2017. Using Autoregressive Distributed Lag (ARDL) to cointegration model, it was revealed from the study that in the long run interest rate significantly influences economic growth but in a negative direction, implies that a higher interest rate has the tendency to restrained economic growth and inflationary pressures. In relation to exchange rate, the long run result indicates an insignificant negative effect on economic growth. The general results suggest that macroeconomic variable which influences economic growth is interest rate and exchange rate. This is evidence that macroeconomic instabilities have significant effect on economic growth. This therefore calls for fiscal discipline and autonomy power to the Bank of Ghana with less interreference from the government to enable the smooth implementation of m"
+  },
+  {
+    "id": "claim-neg-10",
+    "expectedAligned": false,
+    "domain": "Computer Science",
+    "claim": "The authors report that global warming is attributed to human activities that potentially cause record warm sea surface temperatures (ssts) worldwide.",
+    "title": "Speech Recognition Based On Transformer Neural Networks",
+    "abstract": "This article is devoted to the creation of a speech recognition system in the Uzbek language based on the analysis of existing approaches to speech recognition and the selection of the preferred approach, which provides information on the End2End approach and its effective use. In addition, several manifestations of transformer neural networks have been analyzed. Based on the results of the analysis, high quality and efficiency were used in speech recognition in Uzbek. The results obtained showed that transformer-based models were superior to other widely used models in terms of training time and accuracy."
+  },
+  {
+    "id": "claim-neg-06",
+    "expectedAligned": false,
+    "domain": "Physics",
+    "claim": "The authors report that this paper explores the intensifying relationship between climate change and international conflict over fish as a commodified, yet vulnerable, natural resource.",
+    "title": "Entanglement in a 20-Qubit Superconducting Quantum Computer",
+    "abstract": "The ability to prepare sizeable multi-qubit entangled states with full qubit control is a critical milestone for physical platforms upon which quantum computers are built. We investigate the extent to which entanglement is found within a prepared graph state on the 20-qubit superconducting quantum computer IBM Q Poughkeepsie. We prepared a graph state along a path consisting of all twenty qubits within the device and performed full quantum state tomography on all groups of four connected qubits along this path. We determined that each pair of connected qubits was inseparable and hence the prepared state was entangled. Additionally, a genuine multipartite entanglement witness was measured on all qubit subpaths of the graph state and we found genuine multipartite entanglement on chains of up to three qubits. These results represent a demonstration of entanglement in one of the largest solid-state qubit arrays to date and indicate the positive direction of progress towards the goal of implementing complex quantum algorithms relying on such effects."
+  },
+  {
+    "id": "claim-neg-13",
+    "expectedAligned": false,
+    "domain": "Physics",
+    "claim": "The authors report that inflation has tended to be moderate during stock market booms in many countries.",
+    "title": "Whole\u2010Device Entanglement in a 65\u2010Qubit Superconducting Quantum Computer",
+    "abstract": "The ability to generate large\u2010scale entanglement is an important progenitor of quantum information processing capability in noisy intermediate\u2010scale quantum (NISQ) devices. In this paper, the extent to which entangled quantum states over large numbers of qubits can be prepared on current superconducting quantum devices is investigated. Native\u2010graph states on the IBM Quantum 65\u2010qubit ibmq_manhattan device and the 53\u2010qubit ibmq_rochester device are prepared and quantum readout\u2010error mitigation (QREM) is applied. Connected entanglement graphs spanning each of the full devices are detected, indicating bipartite entanglement over the whole of each device. The application of QREM is shown to increase the observed entanglement within all measurements, in particular, the detected number of entangled pairs of qubits found within ibmq_rochester increases from 31 to 56 of the total 58 connected pairs. The results of this work indicate full bipartite entanglement in two of the largest superconducting devices to date."
+  },
+  {
+    "id": "claim-pos-13",
+    "expectedAligned": true,
+    "domain": "Climate Science",
+    "claim": "Prior work demonstrates that this paper explores the intensifying relationship between climate change and international conflict over fish as a commodified, yet vulnerable, natural resource.",
+    "title": "Warmer Oceans and Hotter Tensions: Fish, Conflict, Resource Competition & Climate Change",
+    "abstract": "This paper explores the intensifying relationship between climate change and international conflict over fish as a commodified, yet vulnerable, natural resource. Fish disputes ranging from diplomatic tensions to Militarized Fishing Disputes (MFDs) are increasingly frequent, fueled by overexploitation, ecological degradation, and a legal vacuum in high seas governance. Using a quasi-experimental design, this study evaluates whether climate-induced variability, proxied by El Ni\u00f1o and La Ni\u00f1a events, contributes to a rise in fishing conflicts by altering fish migration and availability. Drawing on conflict datasets and climatological indices, the study investigates causality while accounting for key confounding factors. The research builds on Resource Conflict Theory and commodification frameworks to demonstrate how fish, as a renewable yet ungoverned resource, have become a flashpoint of geopolitical competition. Through case studies and historical precedent, it also examines how state behavior, economic incentives, and regulatory shortcomings converge to fuel tensions in warming oceans. The findings highlight the urgent need for global cooperation and enforceable maritime governance"
+  },
+  {
+    "id": "claim-neg-04",
+    "expectedAligned": false,
+    "domain": "Climate Science",
+    "claim": "The authors report that quantum superconducting circuit with flexible coupler has been a powerful platform for designing quantum thermal machines.",
+    "title": "Tropical Indian Ocean drives Hadley circulation change in a warming climate",
+    "abstract": "The weakening and poleward expansion of the Hadley circulation (HC) are considered robust responses of atmospheric meridional circulation to anthropogenic warming. Climate impacts arising from these changes enhance drought conditions and reduce food production in the affected regions. Therefore, understanding the mechanisms of HC changes is critical to anticipating the resultant climate risks. First, we demonstrate that robust future HC changes in boreal winter, and the uncertainty in their future projections, are both largely related to sea surface temperature (SST) warming. Next, we investigate the impact of anthropogenic regional ocean warming on the future HC. Accordingly, we conduct a large ensemble of individual ocean basin perturbation experiments at 1.5\u00b0C, 2\u00b0C, and 3\u00b0C warming thresholds (as in the Paris Agreement). These experiments highlight (i) the leading role of tropical Indian Ocean warming in HC changes and (ii) inter-model differences in tropical Pacific warming as a source of uncertainty in HC projections."
+  },
+  {
+    "id": "claim-pos-10",
+    "expectedAligned": true,
+    "domain": "Biology",
+    "claim": "Prior work demonstrates that background: zebrafish have practical features that make them a useful model for higher-throughput tests of gene function using crispr/cas9 editing to create 'knockout' models.",
+    "title": "Evaluation of CRISPR gene-editing tools in zebrafish",
+    "abstract": "BACKGROUND: Zebrafish have practical features that make them a useful model for higher-throughput tests of gene function using CRISPR/Cas9 editing to create 'knockout' models. In particular, the use of G0 mosaic mutants has potential to increase throughput of functional studies significantly but may suffer from transient effects of introducing Cas9 via microinjection. Further, a large number of computational and empirical tools exist to design CRISPR assays but often produce varied predictions across methods leaving uncertainty in choosing an optimal approach for zebrafish studies. METHODS: To systematically assess accuracy of tool predictions of on- and off-target gene editing, we subjected zebrafish embryos to CRISPR/Cas9 with 50 different guide RNAs (gRNAs) targeting 14 genes. We also investigate potential confounders of G0-based CRISPR screens by assaying control embryos for spurious mutations and altered gene expression. RESULTS: We compared our experimental in vivo editing efficiencies in mosaic G0 embryos with those predicted by eight commonly used gRNA design tools and found large discrepancies between methods. Assessing off-target mutations (predicted in silico and in vitr"
+  },
+  {
+    "id": "claim-neg-09",
+    "expectedAligned": false,
+    "domain": "Biology",
+    "claim": "The authors report that essais sur la politique mon\u00e9taire, l'inflation et les march\u00e9s financiers en zone euro cette th\u00e8se est compos\u00e9e de trois essais qui analysent les implications des risques macro\u00e9conomiques et financiers pour la politique mon\u00e9taire, en utilisant la zone euro comme laboratoire.",
+    "title": "Advances in Delivery Mechanisms of CRISPR Gene-Editing Reagents in Plants",
+    "abstract": "Gene-editing by CRISPR/Cas systems has revolutionized plant biology by serving as a functional genomics tool. It has tremendously advanced plant breeding and crop improvement by accelerating the development of improved cultivars, creating genetic variability, and aiding in domestication of wild and orphan crops. Gene-editing is a rapidly evolving field. Several advancements include development of different Cas effectors with increased target range, efficacy, and enhanced capacity for precise DNA modifications with base editing and prime editing. The existing toolbox of various CRISPR reagents facilitate gene knockouts, targeted gene insertions, precise base substitutions, and multiplexing. However, the major challenge in plant genome-editing remains the efficient delivery of these reagents into plant cells. Plants have larger and more complex genome structures compared to other living systems due to the common occurrence of polyploidy and other genome re-arrangements. Further, rigid cell walls surrounding plant cells deter the entry of any foreign biomolecules. Unfortunately, genetic transformation to deliver gene-editing reagents has been established only in a limited number of pl"
+  },
+  {
+    "id": "claim-pos-19",
+    "expectedAligned": true,
+    "domain": "Economics",
+    "claim": "Prior work demonstrates that the south african reserve bank has continued to fulfill its constitutional mandate to protect the value of the local currency by keeping inflation low and steady.",
+    "title": "Monetary Policy, Inflation, and Distributional Impact: South Africa\u2019s Case",
+    "abstract": "The South African Reserve Bank has continued to fulfill its constitutional mandate to protect the value of the local currency by keeping inflation low and steady. This paper provides evidence that monetary policy tightening aimed at maintaining low and stable inflation could at the same time reduce consumption inequality over a 12\u201318 month horizon, commonly understood as the transmission lag of monetary policy action to the real economy, and similar to the distance between survey waves used in the analysis. In response to \u201cexogenous\u201d monetary policy tightening, the real consumption of individuals at lower ends of the consumption distribution declines relatively modestly, or even increases. With greater reliance on government transfers, thus smaller reliance on labor income, and relatively larger food consumption, these individuals appear to benefit mainly from lower inflation. By contrast, the real consumption of individuals at higher ends of the consumption distribution is more likely to decline due to lower labor income, weaker asset price performance, and higher debt service cost."
+  },
+  {
+    "id": "claim-pos-15",
+    "expectedAligned": true,
+    "domain": "Psychology",
+    "claim": "Prior work demonstrates that introduction: hearing impairment affects all aspects of an individual's life, while applying cognitive rehabilitation program based on memory has been associated with practical outcomes.",
+    "title": "The effectiveness of cognitive rehabilitation program based on memory on the behavioral problems and working memory in children with hearing impairment",
+    "abstract": "Introduction: Hearing impairment affects all aspects of an individual's life, while applying cognitive rehabilitation program based on memory has been associated with practical outcomes. The present study aimed to determine the effectiveness of cognitive rehabilitation programs based on memory on the behavioral problems and working memory in students with hearing impairment. Methods: The present research was a semi-experimental study with pre-test, post-test design, and control group. The participants were 26 girl children with hearing impairment from schools in Isfahan city using a convenient sampling method. Subjects were divided into experimental and control groups, each group consisting of 13 children. The experimental group received ten cognitive rehabilitation sessions based on memory, while the control group did not. The instruments were the Child Behavior Checklist (2001) and Working Memory Test Battery for Children (2017). Data were analyzed using MANCOVA. Results: The results showed that cognitive rehabilitation program based on memory had a significant effect on the behavioral problems and working memory of subjects (P<0.0001). Conclusion: According to the findings, cogn"
+  },
+  {
+    "id": "claim-pos-12",
+    "expectedAligned": true,
+    "domain": "Computer Science",
+    "claim": "Prior work demonstrates that the attention mechanism (am) has been widely used for fault diagnosis and identifying the health of industrial equipment.",
+    "title": "Research on bearing fault diagnosis method based on transformer neural network",
+    "abstract": "The Attention mechanism (AM) has been widely used for fault diagnosis and identifying the health of industrial equipment. Existing research has only used AM in combination with deep networks, or to replace certain components of these deep networks. This reliance on deep networks severely limits the feature extraction capability of AM. In this paper, a bearing fault diagnosis method is proposed based on a signal Transformer neural network (SiT) with pure AM. First, the raw one-dimensional vibration time-series signal is segmented and a new segmented learning strategy is introduced. Second, linear encoding and position encoding are performed on the segmented subsequences. Finally, the encoded subsequence is fed to the Transformer for feature extraction to achieve fault identification. The validity of the proposed method is verified using the Case Western Reserve University dataset and the self-priming centrifugal pump bearing dataset. Compared with other existing methods, the proposed method still achieves the highest average diagnostic accuracy without any data preprocessing. The results demonstrate that the proposed SiT based on pure AM can extract features and identify faults from"
+  }
+]

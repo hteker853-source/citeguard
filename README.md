@@ -1,6 +1,6 @@
-# CiteGuard — Privacy-First Academic Citation Verifier & Hallucination Detector
+# CiteGuard — check every reference before you submit
 
-> **Catch AI-fabricated citations, retracted papers, metadata mismatches, and unsupported claims in seconds—without your manuscript ever leaving your browser.**
+> **Flags fabricated, mismatched and retracted references while your full text stays in your browser.**
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-3730A3?style=flat-square)](https://hteker853-source.github.io/citeguard/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-059669?style=flat-square)](LICENSE)
@@ -10,68 +10,68 @@
 
 ## 1. The Problem: Hallucinated Citations & Retracted Science
 
-As students, researchers, and journalists increasingly rely on AI writing assistants, **fabricated academic citations ("citation hallucinations")** and **unflagged retracted papers** have become an epidemic across university assignments, thesis drafts, and peer-reviewed submissions. Existing cloud checkers either charge steep subscriptions, require account sign-ups, or upload unpublished manuscripts to third-party servers—violating academic privacy and IRB confidentiality.
+As students, researchers, and journalists increasingly rely on AI writing assistants, **fabricated academic citations ("citation hallucinations")** and **unflagged retracted papers** have become an epidemic across university assignments, thesis drafts, and peer-reviewed submissions.
 
 ---
 
-## 2. The Solution: Zero-Data-Leakage Verification
+## 2. What it does
 
-**CiteGuard** is a 100% client-side, privacy-first web application that verifies citations directly in the browser with **zero backend servers, zero login walls, and zero paid LLM APIs**:
+Paste a manuscript or reference list, or drop PDF, DOCX, BibTeX, TXT or MD files. Each reference is looked up by DOI or title in Crossref and OpenAlex and labelled:
 
-- **Multi-Format Local Input:** Paste manuscripts directly or upload **PDF** (`pdfjs-dist`) and **DOCX** (`mammoth`) files parsed entirely in-browser. Includes **3 one-click academic presets** for instant testing.
-- **Cross-Registry Live Verification:** Queries **Crossref REST API (150M+ DOIs)** and **OpenAlex REST API (250M+ works)** using polite-pool headers and `localStorage` caching—sending **only extracted citation metadata (title/author/DOI)**, never your full manuscript.
-- **4-State Color-Coded Verdict:**
-  - 🟢 **Verified** — Official DOI confirmed, author/year/title match, claim aligns with abstract.
-  - 🟡 **Metadata / Claim Mismatch** — Paper exists, but cited year/author differs or claim has weak abstract alignment (with exact field diff).
-  - 🔴 **Hallucinated / Not Found** — No scholarly record found in Crossref or OpenAlex.
-  - 🟣 **Retracted Paper Alert** — Officially flagged as retracted in Crossref Crossmark / OpenAlex (`is_retracted`).
-- **In-Browser Semantic Claim-Abstract Scoring:** Uses **`@huggingface/transformers`** (`Xenova/all-MiniLM-L6-v2` ONNX WebAssembly) running locally in the browser to measure semantic alignment between the user's in-text claim sentence and the verified paper's OpenAlex abstract (with instant calibrated lexical-cosine fallback while the ONNX model loads).
-- **One-Click Corrected Bibliography:** Generates official **APA 7**, **MLA 9**, and **BibTeX** entries from verified registry metadata, plus one-click `.bib` export.
+| Label | Meaning |
+|---|---|
+| Verified | A record exists and title, first author and year agree |
+| Mismatch | A record exists but a detail differs |
+| Likely fabricated | Neither registry has it, or the DOI belongs to a different work |
+| Not found in Crossref | OpenAlex could not be searched, so preprints and books were not covered |
+| Retracted | The work is flagged retracted, or Crossref holds a retraction notice for it |
+| Could not check | The registries did not answer; retry is offered |
 
----
+Reports export as CSV, Markdown, JSON, print/PDF, or a BibTeX file of the verified entries.
 
-## 3. Architecture
+**What leaves your device:** your files and full text stay in the browser. For each reference only its title, first author and DOI are sent to Crossref and OpenAlex.
+
+## 3. Evaluation
+
+283 references across eight disciplines in `eval/`: 104 real, 99 invented by an open model (Qwen2.5-7B-Instruct), 40 real ones with one field corrupted, 40 retracted works. Split in half per class; checks were developed on one half and then run **once** on the other, through the same code as the app. 95% Wilson intervals.
+
+| Held-out test | Result | 95% CI |
+|---|---|---|
+| Real references marked Verified | 50/51 (98.0%) | 89.7–99.7 |
+| Real references called missing | 0/51 | 0–7.0 |
+| Fabricated references flagged | 48/48 | 92.6–100 |
+| …of which reported not found or fabricated | 40/48 (83.3%) | 70.4–91.3 |
+| Corrupted references flagged | 17/20 (85%) | 64.0–94.8 |
+| Retracted works detected | 17/20 (85%) | 64.0–94.8 |
+
+Two test references could not be checked (registry errors) and are excluded.
+
+**Topic match on claim sentences** (80 test pairs): a wrong source was caught 40/40 times by both scorers. A sentence rewritten to state the *opposite* finding was caught 1/40 times by the local model and 0/40 by word overlap. The score says whether a source is on topic, never whether it supports the claim.
+
+**Caveats.** References are APA-formatted from registry metadata, so parsing of messy real-world styles is not measured. OpenAlex title search was over its daily budget during the run, so the results are for Crossref search plus DOI lookups. Ground truth for retractions comes from Crossref notices, which the tool also reads. Fabricated items were screened for accidental real titles against Crossref and DataCite (13 removed). After the test run, request queueing and retry for Crossref was added; matching rules were not changed.
+
+```bash
+python3 eval/collect.py                 # ground truth
+npx esbuild eval/run.ts --bundle --platform=node --format=esm --outfile=eval/out/run.mjs
+node eval/out/run.mjs test
+```
+
+## 4. Architecture
 
 ```mermaid
 flowchart LR
-    User["User Browser\n(Zero-Data-Leakage)"] --> Parse["Local File & Citation Parser\nPDF.js · Mammoth · APA/MLA/IEEE/DOI"]
-    Parse -->|"Only title/DOI metadata"| CR["Crossref REST API\n150M+ DOIs & Retractions"]
-    Parse -->|"Only title/DOI metadata"| OA["OpenAlex REST API\n250M+ Works & Abstracts"]
-    CR & OA --> Cache[("Browser localStorage Cache")]
-    Cache --> LocalAI["In-Browser Semantic Scorer\nONNX MiniLM-L6-v2 / Cosine"]
-    LocalAI --> Report["4-State Report + Official DOIs\n+ APA 7 / MLA 9 / BibTeX Export"]
+    U["Your browser"] --> P["File and reference parser<br/>PDF.js · Mammoth · BibTeX"]
+    P -->|title, first author, DOI| CR["Crossref"]
+    P -->|DOI, title| OA["OpenAlex"]
+    CR & OA --> M["Matching rules and retraction checks"]
+    M --> R["Report and exports"]
+    P -.->|claim sentence, stays local| T["Topic match<br/>word overlap or MiniLM"]
+    T --> R
 ```
 
----
+## 5. Limits
 
-## 4. Measured Evaluation Benchmark (Real Crossref & OpenAlex Runs)
-
-To prove CiteGuard is a real, audit-ready product—not a brittle prompt wrapper—we evaluated our verification pipeline live against Crossref & OpenAlex on a **30-citation ground-truth dataset** (`benchmark/run_benchmark.py`):
-- **12** verified peer-reviewed papers (Nature, Science, CVPR, NeurIPS, NAACL, ICLR)
-- **10** synthetic LLM-style fabricated citations
-- **5** real papers with perturbed publication years or authors
-- **3** officially retracted landmark papers (Wakefield 1998, Obokata 2014, Mehra 2020)
-
-| Metric | Measured Result |
-|---|---|
-| **Hallucination Detection Rate** | **100.0% (10 / 10)** |
-| **Retraction Detection Rate** | **100.0% (3 / 3)** |
-| **Anomaly Recall** | **100.0% (18 / 18)** |
-| **Anomaly Precision** | **90.0% → 94.7%** *(after Unicode diacritic fix for e.g. Rockström)* |
-| **Anomaly F1 Score** | **94.7% → 97.3%** |
-| **Exact 4-Class Accuracy** | **93.3% → 96.7%** |
-| **False Positive Rate** | **16.7% → 8.3%** *(sole edge case: arXiv revision date vs original year)* |
-
----
-
-## 5. AI Transparency & Responsible Use
-
-- **Models & APIs Used:** `Xenova/all-MiniLM-L6-v2` (ONNX WebAssembly via `@huggingface/transformers`, Apache-2.0), Crossref REST API (open), OpenAlex REST API (CC0). Zero paid LLM wrappers.
-- **Privacy Guarantee:** Unpublished drafts, PDFs, and DOCX files are never transmitted to any server.
-- **Known Limitations:** Paywalled articles without OpenAlex abstracts fall back to title similarity; very recent preprints (<72h) or non-DOI monographs may require manual checking.
-- **Human-in-the-Loop Principle:** Every finding links directly to the official DOI so students, educators, and researchers always make the final scholarly judgment.
-
----
+Books, reports, theses and very new papers are often missing from both registries. Crossref allows about one title search per second, so long lists take a while. Every flag is a prompt to check by hand, not a verdict.
 
 ## 6. Local Setup
 

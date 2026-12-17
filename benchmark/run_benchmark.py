@@ -1,6 +1,6 @@
 import json, urllib.request, urllib.parse, time, re
 
-EMAIL = "anonymous@example.invalid"
+EMAIL = "citeguard-eval@example.org"
 
 # 30-citation ground-truth benchmark across 4 classes:
 # VERIFIED (12), HALLUCINATED (10), MISMATCH (5), RETRACTED (3)

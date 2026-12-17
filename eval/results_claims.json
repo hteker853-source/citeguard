@@ -1,0 +1,28 @@
+{
+ "lexical": {
+  "threshold_from_dev": 33,
+  "test_n": 80,
+  "test_correct": 80,
+  "test_accuracy": 100.0,
+  "test_auc": 1.0,
+  "unsupported_caught": 40,
+  "unsupported_n": 40,
+  "supported_passed": 40,
+  "supported_n": 40,
+  "contradictions_caught": 0,
+  "contradictions_n": 40
+ },
+ "minilm": {
+  "threshold_from_dev": 53,
+  "test_n": 80,
+  "test_correct": 79,
+  "test_accuracy": 98.8,
+  "test_auc": 1.0,
+  "unsupported_caught": 40,
+  "unsupported_n": 40,
+  "supported_passed": 39,
+  "supported_n": 40,
+  "contradictions_caught": 1,
+  "contradictions_n": 40
+ }
+}

@@ -16,6 +16,53 @@ function cleanDoi(raw: string | null): string | null {
   return raw.replace(/[.,;)\]]+$/, '').trim();
 }
 
+const NUMBERED_RE = /^(\[\d{1,3}\]|\d{1,3}[.)])\s+/;
+const AUTHOR_START_RE = /^\p{Lu}[\p{L}'’\- ]{1,40},\s*\p{Lu}/u;
+
+/**
+ * Groups the lines of a reference list into entries. PDF text arrives hard-wrapped, so a line only starts a new
+ * entry when it looks like one; otherwise it continues the previous entry.
+ */
+export function splitReferenceEntries(section: string): string[] {
+  const lines = section.split('\n').map((l) => l.trim());
+  const numbered = lines.filter((l) => NUMBERED_RE.test(l)).length >= 2;
+  const entries: string[] = [];
+  let open = false;
+  for (const line of lines) {
+    if (!line) {
+      open = false;
+      continue;
+    }
+    const prev = entries[entries.length - 1] || '';
+    const hasYear = /\b(19|20)\d{2}\b/.test(prev);
+    const startsEntry = numbered
+      ? NUMBERED_RE.test(line)
+      : (AUTHOR_START_RE.test(line) && hasYear && /([.\])>]|\d)$/.test(prev)) ||
+        (hasYear && /(doi\.org\/\S+|10\.\d{4,9}\/\S+)\.?>?$/i.test(prev));
+    if (!open || startsEntry) entries.push(line);
+    else entries[entries.length - 1] += /(doi\.org\/\S*|10\.\d{4,9}\/\S*)[/._-]$/i.test(prev) ? line : ` ${line}`;
+    open = true;
+  }
+  return entries.map((e) => e.replace(NUMBERED_RE, '').trim()).filter((e) => e.length > 20);
+}
+
+/** Turns BibTeX entries into reference lines the citation parser understands. */
+export function bibtexToReferences(bib: string): string {
+  const out: string[] = [];
+  for (const chunk of bib.split(/^\s*@/m).slice(1)) {
+    const field = (name: string) => {
+      const m = chunk.match(new RegExp(`\\b${name}\\s*=\\s*(?:\\{((?:[^{}]|\\{[^{}]*\\})*)\\}|"([^"]*)"|(\\d+))`, 'i'));
+      return (m?.[1] ?? m?.[2] ?? m?.[3] ?? '').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
+    };
+    const title = field('title');
+    if (!title) continue;
+    const authors = field('author').split(/\s+and\s+/i).filter(Boolean).join(', ') || 'Unknown';
+    const doi = field('doi').replace(/^https?:\/\/(dx\.)?doi\.org\//i, '');
+    out.push(`${authors} (${field('year') || 'n.d.'}). ${title.replace(/\.$/, '')}. ${field('journal') || field('booktitle')}.${doi ? ` https://doi.org/${doi}` : ''}`);
+  }
+  return out.length ? `References\n${out.join('\n')}` : '';
+}
+
 /**
  * Splits manuscript into body text and reference entries, then extracts structured
  * citations and pairs each with the best matching in-text claim sentence.
@@ -25,9 +72,10 @@ export function extractCitations(fullText: string): ParsedCitation[] {
   if (!normalized) return [];
 
   // Split around "References" / "Bibliography" / "Works Cited" if present
-  const refHeaderRe = /\n\s*(?:References|Bibliography|Works Cited|Kaynakça)\s*\n/i;
+  const refHeaderRe = /(?:^|\n)\s*(?:References|Bibliography|Works Cited|Kaynakça)\s*\n/i;
   const parts = normalized.split(refHeaderRe);
-  const bodyText = parts.length > 1 ? parts[0] : normalized;
+  // Claims come from the text before the reference list; a bare list has no claims to check.
+  const bodyText = parts.length > 1 ? parts[0] : '';
   const refSection = parts.length > 1 ? parts.slice(1).join('\n') : '';
 
   const sentences = bodyText
@@ -36,27 +84,13 @@ export function extractCitations(fullText: string): ParsedCitation[] {
     .map((s) => s.trim())
     .filter((s) => s.length > 15);
 
-  const rawEntries: string[] = [];
+  let rawEntries: string[] = [];
 
   if (refSection.trim()) {
-    const lines = refSection
-      .split('\n')
-      .map((l) => l.trim())
-      .filter((l) => l.length > 20);
-    for (const line of lines) {
-      rawEntries.push(line.replace(/^\[\d+\]\s*|\^\d+\.\s*/, '').trim());
-    }
+    rawEntries = splitReferenceEntries(refSection);
   } else {
-    // Fallback: extract lines that look like bibliographic entries or contain DOIs / (YYYY)
-    const lines = normalized
-      .split('\n')
-      .map((l) => l.trim())
-      .filter((l) => l.length > 25);
-    for (const line of lines) {
-      if (DOI_RE.test(line) || /\((19|20)\d{2}[a-z]?\)/.test(line)) {
-        rawEntries.push(line.replace(/^\[\d+\]\s*/, '').trim());
-      }
-    }
+    // No heading: keep only lines that look like bibliographic entries (DOI or a parenthesised year).
+    rawEntries = splitReferenceEntries(normalized).filter((l) => DOI_RE.test(l) || /\((19|20)\d{2}[a-z]?\)/.test(l));
   }
 
   return rawEntries.map((raw, idx) => {
@@ -84,8 +118,9 @@ export function extractCitations(fullText: string): ParsedCitation[] {
 
     // Extract title: sentence up to period/question mark or before DOI/http
     const withoutUrl = rest.replace(/https?:\/\/\S+/gi, '').replace(DOI_RE, '').trim();
-    const titleMatch = withoutUrl.match(/^["“]?([^."”!?]{8,220})["”]?/);
-    const title = (titleMatch ? titleMatch[1] : withoutUrl.slice(0, 140)).trim();
+    const quoted = raw.match(/["“]([^"”]{8,250}?)[,.]?["”]/);
+    const titleMatch = withoutUrl.match(/^((?:\b(?:vs|cf|e\.g|i\.e|St|Dr|U\.S)\.|\d\.\d|\b\p{Lu}\.|[^.?!]){8,250})/u);
+    const title = (quoted ? quoted[1] : titleMatch ? titleMatch[1] : withoutUrl.slice(0, 140)).trim();
 
     // First author last name for matching in-text claim sentence
     const firstAuthorLast = (authors.split(/[,&]/)[0] || '').trim().split(/\s+/).pop() || '';

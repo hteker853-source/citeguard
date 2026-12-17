@@ -1,7 +1,13 @@
 import { ParsedCitation } from './citationParser';
 import { scoreClaimAlignment } from './semanticScorer';
 
-export type VerificationStatus = 'VERIFIED' | 'MISMATCH' | 'HALLUCINATED' | 'RETRACTED';
+export type VerificationStatus =
+  | 'VERIFIED'
+  | 'MISMATCH'
+  | 'HALLUCINATED'
+  | 'NOT_FOUND'
+  | 'RETRACTED'
+  | 'UNABLE_TO_VERIFY';
 
 export interface VerifiedMetadata {
   title: string;
@@ -13,16 +19,17 @@ export interface VerifiedMetadata {
   isRetracted: boolean;
   citationCount: number | null;
   abstract: string;
+  abstractAvailable: boolean;
   source: 'Crossref + OpenAlex' | 'Crossref' | 'OpenAlex';
 }
 
 export interface VerificationResult {
   citation: ParsedCitation;
   status: VerificationStatus;
-  confidence: number;
   titleSimilarity: number;
   claimAlignment: number | null;
   alignmentMethod: 'onnx-minilm' | 'lexical-cosine' | null;
+  alignmentBasis: 'abstract' | 'title-only' | null;
   issues: string[];
   metadata: VerifiedMetadata | null;
   apa7: string;
@@ -30,27 +37,49 @@ export interface VerificationResult {
   bibtex: string;
 }
 
-const POLITE_EMAIL = 'anonymous@example.invalid';
-const CACHE_PREFIX = 'citeguard_v1_';
+/** Optional free OpenAlex key, kept only in this browser. Without it title search has a small shared daily budget. */
+export const OPENALEX_KEY_STORAGE = 'citeguard_openalex_key';
 
-function getCached(key: string): any | null {
+const CACHE_PREFIX = 'citeguard_v2_';
+const CACHE_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
+
+type FetchOutcome<T> = { ok: true; data: T } | { ok: false; notFound: boolean; error: string };
+
+function getStorage(): Storage | null {
   try {
-    const raw = localStorage.getItem(CACHE_PREFIX + key);
-    if (!raw) return null;
-    return JSON.parse(raw);
+    return typeof localStorage !== 'undefined' ? localStorage : null;
   } catch {
     return null;
   }
 }
 
-function setCached(key: string, val: any) {
+function getCached<T>(key: string): { hit: boolean; value: T | null } {
+  const st = getStorage();
+  if (!st) return { hit: false, value: null };
   try {
-    localStorage.setItem(CACHE_PREFIX + key, JSON.stringify(val));
+    const raw = st.getItem(CACHE_PREFIX + key);
+    if (!raw) return { hit: false, value: null };
+    const parsed = JSON.parse(raw);
+    if (Date.now() - (parsed.ts || 0) > CACHE_TTL_MS) {
+      st.removeItem(CACHE_PREFIX + key);
+      return { hit: false, value: null };
+    }
+    return { hit: true, value: parsed.val };
+  } catch {
+    return { hit: false, value: null };
+  }
+}
+
+function setCached(key: string, val: any) {
+  const st = getStorage();
+  if (!st) return;
+  try {
+    st.setItem(CACHE_PREFIX + key, JSON.stringify({ ts: Date.now(), val }));
   } catch {}
 }
 
-function stripDiacritics(s: string): string {
-  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+export function stripDiacritics(s: string): string {
+  return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[‐-―−]/g, '-').replace(/[‘’]/g, "'");
 }
 
 function normalizeTitle(t: string): string {
@@ -70,121 +99,202 @@ function reconstructAbstract(inverted: Record<string, number[]> | null | undefin
   if (!inverted || typeof inverted !== 'object') return '';
   const words: string[] = [];
   for (const [word, positions] of Object.entries(inverted)) {
-    for (const pos of positions) {
-      words[pos] = word;
-    }
+    for (const pos of positions) words[pos] = word;
   }
-  return words.filter(Boolean).join(' ').slice(0, 1400);
+  return words.filter(Boolean).join(' ').slice(0, 1600);
 }
 
-async function fetchCrossrefByDoi(doi: string): Promise<any | null> {
-  const cacheKey = `cr_doi_${doi.toLowerCase()}`;
-  const cached = getCached(cacheKey);
-  if (cached !== null) return cached;
+/**
+ * Crossref's public pool allows about one list query per second, one at a time, and its throttling responses carry no
+ * CORS header (the browser only sees a network error). List queries are therefore serialised and retried.
+ */
+let crossrefQueue: Promise<unknown> = Promise.resolve();
+const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+async function fetchJsonSafe(url: string): Promise<FetchOutcome<any>> {
+  if (!url.startsWith('https://api.crossref.org/works?')) return fetchOnce(url);
+  const turn = crossrefQueue.then(async () => {
+    let out = await fetchOnce(url);
+    for (let attempt = 1; attempt <= 2 && !out.ok && !out.notFound; attempt++) {
+      await sleep(2000 * attempt);
+      out = await fetchOnce(url);
+    }
+    await sleep(1100);
+    return out;
+  });
+  crossrefQueue = turn.catch(() => undefined);
+  return turn;
+}
+
+async function fetchOnce(url: string): Promise<FetchOutcome<any>> {
   try {
-    const res = await fetch(
-      `https://api.crossref.org/works/${encodeURIComponent(doi)}?mailto=${POLITE_EMAIL}`
-    );
+    const res = await fetch(url, {
+      headers: { Accept: 'application/json' },
+    });
+    if (res.status === 404) {
+      return { ok: false, notFound: true, error: 'HTTP 404' };
+    }
     if (!res.ok) {
-      setCached(cacheKey, false);
-      return null;
+      return { ok: false, notFound: false, error: `HTTP ${res.status}` };
     }
-    const data = await res.json();
-    const msg = data?.message || null;
-    setCached(cacheKey, msg || false);
-    return msg;
-  } catch {
-    return null;
+    return { ok: true, data: await res.json() };
+  } catch (err: any) {
+    return { ok: false, notFound: false, error: err?.message || 'Network error' };
   }
 }
 
-async function searchCrossrefByTitle(title: string, authorLast: string): Promise<any | null> {
+async function fetchCrossrefByDoi(doi: string): Promise<FetchOutcome<any>> {
+  const key = `cr_doi_${doi.toLowerCase()}`;
+  const c = getCached<any>(key);
+  if (c.hit) return c.value ? { ok: true, data: c.value } : { ok: false, notFound: true, error: 'cached 404' };
+
+  const out = await fetchJsonSafe(
+    `https://api.crossref.org/works/${encodeURIComponent(doi)}`
+  );
+  if (out.ok) {
+    setCached(key, out.data?.message || null);
+    return { ok: true, data: out.data?.message || null };
+  }
+  if (out.notFound) setCached(key, null); // Only cache genuine 404s, NEVER transient 429/5xx/offline!
+  return out;
+}
+
+async function searchCrossrefByTitle(title: string, authorLast: string): Promise<FetchOutcome<any>> {
   const q = `${title} ${authorLast}`.trim();
-  const cacheKey = `cr_q_${normalizeTitle(q).slice(0, 60)}`;
-  const cached = getCached(cacheKey);
-  if (cached !== null) return cached || null;
-  try {
-    const res = await fetch(
-      `https://api.crossref.org/works?query.bibliographic=${encodeURIComponent(q)}&rows=3&mailto=${POLITE_EMAIL}`
-    );
-    if (!res.ok) return null;
-    const data = await res.json();
-    const items = data?.message?.items || [];
-    let best: any = null;
+  const key = `cr_q_${normalizeTitle(q).slice(0, 64)}`;
+  const c = getCached<any>(key);
+  if (c.hit) return c.value ? { ok: true, data: c.value } : { ok: false, notFound: true, error: 'cached miss' };
+
+  const out = await fetchJsonSafe(
+    `https://api.crossref.org/works?query.bibliographic=${encodeURIComponent(q)}&rows=4`
+  );
+  if (!out.ok) return out;
+
+  const items = out.data?.message?.items || [];
+  let best: any = null;
+  let bestSim = 0;
+  for (const item of items) {
+    const candTitle = Array.isArray(item.title) ? item.title[0] : item.title || '';
+    const sim = titleTokenJaccard(title, candTitle);
+    if (sim > bestSim) {
+      bestSim = sim;
+      best = item;
+    }
+  }
+  const matched = bestSim >= 0.58 ? best : null;
+  setCached(key, matched);
+  return matched ? { ok: true, data: matched } : { ok: false, notFound: true, error: 'no match' };
+}
+
+async function fetchOpenAlex(doi: string | null, title: string): Promise<FetchOutcome<any>> {
+  const key = doi ? `oa_doi_${doi.toLowerCase()}` : `oa_t_${normalizeTitle(title).slice(0, 64)}`;
+  const c = getCached<any>(key);
+  if (c.hit) return c.value ? { ok: true, data: c.value } : { ok: false, notFound: true, error: 'cached miss' };
+
+  const url = doi
+    ? `https://api.openalex.org/works/https://doi.org/${encodeURIComponent(doi)}`
+    : `https://api.openalex.org/works?search=${encodeURIComponent(title)}&per-page=4`;
+
+  const apiKey = getStorage()?.getItem(OPENALEX_KEY_STORAGE)?.trim();
+  const out = await fetchJsonSafe(apiKey ? `${url}${url.includes('?') ? '&' : '?'}api_key=${encodeURIComponent(apiKey)}` : url);
+  if (!out.ok) {
+    if (out.notFound) setCached(key, null);
+    return out;
+  }
+
+  let work = doi ? out.data : null;
+  if (!doi && Array.isArray(out.data?.results)) {
     let bestSim = 0;
-    for (const item of items) {
-      const candTitle = Array.isArray(item.title) ? item.title[0] : item.title || '';
-      const sim = titleTokenJaccard(title, candTitle);
+    for (const w of out.data.results) {
+      const sim = titleTokenJaccard(title, w.display_name || w.title || '');
       if (sim > bestSim) {
         bestSim = sim;
-        best = item;
+        work = w;
       }
     }
-    const result = bestSim >= 0.55 ? best : null;
-    setCached(cacheKey, result || false);
-    return result;
-  } catch {
-    return null;
+    if (bestSim < 0.58) work = null;
   }
+  setCached(key, work);
+  return work ? { ok: true, data: work } : { ok: false, notFound: true, error: 'no match' };
 }
 
-async function fetchOpenAlex(doi: string | null, title: string): Promise<any | null> {
-  const key = doi ? `oa_doi_${doi.toLowerCase()}` : `oa_t_${normalizeTitle(title).slice(0, 60)}`;
-  const cached = getCached(key);
-  if (cached !== null) return cached || null;
-  try {
-    const url = doi
-      ? `https://api.openalex.org/works/https://doi.org/${encodeURIComponent(doi)}?mailto=${POLITE_EMAIL}`
-      : `https://api.openalex.org/works?search=${encodeURIComponent(title)}&per-page=3&mailto=${POLITE_EMAIL}`;
-    const res = await fetch(url);
-    if (!res.ok) {
-      setCached(key, false);
-      return null;
-    }
-    const data = await res.json();
-    let work = doi ? data : null;
-    if (!doi && Array.isArray(data?.results)) {
-      let bestSim = 0;
-      for (const w of data.results) {
-        const sim = titleTokenJaccard(title, w.display_name || w.title || '');
-        if (sim > bestSim) {
-          bestSim = sim;
-          work = w;
-        }
-      }
-      if (bestSim < 0.55) work = null;
-    }
-    setCached(key, work || false);
-    return work;
-  } catch {
-    return null;
-  }
-}
-
-function detectCrossrefRetraction(cr: any): boolean {
+/**
+ * Checks official Crossref retraction metadata on the retracted work itself (`updated-by`, `relation.is-retracted-by`,
+ * or publisher-prefixed "RETRACTED:" title).
+ */
+export function detectCrossrefRetraction(cr: any): boolean {
   if (!cr) return false;
   const rel = cr.relation || {};
-  if (rel['is-retracted-by']) return true;
-  const updates = cr['update-to'] || [];
-  if (Array.isArray(updates) && updates.some((u: any) => /retract/i.test(u.type || u.label || ''))) {
+  if (rel['is-retracted-by'] && Array.isArray(rel['is-retracted-by']) && rel['is-retracted-by'].length > 0) {
+    return true;
+  }
+  const updatedBy = cr['updated-by'] || [];
+  if (Array.isArray(updatedBy) && updatedBy.some((u: any) => /retract/i.test(u?.type || u?.label || ''))) {
     return true;
   }
   const title = Array.isArray(cr.title) ? cr.title[0] : cr.title || '';
-  if (/^retracted\b/i.test(title)) return true;
+  if (/^(retracted|withdrawn)\s*[:\-]/i.test(title)) return true;
   return false;
 }
 
-function formatCitations(meta: VerifiedMetadata) {
+/** Some publishers register the retraction notice without marking the original record, so ask for notices too. */
+async function hasRetractionNotice(doi: string): Promise<boolean> {
+  if (!doi) return false;
+  const key = `cr_upd_${doi.toLowerCase()}`;
+  const c = getCached<boolean>(key);
+  if (c.hit) return Boolean(c.value);
+  const out = await fetchJsonSafe(`https://api.crossref.org/works?filter=updates:${encodeURIComponent(doi)}&rows=20`);
+  if (!out.ok) return false;
+  const retracted = (out.data?.message?.items || []).some((item: any) =>
+    (item['update-to'] || []).some((u: any) => u?.DOI?.toLowerCase() === doi.toLowerCase() && /^(retraction|withdrawal|removal)$/i.test(u?.type || ''))
+  );
+  setCached(key, retracted);
+  return retracted;
+}
+
+function toApaAuthor(fullName: string): string {
+  const parts = fullName.trim().split(/\s+/);
+  if (parts.length === 1) return parts[0];
+  const last = parts[parts.length - 1];
+  const initials = parts
+    .slice(0, -1)
+    .map((p) => `${p[0].toUpperCase()}.`)
+    .join(' ');
+  return `${last}, ${initials}`;
+}
+
+export function formatCitations(meta: VerifiedMetadata) {
   const authors = meta.authors.length ? meta.authors : ['Unknown'];
   const yr = meta.year || 'n.d.';
-  const apaAuthors =
-    authors.length > 3 ? `${authors.slice(0, 3).join(', ')}, & et al.` : authors.join(', ');
-  const apa7 = `${apaAuthors} (${yr}). ${meta.title}. ${meta.venue ? meta.venue + '. ' : ''}https://doi.org/${meta.doi}`;
 
-  const mlaAuthors = authors.length > 1 ? `${authors[0]}, et al.` : authors[0];
-  const mla9 = `${mlaAuthors} "${meta.title}." ${meta.venue ? meta.venue + ', ' : ''}${yr}, https://doi.org/${meta.doi}.`;
+  // Valid APA 7 author formatting (up to 20 authors, or first 19 ... & last; concise <=3 for display)
+  const apaList = authors.map(toApaAuthor);
+  let apaAuthors = apaList[0];
+  if (apaList.length === 2) apaAuthors = `${apaList[0]}, & ${apaList[1]}`;
+  else if (apaList.length > 2 && apaList.length <= 20) {
+    apaAuthors = `${apaList.slice(0, -1).join(', ')}, & ${apaList[apaList.length - 1]}`;
+  } else if (apaList.length > 20) {
+    apaAuthors = `${apaList.slice(0, 19).join(', ')}, ... ${apaList[apaList.length - 1]}`;
+  }
+  const apa7 = `${apaAuthors} (${yr}). ${meta.title}.${meta.venue ? ' ' + meta.venue + '.' : ''} ${meta.doi ? `https://doi.org/${meta.doi}` : meta.url}`.trim();
 
-  const firstLast = (authors[0].split(/\s+/).pop() || 'ref').toLowerCase().replace(/[^a-z]/g, '');
+  // Valid MLA 9 author formatting
+  const firstParts = authors[0].trim().split(/\s+/);
+  const firstMla =
+    firstParts.length > 1
+      ? `${firstParts[firstParts.length - 1]}, ${firstParts.slice(0, -1).join(' ')}`
+      : authors[0];
+  const mlaAuthors =
+    authors.length === 1
+      ? firstMla
+      : authors.length === 2
+      ? `${firstMla}, and ${authors[1]}`
+      : `${firstMla}, et al.`;
+  const mla9 = `${mlaAuthors}. "${meta.title}." ${meta.venue ? meta.venue + ', ' : ''}${yr}${meta.doi ? `, https://doi.org/${meta.doi}` : ''}.`;
+
+  const firstLast = stripDiacritics(firstParts[firstParts.length - 1] || 'ref')
+    .toLowerCase()
+    .replace(/[^a-z]/g, '');
   const bibKey = `${firstLast}${meta.year || 'nd'}`;
   const bibtex = `@article{${bibKey},\n  author  = {${authors.join(' and ')}},\n  title   = {${meta.title}},\n  journal = {${meta.venue || 'Preprint / Repository'}},\n  year    = {${yr}},\n  doi     = {${meta.doi}}\n}`;
 
@@ -192,30 +302,61 @@ function formatCitations(meta: VerifiedMetadata) {
 }
 
 export async function verifySingleCitation(cit: ParsedCitation): Promise<VerificationResult> {
-  // Query Crossref & OpenAlex politely (only bibliographic metadata is sent — NEVER full manuscript!)
   let cr: any = null;
+  let oa: any = null;
+  let hadTransientError = false;
+  let errorDetails: string[] = [];
+
+  // 1. If a DOI was provided, query OpenAlex & Crossref directly by DOI first (never overwrite a valid DOI!)
   if (cit.doi) {
-    cr = await fetchCrossrefByDoi(cit.doi);
-  }
-  if (!cr) {
-    cr = await searchCrossrefByTitle(cit.title, cit.firstAuthorLast);
+    const [crOut, oaOut] = await Promise.all([
+      fetchCrossrefByDoi(cit.doi),
+      fetchOpenAlex(cit.doi, cit.title),
+    ]);
+    if (crOut.ok) cr = crOut.data;
+    else if (!crOut.notFound) {
+      hadTransientError = true;
+      errorDetails.push(`Crossref: ${crOut.error}`);
+    }
+    if (oaOut.ok) oa = oaOut.data;
+    else if (!oaOut.notFound) {
+      hadTransientError = true;
+      errorDetails.push(`OpenAlex: ${oaOut.error}`);
+    }
   }
 
-  const effectiveDoi = cr?.DOI || cit.doi;
-  const oa = await fetchOpenAlex(effectiveDoi, cit.title);
-
-  // If neither Crossref nor OpenAlex returned a plausible match -> HALLUCINATED
+  // 2. No DOI (or DOI unknown): Crossref title search first — it is free and unmetered. OpenAlex title search has a
+  // small shared daily budget per IP, so it is only used when Crossref has no match. If it is unavailable,
+  // preprints are then not covered, and the result says so (NOT_FOUND).
+  let openAlexUnavailable = false;
   if (!cr && !oa) {
+    const crSearch = await searchCrossrefByTitle(cit.title, cit.firstAuthorLast);
+    if (crSearch.ok) cr = crSearch.data;
+    else {
+      if (!crSearch.notFound) {
+        hadTransientError = true;
+        errorDetails.push(`Crossref: ${crSearch.error}`);
+      }
+      const oaSearch = await fetchOpenAlex(null, cit.title);
+      if (oaSearch.ok) oa = oaSearch.data;
+      else if (!oaSearch.notFound) {
+        openAlexUnavailable = true;
+        errorDetails.push(`OpenAlex: ${oaSearch.error}`);
+      }
+    }
+  }
+
+  // 3. If both failed due to network/rate-limit -> UNABLE_TO_VERIFY (never falsely accuse!)
+  if (!cr && !oa && hadTransientError) {
     return {
       citation: cit,
-      status: 'HALLUCINATED',
-      confidence: 95,
+      status: 'UNABLE_TO_VERIFY',
       titleSimilarity: 0,
       claimAlignment: null,
       alignmentMethod: null,
+      alignmentBasis: null,
       issues: [
-        'No matching scholarly record found in Crossref (150M+ DOIs) or OpenAlex (250M+ works).',
-        'High likelihood of an AI-fabricated (hallucinated) reference or invalid DOI.',
+        `Could not reach scholarly registries (${errorDetails.join('; ')}). Please retry.`,
       ],
       metadata: null,
       apa7: '',
@@ -224,11 +365,68 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
     };
   }
 
+  // 4. Genuine not found in both registries -> HALLUCINATED
+  if (!cr && !oa) {
+    return {
+      citation: cit,
+      // Only call it fabricated when every registry was actually consulted.
+      status: openAlexUnavailable ? 'NOT_FOUND' : 'HALLUCINATED',
+      titleSimilarity: 0,
+      claimAlignment: null,
+      alignmentMethod: null,
+      alignmentBasis: null,
+      issues: [
+        cit.doi
+          ? `Provided DOI (${cit.doi}) does not exist in Crossref or OpenAlex, and no matching title was found.`
+          : openAlexUnavailable
+          ? 'No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.'
+          : 'No matching scholarly record found in Crossref or OpenAlex.',
+        openAlexUnavailable
+          ? 'Possibly fabricated: confirm before citing.'
+          : 'High likelihood of a fabricated or severely corrupted citation.',
+      ],
+      metadata: null,
+      apa7: '',
+      mla9: '',
+      bibtex: '',
+    };
+  }
+
+  // Enrich missing counterpart when one registry matched
+  const resolvedDoi =
+    (cr?.DOI || (oa?.doi ? oa.doi.replace(/^https?:\/\/doi\.org\//i, '') : '') || cit.doi || '').trim();
+  if (!oa && resolvedDoi) {
+    const oaExtra = await fetchOpenAlex(resolvedDoi, cit.title);
+    if (oaExtra.ok) oa = oaExtra.data;
+  }
+
   const officialTitle =
     (Array.isArray(cr?.title) ? cr.title[0] : cr?.title) ||
     oa?.display_name ||
     oa?.title ||
     cit.title;
+
+  const titleSim = Math.round(titleTokenJaccard(cit.title, officialTitle) * 100);
+
+  // 5. HARDEST HALLUCINATION TRAP: Real DOI paired with a completely fabricated/unrelated title!
+  if (titleSim < 45) {
+    return {
+      citation: cit,
+      status: 'HALLUCINATED',
+      titleSimilarity: titleSim,
+      claimAlignment: null,
+      alignmentMethod: null,
+      alignmentBasis: null,
+      issues: [
+        `DOI/record mismatch: registry resolves to an unrelated work ("${officialTitle}", only ${titleSim}% title overlap).`,
+        'Common LLM hallucination pattern: real DOI attached to a fabricated title. Excluded from verified exports.',
+      ],
+      metadata: null,
+      apa7: '',
+      mla9: '',
+      bibtex: '',
+    };
+  }
 
   const crAuthors: string[] = Array.isArray(cr?.author)
     ? cr.author.map((a: any) => `${a.given ? a.given + ' ' : ''}${a.family || ''}`.trim()).filter(Boolean)
@@ -244,46 +442,31 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
     cr?.['published-online']?.['date-parts']?.[0]?.[0] ||
     cr?.issued?.['date-parts']?.[0]?.[0] ||
     null;
-  const officialYear: number | null = oa?.publication_year || crYear || null;
+  const oaYear: number | null = oa?.publication_year || null;
+  const officialYear: number | null = oaYear || crYear || null;
 
   const officialVenue =
     (Array.isArray(cr?.['container-title']) ? cr['container-title'][0] : cr?.['container-title']) ||
     oa?.primary_location?.source?.display_name ||
     '';
 
-  const officialDoi = (cr?.DOI || (oa?.doi ? oa.doi.replace('https://doi.org/', '') : '') || cit.doi || '').trim();
-  const isRetracted = Boolean(oa?.is_retracted || detectCrossrefRetraction(cr));
+  const isRetracted = Boolean(oa?.is_retracted || detectCrossrefRetraction(cr)) || (await hasRetractionNotice(resolvedDoi));
   const abstract = reconstructAbstract(oa?.abstract_inverted_index);
-
-  const titleSim = Math.round(titleTokenJaccard(cit.title, officialTitle) * 100);
-
-  // If matched by DOI or search but title is completely unrelated (< 35% similarity)
-  if (titleSim < 35 && !cit.doi) {
-    return {
-      citation: cit,
-      status: 'HALLUCINATED',
-      confidence: 92,
-      titleSimilarity: titleSim,
-      claimAlignment: null,
-      alignmentMethod: null,
-      issues: [
-        `Closest Crossref/OpenAlex candidate ("${officialTitle}") shares only ${titleSim}% title overlap.`,
-        'Likely fabricated title or hallucinated citation.',
-      ],
-      metadata: null,
-      apa7: '',
-      mla9: '',
-      bibtex: '',
-    };
-  }
+  const abstractAvailable = abstract.length >= 40;
 
   const issues: string[] = [];
   if (isRetracted) {
-    issues.push('CRITICAL: This paper is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex).');
+    issues.push('CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex).');
   }
-  if (cit.year && officialYear && Math.abs(cit.year - officialYear) > 1) {
+
+  // Exact publication year check (accept if matches either OpenAlex OR Crossref year; allow arXiv ID year match)
+  const arxivYearMatch = resolvedDoi.match(/arXiv\.(\d{2})\d{2}\./i);
+  const arxivYear = arxivYearMatch ? 2000 + parseInt(arxivYearMatch[1], 10) : null;
+  const validYears = new Set([officialYear, crYear, oaYear, arxivYear].filter(Boolean));
+  if (cit.year && validYears.size > 0 && !validYears.has(cit.year)) {
     issues.push(`Publication year mismatch: cited as ${cit.year}, official registry records ${officialYear}.`);
   }
+
   if (cit.firstAuthorLast && officialAuthors.length) {
     const normCited = stripDiacritics(cit.firstAuthorLast).toLowerCase();
     const authorMatch = officialAuthors.some((a) =>
@@ -295,18 +478,21 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
       );
     }
   }
+
   if (titleSim < 70) {
-    issues.push(`Title discrepancy (${titleSim}% token overlap with official record).`);
+    issues.push(`Partial title discrepancy (${titleSim}% token overlap with official title).`);
   }
 
   let claimAlignment: number | null = null;
   let alignmentMethod: 'onnx-minilm' | 'lexical-cosine' | null = null;
-  if (cit.claimSentence && (abstract || officialTitle)) {
+  let alignmentBasis: 'abstract' | 'title-only' | null = null;
+  if (cit.claimSentence && (abstractAvailable || officialTitle)) {
     const scored = await scoreClaimAlignment(cit.claimSentence, officialTitle, abstract);
     claimAlignment = scored.score;
     alignmentMethod = scored.method;
-    if (abstract && claimAlignment < 28) {
-      issues.push(`Low semantic alignment (${claimAlignment}%) between in-text claim and paper abstract—verify claim accuracy.`);
+    alignmentBasis = abstractAvailable ? 'abstract' : 'title-only';
+    if (abstractAvailable && claimAlignment < 24) {
+      // Shown with the result but never changes the status: a topical similarity score is not proof either way.
     }
   }
 
@@ -319,11 +505,12 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
     authors: officialAuthors,
     year: officialYear,
     venue: officialVenue,
-    doi: officialDoi,
-    url: officialDoi ? `https://doi.org/${officialDoi}` : oa?.id || '',
+    doi: resolvedDoi,
+    url: resolvedDoi ? `https://doi.org/${resolvedDoi}` : oa?.id || '',
     isRetracted,
     citationCount: typeof oa?.cited_by_count === 'number' ? oa.cited_by_count : null,
     abstract,
+    abstractAvailable,
     source: cr && oa ? 'Crossref + OpenAlex' : cr ? 'Crossref' : 'OpenAlex',
   };
 
@@ -332,10 +519,10 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
   return {
     citation: cit,
     status,
-    confidence: status === 'VERIFIED' ? 98 : 94,
     titleSimilarity: titleSim,
     claimAlignment,
     alignmentMethod,
+    alignmentBasis,
     issues,
     metadata,
     ...formatted,
