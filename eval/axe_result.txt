@@ -1,0 +1,1 @@
+axe-core WCAG 2.0-2.2 A+AA, 2026-12-17, built app served locally: Verify, Evaluation, How-it-works tabs: 0 violations each. Keyboard: ArrowRight on the tab bar moves focus and selection. Start state also 0 violations on the live site at 1280px and 390px. Not covered: the results view after a run, screen-reader pass.

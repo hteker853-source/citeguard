@@ -6,3 +6,7 @@ body {
   background-color: #F8FAFC;
   color: #0F172A;
 }
+
+/* visible, high-contrast keyboard focus everywhere */
+:focus-visible { outline: 3px solid #312e81; outline-offset: 2px; }
+textarea:focus-visible { outline: 3px solid #312e81; outline-offset: 2px; box-shadow: none; }

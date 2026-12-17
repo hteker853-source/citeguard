@@ -137,6 +137,7 @@ async function fetchOnce(url: string): Promise<FetchOutcome<any>> {
   try {
     const res = await fetch(url, {
       headers: { Accept: 'application/json' },
+      signal: AbortSignal.timeout(20000), // a hung registry must not stall the whole queue
     });
     if (res.status === 404) {
       return { ok: false, notFound: true, error: 'HTTP 404' };
@@ -146,7 +147,7 @@ async function fetchOnce(url: string): Promise<FetchOutcome<any>> {
     }
     return { ok: true, data: await res.json() };
   } catch (err: any) {
-    return { ok: false, notFound: false, error: err?.message || 'Network error' };
+    return { ok: false, notFound: false, error: err?.name === 'TimeoutError' ? 'Timed out after 20 s' : err?.message || 'Network error' };
   }
 }
 

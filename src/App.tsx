@@ -173,7 +173,13 @@ export default function App() {
           </div>
           <div role="tablist" aria-label="Sections" className="flex gap-1 rounded-lg bg-slate-100 p-1 text-sm font-medium">
             {([['verify', 'Verify'], ['evaluation', 'Evaluation'], ['about', 'How it works']] as const).map(([id, label]) => (
-              <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
+              <button key={id} role="tab" id={`tab-${id}`} aria-controls={`panel-${id}`} aria-selected={tab === id} tabIndex={tab === id ? 0 : -1} onClick={() => setTab(id)}
+                onKeyDown={(e) => {
+                  const ids = ['verify', 'evaluation', 'about'] as const;
+                  const i = ids.indexOf(id);
+                  const n = e.key === 'ArrowRight' ? ids[(i + 1) % 3] : e.key === 'ArrowLeft' ? ids[(i + 2) % 3] : e.key === 'Home' ? ids[0] : e.key === 'End' ? ids[2] : null;
+                  if (n) { e.preventDefault(); setTab(n); setTimeout(() => document.getElementById(`tab-${n}`)?.focus(), 0); }
+                }}
                 className={`rounded-md px-3 py-1.5 ${tab === id ? 'bg-white text-indigo-800 shadow-sm' : 'text-slate-700'}`}>{label}</button>
             ))}
           </div>
@@ -188,7 +194,7 @@ export default function App() {
         )}
 
         {tab === 'verify' && (
-          <div role="tabpanel" className="grid gap-6 lg:grid-cols-12">
+          <div role="tabpanel" id="panel-verify" aria-labelledby="tab-verify" className="grid gap-6 lg:grid-cols-12">
             <section aria-labelledby="in-h" className="min-w-0 lg:col-span-5">
               <div
                 onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
@@ -343,10 +349,10 @@ export default function App() {
         )}
 
         {tab === 'evaluation' && (
-          <section role="tabpanel" className="rounded-2xl border border-slate-200 bg-white p-5">
+          <section role="tabpanel" id="panel-evaluation" aria-labelledby="tab-evaluation" className="rounded-2xl border border-slate-200 bg-white p-5">
             <h2 className="font-serif text-2xl font-bold">Held-out test results</h2>
             <p className="mt-1 text-sm text-slate-600">
-              {evaluation.metrics.items} references in six citation styles (APA, IEEE, Vancouver, Harvard, MLA, Chicago), drawn at random from Crossref and never looked at while the checks were developed, run once through the same code as this page on {evaluation.date.slice(0, 10)}. Brackets show 95% Wilson confidence intervals.
+              {evaluation.metrics.items} references in six citation styles (APA, IEEE, Vancouver, Harvard, MLA, Chicago), drawn at random from Crossref and held out while the checks were developed (the test half was run twice; fixes in between were prompted by first-run failures, so treat the figures as optimistic; see the README history), through the same code as this page on {evaluation.date.slice(0, 10)}. Brackets show 95% Wilson confidence intervals.
             </p>
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {METRICS.map(([key, label, what]) => {
@@ -376,12 +382,12 @@ export default function App() {
         )}
 
         {tab === 'about' && (
-          <section role="tabpanel" className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-700">
+          <section role="tabpanel" id="panel-about" aria-labelledby="tab-about" className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-700">
             <h2 className="font-serif text-2xl font-bold text-slate-900">How it works, and where it stops</h2>
             <p>Each reference is looked up by DOI, or by title, in Crossref and OpenAlex. The record found is compared with what you cited: title, first author, year and retraction flags.</p>
             <p><strong>Likely fabricated</strong> means both registries were searched and neither has it. <strong>Not found in Crossref</strong> means OpenAlex could not be searched, so preprints and books were not covered. Neither is proof: check by hand.</p>
             <p>Books, reports, theses and very new papers are often missing from these registries. The topic match shows whether the cited work is about the same subject as your sentence, nothing more.</p>
-            <p>No paid or hosted language model is used. The optional claim model (all-MiniLM-L6-v2) is downloaded to your browser and runs there.</p>
+            <p>No paid or hosted language model is used. Two optional small models (all-MiniLM-L6-v2 for topic match, nli-deberta-v3-xsmall for the claim check) are downloaded to your browser once and run there; they never change a verdict.</p>
           </section>
         )}
       </main>
