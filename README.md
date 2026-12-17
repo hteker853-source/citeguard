@@ -39,7 +39,7 @@ References are read in six styles (APA, IEEE, Vancouver, Harvard, MLA, Chicago) 
 
 ![Report](docs/screenshots/02_report.png)
 
-**Data.** `eval/styles.json`: 120 real references drawn at random from Crossref journal articles (2000 onward) and formatted by the publishers' own metadata in six styles (APA, IEEE, Vancouver, Harvard, MLA, Chicago); 96 of them with one field corrupted (year, first author, one co-author, or one title word); 50 retracted works from Crossref's retraction notices. `eval/fabricated_styles.json`: 197 references invented by an open model (Qwen2.5-7B-Instruct, run on Colab) in the same six styles, after removing 22 whose title exists in Crossref. Dev and test halves contain different works. Checks were developed on the dev half; the test half was run **once**, through the same code as the app.
+**Data.** `eval/styles.json`: 120 real references drawn at random from Crossref journal articles (2000 onward) and formatted by the publishers' own metadata in six styles (APA, IEEE, Vancouver, Harvard, MLA, Chicago); 96 of them with one field corrupted (year, first author, one co-author, or one title word); 50 retracted works from Crossref's retraction notices. `eval/fabricated_styles.json`: 195 references invented by an open model (Qwen2.5-7B-Instruct, run on Colab) in the same six styles, after removing 22 whose title exists in Crossref. Dev and test halves contain different works. Checks were developed on the dev half; the test half was run **twice** (code fixes in between, driven only by dev-half failures; see the history below), through the same code as the app.
 
 | Held-out test | Result | 95% CI |
 |---|---|---|
@@ -71,7 +71,7 @@ It never changes a reference's status. The topic-match percentage shown on each 
 python3 eval/collect_styles.py && python3 eval/filter_fabricated_styles.py
 npx esbuild eval/run_styles.ts --bundle --platform=node --format=esm --outfile=eval/out/styles.mjs
 node eval/out/styles.mjs test
-node --test tests/out/p.mjs        # parser and matching unit tests (14)
+node --test tests/out/p.mjs        # parser and matching unit tests (18)
 ```
 
 ## 4. Architecture
