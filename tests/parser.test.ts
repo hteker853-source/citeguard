@@ -48,3 +48,8 @@ test('co-author surnames are read from every style', () => {
   assert.deepEqual(listedSurnames('LeCun, Yann, Yoshua Bengio, and Geoffrey Hinton'), ['LeCun', 'Bengio', 'Hinton']);
   assert.deepEqual(listedSurnames('Kornilov, P. A., and N. P. Petrakis'), ['Kornilov', 'Petrakis']);
 });
+
+test('a heading is not glued onto the claim sentence', () => {
+  const [c] = extractCitations('My short review title\nSequence models need no recurrence (Keller, 2019) and this is the claim.\n\nReferences\nKeller, R. (2019). A study of the slow river bank. Journal of Water.');
+  assert.ok(c.claimSentence.startsWith('Sequence models'));
+});

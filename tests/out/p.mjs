@@ -90,7 +90,8 @@ function extractCitations(fullText) {
   const parts = normalized.split(refHeaderRe);
   const bodyText = parts.length > 1 ? parts[0] : "";
   const refSection = parts.length > 1 ? parts.slice(1).join("\n") : "";
-  const sentences = bodyText.replace(/\n+/g, " ").split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter((s) => s.length > 15);
+  const prose = bodyText.split("\n").filter((l) => !(l.trim().length > 0 && l.trim().length < 90 && !/[.!?:;)]$/.test(l.trim()))).join("\n");
+  const sentences = prose.replace(/\n+/g, " ").split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter((s) => s.length > 15);
   let rawEntries = [];
   if (refSection.trim()) {
     rawEntries = splitReferenceEntries(refSection);
@@ -202,4 +203,8 @@ test("co-author surnames are read from every style", () => {
   assert.deepEqual(listedSurnames("LeCun Y, Bengio Y, Hinton G"), ["LeCun", "Bengio", "Hinton"]);
   assert.deepEqual(listedSurnames("LeCun, Yann, Yoshua Bengio, and Geoffrey Hinton"), ["LeCun", "Bengio", "Hinton"]);
   assert.deepEqual(listedSurnames("Kornilov, P. A., and N. P. Petrakis"), ["Kornilov", "Petrakis"]);
+});
+test("a heading is not glued onto the claim sentence", () => {
+  const [c] = extractCitations("My short review title\nSequence models need no recurrence (Keller, 2019) and this is the claim.\n\nReferences\nKeller, R. (2019). A study of the slow river bank. Journal of Water.");
+  assert.ok(c.claimSentence.startsWith("Sequence models"));
 });

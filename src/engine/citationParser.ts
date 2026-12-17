@@ -151,7 +151,12 @@ export function extractCitations(fullText: string): ParsedCitation[] {
   const bodyText = parts.length > 1 ? parts[0] : '';
   const refSection = parts.length > 1 ? parts.slice(1).join('\n') : '';
 
-  const sentences = bodyText
+  // Short lines without closing punctuation are headings; keeping them would glue a title onto the next sentence.
+  const prose = bodyText
+    .split('\n')
+    .filter((l) => !(l.trim().length > 0 && l.trim().length < 90 && !/[.!?:;)]$/.test(l.trim())))
+    .join('\n');
+  const sentences = prose
     .replace(/\n+/g, ' ')
     .split(/(?<=[.!?])\s+/)
     .map((s) => s.trim())
