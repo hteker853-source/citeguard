@@ -106,3 +106,12 @@ npm run build     # Static production bundle
 ## License
 
 MIT © 2026 Halil Teker
+
+## Security & Privacy (checked 2026-12-17)
+
+- **Dependencies:** `npm audit` reports 0 vulnerabilities (production and dev).
+- **Headers:** GitHub Pages cannot set HTTP headers, so the page ships a Content-Security-Policy `<meta>` (scripts only from this site, jsDelivr and cdnjs; network only to Crossref, OpenAlex, jsDelivr, cdnjs and Hugging Face; no frames, no forms, no plugins) and `referrer: no-referrer`. It was tested with a lookup run and produced no CSP violations.
+- **What leaves your device:** your files and full text do not. Per reference: title, first author and DOI go to Crossref and OpenAlex. The optional models are downloaded from jsDelivr and Hugging Face once; those hosts see your IP address.
+- **Secrets:** the repository history was scanned with a key/token pattern search: no findings. No API keys are used; the registries are public.
+- **Accessibility:** axe-core (WCAG 2.0 to 2.2 A and AA) found 0 violations on the live start page, desktop (1280 px) and mobile (390 px) widths, with no horizontal scrolling. Only the start state was scanned, not the results view; no manual screen-reader pass was done.
+- **CI:** the workflow is `docs/ci/github-actions-ci.yml`; copy it to `.github/workflows/` to enable (the push token cannot create workflow files).
