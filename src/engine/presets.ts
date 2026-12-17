@@ -37,10 +37,10 @@ Chen, L., & Morales, D. (2024). HyperGraph-ZeroShot-LLM: Provably Hallucination-
     id: 'climate-clean',
     label: 'Clean Verified Earth Science Draft (2 Citations)',
     subtitle: 'Tests Unicode author diacritics (Rockström) & verified DOIs',
-    text: `Quantifying planetary boundaries provides a science-based framework for assessing Earth system stability and defining a safe operating space for humanity (Rockstrom et al., 2009). Updated planetary boundary assessments identify climate change and biosphere integrity as core boundaries guiding human development (Steffen et al., 2015).
+    text: `Quantifying planetary boundaries provides a science-based framework for assessing Earth system stability and defining a safe operating space for humanity (Rockström et al., 2009). Updated planetary boundary assessments identify climate change and biosphere integrity as core boundaries guiding human development (Steffen et al., 2015).
 
 References
-Rockstrom, J., Steffen, W., Noone, K., Persson, A., Chapin, F. S., Lambin, E. F., & Foley, J. A. (2009). A safe operating space for humanity. Nature, 461(7263), 472-475. https://doi.org/10.1038/461472a
-Steffen, W., Richardson, K., Rockstrom, J., Cornell, S. E., Fetzer, I., Bennett, E. M., & Sorlin, S. (2015). Planetary boundaries: Guiding human development on a changing planet. Science, 347(6223). https://doi.org/10.1126/science.1259855`,
+Rockström, J., Steffen, W., Noone, K., Persson, A., Chapin, F. S., Lambin, E. F., & Foley, J. A. (2009). A safe operating space for humanity. Nature, 461(7263), 472-475. https://doi.org/10.1038/461472a
+Steffen, W., Richardson, K., Rockström, J., Cornell, S. E., Fetzer, I., Bennett, E. M., & Sorlin, S. (2015). Planetary boundaries: Guiding human development on a changing planet. Science, 347(6223). https://doi.org/10.1126/science.1259855`,
   },
 ];

@@ -17,7 +17,15 @@ function cleanDoi(raw: string | null): string | null {
 }
 
 const NUMBERED_RE = /^(\[\d{1,3}\]|\d{1,3}[.)])\s+/;
-const AUTHOR_START_RE = /^\p{Lu}[\p{L}'’\- ]{1,40},\s*\p{Lu}/u;
+const PARTICLES = '(?:(?:van|von|de|der|den|del|della|da|di|dos|du|la|le|el|al|bin|ibn|ten|ter)\\s+){0,3}';
+// "Smith, J." · "van der Berg, J." · Vancouver "Smith JA, ..." · Chicago/MLA "Smith, John."
+const PERSON_START_RE = new RegExp(`^${PARTICLES}\\p{Lu}[\\p{L}'’\\-]*(?:[ \\-]\\p{Lu}[\\p{L}'’\\-]*){0,3}(?:,\\s*\\p{Lu}|\\s+\\p{Lu}{1,4}[,.])`, 'u');
+// IEEE "A. B. Smith" · organisations and mononyms directly followed by the year: "OpenAI. (2023)"
+const INITIALS_START_RE = /^(?:\p{Lu}\.\s*){1,3}\p{Lu}[\p{L}'’\-]+/u;
+const NAME_YEAR_START_RE = new RegExp(`^${PARTICLES}\\p{Lu}[\\p{L}&'’\\-]*\\.?(?:,?\\s+(?:\\p{Lu}[\\p{L}&'’\\-]*\\.?|of|and|for|the|on|&)){0,9}\\s*\\((?:19|20)\\d{2}[a-z]?[,)]`, 'u');
+
+const looksLikeStart = (line: string) =>
+  PERSON_START_RE.test(line) || INITIALS_START_RE.test(line) || NAME_YEAR_START_RE.test(line);
 
 /**
  * Groups the lines of a reference list into entries. PDF text arrives hard-wrapped, so a line only starts a new
@@ -35,15 +43,80 @@ export function splitReferenceEntries(section: string): string[] {
     }
     const prev = entries[entries.length - 1] || '';
     const hasYear = /\b(19|20)\d{2}\b/.test(prev);
+    const complete = hasYear && /([.\])>]|\d)$/.test(prev);
     const startsEntry = numbered
       ? NUMBERED_RE.test(line)
-      : (AUTHOR_START_RE.test(line) && hasYear && /([.\])>]|\d)$/.test(prev)) ||
-        (hasYear && /(doi\.org\/\S+|10\.\d{4,9}\/\S+)\.?>?$/i.test(prev));
+      : (complete && looksLikeStart(line)) || (hasYear && /(doi\.org\/\S+|10\.\d{4,9}\/\S+)\.?>?$/i.test(prev));
     if (!open || startsEntry) entries.push(line);
     else entries[entries.length - 1] += /(doi\.org\/\S*|10\.\d{4,9}\/\S*)[/._-]$/i.test(prev) ? line : ` ${line}`;
     open = true;
   }
   return entries.map((e) => e.replace(NUMBERED_RE, '').trim()).filter((e) => e.length > 20);
+}
+
+/**
+ * Without a "References" heading only lines shaped like a bibliography entry are used, so that ordinary sentences
+ * which merely mention a year are never sent to a registry.
+ */
+function isBibliographyLine(l: string): boolean {
+  if (DOI_RE.test(l)) return true;
+  if (!/\b(19|20)\d{2}\b/.test(l)) return false;
+  return looksLikeStart(l);
+}
+
+/** Surname of the first author for "Smith, J.", "J. Smith", "Smith JA", "John Smith" and organisation names. */
+function surnameOf(authors: string): string {
+  let first = (authors.split(/[,&;]|\s+and\s+|\s+et al\b/)[0] || '').trim().replace(/\.$/, '');
+  const vancouver = first.match(/^(.+?)\s+\p{Lu}{1,4}$/u);
+  if (vancouver) first = vancouver[1];
+  return first.split(/\s+/).pop() || '';
+}
+
+/** Splits one reference into authors, year and title for APA, MLA, IEEE, Vancouver, Harvard and Chicago shapes. */
+export function parseReference(raw: string): { authors: string; year: number | null; title: string } {
+  const noUrl = raw.replace(/https?:\/\/\S+/gi, '').replace(/\bdoi:\s*\S+/gi, '').replace(DOI_RE, '').trim();
+  const parenYear = noUrl.match(/\((?:[A-Za-z]+\.?\s+)?((?:19|20)\d{2})[a-z]?(?:,[^)]*)?\)/);
+  const bareYears = [...noUrl.matchAll(/(?<![\d–\-/.])((?:19|20)\d{2})(?![\d–\-/])/g)];
+  const vancouverYear = noUrl.match(/\b((?:19|20)\d{2})(?:\s+[A-Z][a-z]{2}(?:\s+\d{1,2})?)?\s*[;:]/);
+
+  // A quoted title (IEEE, MLA, Chicago) or a single-quoted one right after the year (Harvard) is unambiguous.
+  const quoted = noUrl.match(/["“]([^"”]{4,300}?)[,.]?["”]/) || noUrl.match(/(?:\)|\b(?:19|20)\d{2}[a-z]?[.,]?)\s*[‘']((?:[^’']|[’'](?=\p{L})){4,300}?)[,.]?[’'](?=[\s,.]|$)/u);
+
+  let authors = '';
+  let rest = noUrl;
+  let title = '';
+  let year: string | undefined = parenYear?.[1] ?? vancouverYear?.[1] ?? bareYears[bareYears.length - 1]?.[1];
+
+  const vancouver = noUrl.match(/^((?:[^.,;()]+ \p{Lu}{1,4})(?:, [^.,;()]+ \p{Lu}{1,4})*(?:, et al)?)\.\s+/u);
+
+  if (!quoted && !parenYear && vancouver) {
+    authors = vancouver[1];
+    rest = noUrl.slice(vancouver[0].length);
+  } else if (quoted && quoted.index !== undefined) {
+    authors = noUrl.slice(0, quoted.index).replace(/\((?:19|20)\d{2}[a-z]?\)\.?/, '').replace(/\b(?:19|20)\d{2}[a-z]?\.?\s*$/, '');
+    title = quoted[1];
+  } else if (parenYear && parenYear.index !== undefined && parenYear.index > 2 && parenYear.index < 400 && !/\.\s+\p{Lu}[^.]*\.\s*$/u.test(noUrl.slice(0, parenYear.index).replace(/\b\p{Lu}\./gu, ''))) {
+    authors = noUrl.slice(0, parenYear.index);
+    rest = noUrl.slice(parenYear.index + parenYear[0].length).replace(/^[.,:\s]+/, '');
+  } else {
+    // "Authors. Title. Venue." — the author block ends at the first full stop that is not an initial.
+    const end = noUrl.search(/(?<!\b\p{Lu})(?<!\bet al)\.\s+(?=[\p{Lu}\d"“])|(?<=\bet al)\.\s+(?=\p{Lu})/u);
+    if (end > 2) {
+      authors = noUrl.slice(0, end);
+      rest = noUrl.slice(end + 1).trim();
+      // Chicago author-date: "Authors. 2015. Title."
+      const lead = rest.match(/^((?:19|20)\d{2})[a-z]?\.\s+/);
+      if (lead) {
+        year = lead[1];
+        rest = rest.slice(lead[0].length);
+      }
+    }
+  }
+  if (!title) {
+    const m = rest.match(/^((?:\b(?:vs|cf|e\.g|i\.e|St|Dr|U\.S)\.|\d\.\d|\b\p{Lu}\.|[^.?!]){4,300}[?!]?)/u);
+    title = m ? m[1] : rest.slice(0, 140);
+  }
+  return { authors: authors.replace(/[.,\s]+$/, '').trim(), year: year ? parseInt(year, 10) : null, title: title.replace(/[,.\s]+$/, '').trim() };
 }
 
 /** Turns BibTeX entries into reference lines the citation parser understands. */
@@ -90,40 +163,17 @@ export function extractCitations(fullText: string): ParsedCitation[] {
     rawEntries = splitReferenceEntries(refSection);
   } else {
     // No heading: keep only lines that look like bibliographic entries (DOI or a parenthesised year).
-    rawEntries = splitReferenceEntries(normalized).filter((l) => DOI_RE.test(l) || /\((19|20)\d{2}[a-z]?\)/.test(l));
+    rawEntries = splitReferenceEntries(normalized).filter(isBibliographyLine);
   }
 
   return rawEntries.map((raw, idx) => {
     const doiMatch = raw.match(DOI_RE);
     const doi = cleanDoi(doiMatch ? doiMatch[1] : null);
 
-    // Extract year like (2020) or , 2020.
-    const yearMatch = raw.match(/\((\d{4})[a-z]?\)/) || raw.match(/\b(19\d{2}|20\d{2})\b/);
-    const year = yearMatch ? parseInt(yearMatch[1], 10) : null;
+    const { authors, year, title } = parseReference(raw);
 
-    // Extract authors (everything before "(YYYY)" or before first period if no parens)
-    let authors = '';
-    let rest = raw;
-    const parenIdx = yearMatch && raw.indexOf(`(${yearMatch[1]}`) >= 0 ? raw.indexOf(`(${yearMatch[1]}`) : -1;
-    if (parenIdx > 2) {
-      authors = raw.slice(0, parenIdx).replace(/[.,\s]+$/, '').trim();
-      rest = raw.slice(parenIdx + yearMatch![0].length).replace(/^[.,:\s]+/, '').trim();
-    } else {
-      const firstDot = raw.indexOf('.');
-      if (firstDot > 2 && firstDot < 120) {
-        authors = raw.slice(0, firstDot).trim();
-        rest = raw.slice(firstDot + 1).trim();
-      }
-    }
-
-    // Extract title: sentence up to period/question mark or before DOI/http
-    const withoutUrl = rest.replace(/https?:\/\/\S+/gi, '').replace(DOI_RE, '').trim();
-    const quoted = raw.match(/["“]([^"”]{8,250}?)[,.]?["”]/);
-    const titleMatch = withoutUrl.match(/^((?:\b(?:vs|cf|e\.g|i\.e|St|Dr|U\.S)\.|\d\.\d|\b\p{Lu}\.|[^.?!]){8,250})/u);
-    const title = (quoted ? quoted[1] : titleMatch ? titleMatch[1] : withoutUrl.slice(0, 140)).trim();
-
-    // First author last name for matching in-text claim sentence
-    const firstAuthorLast = (authors.split(/[,&]/)[0] || '').trim().split(/\s+/).pop() || '';
+    // First author last name, used for registry search and for finding the in-text claim sentence
+    const firstAuthorLast = surnameOf(authors);
 
     let claimSentence = '';
     if (firstAuthorLast.length >= 3) {

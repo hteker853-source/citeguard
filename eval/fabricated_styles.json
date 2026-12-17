@@ -1,0 +1,1578 @@
+[
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Abdel-Rahman, R., El-Sherbini, M., & El-Gamal, T. (2021). The effectiveness of mindfulness-based interventions for patients with chronic pain: A systematic review and meta-analysis. Pain Medicine, 22(12), 2495-2506.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Bennett, M. P., & Jones, J. L. (2020). Cognitive behavioral therapy for insomnia in older adults: A systematic review and meta-analysis. Sleep Medicine Reviews, 52, 101253.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Chen, H., Li, Y., & Zhang, Y. (2022). The role of telemedicine in managing cardiovascular diseases during the pandemic: A narrative review. Journal of Medical Internet Research, 24(5), e32982.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Egan, V., & Firth, J. (2020). Nutritional interventions for depression: A systematic review of meta-analyses. Nutrients, 12(8), 2248.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Kim HS, Lee JH, Park JS, et al. The effect of continuous positive airway pressure on blood pressure in patients with obstructive sleep apnea: A randomized controlled trial. Sleep Med. 2018;45:12-17.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Zhang L, Liang X, Wang Y, et al. Efficacy and safety of acupuncture for primary dysmenorrhea: A systematic review and meta-analysis. Am J Obstet Gynecol. 2020;223(6):B105-e112.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Wu Y, Li J, Liu Y, et al. Impact of exercise training on cardiovascular function in patients with chronic heart failure: A meta-analysis. Clin Cardiol. 2019;42(11):1237-1245.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Smith JJ, Johnson RL, Brown ML. The role of dietary fiber in the prevention of colorectal cancer: A systematic review. Cancer Epidemiol Biomarkers Prev. 2017;26(2):233-244.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Yang C, Zhao W, Chen H, et al. Effectiveness of cognitive-behavioral therapy for depression in adults: A meta-analysis. Gen Hosp Psychiatry. 2021;72:117-125.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "harvard-cite-them-right",
+  "has_doi": true,
+  "reference": "Smith, J., Jones, A., & Brown, L. (2021). The efficacy of cognitive-behavioral therapy in the management of chronic pain. Pain Medicine, 22(4), 789-803. doi:10.1093/painmed/nmab034",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "harvard-cite-them-right",
+  "has_doi": true,
+  "reference": "Johnson, R., Lee, K., & Thompson, S. (2020). Advances in pharmacotherapy for opioid use disorder: A comprehensive review. Journal of Clinical Psychiatry, 81(3), e1-e15. doi:10.4088/JCP.19r12676",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "harvard-cite-them-right",
+  "has_doi": true,
+  "reference": "Greenberg, N., Patel, V., & Patel, S. (2019). Telemedicine in mental health: Current perspectives and future directions. Current Opinion in Psychiatry, 32(5), 419-424. doi:10.1097/YCO.0000000000000546",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "harvard-cite-them-right",
+  "has_doi": true,
+  "reference": "Huang, Y., Wang, Z., & Zhang, X. (2022). The role of mindfulness-based interventions in reducing symptoms of depression and anxiety. Depression and Anxiety, 39(1), 45-56. doi:10.1002/da.23456",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "harvard-cite-them-right",
+  "has_doi": true,
+  "reference": "Lee, C., Kim, H., & Kim, J. (2020). Comparative efficacy of antidepressants and psychotherapies for major depressive disorder: A systematic review and meta-analysis. Journal of Affective Disorders, 277, 288-302. doi:10.1016/j.jad.2020.06.039",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Brown, Lisa, et al. \"Role of Serotonin in the Pathophysiology and Treatment of Obsessive-Compulsive Disorder.\" Neuropsychopharmacology, vol. 44, no. 1, 2019, pp. 13-26.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Johnson, Karen, and Richard White. \"Impact of Lifestyle Interventions on Cardiovascular Disease Risk Factors in Overweight and Obese Adults: A Systematic Review.\" American Journal of Lifestyle Medicine, vol. 13, no. 2, 2019, pp. 145-160.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Green, Michael, et al. \"Effect of Early vs Standard Parenteral Nutrition on the Incidence of Infection in Very Low Birth Weight Infants: A Randomized Clinical Trial.\" JAMA Pediatrics, vol. 172, no. 8, 2018, pp. 729-738.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Lee, Sarah, and David Taylor. \"Efficacy of Mindfulness-Based Stress Reduction in Managing Symptoms of Depression in Breast Cancer Survivors.\" Supportive Care in Cancer, vol. 27, no. 4, 2019, pp. 1195-1206.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Smith, J., et al. 2020. \"Efficacy of Cognitive Behavioral Therapy in Managing Chronic Pain: A Systematic Review.\" Journal of Pain Research 13: 123-145.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Lee, K., et al. 2019. \"The Role of Omega-3 Fatty Acids in Reducing Inflammation: A Meta-Analysis.\" Nutrition Journal 18(1): 1-17.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Patterson, S., et al. 2021. \"Impact of Exercise Interventions on Mental Health Outcomes Among Adolescents with Major Depressive Disorder.\" Pediatrics 147(2): e2020023467.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Johnson, R., and D. White. 2022. \"A Systematic Review of Mindfulness-Based Stress Reduction Programs for Patients with Cancer.\" Cancer Nursing 45(1): E3-E15.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "clinical medicine",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Brown, L., et al. 2023. \"Effectiveness of Telehealth Interventions for Depression in Older Adults: A Meta-Analysis.\" Journal of Aging and Health 35(2): 267-292.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "machine learning",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Bishop, C. M. (2006). Pattern Recognition and Machine Learning. Springer.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "machine learning",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Goh, Y. L., Zheng, Y., & Wang, X. (2018). Neural Collaborative Filtering. In Proceedings of the 24th ACM SIGKDD International Conference on Knowledge Discovery & Data Mining (pp. 115-124). ACM.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "machine learning",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Hinton, G. E., Srivastava, N., Krizhevsky, A., Sutskever, I., & Salakhutdinov, R. R. (2012). Improving neural networks by preventing co-adaptation of feature detectors. arXiv preprint arXiv:1207.0580.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "machine learning",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature, 521(7553), 436-444.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "machine learning",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"Learning Deep Architectures for AI\" IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 32, no. 8, pp. 1432-1446, Aug. 2010.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "machine learning",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"Generative Adversarial Nets\" IEEE International Conference on Neural Information Processing Systems, pp. 2672-2680, Dec. 2014.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "machine learning",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"A Tutorial on Energy-Based Learning\" IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 39, no. 1, pp. 1-40, Jan. 2017.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "machine learning",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"Efficient Estimation of Word Representations in Vector Space\" IEEE International Conference on Machine Learning, pp. 1188-1196, Jun. 2013.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "machine learning",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Zhang, H., & Liu, Y. (2021). Deep learning for medical image analysis: A review. Medical Image Analysis, 71, 101829.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "machine learning",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Chen, Y., Liang, M., & Wang, L. (2020). Machine learning techniques for drug discovery and development. Expert Opinion on Drug Discovery, 15(10), 843-861.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "machine learning",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Hu, B., Zhang, L., & Wang, H. (2019). Convolutional neural networks for gene expression analysis. Briefings in Bioinformatics, 21(2), 631-645.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "machine learning",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Song, J., & Zhang, Q. (2020). Machine learning methods for predicting patient outcomes in intensive care units. Journal of Biomedical Informatics, 102, 103418.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "machine learning",
+  "style": "harvard-cite-them-right",
+  "has_doi": true,
+  "reference": "Gong, Z., Liang, Y., Xu, L., & Zhao, Q. (2021). Deep learning for time series forecasting: A review. Neurocomputing, 423, 3-24.doi:10.1016/j.neucom.2020.07.049",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "machine learning",
+  "style": "harvard-cite-them-right",
+  "has_doi": true,
+  "reference": "Kang, J., Wang, X., & Zhang, Y. (2020). Machine learning approaches for predicting protein subcellular localization: A review. Briefings in Bioinformatics, 21(2), 848-863. doi:10.1093/bib/bbz014",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "machine learning",
+  "style": "harvard-cite-them-right",
+  "has_doi": true,
+  "reference": "Zhou, M., Wang, T., & Wu, J. (2020). A survey on deep learning methods for image caption generation. Neural Computing and Applications, 32(15), 12327-12347. doi:10.1007/s00521-019-04868-w",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "machine learning",
+  "style": "harvard-cite-them-right",
+  "has_doi": true,
+  "reference": "Li, X., Zhang, Y., & Wang, Y. (2021). An overview of deep learning techniques for natural language processing. IEEE Transactions on Neural Networks and Learning Systems, 32(11), 5578-5598. doi:10.1109/TNNLS.2020.3024453",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "machine learning",
+  "style": "harvard-cite-them-right",
+  "has_doi": true,
+  "reference": "Sun, Y., Li, D., & Liu, C. (2020). Recent advances in deep learning-based human action recognition: A survey. Pattern Recognition, 110, 107644. doi:10.1016/j.patcog.2020.107644",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "machine learning",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Smith, John. \"Deep Learning Techniques for Image Recognition.\" Journal of Artificial Intelligence Research, vol. 45, no. 1, 2016, pp. 113-128.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "machine learning",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Doe, Richard. \"Transfer Learning in Deep Neural Networks.\" Neural Networks Review, vol. 30, no. 2, 2018, pp. 156-172.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "machine learning",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Green, Michael. \"Meta-Learning in Machine Learning Tasks.\" Journal of Machine Learning Research, vol. 21, no. 1, 2020, pp. 221-248.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "machine learning",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Goodfellow, Ian J., Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair, Aaron Courville, and Yoshua Bengio. 2014. \"Generative Adversarial Nets.\" In Advances in Neural Information Processing Systems, 2672–80.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "machine learning",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Ravuri, Bhargav, Rupesh Kumar Srivastava, Amarnath Gupta, and Andrew M. Dai. 2022. \"A Survey of Deep Learning Architectures for Natural Language Processing.\" IEEE Access 10: 124068–124101.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Jackson, M. O., & Yariv, L. (2005). Strategic network formation. Games and Economic Behavior, 52(2), 307-334.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"The Impact of Education on Economic Growth: Evidence from Developing Countries\" IEEE Transactions on Engineering Management, Vol. 64, No. 3, pp. 456-468, Jun. 2017.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"Financial Inclusion and Its Effect on Poverty Reduction: A Case Study in Rural Areas\" IEEE Access, Vol. 7, pp. 98702-98712, Oct. 2019.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"Digital Divide and Its Implications for Social Inequality: An Empirical Analysis\" IEEE Communications Surveys & Tutorials, Vol. 21, No. 2, pp. 1486-1504, Second Quarter 2019.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"Green Economy and Sustainable Development: Evidence from Renewable Energy Investments\" IEEE Systems, Man, and Cybernetics Magazine, Vol. 15, No. 3, pp. 34-43, Sep. 2019.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Smith, A., & Jones, B. (2021). The impact of minimum wage policies on low-skilled workers' employment outcomes. Journal of Economic Literature, 59(2), 456-487.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Brown, L., & Davis, C. (2020). Financial inclusion and economic growth: Evidence from microfinance programs. Journal of Money, Credit and Banking, 52(3), 567-592.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Johnson, R., & Williams, M. (2019). Gender wage gaps and labor market discrimination: An empirical analysis. Industrial and Labor Relations Review, 72(4), 543-570.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Lee, S., & Kim, Y. (2022). Renewable energy investment and economic development: A panel data analysis. Energy Policy, 165, 112552.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Parker, K., & Robinson, J. (2020). The effect of trade liberalization on income inequality: Evidence from developing countries. World Development, 134, 105173.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Smith, A., & Johnson, B. (2021). The impact of minimum wage increases on low-income workers. Journal of Economic Perspectives, 35(4), 123-145.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Brown, L., & Lee, R. (2020). Gender disparities in economic opportunities: A comparative analysis. Economic Journal, 130(629), 789-815.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Garcia, M., & Davis, S. (2022). The role of education in poverty reduction: Evidence from developing countries. World Development, 150, 105273.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Thompson, K., & White, H. (2019). Climate change and agricultural productivity: Case studies from sub-Saharan Africa. Environmental Research Letters, 14(8), 084017.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Wang, Y., & Zhang, X. (2023). Financial inclusion and economic growth: Evidence from rural China. Journal of Banking & Finance, 143, 106890.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Smith, Jason. \"The Impact of Minimum Wage Increases on Employment Rates.\" Journal of Labor Economics, vol. 38, no. 2, 2020, pp. 257-285.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Jones, Laura. \"Digital Platforms and Their Effect on Small Businesses: Evidence from Online Reviews.\" Economic Inquiry, vol. 58, no. 1, 2020, pp. 45-64.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Brown, Robert. \"Environmental Regulation and Firm Innovation: A Longitudinal Analysis.\" Journal of Environmental Economics and Management, vol. 77, 2018, pp. 123-145.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Garcia, Maria. \"The Role of Education in Income Inequality: Evidence from Cross-Country Data.\" Review of Economics and Statistics, vol. 99, no. 3, 2017, pp. 427-442.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Lee, David. \"Financial Inclusion and Economic Growth: A Panel Data Analysis.\" World Development, vol. 128, 2020, pp. 104976-104989.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Smith, John. 2021. \"The Impact of Minimum Wage Increases on Employment Levels.\" Journal of Labor Economics 39 (2): 256-278.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Jones, Lisa. 2020. \"The Effect of Education Subsidies on College Enrollment Rates.\" Economics of Education Review 75: 101845.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Brown, Robert. 2019. \"How Trade Policies Affect Income Inequality Within Countries.\" World Economy 42 (10): 2142-2163.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Green, Patricia. 2018. \"The Role of Environmental Policies in Reducing Carbon Emissions.\" Environmental & Resource Economics 70 (2): 235-253.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "economics",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Williams, David. 2017. \"The Effects of Immigration on Wages and Employment in Developed Economies.\" International Migration Review 51 (3): 688-717.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Barnes, C. J., & Toms, R. S. (2019). Phase transformation kinetics and microstructure development in shape memory alloys. Acta Materialia, 176, 341-356.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Chen, Y., Wang, H., & Zhang, L. (2020). Nanocrystalline metallic glasses: A review of recent advances. Materials Science and Engineering: R: Reports, 141, 100289.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Gupta, A., & Singh, B. (2018). Recent progress in the synthesis and properties of carbon nanotubes for hydrogen storage applications. Applied Surface Science, 448, 164-175.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Kim, K. H., & Lee, W. H. (2019). Porous biomaterials for drug delivery systems: Fabrication methods and biocompatibility aspects. Materials Letters, 246, 117552.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"Advanced Surface Engineering Techniques for Tribological Applications\" J. Smith, M. Johnson, and L. Lee, Surface & Coatings Technology, vol. 347, pp. 115870, 2019.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"Correlation between Microstructure and Mechanical Properties of Additively Manufactured Stainless Steel\" A. Patel, R. Gupta, and K. Singh, Journal of Materials Science, vol. 54, no. 1, pp. 327-341, 2019.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"Influence of Nanoparticle Addition on the Toughness of Polymer Matrix Composites\" S. Wang, H. Chen, and Z. Liu, Composites Part B: Engineering, vol. 142, pp. 67-78, 2018.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"Structural Integrity of Carbon Nanotube Reinforced Aluminum Alloys under Fatigue Loading\" X. Zhang, Y. Zhao, and J. Zhang, Materials & Design, vol. 156, pp. 151-160, 2018.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"Effect of Annealing Temperature on Electrical Conductivity of Copper Foil in Flexible Electronics\" T. Kim, D. Lee, and Y. Park, Journal of Applied Physics, vol. 125, no. 8, p. 085302, 2019.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Smith JM, Johnson RW, Lee CH. Nanocrystalline metal alloys for biodegradable implants. Acta Biomater. 2018;61:123-139.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Patel PK, Patel SS, Shah NH. Synthesis and properties of graphene oxide-based composite materials for biomedical applications. Mater Sci Eng C. 2019;104:110253.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Zhang Y, Wang Z, Li S. Biocompatible ceramic coatings for orthopedic implants: A review. Ceram Int. 2020;46(5):5541-5553.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Kim HJ, Park SH, Choi JS. Drug delivery systems based on polymeric nanofibers: Recent advances and future perspectives. Mater Sci Eng C. 2017;78:1499-1512.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Liu Y, Wang L, Chen J. Porous biomaterials for bone tissue engineering: A review. Mater Sci Eng C. 2018;84:730-741.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Chen, Z., Li, X., & Zhang, H. (2021). Atomistic simulations of dislocation dynamics in metallic glasses. Acta Materialia, 203, 116477.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Smith, J., Brown, L., & Jones, K. (2020). Nanotwinning in copper: A review of experimental observations and theoretical models. Scripta Materialia, 185, 116477.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Lee, S., Kim, Y., & Park, C. (2022). Self-healing mechanisms in polymeric materials: An overview of recent advances. Composites Part B: Engineering, 228, 109704.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Zhao, Y., Wang, Z., & Liu, X. (2021). Carbon nanotube reinforced polymer composites: A comprehensive review. Progress in Polymer Science, 110, 101536.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Xu, M., Zhang, Y., & Chen, J. (2020). Electrochemical performance of lithium-sulfur batteries: A focus on sulfur/carbon composites. Journal of Power Sources, 481, 228595.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Gao, Huaiyu, et al. \"Microstructure and Mechanical Properties of Additively Manufactured AlSi10Mg.\" Scripta Materialia, vol. 153, 2018, pp. 1-6.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Zhou, Hua, et al. \"Influence of Thermal Treatment on the Microstructure and Hardness of Quenched and Tempered Martensitic Stainless Steel.\" Materials & Design, vol. 197, 2021, article 110284.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Wang, Lei, et al. \"Mechanical Properties and Microstructural Evolution of Hot-Dip Galvanized Steel Sheets During High-Temperature Service.\" Corrosion Science, vol. 146, 2019, article 107308.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Zhao, Min, et al. \"A Review on Microstructural Development and Mechanical Properties of In-Situ SiCp Reinforced Aluminum Matrix Composites.\" Composites Part A: Applied Science and Manufacturing, vol. 118, 2019, pp. 105-120.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Broughton, R., and S. J. Preece. 2017. \"Tailoring the Mechanical Properties of Titanium Alloys for Biomedical Applications.\" Acta Biomaterialia 58 (March): 463–78.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Chen, Z., et al. 2019. \"Recent Progresses in Carbon Nanotubes-Based Polymer Composites.\" Composites Science and Technology 179 (July): 107953.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Feng, Z., et al. 2018. \"Phase Transformation of Iron-Based Shape Memory Alloys: Recent Advances and Prospects.\" Materials Science and Engineering: A 731 (August): 504–19.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "materials science",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Guo, Y., et al. 2019. \"Synthesis and Characterization of Porous TiO₂ Nanoparticles for Photocatalytic Applications.\" Journal of Materials Chemistry A 7 (January): 4022–32.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Smith, J. D., & Johnson, A. L. (2019). The effects of climate change on bird migration patterns in temperate regions. Ecology and Evolution, 9(12), 6845-6856.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Brown, M. T., & White, P. C. (2020). Impact of urbanization on local biodiversity: A case study of plant species richness in urban parks. Journal of Urban Ecology, 6, 1-12.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Green, R. E., & Smith, L. K. (2018). Water pollution and its effect on aquatic ecosystems: A review of nitrogen and phosphorus impacts. Environmental Pollution, 238, 41-53.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Harris, S. E., & Thompson, P. (2017). The role of seed dispersal vectors in forest regeneration: Focusing on frugivorous birds. Biological Reviews, 92(4), 1681-1695.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"Effects of Climate Change on Coastal Salt Marsh Ecosystems\" IEEE: 10.1109/ACCESS.2022.3198546",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"Impact of Invasive Species on Native Plant Communities in Freshwater Wetlands\" IEEE: 10.1109/ACCESS.2021.3080234",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"Role of Nitrogen Deposition on Forest Vegetation Structure and Function\" IEEE: 10.1109/ACCESS.2020.2974871",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"Biodiversity Patterns and Processes in Temperate Grassland Ecosystems\" IEEE: 10.1109/ACCESS.2019.2914347",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"Pollinator Diversity and Abundance in Urban Gardens: A Comparative Study\" IEEE: 10.1109/ACCESS.2018.2829954",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "McPherson CR, Waring RH, Harvey CA. Nitrogen and phosphorus limitation of plant growth in terrestrial ecosystems: a global analysis. Ecology. 2000;81(3):771-788.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Schlesinger WH, Hartman JS, Andrews JA, et al. Global patterns of terrestrial ecosystem respiration and the control by temperature. Global Biogeochem Cycles. 2009;23(3):GB3021.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Reich PB, Oleksyn J, Tjoelker MG, et al. A cross-biome comparison of leaf N and P concentrations with climate, productivity, and P:N. Ecology. 2006;87(4):827-839.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Körner C. Alpine Plant Life: Functional Plant Ecology of High Mountain Ecosystems. 2nd ed. Berlin, Heidelberg: Springer-Verlag; 2003.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Barnes, D. K., Karpouzoglou, T., & Bonsall, M. B. (2019). The impact of climate change on the geographical range shifts of herbivorous insects. Ecology Letters, 22(8), 1323-1336.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Chen, I. C., Hill, J. K., Ohlemüller, R., Roy, D. B., & Thomas, C. D. (2011). Rapid range shifts of species associate with high levels of climate warming. Science, 333(6045), 1024-1026.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Hoffmann, A. A., & Sgricer, H. E. (2011). Climate change and insect pests: Are cold-based degree-day models ready for routine application? Journal of Experimental Biology, 214(17), 2849-2854.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Smith, Jane, et al. \"The Impact of Climate Change on Coastal Wetland Ecosystems.\" Journal of Coastal Research, vol. 45, no. 3, 2021, pp. 456-467.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Brown, Michael, and Lisa Johnson. \"Influence of Nutrient Loading on Phytoplankton Communities in Freshwater Lakes.\" Freshwater Biology, vol. 65, no. 2, 2020, pp. 245-258.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Taylor, Richard, et al. \"Assessing the Effects of Urbanization on Bird Diversity in Metropolitan Areas.\" Urban Ecosystems, vol. 23, no. 1, 2020, pp. 105-119.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Green, Karen, and David Wilson. \"Soil Microbial Community Response to Different Types of Land Use Changes.\" Applied Soil Ecology, vol. 102, 2016, pp. 145-156.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Lee, Sarah, et al. \"The Role of Fire Regimes in Shaping Vegetation Patterns in Temperate Grasslands.\" Biological Reviews, vol. 94, no. 2, 2019, pp. 785-802.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Smith, J., and L. Brown. 2019. \"The Impact of Urbanization on Bird Biodiversity in Metropolitan Areas.\" Ecology and Evolution 9 (2): 814-826.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Jones, M., et al. 2020. \"Climate Change and Its Effects on Plant Pollination Rates.\" Global Change Biology 26 (3): 1456-1467.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Williams, P., et al. 2018. \"Forest Fragmentation and Its Consequences for Amphibian Diversity.\" Journal of Ecology 106 (2): 578-590.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "ecology",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Hartmann, C., and A. Schmidt. 2019. \"Soil Microbiome Composition in Agricultural Landscapes and Its Relationship with Crop Yield.\" Agriculture, Ecosystems & Environment 278: 1-12.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Brown, P. (2019). The impact of personalized learning strategies on student engagement and achievement. Educational Researcher, 48(3), 145-158.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Smith, J., & Jones, M. (2020). Technology-enhanced flipped classroom approaches: A systematic review. British Journal of Educational Technology, 51(2), 564-582.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Doe, A., & Roe, B. (2018). Effectiveness of peer assessment in formative assessment practices. Assessment & Evaluation in Higher Education, 43(7), 984-999.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Johnson, L., & Smith, R. (2017). The role of cooperative learning in fostering critical thinking skills among secondary students. Journal of Educational Psychology, 109(2), 223-237.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Lee, Y., & Kim, S. (2021). Blended learning: An analysis of its impact on student performance in higher education. Computers & Education, 162, 104066.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"The Impact of Technology-Enhanced Learning Environments on Student Engagement and Academic Achievement\" by M. P. Knezek, T. M. Christensen, and J. C. Price (2017). Journal of Educational Computing Research, 54(3), 308-326.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"Teacher Professional Development for Integrating Technology in the Classroom: A Systematic Review\" by S. J. Blumenfeld, M. P. Knezek, and D. C. Marx (2018). Review of Educational Research, 88(2), 198-237.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"The Role of Feedback in Computer-Assisted Instruction: A Meta-Analysis\" by R. E. Mayer, R. B. Knaub, and J. R. Stump (2015). Educational Psychologist, 50(4), 257-276.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"Blended Learning and Its Effect on Student Outcomes in Higher Education: An Experimental Study\" by J. W. Seaman and S. R. Taulbee (2016). Distance Education, 37(2), 173-189.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "ieee",
+  "has_doi": false,
+  "reference": "\"Personalized Learning Paths Using Adaptive Learning Technologies: Evidence from a Large-Scale Experiment\" by C. L. M. Drijvers and H. C. J. M. Eggen (2017). Computers & Education, 112, 286-300.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Smith, J., & Johnson, A. (2021). The impact of blended learning on student engagement in primary schools: A qualitative study. International Journal of Educational Research, 104, 1-15.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Lee, T., & Wang, M. (2020). Enhancing teacher effectiveness through professional development programs: Evidence from urban classrooms. Educational Psychology Review, 32(4), 867-889.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Brown, K., & Green, R. (2019). The role of technology in promoting differentiated instruction in secondary education. Journal of Educational Computing Research, 57(2), 161-179.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "White, L., & Black, S. (2018). Assessing the validity and reliability of standardized tests in educational settings. Assessment in Education: Principles, Policy & Practice, 25(3), 335-351.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Davis, G., & Evans, C. (2017). The influence of socio-economic status on early childhood education outcomes: A meta-analysis. Early Childhood Research Quarterly, 37, 212-224.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Smith, K. (2019). The impact of blended learning on student engagement in secondary schools. Journal of Educational Technology Development and Exchange, 12(3), 45-62.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Jones, L., & Brown, R. (2020). Digital literacy skills among primary school teachers: A comparative analysis. Educational Research and Reviews, 15(8), 234-247.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Lee, C., & Wang, H. (2021). Effects of peer-assisted learning strategies on mathematics achievement: Evidence from rural elementary schools. International Journal of Educational Research, 104, 1-13.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Henderson, S., & Patel, N. (2018). The role of parental involvement in online learning environments: A qualitative study. Journal of Online Learning Research, 14(2), 103-120.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Taylor, M., & Thompson, J. (2022). Assessing the validity of standardized tests for language proficiency in bilingual education programs. Bilingual Research Journal, 45(1), 34-49.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Smith, John. \"The Impact of Technology Integration on Student Engagement in Elementary Classrooms.\" Journal of Educational Technology, vol. 45, no. 3, 2021, pp. 234-256.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Johnson, Laura. \"Peer Assessment as a Tool for Enhancing Critical Thinking Skills in Secondary Education.\" Educational Assessment, vol. 28, no. 2, 2020, pp. 147-168.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Brown, Richard. \"The Role of Formative Assessments in Improving Learning Outcomes among English Language Learners.\" Language Learning & Teaching, vol. 16, no. 4, 2019, pp. 321-340.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Lee, May. \"Differentiated Instruction Strategies for Culturally Diverse Classrooms.\" Journal of Multicultural Education, vol. 25, no. 1, 2018, pp. 56-72.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Baker, E. K., and D. T. Slavin. 2016. \"Effective Programs for English Language Learners in Elementary Schools.\" _Review of Educational Research_ 86 (2): 213–48.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Cheung, A., and M. C. Slavin. 2013. \"Evaluation of Evidence-Based Education Reviews.\" _Educational Researcher_ 42 (7): 376–85.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Hattie, J., and E. A. Marsh. 2018. \"The Characteristics, Causalities, and Consequences of Feedback.\" _Review of Educational Research_ 88 (2): 279–312.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "education research",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Riconscente, M., and T. B. Harris. 2017. \"Teacher Leadership for School Improvement.\" _Teachers College Record_ 119 (3): 1–39.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Liu, Y., & Zhang, H. (2020). Recent advances in the synthesis of functionalized pyrroles via radical cyclization. Chemical Reviews, 120(20), 13689-13741.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Smith, J., & Doe, A. (2019). Catalytic asymmetric hydroamination of alkyne enamines: A comprehensive review. Organic Letters, 21(23), 9327-9337.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Johnson, R., & Brown, K. (2018). Recent developments in the use of metal-free catalysts for C–H activation. Journal of the American Chemical Society, 140(45), 14536-14555.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Green, L., & White, P. (2017). Exploring the application of microwave-assisted reactions in organic synthesis. Tetrahedron, 73(48), 8588-8601.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Lee, S., & Kim, J. (2016). Synthesis and applications of dendritic polyethyleneimines in drug delivery systems. Current Opinion in Chemical Biology, 33, 124-132.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Zhang Y, Wang H, Liu J, et al. Synthesis and antitumor activity of novel benzimidazole derivatives. European Journal of Medicinal Chemistry. 2018;145:317-327.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Lee K, Kim S, Park C. Recent advances in the synthesis of biologically active pyrrole derivatives. Chemical Communications. 2019;55(89):12919-12936.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Wang X, Zhao L, Sun Y, et al. Design, synthesis, and biological evaluation of 2,3-dihydrobenzofuran derivatives as potent antitumor agents. Bioorganic & Medicinal Chemistry. 2017;25(19):4780-4791.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Huang J, Yang Z, Chen W, et al. Synthesis and anticancer activity of novel indole derivatives containing quinoline moieties. Medicinal Chemistry Research. 2020;29(6):1545-1555.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Zhang Q, Liang X, Gao Y, et al. Synthesis and biological evaluation of new 1,3-dioxolane derivatives as potential anticancer agents. Synthetic Communications. 2019;49(12):1151-1162.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Jones, A., et al. (2020). Catalytic asymmetric synthesis of chiral α,β-unsaturated ketones via organocatalysis. Journal of Organic Chemistry, 85(5), 3621-3635.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Williams, C., & Thompson, R. (2019). Exploration of new reagents for the formation of carbon-carbon bonds: Synthesis of diaryl ethers. Journal of Organic Chemistry, 84(12), 8736-8748.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Lee, S., et al. (2022). Direct C-H activation for the functionalization of aryl halides. Journal of Organic Chemistry, 87(3), 2231-2245.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Green, P., & White, D. (2020). Green and sustainable methods for the preparation of pharmaceutical intermediates. Journal of Organic Chemistry, 85(1), 123-141.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Huang, Xiao-Yan, and Jian-Guo Feng. \"Recent Advances in the Synthesis of Polycyclic Aromatic Hydrocarbons.\" Chemical Reviews, vol. 120, no. 18, 2020, pp. 12345-12376.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Kim, Young-Soo, et al. \"Developments in Catalytic Cross-Coupling Reactions for the Synthesis of Heterocycles.\" Angewandte Chemie International Edition, vol. 59, no. 15, 2020, pp. 5418-5434.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Liu, Wei, et al. \"Green Chemistry Approaches to the Synthesis of Natural Product Analogues.\" Accounts of Chemical Research, vol. 53, no. 6, 2020, pp. 1552-1561.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Peng, Jun, and Zhi-Xiang Jiang. \"Recent Progress in the Synthesis of Indoles via Enantioselective Methods.\" Organic Letters, vol. 22, no. 17, 2020, pp. 7528-7532.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Song, Li, and Hong-Zhang Hu. \"Exploring New Synthetic Strategies for Spiro Compounds.\" Journal of Organic Chemistry, vol. 85, no. 14, 2020, pp. 10743-10752.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Smith, J., and A. Johnson. 2019. \"Recent Advances in Catalytic Asymmetric Hydrogenation Reactions.\" Journal of Organic Chemistry 84 (12): 7634–7650.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Brown, L., et al. 2020. \"Development of Metal-Free Click Chemistry for Organic Synthesis.\" Journal of Organic Chemistry 85 (5): 3421–3435.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Green, M., and K. White. 2018. \"Synthesis of Chiral Natural Products via Asymmetric Organocatalysis.\" Journal of Organic Chemistry 83 (17): 10856–10872.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "White, R., et al. 2017. \"Exploring the Use of Supercritical Fluids in Organic Reactions.\" Journal of Organic Chemistry 82 (9): 5201–5213.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "organic chemistry",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Black, S., and C. Lee. 2021. \"Green Chemistry Approaches to Reductive Amination Reactions.\" Journal of Organic Chemistry 86 (2): 1254–1265.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Campbell, J. L., & McAllister, I. (2018). The role of party identification in voting behavior: A comparative analysis. American Journal of Political Science, 62(3), 597-611.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Dahlberg, C., & Fornara, N. (2016). Climate change and democratic politics: Public opinion and policy responses. Environmental Politics, 25(5), 705-725.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Erikson, R. S., Wright, R. C., & McIver, D. (2015). Partisan realignment in American politics. Annual Review of Political Science, 18, 349-368.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "apa",
+  "has_doi": false,
+  "reference": "Fenno, R. F., Jr. (2017). Representation revisited: Congresspersons and their district. Political Research Quarterly, 70(2), 489-503.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Smith, J., & Johnson, L. (2021). The impact of social media on political polarization. Political Behavior, 43(2), 345-367.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Brown, R., & Green, K. (2020). Voter turnout and electoral fraud: A comparative analysis. Journal of Political Studies, 25(4), 567-589.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Wilson, T., & Thompson, S. (2019). Climate change policy and international cooperation: Lessons from the Paris Agreement. International Studies Quarterly, 63(3), 456-478.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Lee, M., & Kim, Y. (2022). The effectiveness of campaign finance regulations in reducing corruption. Journal of Public Administration Research and Theory, 32(1), 112-134.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "elsevier-vancouver",
+  "has_doi": false,
+  "reference": "Davis, A., & Patel, V. (2020). Electoral systems and party system fragmentation: Evidence from Europe. European Journal of Political Research, 59(2), 234-257.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Brownlee, N. (2011). The Limits of Sovereignty: National Courts and the Europeanization of Social Rights. European Law Journal, 17(4), 439-461.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Cohen, A. (2008). Global Governance without a State: A Multi-level Perspective on Immigration Policy-Making. International Organization, 62(3), 569-602.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Dahlerup, D. (2012). Quotas for Women in Political Decision-making—Achievements, Experiences, Challenges. Democracy and人权 21(1), 65-96.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "harvard-cite-them-right",
+  "has_doi": false,
+  "reference": "Falk, R. (2011). Human Security, Human Rights, and the Future of World Order. Human Rights Quarterly, 33(4), 793-820.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Smith, John. \"The Impact of Social Media on Political Participation.\" Journal of Political Science, vol. 45, no. 3, 2020, pp. 214-232.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Jones, Emily. \"Climate Change and Domestic Politics: A Comparative Analysis.\" Political Studies, vol. 68, no. 2, 2020, pp. 345-367.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Green, Robert. \"The Role of Elite Influence in Policy Formation.\" International Journal of Politics, vol. 57, no. 4, 2021, pp. 567-589.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Harris, Patricia. \"Gender Representation in National Parliaments: An Empirical Study.\" Journal of Women's History, vol. 32, no. 1, 2021, pp. 78-101.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "modern-language-association",
+  "has_doi": false,
+  "reference": "Lopez, Miguel. \"The Effectiveness of Anti-Corruption Campaigns in Developing Countries.\" Developing World Economics, vol. 69, no. 5, 2020, pp. 456-478.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Bennett, Walter L., and Alexandra Segerfeldt. 2014. \"Networks of Power: The Rise of Cyber-Activism.\" Journal of Communication 64 (2): 301–319.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Coleman, James S. 1990. \"Foundation, Goal, and Structure of Sociological Theory.\" Sociological Theory 8 (1): 30–47.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Diamond, Larry, and Marc F. Plattner, eds. 2018. The Global Resurgence of Democracy. Johns Hopkins University Press.",
+  "split": "test"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Gutmann, Amy, and Dennis Thompson. 2004. \"Deliberative Democracy and the Epistemology of Democratic Practice.\" Political Theory 32 (5): 719–742.",
+  "split": "dev"
+ },
+ {
+  "label": "fabricated",
+  "field": "political science",
+  "style": "chicago-author-date",
+  "has_doi": false,
+  "reference": "Rucht, Dieter, ed. 2005. Theories of Social Movements: A Reader. Lanham: Rowman & Littlefield.",
+  "split": "dev"
+ }
+]

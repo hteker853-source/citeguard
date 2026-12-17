@@ -1,5 +1,8 @@
 import { ParsedCitation } from './citationParser';
-import { scoreClaimAlignment } from './semanticScorer';
+import { NliScores, scoreClaimAlignment, scoreClaimNli } from './semanticScorer';
+
+/** Chosen on the development claim pairs (eval/results_nli.json). */
+export const NLI_CONTRADICTION_THRESHOLD = 98;
 
 export type VerificationStatus =
   | 'VERIFIED'
@@ -30,6 +33,7 @@ export interface VerificationResult {
   claimAlignment: number | null;
   alignmentMethod: 'onnx-minilm' | 'lexical-cosine' | null;
   alignmentBasis: 'abstract' | 'title-only' | null;
+  claimNli?: NliScores | null;
   issues: string[];
   metadata: VerifiedMetadata | null;
   apa7: string;
@@ -159,6 +163,36 @@ async function fetchCrossrefByDoi(doi: string): Promise<FetchOutcome<any>> {
   return out;
 }
 
+const compact = (t: string) => normalizeTitle(t).replace(/ /g, '');
+const plain = (t: string) => (t || '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
+function authorNames(cr: any): string[] {
+  return Array.isArray(cr?.author)
+    ? cr.author.map((a: any) => a.name || `${a.given ? a.given + ' ' : ''}${a.family || ''}`.trim()).filter(Boolean)
+    : [];
+}
+
+const hasName = (names: string[], surname: string) => {
+  const want = compact(surname);
+  return Boolean(want) && names.some((n) => compact(n).includes(want));
+};
+
+/** Title similarity that tolerates an omitted subtitle. */
+function titleScore(cited: string, official: string): number {
+  const c = compact(cited), o = compact(official);
+  if (!c || !o) return 0;
+  if (c === o || (c.length > 25 && o.startsWith(c))) return 1;
+  return titleTokenJaccard(cited, official);
+}
+
+/** Words of the cited title that the official title does not contain (catches "not", swapped or invented words). */
+export function extraTitleWords(cited: string, official: string): string[] {
+  if (compact(official).includes(compact(cited))) return [];
+  const words = new Set(normalizeTitle(official).split(' '));
+  const joined = compact(official);
+  return normalizeTitle(cited).split(' ').filter((w) => w.length > 1 && !words.has(w) && !(w.length > 4 && joined.includes(w)));
+}
+
 async function searchCrossrefByTitle(title: string, authorLast: string): Promise<FetchOutcome<any>> {
   const q = `${title} ${authorLast}`.trim();
   const key = `cr_q_${normalizeTitle(q).slice(0, 64)}`;
@@ -166,22 +200,28 @@ async function searchCrossrefByTitle(title: string, authorLast: string): Promise
   if (c.hit) return c.value ? { ok: true, data: c.value } : { ok: false, notFound: true, error: 'cached miss' };
 
   const out = await fetchJsonSafe(
-    `https://api.crossref.org/works?query.bibliographic=${encodeURIComponent(q)}&rows=4`
+    `https://api.crossref.org/works?query.bibliographic=${encodeURIComponent(q)}&rows=8`
   );
   if (!out.ok) return out;
 
   const items = out.data?.message?.items || [];
-  let best: any = null;
-  let bestSim = 0;
+  let matched: any = null;
+  let bestRank = 0;
+  const shortTitle = normalizeTitle(title).split(' ').length <= 4;
   for (const item of items) {
-    const candTitle = Array.isArray(item.title) ? item.title[0] : item.title || '';
-    const sim = titleTokenJaccard(title, candTitle);
-    if (sim > bestSim) {
-      bestSim = sim;
-      best = item;
+    if (/^(peer-review|component)$/.test(item.type || '')) continue;
+    const candTitle = plain(Array.isArray(item.title) ? item.title[0] : item.title || '');
+    if (/^(review of|book review)/i.test(candTitle)) continue;
+    const sim = titleScore(title, candTitle);
+    const sameAuthor = hasName(authorNames(item), authorLast);
+    // A short title ("Deep learning") matches many works, so it only counts together with the author.
+    if (sim < 0.58 || (shortTitle && !sameAuthor)) continue;
+    const rank = sim + (sameAuthor ? 0.5 : 0) + (item.type === 'reference-entry' ? -0.2 : 0);
+    if (rank > bestRank) {
+      bestRank = rank;
+      matched = item;
     }
   }
-  const matched = bestSim >= 0.58 ? best : null;
   setCached(key, matched);
   return matched ? { ok: true, data: matched } : { ok: false, notFound: true, error: 'no match' };
 }
@@ -250,6 +290,33 @@ async function hasRetractionNotice(doi: string): Promise<boolean> {
   );
   setCached(key, retracted);
   return retracted;
+}
+
+/**
+ * Surnames from an author list in any common shape: "Smith, J., & Lee, K." (APA, Harvard), "J. Smith, K. Lee, and M. Wu" (IEEE),
+ * "Smith J, Lee K, et al." (Vancouver), "Smith, John, Kim Lee, and Mia Wu" (MLA, Chicago). Single words are ignored
+ * because they may be given names or mononyms.
+ */
+export function listedSurnames(authors: string): string[] {
+  const apa = [...authors.matchAll(/(\p{L}[\p{L}'’\- ]*?),\s*(?:\p{Lu}\.[\s-]*)+/gu)]
+    .map((m) => m[1].replace(/^(?:and|&)\s+/, '').trim())
+    .filter((n) => n.length > 1 && !/^(jr|sr)$/i.test(n));
+  if (apa.length > 1) return apa;
+  const pieces = authors
+    .replace(/\bet al\.?/gi, '')
+    .split(/\s*,\s*(?:and\s+|&\s*)?|\s+and\s+|\s*&\s*/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+  const out: string[] = [];
+  pieces.forEach((piece, i) => {
+    const tokens = piece.split(/\s+/).filter((t) => !/^\p{Lu}\.?$/u.test(t) || false);
+    const trailing = piece.match(/^(.+?)\s+\p{Lu}{1,4}$/u); // Vancouver "Smith JA"
+    const surname = trailing ? trailing[1] : tokens[tokens.length - 1];
+    if (!surname) return;
+    if (i === 0) out.push(trailing ? trailing[1] : piece.replace(/,$/, '').split(/\s+/).pop() || piece);
+    else if (piece.split(/\s+/).length >= 2) out.push(surname);
+  });
+  return out;
 }
 
 function toApaAuthor(fullName: string): string {
@@ -400,16 +467,28 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
     if (oaExtra.ok) oa = oaExtra.data;
   }
 
-  const officialTitle =
-    (Array.isArray(cr?.title) ? cr.title[0] : cr?.title) ||
-    oa?.display_name ||
-    oa?.title ||
-    cit.title;
+  const officialTitle = plain(
+    (Array.isArray(cr?.title) ? cr.title[0] : cr?.title) || oa?.display_name || oa?.title || cit.title
+  );
+  const subtitle = plain(Array.isArray(cr?.subtitle) ? cr.subtitle[0] : '');
+  const fullTitle = subtitle ? `${officialTitle}: ${subtitle}` : officialTitle;
 
-  const titleSim = Math.round(titleTokenJaccard(cit.title, officialTitle) * 100);
+  const titleSim = Math.round(Math.max(titleScore(cit.title, officialTitle), titleScore(cit.title, fullTitle)) * 100);
 
   // 5. HARDEST HALLUCINATION TRAP: Real DOI paired with a completely fabricated/unrelated title!
   if (titleSim < 45) {
+    // The DOI is wrong. Before calling the reference invented, check whether the described work exists.
+    const found = cit.doi ? await searchCrossrefByTitle(cit.title, cit.firstAuthorLast) : null;
+    if (found?.ok && found.data?.DOI && titleScore(cit.title, plain(found.data.title?.[0])) >= 0.85 && hasName(authorNames(found.data), cit.firstAuthorLast)) {
+      const better = await verifySingleCitation({ ...cit, doi: found.data.DOI });
+      if (better.status !== 'HALLUCINATED') {
+        return {
+          ...better,
+          status: better.status === 'RETRACTED' ? 'RETRACTED' : 'MISMATCH',
+          issues: [`Wrong DOI: ${cit.doi} belongs to "${officialTitle}". The work you describe is ${found.data.DOI}.`, ...better.issues],
+        };
+      }
+    }
     return {
       citation: cit,
       status: 'HALLUCINATED',
@@ -428,9 +507,7 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
     };
   }
 
-  const crAuthors: string[] = Array.isArray(cr?.author)
-    ? cr.author.map((a: any) => `${a.given ? a.given + ' ' : ''}${a.family || ''}`.trim()).filter(Boolean)
-    : [];
+  const crAuthors = authorNames(cr);
   const oaAuthors: string[] = Array.isArray(oa?.authorships)
     ? oa.authorships.map((a: any) => a?.author?.display_name).filter(Boolean)
     : [];
@@ -479,21 +556,37 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
     }
   }
 
-  if (titleSim < 70) {
+  // Co-authors listed in "Surname, X." form must all be on the record.
+  const everyAuthor = [...crAuthors, ...oaAuthors];
+  if (everyAuthor.length) {
+    const unknown = listedSurnames(cit.authors)
+      .slice(1)
+      .filter((n) => !hasName(everyAuthor, n.split(' ').pop() || n));
+    if (unknown.length) issues.push(`Author not on the record: ${unknown.slice(0, 3).join(', ')}.`);
+  }
+
+  const citedVolume = cit.raw.match(/,\s*(\d{1,4})\s*\(\d{1,4}(?:[-–]\d+)?\)\s*[,:.]/)?.[1];
+  if (citedVolume && cr?.volume && /^\d+$/.test(cr.volume) && cr.volume !== citedVolume) {
+    issues.push(`Volume mismatch: cited ${citedVolume}, registry records ${cr.volume}.`);
+  }
+
+  const extra = extraTitleWords(cit.title, fullTitle);
+  if (extra.length) {
+    issues.push(`Title wording differs: "${extra.slice(0, 4).join(', ')}" is not in the official title "${fullTitle}".`);
+  } else if (titleSim < 70) {
     issues.push(`Partial title discrepancy (${titleSim}% token overlap with official title).`);
   }
 
   let claimAlignment: number | null = null;
   let alignmentMethod: 'onnx-minilm' | 'lexical-cosine' | null = null;
   let alignmentBasis: 'abstract' | 'title-only' | null = null;
+  let claimNli: NliScores | null = null;
   if (cit.claimSentence && (abstractAvailable || officialTitle)) {
     const scored = await scoreClaimAlignment(cit.claimSentence, officialTitle, abstract);
     claimAlignment = scored.score;
     alignmentMethod = scored.method;
     alignmentBasis = abstractAvailable ? 'abstract' : 'title-only';
-    if (abstractAvailable && claimAlignment < 24) {
-      // Shown with the result but never changes the status: a topical similarity score is not proof either way.
-    }
+    if (abstractAvailable) claimNli = await scoreClaimNli(cit.claimSentence, officialTitle, abstract);
   }
 
   let status: VerificationStatus = 'VERIFIED';
@@ -523,6 +616,7 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
     claimAlignment,
     alignmentMethod,
     alignmentBasis,
+    claimNli,
     issues,
     metadata,
     ...formatted,

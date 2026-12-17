@@ -5,6 +5,15 @@
  */
 
 let embedderPromise: Promise<any> | null = null;
+let nliPromise: Promise<any> | null = null;
+let nliStatus: 'idle' | 'loading' | 'ready' | 'failed' = 'idle';
+
+type TransformersLoader = () => Promise<any>;
+/** The browser loads the library from a CDN; tests running under Node supply their own loader. */
+let loadTransformers: TransformersLoader = () => import(/* @vite-ignore */ 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.0/+esm');
+export function setTransformersLoader(fn: TransformersLoader) {
+  loadTransformers = fn;
+}
 let modelStatus: 'idle' | 'loading' | 'ready' | 'fallback' = 'idle';
 
 export function getSemanticModelStatus() {
@@ -16,8 +25,7 @@ export async function preloadLocalModel(onProgress?: (pct: number) => void): Pro
   try {
     modelStatus = 'loading';
     if (!embedderPromise) {
-      const modUrl = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.0/+esm';
-      const { pipeline, env } = await import(/* @vite-ignore */ modUrl);
+      const { pipeline, env } = await loadTransformers();
       env.allowLocalModels = false;
       embedderPromise = pipeline('feature-extraction', 'Xenova/all-MiniLM-L6-v2', {
         progress_callback: (info: any) => {
@@ -101,4 +109,59 @@ export async function scoreClaimAlignment(
   // Calibrate lexical cosine into intuitive 0-100 alignment range
   const calibrated = Math.min(96, Math.round(Math.pow(lex, 0.55) * 100));
   return { score: calibrated, method: 'lexical-cosine' };
+}
+
+export function getNliStatus() {
+  return nliStatus;
+}
+
+/** Loads the small natural-language-inference model (about 90 MB, cached by the browser). */
+export async function preloadNliModel(onProgress?: (pct: number) => void): Promise<boolean> {
+  if (nliStatus === 'ready') return true;
+  try {
+    nliStatus = 'loading';
+    if (!nliPromise) {
+      const { pipeline, env } = await loadTransformers();
+      env.allowLocalModels = false;
+      nliPromise = pipeline('text-classification', 'Xenova/nli-deberta-v3-xsmall', {
+        progress_callback: (info: any) => {
+          if (onProgress && typeof info?.progress === 'number') onProgress(Math.round(info.progress));
+        },
+      });
+    }
+    await nliPromise;
+    nliStatus = 'ready';
+    return true;
+  } catch (err) {
+    console.warn('NLI model unavailable:', err);
+    nliStatus = 'failed';
+    return false;
+  }
+}
+
+export interface NliScores {
+  entailment: number;
+  contradiction: number;
+}
+
+/** Strongest entailment and contradiction of the claim against any single sentence of the abstract (0..100). */
+export async function scoreClaimNli(claim: string, title: string, abstract: string): Promise<NliScores | null> {
+  if (nliStatus !== 'ready' || !nliPromise || !claim) return null;
+  const clf = await nliPromise;
+  const sentences = [title, ...(abstract || '').split(/(?<=[.!?])\s+/)].map((x) => x.trim()).filter((x) => x.length > 20).slice(0, 14);
+  let entailment = 0;
+  let contradiction = 0;
+  for (const premise of sentences) {
+    const inputs = clf.tokenizer(premise.slice(0, 600), { text_pair: claim.slice(0, 400), truncation: true, max_length: 320 });
+    const logits: Float32Array = (await clf.model(inputs)).logits.data;
+    const exps = Array.from(logits).map((v) => Math.exp(v - Math.max(...logits)));
+    const total = exps.reduce((x, y) => x + y, 0);
+    const labels: Record<string, string> = clf.model.config.id2label || {};
+    exps.forEach((e, i) => {
+      const label = String(labels[i] ?? '').toLowerCase();
+      if (label.startsWith('entail')) entailment = Math.max(entailment, e / total);
+      if (label.startsWith('contra')) contradiction = Math.max(contradiction, e / total);
+    });
+  }
+  return { entailment: Math.round(entailment * 100), contradiction: Math.round(contradiction * 100) };
 }

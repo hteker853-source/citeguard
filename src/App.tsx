@@ -7,7 +7,8 @@ import { DEMO_PRESETS } from './engine/presets';
 import { bibtexToReferences, extractCitations, ParsedCitation } from './engine/citationParser';
 import { OPENALEX_KEY_STORAGE, verifySingleCitation, VerificationResult, VerificationStatus } from './engine/verifier';
 import { extractTextFromFile } from './engine/fileParser';
-import { preloadLocalModel, getSemanticModelStatus } from './engine/semanticScorer';
+import { preloadLocalModel, getSemanticModelStatus, preloadNliModel, getNliStatus } from './engine/semanticScorer';
+import { NLI_CONTRADICTION_THRESHOLD } from './engine/verifier';
 import evaluation from '../eval/results_test.json';
 import claimEval from '../eval/results_claims.json';
 
@@ -67,6 +68,8 @@ export default function App() {
   const [online, setOnline] = useState(() => navigator.onLine);
   const [model, setModel] = useState(getSemanticModelStatus());
   const [modelPct, setModelPct] = useState(0);
+  const [nli, setNli] = useState(getNliStatus());
+  const [nliPct, setNliPct] = useState(0);
   const [apiKey, setApiKey] = useState(() => localStorage.getItem(OPENALEX_KEY_STORAGE) || '');
   const fileInput = useRef<HTMLInputElement>(null);
   const run = useRef(0);
@@ -106,6 +109,14 @@ export default function App() {
     await Promise.all(Array.from({ length: CONCURRENCY }, worker));
     if (run.current === id) setProgress(null);
   }
+
+  const detected = useMemo(() => {
+    try {
+      return extractCitations(/^\s*@\w+\s*\{/.test(text) ? bibtexToReferences(text) : text);
+    } catch {
+      return [];
+    }
+  }, [text]);
 
   function verify(source = text) {
     const input = /^\s*@\w+\s*\{/.test(source) ? bibtexToReferences(source) : source;
@@ -211,6 +222,19 @@ export default function App() {
                   <Lock aria-hidden className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                   Files are read in this tab. For each reference only its title, first author and DOI are sent to Crossref and OpenAlex.
                 </p>
+                <details className="mt-3 text-xs text-slate-700" aria-label="References detected">
+                  <summary className="cursor-pointer font-semibold">{detected.length} reference{detected.length === 1 ? '' : 's'} detected: what will be sent</summary>
+                  {detected.length === 0 ? (
+                    <p className="mt-1 text-slate-600">Nothing is sent yet. Add a "References" heading or paste a reference list.</p>
+                  ) : (
+                    <ol className="mt-1 max-h-48 list-decimal space-y-1 overflow-auto pl-5">
+                      {detected.map((c) => (
+                        <li key={c.id}><span className="font-medium">{c.firstAuthorLast || '?'}{c.year ? `, ${c.year}` : ''}</span>: {c.title.slice(0, 90)}{c.doi ? ` · ${c.doi}` : ''}</li>
+                      ))}
+                    </ol>
+                  )}
+                  <p className="mt-1 text-slate-600">Only these title, first-author and DOI values leave your browser. Check the count against your document.</p>
+                </details>
                 <details className="mt-3 text-xs text-slate-700">
                   <summary className="cursor-pointer font-semibold">Optional settings</summary>
                   <label className="mt-2 block" htmlFor="oa">OpenAlex API key (free). Without it, OpenAlex title search has a small daily limit. Stored only in this browser.</label>
@@ -221,6 +245,12 @@ export default function App() {
                     <Cpu aria-hidden className="h-3.5 w-3.5" />
                     {model === 'ready' ? 'Local topic model active' : model === 'loading' ? `Loading model ${modelPct}%` : model === 'fallback' ? 'Model unavailable, using word overlap' : 'Load local topic model (~23 MB)'}
                   </button>
+                  <button className={`${btn} mt-2 ml-2`} disabled={nli === 'loading' || nli === 'ready'}
+                    onClick={async () => { setNli('loading'); setNli((await preloadNliModel(setNliPct)) ? 'ready' : 'failed'); }}>
+                    <Cpu aria-hidden className="h-3.5 w-3.5" />
+                    {nli === 'ready' ? 'Claim-check model active' : nli === 'loading' ? `Loading model ${nliPct}%` : nli === 'failed' ? 'Claim-check model unavailable' : 'Load claim-check model (~90 MB)'}
+                  </button>
+                  <p className="mt-1 text-slate-600">Both models run in this tab. After loading, verify again to include the claim check.</p>
                 </details>
               </div>
             </section>
@@ -283,7 +313,14 @@ export default function App() {
                           {r.claimAlignment !== null && r.citation.claimSentence && (
                             <p className="mt-2 rounded-lg bg-white/80 p-2 text-xs">
                               <strong>Topic match ({r.alignmentMethod === 'onnx-minilm' ? 'embedding' : 'word overlap'}, {r.claimAlignment}%):</strong> “{r.citation.claimSentence}”
-                              <span className="block text-slate-600">Compares topics with the {r.alignmentBasis === 'abstract' ? 'abstract' : 'title'}. It cannot tell whether the source agrees or disagrees with your sentence.</span>
+                              <span className="block text-slate-600">Compares topics with the {r.alignmentBasis === 'abstract' ? 'abstract' : 'title'}. {r.claimNli ? '' : 'Load the claim-check model in Optional settings to test whether the abstract contradicts your sentence.'}</span>
+                            </p>
+                          )}
+                          {r.claimNli && (
+                            <p className={`mt-2 rounded-lg p-2 text-xs font-medium ${r.claimNli.contradiction >= NLI_CONTRADICTION_THRESHOLD ? 'border border-red-300 bg-red-50 text-red-900' : 'bg-white/80 text-slate-700'}`}>
+                              {r.claimNli.contradiction >= NLI_CONTRADICTION_THRESHOLD
+                                ? 'Claim check: the abstract appears to state the opposite of your sentence. Read the source before citing it.'
+                                : 'Claim check: no sentence of the abstract contradicts yours. This does not prove the source supports it.'}
                             </p>
                           )}
                           {r[format] && r.status !== 'RETRACTED' && (
