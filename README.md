@@ -10,7 +10,7 @@
 
 ## 1. The Problem: Hallucinated Citations & Retracted Science
 
-As students, researchers, and journalists increasingly rely on AI writing assistants, **fabricated academic citations ("citation hallucinations")** and **unflagged retracted papers** have become an epidemic across university assignments, thesis drafts, and peer-reviewed submissions.
+As students, researchers, and journalists increasingly rely on AI writing assistants, **fabricated academic citations ("citation hallucinations")** and **unflagged retracted papers** have become a recurring problem in student and research writing, thesis drafts, and peer-reviewed submissions.
 
 ---
 
