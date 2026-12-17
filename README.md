@@ -65,6 +65,17 @@ References are read in six styles (APA, IEEE, Vancouver, Harvard, MLA, Chicago) 
 
 It never changes a reference's status. The topic-match percentage shown on each card compares your sentence with the abstract; it detects wrong sources (40/40 on test pairs) but not reversed findings (1/40).
 
+## Real bibliographies — fresh runs, reported as measured (17 Dec 2026)
+
+The 233-reference test above uses references formatted by Crossref. Real article bibliographies are harder, and the first runs on them went badly. Both runs are single runs on untouched cohorts; nothing here was tuned on the numbers before they were taken.
+
+| Cohort | Articles / references | Verified | Called "fabricated"/not found although real | Mismatch flagged | List split exactly right |
+|---|---|---|---|---|---|
+| PMC open-access articles (code `cefbd13`) | 50 / 1000 (500 printed + 500 with DOI added) | DOI present: 35 % (138/394) · no DOI: 6.6 % (7/106) | DOI present: 27 % · no DOI: 78 % | 38 % / 15 % | 24 of 50 articles |
+| arXiv papers (code `e611165`, after parser fixes) | 33 / 660 | DOI present: 16.5 % (19/115) · no DOI: 30.7 % (66/215) | 62 % / 53 % | 22 % / 16 % | 12 of 33 articles |
+
+What this means: **on real bibliographies CiteGuard currently verifies only a minority of genuine references and wrongly raises "not found" or "mismatch" on many of them.** Use it as a triage list, not as a verdict. Known causes: (1) reference splitting and field parsing fail on many real layouts (Nature style, initials glued to surnames in PMC text, no-punctuation lists); I fixed the five formats seen in the PMC failures *after* that run (commit `e611165`, five new tests), so the PMC number is the before-fix number and the PMC cohort is no longer untouched; (2) OpenAlex title search hit its daily limit during both runs (the card says so), so preprints, books and grey literature, which arXiv bibliographies are full of, were checked against Crossref only; (3) many arXiv references have no DOI and no Crossref record at all. The arXiv run is the post-fix figure but is dominated by cause 2 and 3, so it is not a clean measurement of the parser. A run with OpenAlex available is still to be done. Raw results: `eval/results_real_pmc.json`, `eval/results_real_arxiv.json`; frozen commits in `eval/real/`.
+
 **Caveats.** Test references come from Crossref metadata formatted by Crossref, so scanned or hand-typed lists with typos are not measured. OpenAlex title search was over its daily budget, so results use Crossref search plus DOI lookups. The earlier 283-reference APA-only set (`eval/results_test.json`) was seen by an independent reviewer and is kept for history only. Everything under `eval/` reproduces the numbers:
 
 ```bash
