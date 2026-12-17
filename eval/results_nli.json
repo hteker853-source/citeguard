@@ -4,7 +4,7 @@
  "test": {
   "support": {
    "n": 40,
-   "flagged": 3
+   "flagged": 2
   },
   "wrong_source": {
    "n": 40,
@@ -12,7 +12,7 @@
   },
   "contradiction": {
    "n": 40,
-   "flagged": 36
+   "flagged": 34
   }
  },
  "minilm": {
@@ -41,5 +41,7 @@
   "contradictions_caught": 0,
   "contradictions_n": 40
  },
- "note": "NLI model Xenova/nli-deberta-v3-xsmall run through the product's own scoreClaimNli under Node on Colab; threshold chosen on dev pairs."
+ "note": "NLI model Xenova/nli-deberta-v3-xsmall run through the product's own scoreClaimNli under Node on Colab; threshold chosen on dev pairs.",
+ "max_entailment": 10,
+ "rule": "flag if contradiction >= 98 and no abstract sentence entails the claim (entailment < 10); dev tie broken toward the more conservative rule"
 }

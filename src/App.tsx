@@ -8,9 +8,9 @@ import { bibtexToReferences, extractCitations, ParsedCitation } from './engine/c
 import { OPENALEX_KEY_STORAGE, verifySingleCitation, VerificationResult, VerificationStatus } from './engine/verifier';
 import { extractTextFromFile } from './engine/fileParser';
 import { preloadLocalModel, getSemanticModelStatus, preloadNliModel, getNliStatus } from './engine/semanticScorer';
-import { NLI_CONTRADICTION_THRESHOLD } from './engine/verifier';
-import evaluation from '../eval/results_test.json';
-import claimEval from '../eval/results_claims.json';
+import { isContradiction } from './engine/verifier';
+import evaluation from '../eval/results_styles_test.json';
+import claimEval from '../eval/results_nli.json';
 
 const STATUS: Record<VerificationStatus, { label: string; card: string; badge: string; icon: React.ElementType }> = {
   VERIFIED: { label: 'Verified', card: 'border-emerald-200 bg-emerald-50', badge: 'bg-emerald-700', icon: ShieldCheck },
@@ -47,12 +47,12 @@ function toMarkdown(rs: VerificationResult[]) {
 
 type Rate = { k: number; n: number; rate: number; ci95: number[] } | null;
 const METRICS: [string, string, string][] = [
-  ['real_passed', 'Real references passed', 'Share of real references marked Verified (higher is better).'],
-  ['real_false_not_found', 'False alarms: real called missing', 'Real references reported as not found or fabricated (lower is better).'],
-  ['fabricated_flagged', 'Fabricated references flagged', 'LLM-invented references given any status other than Verified.'],
-  ['fabricated_reported_missing', 'Fabricated reported as missing', 'LLM-invented references reported as not found or fabricated.'],
-  ['corrupted_flagged', 'Corrupted references flagged', 'Real works with one altered field (year, author, title or DOI) that were flagged.'],
-  ['retracted_detected', 'Retracted works detected', 'Retracted works marked Retracted.'],
+  ['real_verified', 'Real references verified', 'Real references from random Crossref works, in six citation styles, marked Verified.'],
+  ['real_wrongly_called_missing', 'False alarms: real called missing', 'Real references reported as not found or fabricated (lower is better).'],
+  ['corrupted_flagged', 'Corrupted references flagged', 'Real works with a changed year, first author, co-author or one title word that were not marked Verified.'],
+  ['retracted_detected', 'Retracted works detected', 'Retracted papers marked Retracted.'],
+  ['fabricated_flagged', 'Fabricated references flagged', 'References invented by an open language model that were not marked Verified.'],
+  ['corrupted_flagged_by_baseline', 'Same corrupted set, naive baseline', 'Accepting any reference whose title matches Crossref\'s top hit would catch only this many.'],
 ];
 
 export default function App() {
@@ -317,9 +317,9 @@ export default function App() {
                             </p>
                           )}
                           {r.claimNli && (
-                            <p className={`mt-2 rounded-lg p-2 text-xs font-medium ${r.claimNli.contradiction >= NLI_CONTRADICTION_THRESHOLD ? 'border border-red-300 bg-red-50 text-red-900' : 'bg-white/80 text-slate-700'}`}>
-                              {r.claimNli.contradiction >= NLI_CONTRADICTION_THRESHOLD
-                                ? 'Claim check: the abstract appears to state the opposite of your sentence. Read the source before citing it.'
+                            <p className={`mt-2 rounded-lg p-2 text-xs font-medium ${isContradiction(r.claimNli) ? 'border border-red-300 bg-red-50 text-red-900' : 'bg-white/80 text-slate-700'}`}>
+                              {isContradiction(r.claimNli)
+                                ? 'Claim check: a sentence of the abstract may contradict yours. The check is imperfect and can raise false alarms, so read the source before deciding.'
                                 : 'Claim check: no sentence of the abstract contradicts yours. This does not prove the source supports it.'}
                             </p>
                           )}
@@ -346,7 +346,7 @@ export default function App() {
           <section role="tabpanel" className="rounded-2xl border border-slate-200 bg-white p-5">
             <h2 className="font-serif text-2xl font-bold">Held-out test results</h2>
             <p className="mt-1 text-sm text-slate-600">
-              {evaluation.metrics.items} references from eight disciplines that were not used while developing the checks, run through the same code as this page on {evaluation.date.slice(0, 10)}. Brackets show 95% Wilson confidence intervals.
+              {evaluation.metrics.items} references in six citation styles (APA, IEEE, Vancouver, Harvard, MLA, Chicago), drawn at random from Crossref and never looked at while the checks were developed, run once through the same code as this page on {evaluation.date.slice(0, 10)}. Brackets show 95% Wilson confidence intervals.
             </p>
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {METRICS.map(([key, label, what]) => {
@@ -361,17 +361,17 @@ export default function App() {
                 ) : null;
               })}
             </div>
-            <h3 className="mt-6 font-serif text-lg font-bold">Topic match on claim sentences</h3>
-            <p className="mt-1 text-sm text-slate-600">{claimEval.minilm.test_n} test pairs: a sentence about a paper, matched with its own abstract or with another paper from the same field. Threshold chosen on separate development pairs.</p>
-            <div className="mt-2 overflow-x-auto">
-              <table className="w-full min-w-[28rem] text-left text-sm">
-                <thead><tr className="border-b border-slate-300"><th className="py-1">Scorer</th><th>Wrong source caught</th><th>Right source passed</th><th>Reversed finding caught</th></tr></thead>
-                <tbody>{([['Local model (MiniLM)', claimEval.minilm], ['Word overlap (default)', claimEval.lexical]] as const).map(([name, m]) => (
-                  <tr key={name} className="border-b border-slate-200"><td className="py-1">{name}</td><td>{m.unsupported_caught}/{m.unsupported_n}</td><td>{m.supported_passed}/{m.supported_n}</td><td>{m.contradictions_caught}/{m.contradictions_n}</td></tr>
-                ))}</tbody>
-              </table>
-            </div>
-            <p className="mt-2 text-sm font-medium text-slate-800">The last column is the important limit: a sentence that states the opposite of the paper still looks like a match. Read the source.</p>
+            <p className="mt-3 text-sm text-slate-700">
+              Two of the 102 "fabricated" references turned out to be real papers the model recalled correctly (for example LeCun, Bengio and Hinton, <em>Deep learning</em>); the tool correctly verified them, and they are counted as misses here. Both real references wrongly called missing have non-Latin titles, which title matching does not yet handle.
+            </p>
+            <h3 className="mt-6 font-serif text-lg font-bold">Claim check (optional model)</h3>
+            <p className="mt-1 text-sm text-slate-600">120 held-out pairs of a claim sentence and a paper. The check flags a sentence when a sentence of the abstract contradicts it. Thresholds were chosen on separate development pairs.</p>
+            <ul className="mt-2 list-disc pl-5 text-sm">
+              <li>Opposite finding flagged: {claimEval.test.contradiction.flagged} of {claimEval.test.contradiction.n}</li>
+              <li>False alarm on a correct sentence: {claimEval.test.support.flagged} of {claimEval.test.support.n}</li>
+              <li>Sentence matched with a paper from the wrong source flagged: {claimEval.test.wrong_source.flagged} of {claimEval.test.wrong_source.n}</li>
+            </ul>
+            <p className="mt-2 text-sm font-medium text-slate-800">The check is imperfect: it can flag a correct sentence, for example when the abstract also describes other work. It never changes a reference's status and cannot prove support. Read the source.</p>
             <p className="mt-4 text-sm text-slate-600">Dataset, scripts and per-reference outcomes are in the <code>eval/</code> folder of the repository.</p>
           </section>
         )}

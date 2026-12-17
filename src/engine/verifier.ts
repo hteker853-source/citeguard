@@ -3,6 +3,9 @@ import { NliScores, scoreClaimAlignment, scoreClaimNli } from './semanticScorer'
 
 /** Chosen on the development claim pairs (eval/results_nli.json). */
 export const NLI_CONTRADICTION_THRESHOLD = 98;
+export const NLI_MAX_ENTAILMENT = 10;
+export const isContradiction = (n: NliScores | null | undefined) =>
+  Boolean(n && n.contradiction >= NLI_CONTRADICTION_THRESHOLD && n.entailment < NLI_MAX_ENTAILMENT);
 
 export type VerificationStatus =
   | 'VERIFIED'
