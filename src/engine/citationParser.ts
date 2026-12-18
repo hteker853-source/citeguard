@@ -10,6 +10,7 @@ export interface ParsedCitation {
 }
 
 const DOI_RE = /\b(10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+)\b/i;
+const ARXIV_ID_RE = /\b(?:arxiv(?:\.org\/(?:abs|pdf)\/|[:\s]+))(\d{4}\.\d{4,5})(?:v\d+)?\b/i;
 
 function cleanDoi(raw: string | null): string | null {
   if (!raw) return null;
@@ -91,10 +92,31 @@ export function unglueInitials(s: string): string {
 }
 
 export function parseReference(raw0: string): { authors: string; year: number | null; title: string } {
-  const raw = unglueInitials(raw0);
-  const noUrl = raw.replace(/https?:\/\/\S+/gi, '').replace(/\bdoi:\s*\S+/gi, '').replace(DOI_RE, '').trim();
+  // Strip leading reference number (with or without dot/bracket, e.g. "[14] ", "14. ", "14 X. Zhu")
+  let cleaned = raw0.trim().replace(/^(?:\[\d{1,3}\]|\d{1,3}[.)]?)\s+(?=\p{Lu})/u, '');
+  // Strip arXiv/natbib repeated author-year citation label prefix: "Kakutani (1948) Kakutani, S. (1948)."
+  const dupLabel = cleaned.match(/^[\p{L}'’\- ]{2,40}(?:\s+et al\.?)?\s*\((?:19|20)\d{2}[a-z]?\)\s+(?=[\p{L}'’\-]{2,})/u);
+  if (dupLabel) {
+    const after = cleaned.slice(dupLabel[0].length);
+    const firstWord = dupLabel[0].trim().split(/[\s,(]/)[0].toLowerCase();
+    if (firstWord.length >= 2 && after.toLowerCase().startsWith(firstWord)) {
+      cleaned = after;
+    }
+  }
+  const raw = unglueInitials(cleaned);
+  // Remove URLs, DOIs, and arXiv IDs (e.g. arXiv:2008.12345 whose YYMM looks like year 2008!) before year/title parsing
+  const noUrl = raw
+    .replace(/https?:\/\/\S+/gi, '')
+    .replace(/\bdoi:\s*\S+/gi, '')
+    .replace(/\barxiv\s*(?:preprint\s*)?[:\s]+\d{4}\.\d{4,5}(?:v\d+)?\b/gi, '')
+    .replace(DOI_RE, '')
+    .trim();
   const parenYear = noUrl.match(/\((?:[A-Za-z]+\.?\s+)?((?:19|20)\d{2})[a-z]?(?:,[^)]*)?\)/);
-  const bareYears = [...noUrl.matchAll(/(?<![\d–\-/.])((?:19|20)\d{2})(?![\d–\-/])/g)];
+  // Ignore 4-digit page numbers (pp. 2008-2016) or volume/art numbers when extracting bare years
+  const noPages = noUrl.replace(/\b(?:pp?\.|pages?|vol\.|no\.|art\.?\s*no\.?)\s*\d+(?:\s*[-–—]\s*\d+)?/gi, '');
+  const bareYears = [...noPages.matchAll(/(?<![\d–\-/.:])((?:19|20)\d{2})(?![\d–\-/])/g)].filter(
+    (m) => parseInt(m[1], 10) <= new Date().getFullYear() + 1
+  );
   const vancouverYear = [...noUrl.matchAll(/\b((?:19|20)\d{2})(?:\s+[A-Z][a-z]{2}(?:\s+\d{1,2})?)?\s*[;:]/g)].pop() ?? null;
 
   // A quoted title (IEEE, MLA, Chicago) or a single-quoted one right after the year (Harvard) is unambiguous.
@@ -103,13 +125,23 @@ export function parseReference(raw0: string): { authors: string; year: number | 
   const quoted = quoted0 && quoted0.index !== undefined && /[.,)\d]$/.test(noUrl.slice(0, quoted0.index).trimEnd()) ? quoted0 : null;
   // Nature style: "Surname, A. B., Surname, C. & Surname, D. Title. Journal vol, pages (year)."
   const nature = noUrl.match(/^((?:[\p{L}'’\- ]+?, (?:\p{Lu}\.[ \-]?)+)(?:(?:,| &|, &| and) [\p{L}'’\- ]+?, (?:\p{Lu}\.[ \-]?)+)*(?: et al\.)?)\s+(?=\p{Lu})(?!\p{Lu}\.)(?![\p{L}'’\- ]+, \p{Lu}\.)(?!&)/u);
+  // Comma-separated initials-first style (RSC/APS/IEEE without quotes): "X. Zhu, J. Fu, A. Wu, Title, Journal 2018."
+  const commaInitials = noUrl.match(/^((?:(?:\p{Lu}\.\s*){1,3}[\p{L}'’\-]+)(?:,\s*(?:and\s+|&\s*)?(?:\p{Lu}\.\s*){1,3}[\p{L}'’\-]+)*(?:,?\s*(?:and\s+|&\s*)?et al\.?)?),\s+(?=[\p{Lu}"“])(?!(?:\p{Lu}\.\s*){1,3}[\p{L}'’\-]+[,.\s])/u);
 
   let authors = '';
   let rest = noUrl;
   let title = '';
   let year: string | undefined = parenYear?.[1] ?? vancouverYear?.[1] ?? bareYears[bareYears.length - 1]?.[1];
 
-  const vancouver = noUrl.match(/^((?:[^.,;()]+ \p{Lu}{1,4})(?:, [^.,;()]+ \p{Lu}{1,4})*(?:, et al)?)\.\s+/u);
+  const vancouverRaw = noUrl.match(/^((?:[^.,;()]+ \p{Lu}{1,4})(?:, [^.,;()]+ \p{Lu}{1,4})*(?:, et al)?)\.\s+/u);
+  // Guard against "Thomas G. Dietterich. Title." (single Given M. followed by Surname. Title.)
+  const isMiddleInitial = Boolean(
+    vancouverRaw &&
+    !vancouverRaw[1].includes(',') &&
+    /^\p{Lu}[\p{L}'’\-]+\s+\p{Lu}$/u.test(vancouverRaw[1].trim()) &&
+    /^\p{Lu}[\p{L}'’\-]+\.\s+\p{Lu}/u.test(noUrl.slice(vancouverRaw[0].length))
+  );
+  const vancouver = isMiddleInitial ? null : vancouverRaw;
 
   // A year in brackets inside the title must not hide a Vancouver reference ("Title (1969). Journal 2016;15").
   const vancouverWins = Boolean(vancouver && (!parenYear || (vancouverYear && (parenYear.index ?? 0) > vancouver[0].length)
@@ -125,6 +157,12 @@ export function parseReference(raw0: string): { authors: string; year: number | 
   } else if (quoted && quoted.index !== undefined) {
     authors = noUrl.slice(0, quoted.index).replace(/\((?:19|20)\d{2}[a-z]?\)\.?/, '').replace(/\b(?:19|20)\d{2}[a-z]?\.?\s*$/, '');
     title = quoted[1];
+  } else if (!quoted && commaInitials) {
+    authors = commaInitials[1];
+    rest = noUrl.slice(commaInitials[0].length);
+    // Title runs until the next comma followed by journal/year or full stop
+    const cm = rest.match(/^([^,]{12,260}?),\s+(?=\p{Lu}|(?:19|20)\d{2}|vol\.|pp?\.)/u);
+    if (cm) title = cm[1];
   } else if (parenYear && parenYear.index !== undefined && parenYear.index > 2 && parenYear.index < 400 && !/\.\s+\p{Lu}[^.]*\.\s*$/u.test(noUrl.slice(0, parenYear.index).replace(/\b\p{Lu}\./gu, ''))) {
     authors = noUrl.slice(0, parenYear.index);
     rest = noUrl.slice(parenYear.index + parenYear[0].length).replace(/^[.,:\s]+/, '');
@@ -146,7 +184,8 @@ export function parseReference(raw0: string): { authors: string; year: number | 
     const m = rest.match(/^((?:\b(?:vs|cf|e\.g|i\.e|St|Dr|U\.S)\.|\d\.\d|\b\p{Lu}\.|[^.?!]){4,300}[?!]?)/u);
     title = m ? m[1] : rest.slice(0, 140);
   }
-  return { authors: authors.replace(/[.,\s]+$/, '').trim(), year: year ? parseInt(year, 10) : null, title: title.replace(/[,.\s]+$/, '').trim() };
+  const cleanTitle = title.replace(/,?\s*(?:19|20)\d{2}[a-z]?$/, '').replace(/[,.\s]+$/, '').trim();
+  return { authors: authors.replace(/[.,\s]+$/, '').trim(), year: year ? parseInt(year, 10) : null, title: cleanTitle };
 }
 
 /** Turns BibTeX entries into reference lines the citation parser understands. */
@@ -203,7 +242,8 @@ export function extractCitations(fullText: string): ParsedCitation[] {
 
   return rawEntries.map((raw, idx) => {
     const doiMatch = raw.match(DOI_RE);
-    const doi = cleanDoi(doiMatch ? doiMatch[1] : null);
+    const arxivMatch = !doiMatch ? raw.match(ARXIV_ID_RE) : null;
+    const doi = cleanDoi(doiMatch ? doiMatch[1] : arxivMatch ? `10.48550/arXiv.${arxivMatch[1]}` : null);
 
     const { authors, year, title } = parseReference(raw);
 

@@ -115,10 +115,11 @@ function reconstructAbstract(inverted: Record<string, number[]> | null | undefin
  * Crossref's public pool allows about one list query per second, one at a time, and its throttling responses carry no
  * CORS header (the browser only sees a network error). List queries are therefore serialised and retried.
  */
-/** Optional contact address for the "polite pool" of Crossref/OpenAlex. Kept only in this browser; never set by default. */
+/** Contact address for Crossref/OpenAlex polite pools. Defaults to the project's dedicated bot contact; users can override in Settings. */
 export const CONTACT_STORAGE = 'citeguard_contact';
+export const DEFAULT_POLITE_CONTACT = '265907797+hteker853-source@users.noreply.github.com';
 const withContact = (url: string) => {
-  const m = getStorage()?.getItem(CONTACT_STORAGE)?.trim();
+  const m = getStorage()?.getItem(CONTACT_STORAGE)?.trim() || DEFAULT_POLITE_CONTACT;
   return m && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m) ? `${url}${url.includes('?') ? '&' : '?'}mailto=${encodeURIComponent(m)}` : url;
 };
 let crossrefQueue: Promise<unknown> = Promise.resolve();
@@ -243,11 +244,14 @@ function titleScore(cited: string, official: string): number {
 }
 
 /** Words of the cited title that the official title does not contain (catches "not", swapped or invented words). */
+const BENIGN_STOPWORDS = new Set(['the', 'of', 'in', 'on', 'for', 'and', 'to', 'an', 'by', 'at', 'as', 'from', 'with']);
 export function extraTitleWords(cited: string, official: string): string[] {
   if (compact(official).includes(compact(cited))) return [];
   const words = new Set(normalizeTitle(official).split(' '));
   const joined = compact(official);
-  return normalizeTitle(cited).split(' ').filter((w) => w.length > 1 && !words.has(w) && !(w.length > 4 && joined.includes(w)));
+  return normalizeTitle(cited)
+    .split(' ')
+    .filter((w) => w.length > 1 && !words.has(w) && !(w.length >= 3 && joined.includes(w) && (w.length > 4 || BENIGN_STOPWORDS.has(w))));
 }
 
 async function searchCrossrefByTitle(title: string, authorLast: string): Promise<FetchOutcome<any>> {

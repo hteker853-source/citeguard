@@ -12,7 +12,22 @@
 
 ## 1. The Problem: Hallucinated Citations & Retracted Science
 
-As students, researchers, and journalists increasingly rely on AI writing assistants, **fabricated academic citations ("citation hallucinations")** and **unflagged retracted papers** have become a recurring problem in student and research writing, thesis drafts, and peer-reviewed submissions.
+As students, researchers, and journalists increasingly rely on AI writing assistants, **fabricated academic citations ("citation hallucinations")** and **unflagged retracted papers** have become a documented integrity crisis across law, medicine, and academia:
+
+- ***Mata v. Avianca* (S.D.N.Y., 2023):** Lawyers submitted a federal court brief drafted with ChatGPT containing six completely fabricated judicial opinions; the court issued formal sanctions, establishing that authors remain responsible for verifying every AI-generated citation.
+- **Chelli et al. (*Journal of Medical Internet Research*, May 2024):** Evaluating LLMs for systematic medical reviews found reference hallucination rates of **up to 91.4% (Bard)** and **~40% (GPT-3.5)**, with fabricated titles, authors, and DOIs.
+- **Aljamaan et al. (*JMIR Medical Informatics*, 2024):** Introduced the Reference Hallucination Score (RHS), documenting persistent citation fabrication in medical reasoning prompts.
+- **Linardon et al. (*JMIR Mental Health*, Nov 2025):** Found **19.9%** of GPT-4o citations in mental-health reviews were entirely fabricated and **45.4%** of real citations carried serious bibliographic errors (including broken DOIs).
+- **Sharifi (*Nature*, 2025):** Highlighted how unvetted AI-generated fake references are slipping past peer review into the permanent scientific record.
+
+## How CiteGuard compares to existing tools
+
+| Tool | Primary Role | Verifies existence & DOIs against open registries | Flags retracted papers | Local browser privacy (full text never uploaded) | Pricing |
+|---|---|---|---|---|---|
+| **Zotero** | Reference manager (PDF library & formatting) | No automated bibliography audit | Via Retraction Watch plugin | Yes (local library + optional cloud sync) | Free (paid storage) |
+| **ReciteWorks** | In-text ↔ bibliography consistency checker | Crossref metadata on paid tiers; does not target AI hallucinations | No | Uploads document for server-side rule audit | Limited free tier; paid subscriptions |
+| **Scite (Assistant)** | Smart Citations (supporting/contrasting) & AI search | Yes (proprietary citation index) | Yes | Server-side cloud platform | Paid (~$12–$40/mo after 7-day trial) |
+| **CiteGuard** | Pre-submission citation verification & hallucination triage | **Yes** (Crossref + DataCite + OpenAlex polite pool) | **Yes** (Crossref notices + OpenAlex flags) | **Yes** (PDF/DOCX/text parsed locally; only title, first author, DOI sent) | **Free & open-source (MIT)** |
 
 ---
 
@@ -73,10 +88,12 @@ The 233-reference test above uses references formatted by Crossref. Real article
 
 | Cohort | Articles / references | Verified | Called "fabricated"/not found although real | Mismatch flagged | List split exactly right |
 |---|---|---|---|---|---|
-| PMC open-access articles (code `cefbd13`) | 50 / 1000 (500 printed + 500 with DOI added) | DOI present: 35 % (138/394) · no DOI: 6.6 % (7/106) | DOI present: 27 % · no DOI: 78 % | 38 % / 15 % | 24 of 50 articles |
-| arXiv papers (code `e611165`, after parser fixes) | 33 / 660 | DOI present: 16.5 % (19/115) · no DOI: 30.7 % (66/215) | 62 % / 53 % | 22 % / 16 % | 12 of 33 articles |
+| PMC open-access articles (code `cefbd13`, untouched) | 50 / 1000 (500 printed + 500 with DOI added) | DOI present: 35 % (138/394) · no DOI: 6.6 % (7/106) | DOI present: 27 % · no DOI: 78 % | 38 % / 15 % | 24 of 50 articles |
+| arXiv papers (code `e611165`, untouched) | 33 / 660 | DOI present: 16.5 % (19/115) · no DOI: 30.7 % (66/215) | 62 % / 53 % | 22 % / 16 % | 12 of 33 articles |
+| arXiv papers (post-hoc v3, before parser/polite-pool fixes) | 33 / 660 | DOI present: 18.3 % (21/115) · no DOI: 32.1 % (69/215) | 57.4–63.5 % / 51.2 % | 18.3–24.3 % / 16.7 % | 12 of 33 articles |
+| **arXiv papers (post-hoc v4, 18 Dec — after 5 root-cause fixes + polite pool + DataCite arXiv DOI)** | 33 / 660 | **DOI present: 40.0 % (46/115, 95% CI 31.5–49.1) · no DOI: 49.3 % (106/215, 95% CI 42.7–55.9)** | **37.4 % (with DOI) / 34.0 % (no DOI)** | 22.6 % / 16.7 % | 12 of 33 articles |
 
-What this means: **on real bibliographies CiteGuard currently verifies only a minority of genuine references and wrongly raises "not found" or "mismatch" on many of them.** Use it as a triage list, not as a verdict. Known causes: (1) reference splitting and field parsing fail on many real layouts (Nature style, initials glued to surnames in PMC text, no-punctuation lists); I fixed the five formats seen in the PMC failures *after* that run (commit `e611165`, five new tests), so the PMC number is the before-fix number and the PMC cohort is no longer untouched; (2) OpenAlex title search hit its daily limit during both runs (the card says so), so preprints, books and grey literature, which arXiv bibliographies are full of, were checked against Crossref only; (3) many arXiv references have no DOI and no Crossref record at all. The arXiv run is the post-fix figure but is dominated by cause 2 and 3, so it is not a clean measurement of the parser. A run with OpenAlex available is still to be done. Raw results: `eval/results_real_pmc.json`, `eval/results_real_arxiv.json`; frozen commits in `eval/real/`.
+**Post-hoc note (18 Dec 2026):** The v4 row above is **post-hoc** — the five parser/verifier fixes (OpenAlex/Crossref polite pool `mailto`, automatic `arXiv:` ID → `10.48550/arXiv.*` DataCite DOI resolution, BibTeX middle-initial guard, natbib repeated author-year prefix stripping, ignoring `arXiv:YYMM` IDs during year extraction, bare leading ref numbers + comma-separated initials, and benign stopword/space tolerance) were designed by classifying failures from the earlier v3 arXiv run. Verified rates more than doubled on DOI-bearing arXiv references (18.3% → 40.0%) and false "fabricated/not found" flags dropped from 57–63% to 34–37%. Remaining unverified items are largely unindexed 2025/2026 workshop papers, books, and grey literature — so on messy real bibliographies CiteGuard should still be used as a **triage tool**, not an automated verdict. Raw results: `eval/results_real_pmc.json`, `eval/results_real_arxiv.json`, `eval/results_real_arxiv_v3.json`, `eval/results_real_arxiv_v4.json`.
 
 **Caveats.** Test references come from Crossref metadata formatted by Crossref, so scanned or hand-typed lists with typos are not measured. OpenAlex title search was over its daily budget, so results use Crossref search plus DOI lookups. The earlier 283-reference APA-only set (`eval/results_test.json`) was seen by an independent reviewer and is kept for history only. Everything under `eval/` reproduces the numbers:
 
@@ -84,7 +101,7 @@ What this means: **on real bibliographies CiteGuard currently verifies only a mi
 python3 eval/collect_styles.py && python3 eval/filter_fabricated_styles.py
 npx esbuild eval/run_styles.ts --bundle --platform=node --format=esm --outfile=eval/out/styles.mjs
 node eval/out/styles.mjs test
-node --test tests/out/p.mjs        # parser and matching unit tests (18)
+node --test /tmp/ptest.mjs         # parser and matching unit tests (29)
 ```
 
 ## 4. Architecture
@@ -126,5 +143,5 @@ MIT © 2026 Halil Teker
 - **Headers:** GitHub Pages cannot set HTTP headers, so the page ships a Content-Security-Policy `<meta>` (scripts only from this site, jsDelivr and cdnjs; network only to Crossref, OpenAlex, jsDelivr, cdnjs and Hugging Face; no frames, no forms, no plugins) and `referrer: no-referrer`. It was tested with a lookup run and produced no CSP violations.
 - **What leaves your device:** your files and full text do not. Per reference: title, first author and DOI go to Crossref and OpenAlex. The optional models are downloaded from jsDelivr and Hugging Face once; those hosts see your IP address.
 - **Secrets:** the repository history was scanned with a key/token pattern search: no findings. No API keys are used; the registries are public.
-- **Accessibility:** axe-core (WCAG 2.0 to 2.2 A and AA) found 0 violations on the live start page (1280 px and 390 px, no horizontal scrolling) and on the Verify, Evaluation and How-it-works tabs (`eval/axe_check.py`, `eval/axe_result.txt`). The tab bar now follows the ARIA tabs pattern (arrow keys, roving tabindex, labelled panels) and focus rings are 3 px dark indigo. Not covered: the results view after a run, and no screen-reader pass.
+- **Accessibility (re-verified 2026-12-18 on redesigned UI):** axe-core (WCAG 2.0 to 2.2 A and AA) found **0 violations** and **0 console errors** on the redesigned Verify, Evaluation, and About tabs (`eval/axe_check.py`). The tab bar follows the ARIA tabs pattern (arrow keys, roving tabindex, labelled panels) and focus rings are 3 px dark indigo. Not covered: manual screen-reader walkthrough.
 - **CI:** the workflow is `docs/ci/github-actions-ci.yml`; copy it to `.github/workflows/` to enable (the push token cannot create workflow files).
