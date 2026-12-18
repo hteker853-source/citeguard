@@ -130,3 +130,70 @@ test('listedSurnames ignores years and hyphenated/spaced initials', () => {
   assert.deepEqual(listedSurnames('Flemming H-C, Wingender J, 1998'), ['Flemming', 'Wingender']);
   assert.deepEqual(listedSurnames('Ghosh P K, Roy S'), ['Ghosh', 'Roy']);
 });
+
+test('verifier: title-less STEM DOI citation verifies as DOI-only (never HALLUCINATED)', async () => {
+  const restore = mockFetch((url) => {
+    if (url.includes('api.crossref.org/works/10.1021')) {
+      return {
+        status: 200,
+        body: {
+          message: {
+            DOI: '10.1021/ja4098765',
+            title: ['High-Voltage Spinel Cathode Materials for Lithium-Ion Batteries'],
+            author: [{ given: 'M.', family: 'Whittingham' }],
+            published: { 'date-parts': [[2014]] },
+          },
+        },
+      };
+    }
+    if (url.includes('api.crossref.org/works?filter=updates:')) {
+      return { status: 200, body: { message: { items: [] } } };
+    }
+    return { status: 404, body: {} };
+  });
+  try {
+    const [cit] = extractCitations('References\nWhittingham, M. J. Am. Chem. Soc. 2014, 136, 1234. https://doi.org/10.1021/ja4098765');
+    const out = await verifySingleCitation(cit);
+    assert.equal(out.status, 'VERIFIED');
+    assert.equal(out.doiOnlyVerified, true);
+  } finally {
+    restore();
+  }
+});
+
+test('verifier: strong conflict on BOTH title and author on resolved DOI is HALLUCINATED', async () => {
+  const restore = mockFetch((url) => {
+    if (url.includes('api.crossref.org/works/10.1000')) {
+      return {
+        status: 200,
+        body: {
+          message: {
+            DOI: '10.1000/real-other',
+            title: ['Marine Coral Reef Calcification Under Ocean Acidification'],
+            author: [{ given: 'E.', family: 'Kowalski' }],
+            published: { 'date-parts': [[2012]] },
+          },
+        },
+      };
+    }
+    return { status: 404, body: { message: { items: [] } } };
+  });
+  try {
+    const [cit] = extractCitations('References\nFaker, Z. (2023). Deep Neural Networks for Quantum Teleportation. https://doi.org/10.1000/real-other');
+    const out = await verifySingleCitation(cit);
+    assert.equal(out.status, 'HALLUCINATED');
+  } finally {
+    restore();
+  }
+});
+
+test('verifier: transient 503 across registries returns UNABLE_TO_VERIFY', async () => {
+  const restore = mockFetch(() => ({ status: 503, body: {} }));
+  try {
+    const [cit] = extractCitations('References\nSmith, J. (2020). Network Resilience Test Paper. https://doi.org/10.1000/net-err');
+    const out = await verifySingleCitation(cit);
+    assert.equal(out.status, 'UNABLE_TO_VERIFY');
+  } finally {
+    restore();
+  }
+});

@@ -1,0 +1,974 @@
+[
+ {
+  "subject": "volcanology magma eruption",
+  "doi": "10.1007/s00445-011-0502-z",
+  "title": "The 2009 paroxysmal explosions at Stromboli (Italy): magma mixing and eruption dynamics",
+  "journal": "Bulletin of Volcanology",
+  "year": "2011",
+  "refs": [
+   {
+    "text": "Allard P (2010) A CO2-rich gas trigger of explosive paroxysms at Stromboli basaltic volcano, Italy. J Volcanol Geotherm Res 189:363–374",
+    "doi": "10.1016/j.jvolgeores.2009.11.018",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Andronico D (2009) Il parossismo eruttivo di Stromboli del 3 maggio 2009: osservazioni di campagna svolte nei giorni successivi. Internal report no. UFVG2009/20, INGV, Sezione di Catania, Italy. http://www.ct.ingv.it/dmdocuments/RPTVSTRCEN20090503.pdf",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Andronico D, Pistolesi M (2010) The November 2009 paroxysmal explosion at Stromboli. J Volcanol Geotherm Res 196:120–125. doi: 10.1016/j.jvolgeores.2010.06.005",
+    "doi": "10.1016/j.jvolgeores.2010.06.005",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Andronico D, Corsaro RA, Cristaldi A, Polacci M (2008) Characterizing high energy explosive eruptions at Stromboli volcano using multidisciplinary data: an example for the 9 January 2005 explosion. J Volcanol Geotherm Res 176:541–550. doi: 10.1016/j.jvolgeores.2008.05.011",
+    "doi": "10.1016/j.jvolgeores.2008.05.011",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Andronico D, Corsaro RA, Miraglia L (2010) Composizione dei vetri dei prodotti eruttati durante la sequenza esplosiva avvenuta a Stromboli giorno 24 novembre 2009. Internal report no. UFVG2010/02bis, INGV, Sezione di Catania, Italy. http://www.ct.ingv.it/dmdocuments/RPTVGPTR20100118.pdf",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Barberi F, Rosi M, Sodi A (1993) Volcanic hazard assessment at Stromboli based on review of historical data. Acta Vulcanologica 3:173–187",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Bateman R (1995) The interplay between crystallization, replenishment and hybridization in large felsic magma chambers. Earth Sci Rev 39:91–106",
+    "doi": "10.1016/0012-8252(95)00003-S",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Bertagnini A, Coltelli M, Landi P, Pompilio M, Rosi M (1999) Violent explosions yield new insights into dynamics of Stromboli volcano. Eos Am Geoph Union Trans 80:633–636",
+    "doi": "10.1029/99EO00415",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Bertagnini A, Métrich N, Landi P, Rosi M (2003) Stromboli volcano (Aeolian Archipelago, Italy): an open window on the deep-feeding system of a steady state basaltic volcano. J Geophys Res 108(B7):2336. doi: 10.1029/2002JB002146",
+    "doi": "10.1029/2002JB002146",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Bertagnini A, Métrich N, Francalanci L, Landi P, Tommasini S, Conticelli S (2008) Volcanology and magma geochemistry of the present-day activity: constraints on the feeding system. In: Calvari S, Inguaggiato S, Puglisi G, Ripepe M and Rosi M (eds) The Stromboli volcano: an integrated study of the 2002–2003 eruption. AGU, Washington, pp 19–37. doi:10.1029/182GM04 , AGU Geophysical Monograph Series",
+    "doi": "10.1029/182GM04",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Bertagnini A, Di Roberto A, Pompilio M (2011) Paroxysmal activity at Stromboli: lessons from the past. Bull Volcanol. doi: 10.1007/s00445-011-0470-3",
+    "doi": "10.1007/s00445-011-0470-3",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Campbell IH, Turner JS (1986) The influence of viscosity on fountains in magma chambers. J Petrol 27(1):1–30",
+    "doi": "10.1093/petrology/27.1.1",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Corsaro RA, Miraglia L (2009a) Composizione dei vetri dei prodotti eruttati durante l’evento esplosivo parossistico avvenuto a Stromboli il 3 maggio 2009. Internal report no. UFVG2009/22, INGV, Sezione di Catania, Italy. http://www.ct.ingv.it/dmdocuments/RPTVGPTR20090513.pdf",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Corsaro RA, Miraglia L (2009b) Composizione dei vetri dei prodotti eruttati durante la sequenza esplosiva avvenuta a Stromboli giorno 8 Novembre 2009. Internal report no. UFVG2009/84, INGV, Sezione di Catania, Italy. http://www.ct.ingv.it/dmdocuments/RPTVGPTR20091117.pdf",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "De Campos C, Perugini D, Ertel-Ingrisch W, Dingwell B, Poli G (2011) Enhancement of magma mixing efficiency by chaotic dynamics: an experimental study. Contrib Mineral Petrol. doi: 10.1007/s00410-010-0569-0",
+    "doi": "10.1007/s00410-010-0569-0",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "D’Oriano C, Bertagnini A, Pompilio M (2011) Ash erupted during normal activity at Stromboli (Aeolian Islands, Italy) raises questions on how the feeding system works. Bull Volc. doi: 10.1007/s00445-010-0425-0",
+    "doi": "10.1007/s00445-010-0425-0",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Francalanci L, Tommasini S, Conticelli S (2004) The volcanic activity of Stromboli in the 1906–1998 period: mineralogical, geochemical and isotope data relevant to the understanding of Strombolian activity. J Volcanol Geotherm Res 131:179–211",
+    "doi": "10.1016/S0377-0273(03)00362-7",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Francalanci L, Davies GR, Lustenhouwer W, Tommasini S, Mason PRD, Conticelli S (2005) Intra-grain Sr isotope evidence for crystal recycling and multiple magma reservoirs in the recent activity of Stromboli volcano, Southern Italy. J Petrol 46:1997–2021. doi: 10.1093/petrology/egi045",
+    "doi": "10.1093/petrology/egi045",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Giordano D, Russell JK, Dingwell DB (2008) Viscosity of magmatic liquids: a model. Earth Planet Sci Lett 271:123–134",
+    "doi": "10.1016/j.epsl.2008.03.038",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Huppert HE, Sparks RSJ, Turner JS (1984) Some effects of viscosity on the dynamics of replenished magma chambers. J Volcanol Geotherm Res 89:6857–6877",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ },
+ {
+  "subject": "ophthalmology retina glaucoma",
+  "doi": "10.1007/s10384-009-0808-y",
+  "title": "Optic disc analysis with Heidelberg Retina Tomography III in glaucoma with unilateral visual field defects",
+  "journal": "Japanese Journal of Ophthalmology",
+  "year": "2010",
+  "refs": [
+   {
+    "text": "Harbin TS, Podos SM, Kolker AE, Becker B. Visual field progression in open-angle glaucoma patients presenting with monocular field loss. Trans Sect Ophthalmol Am Acad Ophthalmol Otolaryngol 1976;81:253–257.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Poinoosawmy D, Fontana L, Wu JX, Bunce CW, Hitchings RA. Frequency of asymmetric visual field defects in normal-tension and high-tension glaucoma. Ophthalmology 1998;105:988–991.",
+    "doi": "10.1016/S0161-6420(98)96049-3",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Montgomery DM. Clinical disc biometry in early glaucoma. Ophthalmology 1993;100:52–56.",
+    "doi": "10.1016/S0161-6420(13)31713-8",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Fontana L, Armas R, Garway-Heath DF, Bunce CV, Poinoosawmy D, Hitchings RA. Clinical factors influencing the visual prognosis of the fellow eyes of normal tension glaucoma patients with unilateral field loss. Br J Ophthalmol 1999;83:1002–1005.",
+    "doi": "10.1136/bjo.83.9.1002",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Leske MC, Heijl A, Hyman L, et al. Predictors of long-term progression in the early manifest glaucoma trial. Ophthalmology 2007;114:1965–1972.",
+    "doi": "10.1016/j.ophtha.2007.03.016",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Bengtsson B, Leske MC, Hyman L, Heijl A. Early Manifest Glaucoma Trial Group. Fluctuation of intraocular pressure and glaucoma progression in the early manifest glaucoma trial. Ophthalmology 2007;114:205–209.",
+    "doi": "10.1016/j.ophtha.2006.07.060",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Haefliger IO, Hitchings RA. Relationship between asymmetry in visual field defects and intraocular pressure difference in an untreated normal (low) tension glaucoma population. Acta Ophthalmol (Copenh) 1990;68:564–567.",
+    "doi": "10.1111/j.1755-3768.1990.tb04788.x",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Yamazaki Y, Drance SM. The relationship between progression of visual field defects and retrobulbar circulation in patients with glaucoma. Am J Ophthalmol 1997;124:287–295.",
+    "doi": "10.1016/S0002-9394(14)70820-7",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Zeitz O, Galambos P, Wagenfeld L, et al. Glaucoma progression is associated with decreased blood flow velocities in the short posterior ciliary artery. Br J Ophthalmol 2006;90:1245–1248.",
+    "doi": "10.1136/bjo.2006.093633",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Plange N, Kaup M, Arend O, Remky A. Asymmetric visual field loss and retrobulbar haemodynamics in primary open-angle glaucoma. Graefes Arch Clin Exp Ophthalmol 2006;244:978–983.",
+    "doi": "10.1007/s00417-005-0227-9",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Healey PR, Mitchell P. Optic disc size in open-angle glaucoma: The Blue Mountains Eye Study. Am J Ophthalmol 1999;128:515–517.",
+    "doi": "10.1016/S0002-9394(99)00195-6",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Wang L, Damji KF, Munger R, et al. Increased disc size in glaucomatous eyes vs normal eyes in the Reykjavik Eye Study. Am J Ophthalmol 2003;135:226–228.",
+    "doi": "10.1016/S0002-9394(02)01928-1",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Burk RO, Rohrschneider K, Noack H, Volcker HE. Are large optic nerve heads susceptible to glaucomatous damage at normal intraocular pressure? A three-dimensional study by laser scanning tomography. Graefes Arch Clin Exp Ophthalmol 1992;230:552–560.",
+    "doi": "10.1007/BF00181778",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Chi T, Ritch R, Stickler D, Pitman B, Tsai C, Hsieh FY. Racial differences in optic nerve head parameters. Arch Ophthalmol 1989;107:836–839.",
+    "doi": "10.1001/archopht.1989.01070010858029",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Girkin CA, McGwin G Jr, Xie A, Deleon-Ortega J. Differences in optic disc topography between black and white normal subjects. Ophthalmology 2005;112:33–39.",
+    "doi": "10.1016/j.ophtha.2004.07.029",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Mansour AM. Racial variation of optic disc size. Ophthalmic Res 1991;23:67–72.",
+    "doi": "10.1159/000267091",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Quigley HA, Varma R, Tielsch JM, Katz J, Sommer A, Gilbert DL. The relationship between optic disc area and open-angle glaucoma: The Baltimore Eye Survey. J Glaucoma 1999;8:347–352.",
+    "doi": "10.1097/00061198-199912000-00002",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Jonas JB, Xu L, Zhang L, Wang Y, Wang Y. Optic disk size in chronic glaucoma: The Beijing Eye Study. Am J Ophthalmol 2006;142:168–170.",
+    "doi": "10.1016/j.ajo.2006.01.068",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Zangwill LM, Weinreb RN, Beiser JA, et al. Baseline topographic optic disc measurements are associated with the development of primary open-angle glaucoma: the confocal scanning laser ophthalmoscopy ancillary study to the ocular hypertension treatment study. Arch Ophthalmol 2005;123:1188–1197.",
+    "doi": "10.1001/archopht.123.9.1188",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Jonas JB, Fernandez MC, Naumann GO. Correlation of the optic disc size to glaucoma susceptibility. Ophthalmology 1991;98:675–680.",
+    "doi": "10.1016/S0161-6420(91)32234-6",
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ },
+ {
+  "subject": "catalysis zeolite hydrogenation",
+  "doi": "10.1007/s10562-011-0688-x",
+  "title": "Selective Hydrogenation of Cinnamaldehyde on Pt and Pt-Fe Catalysts Supported on Zeolite P",
+  "journal": "Catalysis Letters",
+  "year": "2011",
+  "refs": [
+   {
+    "text": "Gallezot P (1979) Catal Rev Sci Eng 20:121",
+    "doi": "10.1080/03602457908065108",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Mäki-Arvela P, Hájek J, Salmi T, Murzin D (2005) Appl Catal A 292:1",
+    "doi": "10.1016/j.apcata.2005.05.045",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Reddy BM, Reddy GK, Rao KN, Khana A, Ganesh I (2007) J Mol Catal A 265:276",
+    "doi": "10.1016/j.molcata.2006.10.034",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Neri G, Milone C, Donato A, Mercadante L, Visco AM (1994) J Chem Tech Biotechnol 60:83",
+    "doi": "10.1002/jctb.280600113",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Neri G, Rizzo G, De Luca L, Corigliano F, Arrigo I, Donato A (2008) Catal Comm 9:2085",
+    "doi": "10.1016/j.catcom.2008.03.044",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Neri G, Rizzo G, De Luca L, Corigliano F, Arrigo I, Aricò AS, Donato A (2008) Appl Catal A 350:169",
+    "doi": "10.1016/j.apcata.2008.08.014",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Kelma U, Sanhueza V, Guzman C (2003) Appl Clay Sci 24:35",
+    "doi": "10.1016/j.clay.2003.07.004",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Kuzugudenli OE (2004) Key Eng Mater 1427:264",
+    "doi": "10.4028/www.scientific.net/KEM.264-268.1427",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Aiello R, Nostro A, Crea F, Colella C (1982) Zeolites 2:290",
+    "doi": "10.1016/S0144-2449(82)80072-9",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Burriesci N, Crisafulli ML, Giordano N, Bart JCJ, Polizzotti G (1984) Zeolites 4:384",
+    "doi": "10.1016/0144-2449(84)90016-2",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Johnson CD, Worrall F (2007) J Mat Chem 17:476",
+    "doi": "10.1039/B610865B",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Corigliano F, Arrigo I, Catalfamo P, Di Pasquale S, Primerano P (2004) Patent pending no. MI2004A 1766",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Arrigo I, Catalfamo P, Cavallari L, Di Pasquale S (2007) J Hazard Mater 147:513",
+    "doi": "10.1016/j.jhazmat.2007.01.061",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Catalfamo P, Arrigo I, Primerano P, Corigliano F, Hazard J (2006) Mater B 134:140",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Rohr M, Potter HR, Naipawer R (1988) U.S. Patent 4,766,002",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Neri G, Rizzo G, De Luca L, Donato A, Musolino MG, Pietropaolo R (2009) App Catal A 356:113",
+    "doi": "10.1016/j.apcata.2008.12.027",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Li H, Yang H, Li H (2007) J Catal 251:233",
+    "doi": "10.1016/j.jcat.2007.07.022",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Plomp AJ, Vuori H, Outi A, Krause I, De Jong KP, Bitter JH (2008) Appl Catal A 351:9",
+    "doi": "10.1016/j.apcata.2008.08.018",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Li Y, Li Z-G, Zhou R-X (2008) J Mol Catal A 279:140",
+    "doi": "10.1016/j.molcata.2007.10.015",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Vu H, Gonçalves F, Philippe R, Lamouroux E, Corrias M, Kihn Y, Plee D, Kalck P, Serp P (2006) J Catal 240:18",
+    "doi": "10.1016/j.jcat.2006.03.003",
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ },
+ {
+  "subject": "control theory nonlinear feedback",
+  "doi": "10.1007/s11768-013-2060-8",
+  "title": "Control of nonholonomic systems with nonlinear unmeasured dynamics by output feedback",
+  "journal": "Journal of Control Theory and Applications",
+  "year": "2013",
+  "refs": [
+   {
+    "text": "Z. Jiang. Robust exponential regulation of nonholonomic systems with uncertainties. Automatica, 2000, 36(2): 189–209.",
+    "doi": "10.1016/S0005-1098(99)00115-6",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "S. S. Ge, Z. Wang, T. H. Lee. Adaptive stabilization of uncertain nonholonomic systems by state and output feedback. Automatica, 2003, 39(8): 1451–1460.",
+    "doi": "10.1016/S0005-1098(03)00119-5",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Z. Xi, G. Feng, Z. Jiang, et al. Output feedback exponential stabilization of uncertain chained systems. Journal of Franklin Institute, 2007, 344(1): 36–57.",
+    "doi": "10.1016/j.jfranklin.2005.10.002",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "G. Ju, Y. Wu, W. Sun. Adaptive output feedback asymptotic stabilization of nonholonomic systems with uncertainties. Nonlinear Analysis: Theory, Methods & Applications, 2009, 71(11): 5106–5117.",
+    "doi": "10.1016/j.na.2009.03.088",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "X. Zheng, Y. Wu. Adaptive output feedback stabilization for nonholonomic systems with strong nonlinear drifts. Nonlinear Analysis: Theory, Methods & Applications, 2009, 70(2): 904–920.",
+    "doi": "10.1016/j.na.2008.01.037",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "G. Ju, Y. Wu, W. Sun. Output-feedback control for nonholonomic systems with linear growth condition. Journal of Systems Science and Complexity, 2011, 24(5): 862–874.",
+    "doi": "10.1007/s11424-011-8447-z",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Y. Liu, Y. Wu. Output feedback control for stochastic nonholonomic systems with growth rate restriction. Asian Journal Control, 2011, 13(1): 177–185.",
+    "doi": "10.1002/asjc.230",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "C. Qian. A homogeneous domination approach for global output feedback stabilization of a class of nonlinear systems. Proceedings of the American Control Conference. Piscataway: IEEE, 2005: 4708–4715.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "V. Andrieu, L. Praly, A. Astolfi. Nonlinear output feedback design via domination and generalized weighted homogeneity. Proceedings of the IEEE Conference on Decision and Control. Piscataway: IEEE, 2006: 6391–6396.",
+    "doi": "10.1109/CDC.2006.377553",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "J. Polendo, J. A. Franz, C. Qian. Homogeneous domination design using dual observers: a tool for global output feedback stabilization of nonlinear systems with polynomially growing unmeasurable states. Proceedings of the IEEE International Conference on Control and Automation. Piscataway: IEEE, 2007: 1507–1512.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "J. Polendo, C. Qian. A dual observer method for the global stabilization of nonlinear systems with limited and uncertain information. Proceedings of the American Control Conference. Piscataway: IEEE, 2007: 2600–2605.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "J. Li, C. Qian, M. T. Frye. A dual-observer design for global output feedback stabilization of nonlinear systems with low-order and highorder nonlinearities. International Journal of Robust and Nonlinear Control, 2009, 19(15): 1697–1720.",
+    "doi": "10.1002/rnc.1401",
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ },
+ {
+  "subject": "meteorology monsoon cyclone",
+  "doi": "10.1007/s10546-012-9723-8",
+  "title": "Observations of Diurnal Cycles Over a West African Meridional Transect: Pre-Monsoon and Full-Monsoon Seasons",
+  "journal": "Boundary-Layer Meteorology",
+  "year": "2012",
+  "refs": [
+   {
+    "text": "Abdou K, Parker DJ, Brooks B, Kalthoff N, Lebel T (2010) The diurnal cycle of lower boundary layer wind in the West African monsoon. Q J R Meteorol Soc 136: 66–76",
+    "doi": "10.1002/qj.536",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Agusti-Panareda A, Beljaars A, Ahlgrimm M, Balsamo G, Bock O, Forbes R, Ghelli A, Guichard F, Kohler M, Meynadier R, Morcrette JJ (2010) The ECMWF re-analysis for the AMMA observational campaign. Q J R Meteorol Soc 136: 1457–1472",
+    "doi": "10.1002/qj.662",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Bain CL, Parker DJ, Taylor CM, Kergoat L, Guichard F (2010) Observations of the nocturnal boundary layer associated with the West African Monsoon. Mon Weather Rev 138: 3142–3156",
+    "doi": "10.1175/2010MWR3287.1",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Benner TC, Curry JA (1998) Characteristics of small tropical cumulus clouds and their impact on the environment. J Geophys Res 103: 28753–28767",
+    "doi": "10.1029/98JD02579",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Betts AK (2006) Radiative scaling of the nocturnal boundary and the diurnal temperature range. J Geophys Res—Atmospheres 111: D7. doi: 10.1029/2005JD006560",
+    "doi": "10.1029/2006JD007174",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Betts AK, Jakob C (2002) Evaluation of the diurnal cycle of precipitation, surface thermodynamics, and surface fluxes in the ECMWF model using LBA data. J Geophys Res—Atmosphere 107(D20): 8045. doi: 10.1029/2001JD000427",
+    "doi": "10.1029/2001JD000427",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Boone A,de Rosnay P, Basalmo P, Beljaars A, Chopin F, Decharme B, Delire C, Ducharne A, Gascoin S, Grippa M, Guichard F, Gusev Y, Harris P, Jarlan L, Kergoat L, Mougin E, Nasonova O, Norgaard A, Orgeval T, Ottlé C, Poccard-Leclercq I, Polcher J, Sandholt I, Saux-Picart S, Taylor C, Xue Y (2009) The AMMA Land Surface Model Intercomparison Project. Bull Am Meteorol Soc 90(12): 1865–1880. doi: 10.1175/2009BAMS2786.1",
+    "doi": "10.1175/2009BAMS2786.1",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Bouniol D, Couvreux F, Kamsu-Tamo PH, Leplay M, Guichard F, Favot F, O’Connor EJ (2012) Diurnal and seasonal cycles of cloud occurrences, types and radiative impact over West Africa. J Appl Meteorol. doi: 10.1175/JAMC-D-11-051.1",
+    "doi": "10.1175/JAMC-D-11-051.1",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Canut G, Lothon M, Saïd F, Lohou F (2010) Observation of entrainment at the interface between monsoonal flow and the saharan air layer. Q J R Meteorol Soc 136: 34–46",
+    "doi": "10.1002/qj.471",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Charney JG (1975) Dynamics of deserts and drought in the Sahel. Q J R Meteorol Soc 101: 193–202",
+    "doi": "10.1002/qj.49710142802",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Chou C, Neelin JD (2003) Mechanisms limiting the northward extent of the northern summer monsoons over North America, Asia, and Africa. J Clim 16: 406–425",
+    "doi": "10.1175/1520-0442(2003)016<0406:MLTNEO>2.0.CO;2",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Couvreux F, Rio C, Guichard F, Lothon M, Canut G, Bouniol D, Gounou A (2012) Initiation of daytime local convection in a semi-arid region analysed with high-resolution simulations and AMMA observations. Q J R Meteorol Soc 138: 56–71. doi: 10.1002/qj.903",
+    "doi": "10.1002/qj.903",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Cuesta J, Edouart D, Mimouni M, Flamant P, Loth C, Gibert F, Marnas F, Bouklila A, Kharef M, Ouchène B, Kadi M, Flamant C (2008) Multiplatform observations of the seasonal evolution of the Saharan atmospheric boundary layer in Tamanrasset, Algeria, in the framework of the African Monsoon Multidisciplinary Analysis field campaign conducted in 2006. J Geophys Res 113: D00C07. doi: 10.1029/2007JD009417",
+    "doi": "10.1029/2007JD009417",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Dolman AJ, Culf AD, Bessemoulin P (1997) Observations of boundary layer developments during the Hapex–Sahel intensive observation period. J Hydrol 188–189:998–1016",
+    "doi": "10.1016/S0022-1694(96)03180-0",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Eltahir EAB, Gong C (1996) Dynamics of wet and dry years in West Africa. J Clim 9: 1030–1042",
+    "doi": "10.1175/1520-0442(1996)009<1030:DOWADY>2.0.CO;2",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Fink AH, Vincent DG, Ermert V (2006) Rainfall types in the West African Sudanian Zone during the Summer Monsoon 2002. Mon Weather Rev 134: 2143–2164",
+    "doi": "10.1175/MWR3182.1",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Fleming JR, Cox SK (1974) Radiative effects of cirrus clouds. J Atmos Sci 31: 2182–2188",
+    "doi": "10.1175/1520-0469(1974)031<2182:REOCC>2.0.CO;2",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Gounou A (2011) The driving processes behind the diurnal cycles of the West African Monsoon. PhD thesis, Université Paul Sabatier, Toulouse III",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Goutorbe JP, Lebel T, Tinga A, Bessemoulin P, Brouwer J, Dolman A, Engman E, Gash J, Hoepffner M, Kabat P, Kerr Y, Monteny B, Prince S, Said F, Sellers P, Wallace J (1994) Hapex-Sahel: a large-scale study of land–atmosphere interactions in the semi-arid tropics. Ann Geophys 12: 53–64",
+    "doi": "10.1007/s00585-994-0053-0",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Guichard F, Petch C, Redelsperger JL, Bechtold P, Chaboureau JP, Cheinet S, Grabowski W, Grenier H, Jones CG, Köhler M, Piriou JM, Tailleux R, Tomasini M (2004) Modelling the diurnal cycle of deep precipitating convection over land with cloud-resolving models and single-column models. Q J R Meteorol Soc 130: 3139–3172",
+    "doi": "10.1256/qj.03.145",
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ },
+ {
+  "subject": "superconductivity cuprate lattice",
+  "doi": "10.1007/s10948-011-1369-0",
+  "title": "Can Magnetic Moments Due to Orbital Currents Exist in an Electron-Lattice Model of Cuprate Superconductors?",
+  "journal": "Journal of Superconductivity and Novel Magnetism",
+  "year": "2012",
+  "refs": [
+   {
+    "text": "Feature abstract: Towards a complete theory of high T c. Nat. Phys. 2, 138 (2006)",
+    "doi": "10.1038/nphys253",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Li, Y., et al.: Hidden magnetic excitation in the pseudogap phase of a high-T c superconductor. Nature 468, 283 (2010)",
+    "doi": "10.1038/nature09477",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Strassle, S., Graneli, B., Mali, M., Roos, J., Keller, H.: Absence of orbital currents in superconducting YBa2Cu4O8 using a Zeeman-perturbed nuclear-quadrupole-resonance technique. Phys. Rev. Lett. 106, 097003 (2011)",
+    "doi": "10.1103/PhysRevLett.106.097003",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Songatikamas, T., Boekma, C., Wong, J., Ngo, H., Browne, M.C.: Predicted magnetic fields of loop currents for cuprate superconductivity: a MaxEnt-μSR GaBCO study. J. Supercond. Nov. Magn. 23, 793 (2010)",
+    "doi": "10.1007/s10948-010-0726-8",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Aji, V., Shekhter, A., Varma, C.M.: Theory of the coupling of quantum–critical fluctuations to fermions and d-wave superconductivity in cuprates. Phys. Rev. B 81, 064515 (2010)",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Weber, C., Lauchli, A., Mila, F., Giamarchi, T.: Orbital currents in extended Hubbard Models of high-T c cuprate superconductors. Phys. Rev. Lett. 102, 017005 (2009)",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Greiter, M., Thomale, R.: No evidence for spontaneous orbital currents in numerical studies of three-band models for the CuO planes of high temperature superconductors. Phys. Rev. Lett. 99, 027005 (2007)",
+    "doi": "10.1103/PhysRevLett.99.027005",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Thomale, R., Greiter, M.: Numerical analysis of three-band models for CuO planes as candidates for a spontaneous T-violating orbital current phase. Phys. Rev. B 77, 094511 (2008)",
+    "doi": "10.1103/PhysRevB.77.094511",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Nishimoto, S., Jeckelmann, E., Scalapino, D.J.: Current-current correlations in the three-band model for two-leg CuO ladders: density-matrix renormalization group study. Phys. Rev. B 79, 205115 (2009)",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Lanzara, A., et al.: Evidence for ubiquitous strong electron-phonon coupling in high temperature superconductors. Nature 412, 510 (2001)",
+    "doi": "10.1038/35087518",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Norman, M.R., Pepin, C.: The electronic nature of high temperature cuprate superconductors. Rep. Prog. Phys. 66, 1547 (2003)",
+    "doi": "10.1088/0034-4885/66/10/R01",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Lee, P.A.: From high temperature superconductivity to quantum spin liquid: progress in strong correlation physics. Rep. Prog. Phys. 71, 012501 (2008)",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Bussman-Holder, A., Keller, H.: Polaron formation as origin of unconventional isotope effects in cuprate superconductors. Eur. Phys. J. B 44, 487 (2005)",
+    "doi": "10.1140/epjb/e2005-00148-9",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Lee, B.S.: Non-linear localized lattice mode coupling mechanism and the pseudogap in high-temperature superconducting cuprates. J. Supercond. Nov. Magn. 23, 333 (2010)",
+    "doi": "10.1007/s10948-009-0536-z",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Kresin, V.Z., Wolf, S.A.: Colloquium: Electron-lattice interaction and its impact on high T c superconductivity. Rev. Mod. Phys. 81, 481 (2009)",
+    "doi": "10.1103/RevModPhys.81.481",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Varma, C.M.: Non-Fermi-liquid states and pairing instability of a general model of copper oxide metals. Phys. Rev. B 55, 14554 (1997)",
+    "doi": "10.1103/PhysRevB.55.14554",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Lee, B.S., Nasu, K.: Stationary localized modes in an anharmonic molecular crystal model. Phys. Lett. A 167, 205 (1992)",
+    "doi": "10.1016/0375-9601(92)90229-F",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Teh, C.G.R., Lee, B.S., Koo, W.K.: Exact modes in a non-linear crystal lattice. In: Chung, B.K., et al. (eds.) Yang-Baxter Systems, Non-linear Models and their Applications: Proc. APCTP-Nankai Symposium, Seoul, Korea, 20–23 October 1998, pp. 155–159. World Scientific, Singapore (2000)",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Pytte, E., Feder, J.: Theory of a structural phase transition in perovskite-type crystals. Phys. Rev. 187, 1077 (1969)",
+    "doi": "10.1103/PhysRev.187.1077",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Bussmann-Holder, A., Bishop, A.R., Batistic, I.: Phys. Rev. B 43, 13728 (1991)",
+    "doi": "10.1103/PhysRevB.43.13728",
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ },
+ {
+  "subject": "musicology harmony acoustics",
+  "doi": "10.1080/08145857.2013.844504",
+  "title": "Sustaining Tiwi Song Practice through Kulama",
+  "journal": "Musicology Australia",
+  "year": "2013",
+  "refs": [
+   {
+    "text": "Bell, Diane (2008), Kungun Ngarrindjeri Miminar Yunnan: Listen to the Ngarrindjeri Women Speaking. Melbourne: Spinifex Press.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Goodale, Jane C. (1970), ‘An Example of Ritual Change Among the Tiwi of Melville Island’, in Arnold R.Pilling, and Richard A.Waterman (eds), Diprotodon to Detribalization: Studies of Change among Australian Aborigines. East Lansing: Michigan State University Press, 350–366.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Goodale, Jane C. (1971), Tiwi Wives. A Study of the Women of Melville Island, North Australia. Seattle: University of Washington Press.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Grau, Andreée (1983), ‘Dreaming, Dancing, Kinship: The Study of Yoi, the Dance of the Tiwi of Melville and Bathurst Islands, North Australia’, PhD thesis, The Queen’s University of Belfast.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Gsell, Francis X. (1955), The Bishop with 150 Wives: Fifty Years as a Missionary. Sydney: Angus and Robertson.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Hart, C.W.M. (1930), The Tiwi of Melville and Bathurst Islands. Sydney: University of Sydney.",
+    "doi": "10.1002/j.1834-4461.1930.tb01643.x",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Hart, C.W.M., Arnold, R. and Goodale, Jane C. (1988), The Tiwi of North Australia. 3rd ed.New York: Holt, Rhinehart and Winston.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Lee, Jennifer R. (1987), Tiwi Today. A Study of Change in a Contact Situation. Canberra: Department of Linguistics, Research School of Pacific Studies, ANU.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Lee, Jennifer R. (1988), ‘Tiwi: A Language Struggling to Survive’. In: Work Papers of the Summer Institute of Linguistics, Australian Aborigines and Islanders Branch Australian Aborigines and IslandersB13, 75–96. Darwin, Summer Institute of Linguistics.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Magowan, Fiona (2007), Melodies of Mourning: Music and Emotion in Northern Australia. Oxford: James Currey.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Marett, Allan (2005), Songs, Dreamings and Ghosts: The Wangga of North Australia. Middletown, Connecticut: Wesleyan University Press.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Mountford, Charles P. (1958), The Tiwi: Their Art, Myth and Ceremony. London: Phoenix House.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Ngarukuruwala–We Sing Songs. (2008). Thornleigh: Stolen Planet Productions.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Osborne, Charles R. (1989), Tiwi Chanted Verse. Unpublished Microfilm. University Microform International.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Ritchie, Patrick H. (1934), North of the Never Never. Sydney: Angus and Robertson.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Spencer, Baldwin (1914), The Native Tribes of the Northern Territory. London: Macmillan.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Treloyn, Sally (2006), ‘Songs That Pull: Jadmi Junba from the Kimberley Region of Northwest Australia’. PhD thesis, University of Sydney.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Venbrux, Eric (1995), A Death in the Tiwi Islands. Conflict, Ritual and Social Life in an Australian Aboriginal Community. Cambridge: Cambridge University Press.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ },
+ {
+  "subject": "immunology dendritic cytokine",
+  "doi": "10.1186/1471-2172-12-1",
+  "title": "Mannan-binding lectin regulates dendritic cell maturation and cytokine production induced by lipopolysaccharide",
+  "journal": "BMC Immunology",
+  "year": "2011",
+  "refs": [
+   {
+    "text": "Lu J, Wiedemann H, Timpl R, Reid KB: Similarity in structure between C1q and the collectins as judged by electron microscopy. Behring Inst Mitt. 1993, 6-16.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Palaniyar N, Zhang L, Kuzmenko A, Ikegami M, Wan S, Wu H, Korfhagen TR, Whitsett JA, McCormack FX: The role of pulmonary collectin N-terminal domains in surfactant structure, function, and homeostasis in vivo. J Biol Chem. 2002, 277: 26971-9. 10.1074/jbc.M110080200.",
+    "doi": "10.1074/jbc.M110080200",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Schweinle JE, Nishiyasu M, Ding TQ, Sastry K, Gillies SD, Ezekowitz RA: Truncated forms of mannose-binding protein multimerize and bind to mannose-rich Salmonella montevideo but fail to activate complement in vitro. J Biol Chem. 1993, 268: 364-70.",
+    "doi": "10.1016/S0021-9258(18)54159-4",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Ikegami M, Elhalwagi BM, Palaniyar N, Dienger K, Korfhagen T, Whitsett JA, McCormack FX: The collagen-like region of surfactant protein A (SP-A) is required for correction of surfactant structural and functional defects in the SP-A null mouse. J Biol Chem. 2001, 276: 38542-8. 10.1074/jbc.M102054200.",
+    "doi": "10.1074/jbc.M102054200",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Sheriff S, Chang CY, Ezekowitz RA: Human mannose-binding protein carbohydrate recognition domain trimerizes through a triple alpha-helical coiled-coil. Nat Struct Biol. 1994, 1: 789-94. 10.1038/nsb1194-789.",
+    "doi": "10.1038/nsb1194-789",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Hakansson K, Lim NK, Hoppe HJ, Reid KB: Crystal structure of the trimeric alpha-helical coiled-coil and the three lectin domains of human lung surfactant protein D. Structure. 1999, 7: 255-64. 10.1016/S0969-2126(99)80036-7.",
+    "doi": "10.1016/S0969-2126(99)80036-7",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Weis WI, Kahn R, Fourme R, Drickamer K, Hendrickson WA: Structure of the calcium-dependent lectin domain from a rat mannose-binding protein determined by MAD phasing. Science. 1991, 254: 1608-15. 10.1126/science.1721241.",
+    "doi": "10.1126/science.1721241",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Palaniyar N, Ikegami M, Korfhagen T, Whitsett J, McCormack FX: Domains of surfactant protein A that affect protein oligomerization, lipid structure and surface tension. Comp Biochem Physiol A Mol Integr Physiol. 2001, 129: 109-27. 10.1016/S1095-6433(01)00309-9.",
+    "doi": "10.1016/S1095-6433(01)00309-9",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Banchereau J, Steinman RM: Dendritic cells and the control of immunity. Nature. 1998, 392: 245-52. 10.1038/32588.",
+    "doi": "10.1038/32588",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Sallusto F, Cella M, Danieli C, Lanzavecchia A: Dendritic cells use macropinocytosis and the mannose receptor to concentrate macromolecules in the major histocompatibility complex class II compartment: downregulation by cytokines and bacterial products. J Exp Med. 1995, 182: 389-400. 10.1084/jem.182.2.389.",
+    "doi": "10.1084/jem.182.2.389",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Svensson M, Stockinger B, Wick MJ: Bone marrow-derived dendritic cells can process bacteria for MHC-I and MHC-II presentation to T cells. J Immunol. 1997, 158: 4229-36.",
+    "doi": "10.4049/jimmunol.158.9.4229",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Banchereau J, Briere F, Caux C, Davoust J, Lebecque S, Liu YJ, Pulendran B, Palucka K: Immunobiology of dendritic cells. Annu Rev Immunol. 2000, 18: 767-811. 10.1146/annurev.immunol.18.1.767.",
+    "doi": "10.1146/annurev.immunol.18.1.767",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Brinker KG, Garner H, Wright JR: Surfactant protein A modulates the differentiation of murine bone marrow-derived dendritic cells. Am J Physiol Lung Cell Mol Physiol. 2003, 284: L232-41.",
+    "doi": "10.1152/ajplung.00187.2002",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Stamme C, Muller M, Hamann L, Gutsmann T, Seydel U: Surfactant protein a inhibits lipopolysaccharide-induced immune cell activation by preventing the interaction of lipopolysaccharide with lipopolysaccharide-binding protein. Am J Respir Cell Mol Biol. 2002, 27: 353-60.",
+    "doi": "10.1165/rcmb.4812",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "McIntosh JC, Mervin-Blake S, Conner E, Wright JR: Surfactant protein A protects growing cells and reduces TNF-alpha activity from LPS-stimulated macrophages. Am J Physiol. 1996, 271: L310-9.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Borron P, McIntosh JC, Korfhagen TR, Whitsett JA, Taylor J, Wright JR: Surfactant-associated protein A inhibits LPS-induced cytokine and nitric oxide production in vivo. Am J Physiol Lung Cell Mol Physiol. 2000, 278: L840-7.",
+    "doi": "10.1152/ajplung.2000.278.4.L840",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Brinker KG, Martin E, Borron P, Mostaghel E, Doyle C, Harding CV, Wright JR: Surfactant protein D enhances bacterial antigen presentation by bone marrow-derived dendritic cells. Am J Physiol Lung Cell Mol Physiol. 2001, 281: L1453-63.",
+    "doi": "10.1152/ajplung.2001.281.6.L1453",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Yamada M, Oritani K, Kaisho T, Ishikawa J, Yoshida H, Takahashi I, Kawamoto S, Ishida N, Ujiie H, Masaie H, et al: Complement C1q regulates LPS-induced cytokine production in bone marrow-derived dendritic cells. Eur J Immunol. 2004, 34: 221-30. 10.1002/eji.200324026.",
+    "doi": "10.1002/eji.200324026",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Csomor E, Bajtay Z, Sandor N, Kristof K, Arlaud GJ, Thiel S, Erdei A: Complement protein C1q induces maturation of human dendritic cells. Mol Immunol. 2007, 44: 3389-97. 10.1016/j.molimm.2007.02.014.",
+    "doi": "10.1016/j.molimm.2007.02.014",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Chaka W, Verheul AF, Vaishnav VV, Cherniak R, Scharringa J, Verhoef J, Snippe H, Hoepelman AI: Induction of TNF-alpha in human peripheral blood mononuclear cells by the mannoprotein of Cryptococcus neoformans involves human mannose binding protein. J Immunol. 1997, 159: 2979-85.",
+    "doi": "10.4049/jimmunol.159.6.2979",
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ }
+]

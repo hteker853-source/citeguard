@@ -32,6 +32,7 @@ export interface VerifiedMetadata {
 export interface VerificationResult {
   citation: ParsedCitation;
   status: VerificationStatus;
+  doiOnlyVerified?: boolean;
   titleSimilarity: number;
   claimAlignment: number | null;
   alignmentMethod: 'onnx-minilm' | 'lexical-cosine' | null;
@@ -585,42 +586,21 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
   const subtitle = plain(Array.isArray(cr?.subtitle) ? cr.subtitle[0] : '');
   const fullTitle = subtitle ? `${officialTitle}: ${subtitle}` : officialTitle;
 
+function looksTitlelessOrStub(cit: ParsedCitation): boolean {
+  const t = (cit.title || '').trim();
+  if (t.length < 18) return true;
+  const words = normalizeTitle(t).split(' ').filter((w) => w.length >= 3 && !/^\d+$/.test(w));
+  if (words.length < 3) return true;
+  // Common STEM title-less citation stubs: "J. Am. Chem. Soc. 136, 1234", "A&A, 567, A12", "Phys. Rev. B 89"
+  if (/^(?:[A-Z][a-z]{0,4}\.\s*){2,}/.test(t) && /\d{2,}/.test(t)) return true;
+  if (/^(?:a&a|apj|mnras|prl|jacs|angew|pnas|nat\.|phys\.|chem\.|proc\.|ieee\b)/i.test(t) && words.length <= 6) return true;
+  return false;
+}
+
   const parsedTitleSim = Math.round(Math.max(titleScore(cit.title, officialTitle), titleScore(cit.title, fullTitle)) * 100);
   const rawRecall = Math.round(Math.max(rawTitleRecall(cit.raw, officialTitle), rawTitleRecall(cit.raw, fullTitle)) * 100);
   // If the parser sliced cit.title imperfectly but the official title genuinely appears in cit.raw, avoid false fabrication accusation.
   const titleSim = Math.max(parsedTitleSim, rawRecall >= 65 ? rawRecall : 0);
-
-  // 5. HARDEST HALLUCINATION TRAP: Real DOI paired with a completely fabricated/unrelated title!
-  if (titleSim < 45) {
-    // The DOI is wrong. Before calling the reference invented, check whether the described work exists.
-    const found = cit.doi ? await searchCrossrefByTitle(cit.title, cit.firstAuthorLast) : null;
-    if (found?.ok && found.data?.DOI && titleScore(cit.title, plain(found.data.title?.[0])) >= 0.85 && hasName(authorNames(found.data), cit.firstAuthorLast)) {
-      const better = await verifySingleCitation({ ...cit, doi: found.data.DOI });
-      if (better.status !== 'HALLUCINATED') {
-        return {
-          ...better,
-          status: better.status === 'RETRACTED' ? 'RETRACTED' : 'MISMATCH',
-          issues: [`Wrong DOI: ${cit.doi} belongs to "${officialTitle}". The work you describe is ${found.data.DOI}.`, ...better.issues],
-        };
-      }
-    }
-    return {
-      citation: cit,
-      status: 'HALLUCINATED',
-      titleSimilarity: titleSim,
-      claimAlignment: null,
-      alignmentMethod: null,
-      alignmentBasis: null,
-      issues: [
-        `DOI/record mismatch: registry resolves to an unrelated work ("${officialTitle}", only ${titleSim}% title overlap).`,
-        'Common LLM hallucination pattern: real DOI attached to a fabricated title. Excluded from verified exports.',
-      ],
-      metadata: null,
-      apa7: '',
-      mla9: '',
-      bibtex: '',
-    };
-  }
 
   const crAuthors = authorNames(cr);
   const oaAuthors: string[] = Array.isArray(oa?.authorships)
@@ -642,34 +622,131 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
     oa?.primary_location?.source?.display_name ||
     '';
 
+  const arxivYearMatch = resolvedDoi.match(/arXiv\.(\d{2})\d{2}\./i);
+  const arxivYear = arxivYearMatch ? 2000 + parseInt(arxivYearMatch[1], 10) : null;
+  const validYears = [officialYear, crYear, oaYear, arxivYear].filter((y): y is number => typeof y === 'number');
+  const yearAgrees = !cit.year || validYears.length === 0 || validYears.some((y) => Math.abs(y - cit.year!) <= 1);
+
+  const normCitedFirst = stripDiacritics(cit.firstAuthorLast || '').toLowerCase().replace(/[^a-z]/g, '');
+  const authorAgrees =
+    !officialAuthors.length ||
+    normCitedFirst.length < 2 ||
+    officialAuthors.some((a) => stripDiacritics(a).toLowerCase().replace(/[^a-z]/g, '').includes(normCitedFirst)) ||
+    listedSurnames(cit.authors).slice(0, 2).some((s) => hasName(officialAuthors, s.split(/\s+/).pop() || s)) ||
+    officialAuthors.some((a) => {
+      const last = stripDiacritics(a.split(/\s+/).pop() || '').toLowerCase().replace(/[^a-z]/g, '');
+      return last.length >= 3 && stripDiacritics(cit.raw).toLowerCase().replace(/[^a-z]/g, '').includes(last);
+    });
+
   const isRetracted = Boolean(oa?.is_retracted || detectCrossrefRetraction(cr)) || (await hasRetractionNotice(resolvedDoi));
   const abstract = reconstructAbstract(oa?.abstract_inverted_index);
   const abstractAvailable = abstract.length >= 40;
+
+  const buildMeta = (): VerifiedMetadata => ({
+    title: officialTitle,
+    authors: officialAuthors,
+    year: officialYear,
+    venue: officialVenue,
+    doi: resolvedDoi,
+    url: resolvedDoi ? `https://doi.org/${resolvedDoi}` : oa?.id || '',
+    isRetracted,
+    citationCount: typeof oa?.cited_by_count === 'number' ? oa.cited_by_count : null,
+    abstract,
+    abstractAvailable,
+    source: cr?._source === 'datacite'
+      ? (oa ? 'DataCite + OpenAlex' : 'DataCite')
+      : (cr && oa ? 'Crossref + OpenAlex' : cr ? 'Crossref' : 'OpenAlex'),
+  });
+
+  // 5. Low title overlap (<45%): distinguish title-less/unparseable DOI citations from true fabrications!
+  //    - If DOI resolved and title was not printed / could not be parsed (and author+year agree) -> Verified (by DOI only)
+  //    - If DOI resolved and author+year agree despite title delta -> MISMATCH (Conflicting metadata, not fabricated)
+  //    - Reserve HALLUCINATED ("Likely fabricated") strictly for strong conflict on BOTH title AND author!
+  if (titleSim < 45) {
+    if (cit.doi && looksTitlelessOrStub(cit) && authorAgrees && yearAgrees) {
+      const metadata = buildMeta();
+      return {
+        citation: cit,
+        status: isRetracted ? 'RETRACTED' : 'VERIFIED',
+        doiOnlyVerified: true,
+        titleSimilarity: titleSim,
+        claimAlignment: null,
+        alignmentMethod: null,
+        alignmentBasis: null,
+        issues: isRetracted
+          ? ['CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex).']
+          : ['Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree).'],
+        metadata,
+        ...formatCitations(metadata),
+      };
+    }
+
+    // Check whether the described work exists under a different DOI
+    const found = cit.doi && !looksTitlelessOrStub(cit) ? await searchCrossrefByTitle(cit.title, cit.firstAuthorLast) : null;
+    if (found?.ok && found.data?.DOI && titleScore(cit.title, plain(found.data.title?.[0])) >= 0.85 && hasName(authorNames(found.data), cit.firstAuthorLast)) {
+      const better = await verifySingleCitation({ ...cit, doi: found.data.DOI });
+      if (better.status !== 'HALLUCINATED') {
+        return {
+          ...better,
+          status: better.status === 'RETRACTED' ? 'RETRACTED' : 'MISMATCH',
+          issues: [`Wrong DOI: ${cit.doi} belongs to "${officialTitle}". The work you describe is ${found.data.DOI}.`, ...better.issues],
+        };
+      }
+    }
+
+    const metadata = buildMeta();
+    // If author and year agree on the resolved record, this is conflicting/unparsed metadata — NOT proof of fabrication.
+    if (authorAgrees && yearAgrees) {
+      return {
+        citation: cit,
+        status: isRetracted ? 'RETRACTED' : (cit.doi ? 'VERIFIED' : 'MISMATCH'),
+        doiOnlyVerified: Boolean(cit.doi && !isRetracted),
+        titleSimilarity: titleSim,
+        claimAlignment: null,
+        alignmentMethod: null,
+        alignmentBasis: null,
+        issues: isRetracted
+          ? ['CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex).']
+          : cit.doi
+          ? ['Verified by DOI only (title could not be compared directly with the citation text; author and year agree).']
+          : [`Title could not be matched closely (${titleSim}% overlap), though author and year match "${officialTitle}".`],
+        metadata,
+        ...formatCitations(metadata),
+      };
+    }
+
+    // Strong conflict: BOTH title (<45%) AND author/year disagree on the resolved DOI!
+    return {
+      citation: cit,
+      status: 'HALLUCINATED',
+      titleSimilarity: titleSim,
+      claimAlignment: null,
+      alignmentMethod: null,
+      alignmentBasis: null,
+      issues: [
+        `Strong DOI/record conflict: registry resolves to an unrelated work ("${officialTitle}", ${titleSim}% title overlap) and author/year do not match.`,
+        'Common LLM hallucination pattern: real DOI attached to a fabricated title and author. Excluded from verified exports.',
+      ],
+      metadata,
+      apa7: '',
+      mla9: '',
+      bibtex: '',
+    };
+  }
 
   const issues: string[] = [];
   if (isRetracted) {
     issues.push('CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex).');
   }
 
-  // Publication year check with ±1 year tolerance (handles online-first vs print publication dates; still catches ≥2y errors)
-  const arxivYearMatch = resolvedDoi.match(/arXiv\.(\d{2})\d{2}\./i);
-  const arxivYear = arxivYearMatch ? 2000 + parseInt(arxivYearMatch[1], 10) : null;
-  const validYears = [officialYear, crYear, oaYear, arxivYear].filter((y): y is number => typeof y === 'number');
-  if (cit.year && validYears.length > 0 && !validYears.some((y) => Math.abs(y - cit.year!) <= 1)) {
+  if (!yearAgrees) {
     issues.push(`Publication year mismatch: cited as ${cit.year}, official registry records ${officialYear}.`);
   }
 
-  if (cit.firstAuthorLast && officialAuthors.length) {
-    const normCited = stripDiacritics(cit.firstAuthorLast).toLowerCase().replace(/[^a-z]/g, '');
-    const authorMatch =
-      normCited.length < 2 ||
-      officialAuthors.some((a) => stripDiacritics(a).toLowerCase().replace(/[^a-z]/g, '').includes(normCited)) ||
-      listedSurnames(cit.authors).slice(0, 2).some((s) => hasName(officialAuthors, s.split(/\s+/).pop() || s));
-    if (!authorMatch) {
-      issues.push(
-        `Author mismatch: cited "${cit.firstAuthorLast}", official authors start with "${officialAuthors.slice(0, 2).join(', ')}".`
-      );
-    }
+  if (cit.firstAuthorLast && officialAuthors.length && !authorAgrees) {
+    issues.push(
+      `Author mismatch: cited "${cit.firstAuthorLast}", official authors start with "${officialAuthors.slice(0, 2).join(', ')}".`
+    );
   }
 
   // Co-authors listed in "Surname, X." form must all be on the record.

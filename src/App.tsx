@@ -319,7 +319,7 @@ export default function App() {
 
               {started && (
                 <section aria-labelledby="out-h" className="min-w-0 order-1 lg:order-2 lg:col-span-8">
-                  <h2 id="out-h" className="sr-only">Report</h2>
+                  <h1 id="out-h" className="sr-only">Verification Report</h1>
                   <p aria-live="polite" className="sr-only">{loading ? `Checked ${progress.done} of ${progress.total}` : `Finished: ${results.length} references checked`}</p>
 
                   {loading && (
@@ -406,12 +406,12 @@ export default function App() {
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="flex items-center gap-2">
                               <span className="text-xs font-bold text-[color:var(--muted)]">#{r.citation.id.replace(/\D/g, '') || i + 1}</span>
-                              <span className={`badge s-${r.status}`}><Icon aria-hidden className="h-3.5 w-3.5" />{meta.label}</span>
-                              <span className="hidden text-xs text-[color:var(--muted)] sm:inline">{meta.short}</span>
+                              <span className={`badge s-${r.status}`}><Icon aria-hidden className="h-3.5 w-3.5" />{r.doiOnlyVerified ? 'Verified (DOI only — title not comparable)' : meta.label}</span>
+                              <span className="hidden text-xs text-[color:var(--muted)] sm:inline">{r.doiOnlyVerified ? 'DOI resolved; author and year agree' : meta.short}</span>
                             </span>
                             <span className="no-print flex flex-wrap items-center gap-3 text-xs font-semibold">
                               {m?.doi && <a href={doiUrl(m.doi)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[color:var(--brand)] underline">DOI<ExternalLink aria-hidden className="h-3 w-3" /></a>}
-                              {m?.url && <a href={m.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[color:var(--brand)] underline">Registry record<ExternalLink aria-hidden className="h-3 w-3" /></a>}
+                              {m?.url && /^https?:\/\//i.test(m.url) && <a href={m.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[color:var(--brand)] underline">Registry record<ExternalLink aria-hidden className="h-3 w-3" /></a>}
                             </span>
                           </div>
                           <div className={m ? 'mt-2.5 grid gap-2 sm:grid-cols-2' : 'mt-2.5'}>
@@ -469,7 +469,7 @@ export default function App() {
 
         {tab === 'evaluation' && (
           <section role="tabpanel" id="panel-evaluation" aria-labelledby="tab-evaluation" className="card p-5 rise">
-            <h2 className="font-serif text-2xl font-bold">Held-out test results</h2>
+            <h1 className="font-serif text-2xl font-bold">Held-out test results</h1>
             <p className="mt-1 text-sm text-[color:var(--muted)]">
               {evaluation.metrics.items} references in six citation styles (APA, IEEE, Vancouver, Harvard, MLA, Chicago), drawn at random from Crossref and held out while the checks were developed (the test half was run twice; fixes in between were prompted by first-run failures, so treat the figures as optimistic; see the README history), through the same code as this page on {evaluation.date.slice(0, 10)}. Brackets show 95% Wilson confidence intervals.
             </p>
