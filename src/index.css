@@ -59,4 +59,8 @@ textarea:focus-visible, input:focus-visible { box-shadow: none; }
 .rise { animation: rise .35s ease both; }
 .shimmer { background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface) 50%, var(--surface-2) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .rise, .shimmer { animation: none; } * { transition: none !important; } }
-@media print { header, .no-print { display: none !important; } body { background: #fff; } }
+@media print {
+  header, .no-print { display: none !important; }
+  .dark, :root { --bg: #ffffff; --surface: #ffffff; --surface-2: #f1f5f9; --text: #0f172a; --muted: #475569; --border: #cbd5e1; }
+  body { background: #fff; color: #0f172a; }
+}

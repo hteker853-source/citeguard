@@ -101,7 +101,7 @@ The 233-reference test above uses references formatted by Crossref. Real article
 python3 eval/collect_styles.py && python3 eval/filter_fabricated_styles.py
 npx esbuild eval/run_styles.ts --bundle --platform=node --format=esm --outfile=eval/out/styles.mjs
 node eval/out/styles.mjs test
-node --test /tmp/ptest.mjs         # parser and matching unit tests (29)
+npm test                           # parser and matching unit tests (29)
 ```
 
 ## 4. Architecture
@@ -140,7 +140,7 @@ MIT © 2026 Halil Teker
 ## Security & Privacy (checked 2026-12-17)
 
 - **Dependencies:** `npm audit` reports 0 vulnerabilities (production and dev).
-- **Headers:** GitHub Pages cannot set HTTP headers, so the page ships a Content-Security-Policy `<meta>` (scripts only from this site, jsDelivr and cdnjs; network only to Crossref, OpenAlex, jsDelivr, cdnjs and Hugging Face; no frames, no forms, no plugins) and `referrer: no-referrer`. It was tested with a lookup run and produced no CSP violations.
+- **Headers:** GitHub Pages cannot set HTTP headers, so the page ships a Content-Security-Policy `<meta>` (scripts only from this site, jsDelivr and cdnjs; network only to Crossref, DataCite, OpenAlex, jsDelivr, cdnjs and Hugging Face; no frames, no forms, no plugins) and `referrer: no-referrer`. It was tested with a lookup run and produced no CSP violations.
 - **What leaves your device:** your files and full text do not. Per reference: title, first author and DOI go to Crossref and OpenAlex. The optional models are downloaded from jsDelivr and Hugging Face once; those hosts see your IP address.
 - **Secrets:** the repository history was scanned with a key/token pattern search: no findings. No API keys are used; the registries are public.
 - **Accessibility (re-verified 2026-12-18 on redesigned UI):** axe-core (WCAG 2.0 to 2.2 A and AA) found **0 violations** and **0 console errors** on the redesigned Verify, Evaluation, and About tabs (`eval/axe_check.py`). The tab bar follows the ARIA tabs pattern (arrow keys, roving tabindex, labelled panels) and focus rings are 3 px dark indigo. Not covered: manual screen-reader walkthrough.

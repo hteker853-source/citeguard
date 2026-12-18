@@ -26,7 +26,7 @@ export interface VerifiedMetadata {
   citationCount: number | null;
   abstract: string;
   abstractAvailable: boolean;
-  source: 'Crossref + OpenAlex' | 'Crossref' | 'OpenAlex';
+  source: 'Crossref + OpenAlex' | 'Crossref' | 'DataCite + OpenAlex' | 'DataCite' | 'OpenAlex';
 }
 
 export interface VerificationResult {
@@ -514,8 +514,8 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
           ? 'No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.'
           : 'No matching scholarly record found in Crossref or OpenAlex.',
         openAlexUnavailable
-          ? 'Possibly fabricated: confirm before citing.'
-          : 'High likelihood of a fabricated or severely corrupted citation.',
+          ? 'Not found in Crossref (OpenAlex unavailable): verify manually before citing.'
+          : 'Not found in Crossref, DataCite, or OpenAlex: verify manually before citing (books, workshops, and grey literature are often absent from open registries).',
       ],
       metadata: null,
       apa7: '',
@@ -671,7 +671,9 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
     citationCount: typeof oa?.cited_by_count === 'number' ? oa.cited_by_count : null,
     abstract,
     abstractAvailable,
-    source: cr && oa ? 'Crossref + OpenAlex' : cr ? 'Crossref' : 'OpenAlex',
+    source: cr?._source === 'datacite'
+      ? (oa ? 'DataCite + OpenAlex' : 'DataCite')
+      : (cr && oa ? 'Crossref + OpenAlex' : cr ? 'Crossref' : 'OpenAlex'),
   };
 
   const formatted = formatCitations(metadata);
