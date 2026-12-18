@@ -39,8 +39,14 @@ const out: any = { date: new Date().toISOString(), articles: bibs.length, ref_ch
   list_parse_exact: wilson(lp.filter((r) => r.parsed === r.n).length, lp.length), list_parse_total: { entries: lp.reduce((s, r) => s + r.n, 0), parsed: lp.reduce((s, r) => s + r.parsed, 0) } };
 for (const variant of ['printed', 'with_doi']) for (const sub of ['with_id', 'no_id']) {
   const set = ok.filter((r) => r.variant === variant && (sub === 'with_id') === r.hasDoi);
-  out[`${variant}__${sub}`] = { verified: wilson(set.filter((r) => r.status === 'VERIFIED').length, set.length), wrongly_called_fabricated: wilson(set.filter((r) => ['HALLUCINATED', 'NOT_FOUND'].includes(r.status)).length, set.length),
-    mismatch: wilson(set.filter((r) => r.status === 'MISMATCH').length, set.length), parse_failed: wilson(set.filter((r) => r.status === 'PARSE_FAILED').length, set.length), retracted: set.filter((r) => r.status === 'RETRACTED').length };
+  out[`${variant}__${sub}`] = {
+    verified: wilson(set.filter((r) => r.status === 'VERIFIED').length, set.length),
+    unverified_not_found: wilson(set.filter((r) => r.status === 'NOT_FOUND').length, set.length),
+    mismatch: wilson(set.filter((r) => r.status === 'MISMATCH').length, set.length),
+    wrongly_called_fabricated: wilson(set.filter((r) => r.status === 'HALLUCINATED').length, set.length),
+    parse_failed: wilson(set.filter((r) => r.status === 'PARSE_FAILED').length, set.length),
+    retracted: set.filter((r) => r.status === 'RETRACTED').length,
+  };
 }
 writeFileSync(outPath, JSON.stringify({ metrics: out, rows }, null, 1));
 console.log(JSON.stringify(out));

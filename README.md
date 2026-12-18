@@ -37,12 +37,12 @@ Paste a manuscript or reference list, or drop PDF, DOCX, BibTeX, TXT or MD files
 
 | Label | Meaning |
 |---|---|
-| Verified | A record exists and title, authors listed, year and volume agree |
-| Mismatch | A record exists but a detail differs |
-| Likely fabricated | Neither registry has it, or the DOI belongs to a different work |
-| Not found in Crossref | OpenAlex could not be searched, so preprints and books were not covered |
-| Retracted | The work is flagged retracted, or Crossref holds a retraction notice for it |
-| Could not check | The registries did not answer; retry is offered |
+| **Verified** | A record exists in Crossref, DataCite, or OpenAlex and title, authors listed, year and volume agree |
+| **Unverified (not in registries)** | No matching record was found in open registries — **not** an accusation of fabrication (common for books, regional journals, preprints, and non-English monographs) |
+| **Conflicting metadata** | A matching record exists, but title, author, year, or volume differs |
+| **Likely fabricated** | Reserved strictly for strong affirmative conflict: an explicit DOI resolves to an unrelated work, or an explicit DOI returns 404 across Crossref, DataCite, and OpenAlex with no title match |
+| **Retracted** | The work is flagged retracted, or Crossref holds a retraction notice for it |
+| **Could not check** | The registries did not answer; retry is offered |
 
 Reports export as CSV, Markdown, JSON, print/PDF, or a BibTeX file of the verified entries.
 
@@ -86,14 +86,14 @@ It never changes a reference's status. The topic-match percentage shown on each 
 
 The 233-reference test above uses references formatted by Crossref. Real article bibliographies are harder, and the first runs on them went badly. Both runs are single runs on untouched cohorts; nothing here was tuned on the numbers before they were taken.
 
-| Cohort | Articles / references | Verified | Called "fabricated"/not found although real | Mismatch flagged | List split exactly right |
-|---|---|---|---|---|---|
-| PMC open-access articles (code `cefbd13`, untouched) | 50 / 1000 (500 printed + 500 with DOI added) | DOI present: 35 % (138/394) · no DOI: 6.6 % (7/106) | DOI present: 27 % · no DOI: 78 % | 38 % / 15 % | 24 of 50 articles |
-| arXiv papers (code `e611165`, untouched) | 33 / 660 | DOI present: 16.5 % (19/115) · no DOI: 30.7 % (66/215) | 62 % / 53 % | 22 % / 16 % | 12 of 33 articles |
-| arXiv papers (post-hoc v3, before parser/polite-pool fixes) | 33 / 660 | DOI present: 18.3 % (21/115) · no DOI: 32.1 % (69/215) | 57.4–63.5 % / 51.2 % | 18.3–24.3 % / 16.7 % | 12 of 33 articles |
-| **arXiv papers (post-hoc v4, 18 Dec — after 5 root-cause fixes + polite pool + DataCite arXiv DOI)** | 33 / 660 | **DOI present: 40.0 % (46/115, 95% CI 31.5–49.1) · no DOI: 49.3 % (106/215, 95% CI 42.7–55.9)** | **37.4 % (with DOI) / 34.0 % (no DOI)** | 22.6 % / 16.7 % | 12 of 33 articles |
+| Cohort | Articles / references | Verified | Unverified (not in registries) | Conflicting metadata | Wrongly called "fabricated" | List split exactly right |
+|---|---|---|---|---|---|---|
+| PMC open-access articles (code `cefbd13`, untouched) | 50 / 1000 (500 printed + 500 with DOI added) | DOI: 35 % (138/394) · no DOI: 6.6 % (7/106) | *(merged with fabricated in old code)* | 38 % / 15 % | DOI: 27 % · no DOI: 78 % *(old merged label)* | 24 of 50 articles |
+| arXiv papers (code `e611165`, untouched) | 33 / 660 | DOI: 16.5 % (19/115) · no DOI: 30.7 % (66/215) | *(merged in old code)* | 22 % / 16 % | 62 % / 53 % *(old merged label)* | 12 of 33 articles |
+| arXiv papers (post-hoc v4, 18 Dec — 5 root-cause fixes + polite pool + DataCite arXiv DOI) | 33 / 660 | DOI: 40.0 % (46/115) · no DOI: 49.3 % (106/215) | *(merged in v4)* | 22.6 % / 16.7 % | 37.4 % / 34.0 % *(old merged label)* | 12 of 33 → **23 of 33** (305/330 entries, post-hoc splitter fix) |
+| **Fresh untouched 2018–2021 Crossref multi-discipline cohort (v5, 18 Dec — 3-state verdict separation, ZERO code tuning on this cohort)** | **15 / 300** (150 printed + 150 DOI-appended; 15 new disciplines) | **Printed w/ DOI: 50.0 % (30/60) · DOI-appended: 53.3 % (32/60) · Printed no DOI: 2.2 % (2/90)** | **Printed w/ DOI: 10.0 % (6/60) · Printed no DOI: 90.0 % (81/90)** | **Printed w/ DOI: 40.0 % (24/60) · Printed no DOI: 7.8 % (7/90)** | **Printed as published: 0.0 % (0/150) · DOI-appended: 8.3 % (5/60)** | **7 of 15 articles** (124/150 entries, 82.7 %) |
 
-**Post-hoc note (18 Dec 2026):** The v4 row above is **post-hoc** — the five parser/verifier fixes (OpenAlex/Crossref polite pool `mailto`, automatic `arXiv:` ID → `10.48550/arXiv.*` DataCite DOI resolution, BibTeX middle-initial guard, natbib repeated author-year prefix stripping, ignoring `arXiv:YYMM` IDs during year extraction, bare leading ref numbers + comma-separated initials, and benign stopword/space tolerance) were designed by classifying failures from the earlier v3 arXiv run. Verified rates more than doubled on DOI-bearing arXiv references (18.3% → 40.0%) and false "fabricated/not found" flags dropped from 57–63% to 34–37%. Remaining unverified items are largely unindexed 2025/2026 workshop papers, books, and grey literature — so on messy real bibliographies CiteGuard should still be used as a **triage tool**, not an automated verdict. Raw results: `eval/results_real_pmc.json`, `eval/results_real_arxiv.json`, `eval/results_real_arxiv_v3.json`, `eval/results_real_arxiv_v4.json`.
+**Fresh untouched cohort note (18 Dec 2026):** To test the 3-state verdict separation (`Verified` / `Unverified (not in registries)` / `Conflicting metadata`, reserving `Likely fabricated` strictly for strong affirmative DOI conflicts) without overfitting, we collected 15 brand-new 2018–2021 journal articles across 15 previously unseen disciplines (archaeology, hydrology, microbiology, entomology, forestry, oceanography, robotics, acoustics, demography, building energy, virology, toxicology, soil carbon, urban transport, constitutional law) from Crossref (`eval/collect_fresh_crossref_2018_2021.py`) and ran CiteGuard **once with zero code changes afterward** (`eval/results_fresh_crossref_2018_2021.json`). On printed references as a user pastes them, **0/150 (0.0%)** real references were wrongly accused of being fabricated (down from 51–78% under the old merged label). Across DOI-bearing printed references, 50.0% were Verified and 40.0% flagged as Conflicting metadata (publisher abbreviations/formatting deltas). Across non-DOI references — heavily populated by regional/non-English monographs, books, and legal reports — 90.0% were honestly labelled **Unverified (not in registries)** rather than falsely called fabricated; 2.2% verified. On DOI-appended checks, 5/60 (8.3%) hit `Likely fabricated` where a noisy parsed title had <45% overlap with the resolved DOI title. CiteGuard should be used as a **pre-submission triage tool**, not an automated verdict. Raw results: `eval/results_real_pmc.json`, `eval/results_real_arxiv.json`, `eval/results_real_arxiv_v4.json`, `eval/results_fresh_crossref_2018_2021.json`.
 
 **Caveats.** Test references come from Crossref metadata formatted by Crossref, so scanned or hand-typed lists with typos are not measured. OpenAlex title search was over its daily budget, so results use Crossref search plus DOI lookups. The earlier 283-reference APA-only set (`eval/results_test.json`) was seen by an independent reviewer and is kept for history only. Everything under `eval/` reproduces the numbers:
 

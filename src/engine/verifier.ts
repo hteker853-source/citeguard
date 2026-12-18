@@ -497,25 +497,30 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
     };
   }
 
-  // 4. Genuine not found in both registries -> HALLUCINATED
+  // 4. Not found in registries:
+  // Reserve HALLUCINATED strictly for strong affirmative evidence (e.g., an explicit non-existent DOI
+  // confirmed 404 across Crossref, DataCite and OpenAlex with no title match, or a DOI resolving to
+  // an unrelated work in step 5). Entries without a DOI that are simply absent from open registries
+  // (books, workshops, grey literature, very new preprints) are labelled NOT_FOUND ("Unverified"),
+  // never falsely accused of fabrication.
   if (!cr && !oa) {
+    const confirmedFakeDoi = Boolean(cit.doi && !openAlexUnavailable && !hadTransientError);
     return {
       citation: cit,
-      // Only call it fabricated when every registry was actually consulted.
-      status: openAlexUnavailable ? 'NOT_FOUND' : 'HALLUCINATED',
+      status: confirmedFakeDoi ? 'HALLUCINATED' : 'NOT_FOUND',
       titleSimilarity: 0,
       claimAlignment: null,
       alignmentMethod: null,
       alignmentBasis: null,
       issues: [
-        cit.doi
-          ? `Provided DOI (${cit.doi}) does not exist in Crossref or OpenAlex, and no matching title was found.`
+        confirmedFakeDoi
+          ? `Provided DOI (${cit.doi}) returned 404 across Crossref, DataCite, and OpenAlex, and no matching title was found.`
           : openAlexUnavailable
-          ? 'No matching record in Crossref. OpenAlex could not be searched (daily limit), so preprints, books and grey literature were not covered — check this one by hand or add a free OpenAlex API key.'
-          : 'No matching scholarly record found in Crossref or OpenAlex.',
-        openAlexUnavailable
-          ? 'Not found in Crossref (OpenAlex unavailable): verify manually before citing.'
-          : 'Not found in Crossref, DataCite, or OpenAlex: verify manually before citing (books, workshops, and grey literature are often absent from open registries).',
+          ? 'Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.'
+          : 'Not found in Crossref, DataCite, or OpenAlex — unverified (books, workshops, and grey literature are often absent from open registries).',
+        confirmedFakeDoi
+          ? 'Strong fabrication signal: non-existent DOI with no matching scholarly record.'
+          : 'Verify manually before citing; absence from open registries is not proof of fabrication.',
       ],
       metadata: null,
       apa7: '',

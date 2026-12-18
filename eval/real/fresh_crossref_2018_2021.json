@@ -1,0 +1,1751 @@
+[
+ {
+  "subject": "archaeology excavation",
+  "doi": "10.15407/archaeologyua2019.04.060",
+  "title": "Excavation “Orient” of the Necropolis of Olbia",
+  "journal": "Archaeology",
+  "year": "2019",
+  "refs": [
+   {
+    "text": "Buiskikh, A. V. 2013. Arkhaicheskaia raspisnaia keramika iz Olvii. Kyiv: Starodavnii svit.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Buiskikh, A. V., Denisova, A. A., Ivchenko, A. V. 2016. Zolotye iuvelirnye izdeliia iz Olvii. Kolektsii naukovykh fondiv Instytutu arkheolohii NAN Ukrainy (problemy ta vidkryttia). Arkheolohiia ta davnia istoriia Ukrainy, 1, pp. 63-79.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Buiskikh, A. V., Ivchenko, A. V. Otchet o raskopkakh na territorii nekropolya Olvii v 2018 g. Naukovyi arkhiv IA NANU, f. e. 2018/bn.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Buravchuk, O. Ie. 2013. Raspisnaia keramika ellinisticheskoi epokhi iz zemlianogo sklepa Olvii. Bosporskii fenomen. Greki i varvary na evraziiskom perekrestke: Materialy mezhdunarodnoi nauchnoi konferentsii (Sankt-Peterburg, 19-22 noiabria 2013 g.). Sankt-Peterburg: Nestor-Istoriia, pp. 634-639.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Burakov, A. V. 1979. Kamianyi sklep Olviiskoho nekropolia. Arheologia, 31, p. 75-82.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Burakov, A. V. 1980. Zemlianoi sklep Olviiskogo nekropolia. Issledovaniia po antichnoi arkheologii Severnogo Prichernomoria. Kyiv: Naukova dumka, pp. 64-75.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Ivchenko, A. V. 2012. Otchet o raskopkakh na territorii nekropolia i predmestia Olvii v 2012 g. Naukovyi arkhiv IA NANU, f. e., 2012/11b.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Ivchenko, A. V. 2013. Otchet o raskopkakh na territorii nekropolia i predmestia Olvii v 2013 g. Naukovyi arkhiv IA NANU, f. e., 2013/21.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Ivchenko, A. V. 2015. Otchet o raskopkakh na territorii nekropolia Olvii v 2015 g. Naukovyi arkhiv IA NANU, f. e., 2015/bn.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Ivchenko, A. V. 2016. Otchet o raskopkakh na territorii nekropolia Olvii v 2016 g. Naukovyi arkhiv IA NANU, f. e., 2016/34.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Ivchenko, A. V. 2016b. Pogrebenie s \"kladom\" delfinov na nekropole Olvii. Starodavnie Prychornomoria. Odesa: ONU, XI, pp. 212-216.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Ivchenko, A. V. 2017. Otchet o raskopkakh na territorii nekropolia Olvii v 2017 g. Naukovyi arkhiv IA NANU, f. e., 2017/bn.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Ivchenko, A. V. 2018. Postpogrebalnaia obriadnost na nekropole Olvii. Drevnie nekropoli: pogrebalno - pominalnaia obriadnost, pogrebalnaia arkhitektura i planirovka nekropolei. Trudy IIMK RAN. Sankt-Peterburg, 47, pp. 201-205.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Ivchenko, A. 2018a. Zemlianye sklepy nekropolia Olvii (ot ellinizma k rimskomu vremeni). Forum Olbicum II: pamiati V. V. Krapivinoi (do 150-richchia doslidzhennia Olvii). Materialy Mizhnarodnoi arkheolohichnoi konferentsii, 4-6 travnia 2018 r. Mykolaiv, pp. 48-50.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Kozub, Yu. I. 1974. Nekropol Olvii V-IV st. do n. e. Kyiv.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Kozub, Iu. I. 1984. Istoricheskaia topografiia nekropolia Olvii. Antichnaia kultura Severnogo Prichernomoria. Kiev, pp. 156-174.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Kozub, Iu. I. 1986. Stekliannye balzamarii iz nekropolia Olvii. Antichnaia kultura Severnogo Prichernomoria v pervye veka nashei ery. Kiev, pp. 41-52.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Kozub, Iu. I. 1987. Pogrebalnye sooruzheniia nekropolei Olvii i eio okrugi. Kultura naseleniia Olvii i eio okrugi v arkhaicheskoie vremia. Kiev, pp. 27-35.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Kozub, Iu. I. 2002. Nadgrobiia nekropolia Olvii rimskogo vremeni. Bosporskij fenomen. Pogrebalnyie pamiatniki i sviatilishcha. Materialy mezhdunarodnoi nauchnoi konferentsii. Part 2. Sankt-Peterburg, pp. 37-41.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Nazarchuk, V. I. 1988. Okhrannyie raskopki na territorii Olvii. Antichnye drevnosti Severnogo Prichernomoria. Kiev, pp. 194-203.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ },
+ {
+  "subject": "river hydrology watershed",
+  "doi": "10.3390/hydrology8030137",
+  "title": "Hydrological Modeling in Agricultural Intensive Watershed: The Case of Upper East Fork White River, USA",
+  "journal": "Hydrology",
+  "year": "2021",
+  "refs": [
+   {
+    "text": "United Nations (2019). World Population Prospects 2019, Nations United.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "(2021, July 01). FAO Aquastat—Water Use Thematic Assessment. Available online: http://www.fao.org/aquastat/en/overview/methodology/water-use.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Dieter, C.A., Maupin, M.A., Caldwell, R.R., Harris, M.A., Ivahnenko, T.I., Lovelace, J.K., Barber, N.L., and Linsey, K. (2018). Estimated Use of Water in the United States in 2015.",
+    "doi": "10.3133/cir1441",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "(2021, July 01). NCEI U.S. Agricultural Belts, Available online: https://www.ncdc.noaa.gov/monitoring-references/maps/us-ag-belts.php#winter-wheat.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "(2021, July 01). ISDA: About Indiana Agriculture, Available online: https://www.in.gov/isda/about/about-indiana-agriculture/.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "USDA (2021, July 01). Census of Agriculture, Available online: https://www.nass.usda.gov/AgCensus/index.php.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Myers, D.N., Metzker, K.D., and Davis, S. (2000). Status and trends in suspended-sediment discharges, soil erosion, and conservation tillage in the Maumee River basin-Ohio, Michigan, and Indiana, Water-Resources Investigation Report.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Kiprotich, P., Wei, X., Zhang, Z., Ngigi, T., Qiu, F., and Wang, L. (2021). Assessing the impact of land use and climate change on surface runoff response using gridded observations and swat+. Hydrology, 8.",
+    "doi": "10.3390/hydrology8010048",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Rajib, A., Kim, I.L., Golden, H.E., Lane, C.R., Kumar, S.V., Yu, Z., and Jeyalakshmi, S. (2020). Watershed modeling with remotely sensed big data: MODIS leaf area index improves hydrology and water quality predictions. Remote Sens., 12.",
+    "doi": "10.3390/rs12132148",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Carvalho-Santos, C., Marcos, B., Nunes, J.P., Regos, A., Palazzi, E., Terzago, S., Monteiro, A.T., and Honrado, J.P. (2019). Hydrological impacts of large fires and future climate: Modeling approach supported by satellite data. Remote Sens., 11.",
+    "doi": "10.3390/rs11232832",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Pokhrel, Y., Burbano, M., Roush, J., Kang, H., Sridhar, V., and Hyndman, D.W. (2018). A review of the integrated effects of changing climate, land use, and dams on Mekong river hydrology. Water, 10.",
+    "doi": "10.3390/w10030266",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "White, M.J., Beiger, K., Gambone, M., Haney, E., Arnold, J., and Gao, J. (2017). Development of a hydrologic connectivity dataset for SWAT assessments in the US. Water, 9.",
+    "doi": "10.3390/w9110892",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Meng, X., Wang, H., Shi, C., Wu, Y., and Ji, X. (2018). Establishment and evaluation of the China meteorological assimilation driving datasets for the SWAT model (CMADS). Water, 10.",
+    "doi": "10.3390/w10111555",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Freund, E.R., Abbaspour, K.C., and Lehmann, A. (2017). Water resources of the Black Sea Catchment under future climate and landuse change projections. Water, 9.",
+    "doi": "10.3390/w9080598",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Farjad, B., Gupta, A., Razavi, S., Faramarzi, M., and Marceau, D.J. (2017). An integrated modelling system to predict hydrological processes under climate and land-use/cover change scenarios. Water, 9.",
+    "doi": "10.3390/w9100767",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Hubbart, J.A., Kellner, E., and Zeiger, S.J. (2019). A case-study application of the experimental watershed study design to advance adaptive management of contemporary watersheds. Water, 11.",
+    "doi": "10.3390/w11112355",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "UNSD (2012). System of Environmental-Economic Accounting, Central Framework, UNSD. ST/ESA/STAT/Ser.F/109.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Zal, N., Bariamis, G., Zachos, A., Baltas, E., and Mimikou, M. (2017). Use of Freshwater Resources in Europe 2002–2014, EEA.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Bariamis, G., Paschos, G., and Baltas, E. (2018). Land Accounts in the River Basin Districts of Greece. Environ. Process., 5.",
+    "doi": "10.1007/s40710-018-0321-8",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "(2021, July 01). USGS Watershed Boundary Dataset, Available online: https://www.usgs.gov/core-science-systems/ngp/national-hydrography/watershed-boundary-dataset?qt-science_support_page_related_con=4#qt-science_support_page_related_con.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ },
+ {
+  "subject": "microbiology biofilm",
+  "doi": "10.1007/s42770-019-00091-5",
+  "title": "An improvised microtiter dish biofilm assay for non-invasive biofilm detection on microbial fuel cell anodes and studying biofilm growth conditions",
+  "journal": "Brazilian Journal of Microbiology",
+  "year": "2019",
+  "refs": [
+   {
+    "text": "Merritt JH, Kadouri DE, O’Toole GA (2011) Growing and analyzing static biofilms. Curr Protoc Microbiol 22(SUPPL 22):1–18. https://doi.org/10.1002/9780471729259.mc01b01s22",
+    "doi": "10.1002/9780471729259.mc01b01s22",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Flemming H-C, Wingender J, Szewzyk U, Steinberg P, Rice SA, Kjelleberg S (2016) Biofilms: an emergent form of bacterial life. Nat Rev Microbiol 14(9):563–575. https://doi.org/10.1038/nrmicro.2016.94",
+    "doi": "10.1038/nrmicro.2016.94",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Jefferson KK (2004) What drives bacteria to produce a biofilm? FEMS Microbiol Lett 236(2):163–173. https://doi.org/10.1016/j.femsle.2004.06.005",
+    "doi": "10.1016/j.femsle.2004.06.005",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Kumar R, Singh L, Wahid ZA, Din MFM (2015) Exoelectrogens in microbial fuel cells toward bioelectricity generation: a review. Int J Energy Res 39(8):1048–1067. https://doi.org/10.1002/er.3305",
+    "doi": "10.1002/er.3305",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Sutherland IW (2001) The biofilm matrix - an immobilized but dynamic microbial environment. Trends Microbiol 9(5):222–227. https://doi.org/10.1016/S0966-842X(01)02012-1",
+    "doi": "10.1016/S0966-842X(01)02012-1",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Wilkins M, Hall-Stoodley L, Allan RN, Faust SN (2014) New approaches to the treatment of biofilm-related infections. J Infect 69(S1):S47–S52. https://doi.org/10.1016/j.jinf.2014.07.014",
+    "doi": "10.1016/j.jinf.2014.07.014",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Percival SL, Suleman L, Donelli G (2015) Healthcare-associated infections, medical devices and biofilms: risk, tolerance and control. J Med Microbiol 64(4):323–334. https://doi.org/10.1099/jmm.0.000032",
+    "doi": "10.1099/jmm.0.000032",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Aiyer KS, Vijayakumar BS, Vishwanathan AS (2018) The enigma of biofilms. Curr Sci 115(2):204–205",
+    "doi": "10.18520/cs/v115/i2/204-205",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Falkowski PG, Fenchel T, Delong EF (2008) The microbial engines that drive Earth’s biogeochemical cycles. Science 320(5879):1034–1039. https://doi.org/10.1126/science.1153213",
+    "doi": "10.1126/science.1153213",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Godia F, Sola C (1995) Fluidized-bed bioreactors. Biotechnol Prog 11(5):479–497. https://doi.org/10.1021/bp00035a001",
+    "doi": "10.1021/bp00035a001",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Logan BE, Hamelers B, Rozendal R, Schröder U, Keller J, Freguia S, Aelterman P, Verstraete W, Rabaey K (2006) Microbial fuel cells: methodology and technology †. Environ Sci Technol 40(17):5181–5192. https://doi.org/10.1021/es0605016",
+    "doi": "10.1021/es0605016",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Gude VG (2016) Wastewater treatment in microbial fuel cells – an overview. J Clean Prod 122:287–307. https://doi.org/10.1016/j.jclepro.2016.02.022",
+    "doi": "10.1016/j.jclepro.2016.02.022",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Azeredo J, Azevedo NF, Briandet R, Cerca N, Coenye T, Costa AR, Desvaux M, di Bonaventura G, Hébraud M, Jaglic Z, Kačániová M, Knøchel S, Lourenço A, Mergulhão F, Meyer RL, Nychas G, Simões M, Tresse O, Sternberg C (2017) Critical review on biofilm methods. Crit Rev Microbiol 43(3):313–351. https://doi.org/10.1080/1040841X.2016.1208146",
+    "doi": "10.1080/1040841X.2016.1208146",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Pettit RK, Weber CA, Kean MJ, Hoffmann H, Pettit GR, Tan R, Franks KS, Horton ML (2005) Microplate Alamar blue assay for Staphylococcus epidermidis biofilm susceptibility testing. Antimicrob Agents Chemother 49(7):2612–2617. https://doi.org/10.1128/AAC.49.7.2612-2617.2005",
+    "doi": "10.1128/AAC.49.7.2612-2617.2005",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Donovan C, Dewan A, Heo D, Beyenal H (2008) Batteryless, wireless sensor powered by a sediment microbial fuel cell. Environ Sci Technol 42(22):8591–8596. https://doi.org/10.1021/es801763g",
+    "doi": "10.1021/es801763g",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Feoktistova M, Geserick P, Leverkus M (2016) Crystal violet assay for determining viability of cultured cells. Cold Spring Harb Protoc 2016(4):343–346. https://doi.org/10.1101/pdb.prot087379",
+    "doi": "10.1101/pdb.prot087379",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Beecroft NJ, Zhao F, Varcoe JR, Slade RCT, Thumser AE, Avignone-Rossa C (2012) Dynamic changes in the microbial community composition in microbial fuel cells fed with sucrose. Appl Microbiol Biotechnol 93(1):423–437. https://doi.org/10.1007/s00253-011-3590-y",
+    "doi": "10.1007/s00253-011-3590-y",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "O’Toole GA (2011) Microtiter dish biofilm formation assay. J Vis Exp (47):3–5. https://doi.org/10.3791/2437",
+    "doi": "10.3791/2437",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Bower CK, Mcguire J, Daeschel MA (1996) The adhesion and detachment of bacteria and spores on food-contact surfaces. Trends Food Sci Technol 7(5):152–157. https://doi.org/10.1016/0924-224481255-6",
+    "doi": "10.1016/0924-224481255-6",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Lobelle D, Cunliffe M (2011) Early microbial biofilm formation on marine plastic debris. Mar Pollut Bull 62(1):197–200. https://doi.org/10.1016/j.marpolbul.2010.10.013",
+    "doi": "10.1016/j.marpolbul.2010.10.013",
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ },
+ {
+  "subject": "entomology insect pollination",
+  "doi": "10.26786/1920-7603(2021)615",
+  "title": "Insect pollination and sustainable agriculture in Sub-Saharan Africa",
+  "journal": "Journal of Pollination Ecology",
+  "year": "2021",
+  "refs": [
+   {
+    "text": "Adenle AA, Wedig K, Azadi H (2019) Sustainable agriculture and food security in Africa: The role of innovative technologies and international organizations. Technology in Society 58:te101143.",
+    "doi": "10.1016/j.techsoc.2019.05.007",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Adhikari U, Nejadhashemi AP, Woznicki SA (2015) Climate change and eastern Africa: a review of impact on major crops. Food and Energy Security 4: 110-132.",
+    "doi": "10.1002/fes3.61",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "African Pollinator Initiative (2007a) Crops, browse and pollinators in Africa: an initial-stock-taking. Food and Agriculture Organization, Rome, Italy.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "African Pollinator Initiative (2007b) The plan of action of the African pollinator initiative. Food and Agriculture Organization, Rome, Italy.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Agula C, Akudugu MA, Dittoh S, Mabe FN (2018) Promoting sustainable agriculture in Africa through ecosystem-based farm management practices: Evidence from Ghana. Agriculture & Food Security 7:1-11.",
+    "doi": "10.1186/s40066-018-0157-5",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Aizen MA, Harder LD (2009) The global stock of domesticated honey bees is growing slower than agricultural demand for pollination. Current Biology 19:915-918.",
+    "doi": "10.1016/j.cub.2009.03.071",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Aizen MA, Aguiar S, Biesmeijer JC, et al (2019) Global agricultural productivity is threatened by increasing pollinator dependence without a parallel increase in crop diversification. Global Change Biology 1-12.",
+    "doi": "10.1111/gcb.14736",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Alexandratos N, Bruinsma J (2012) World Agriculture Towards 2030/2050: The 2012 Revision, ESA Working Paper, No. 12-03. FAO, Rome, Italy.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Allsopp MH, Lange WJ De, Veldtman R (2008) Valuing Insect Pollination Services with Cost of Replacement. PLoS One 3:e3128",
+    "doi": "10.1371/journal.pone.0003128",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Altieri MA (2002) Agroecology: The science of natural resource management for poor farmers in marginal environments. Agriculture, Ecosystems & Environment 93:1-24.",
+    "doi": "10.1016/S0167-8809(02)00085-3",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Amulen DR, D'Haese M, Ahikiriza E, et al (2017a) The buzz about bees and poverty alleviation: Identifying drivers and barriers of beekeeping in sub-Saharan Africa. PLoS One 12:e0172820",
+    "doi": "10.1371/journal.pone.0172820",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Amulen DR, Spanoghe P, Houbraken M, et al (2017b) Environmental contaminants of honeybee products in Uganda detected using LC-MS/MS and GC-ECD. PLoS One 12:e0178546.",
+    "doi": "10.1371/journal.pone.0178546",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Archer CR, Pirk CWW, Carvalheiro LG, Nicolson SW (2014) Economic and ecological implications of geographic bias in pollinator ecology in the light of pollinator declines. Oikos 123:401-407.",
+    "doi": "10.1111/j.1600-0706.2013.00949.x",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Asbjornsen H, Hernandez-Santana V, Liebman M, et al (2014) Targeting perennial vegetation in agricultural landscapes for enhancing ecosystem services. Renewable Agriculture and Food Systems 29: 101-125.",
+    "doi": "10.1017/S1742170512000385",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Asiama KO, Bennett RM, Zevenbergen JA (2017) Land consolidation for Sub-Saharan Africa's customary lands - The need for responsible approaches. American Journal of Rural Development 5:39-45.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "AU-IBAR (African Union - Inter-African Bureau for Animal Resources) (2019) The Inaugural Report on the Status of Apiculture in Africa 2019: Opportunities and Strategies for Development of the Sector. Nairobi, Kenya.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Axel D, Cedric A, Jean-Francois O, et al (2011) Why enhancement of floral resources in agro-ecosystems benefit honeybees and beekeepers? In: Ecosystems Biodiversity. pp 371-388.",
+    "doi": "10.5772/24523",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Baldock KC (2020) Opportunities and threats for pollinator conservation in global towns and cities. Current Opinion in Insect Science 38:63-71.",
+    "doi": "10.1016/j.cois.2020.01.006",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Baldock KCR, Goddard MA, Hicks DM, et al (2015) Where is the UK's pollinator biodiversity? The importance of urban areas for flower-visiting insects. Proceedings of the Royal Society B: Biological Sciences 282: 20142849.",
+    "doi": "10.1098/rspb.2014.2849",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Basu P, Bhattacharya R, Ianetta P (2011) A decline in pollinator dependent vegetable crop productivity in India indicates pollination limitation and consequent agro-economic crises. Nature Proceedings.",
+    "doi": "10.1038/npre.2011.6044.1",
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ },
+ {
+  "subject": "forest canopy ecology",
+  "doi": "10.1016/j.foreco.2021.119682",
+  "title": "Predicting canopy cover of diverse forest types from individual tree measurements",
+  "journal": "Forest Ecology and Management",
+  "year": "2021",
+  "refs": [
+   {
+    "text": "Arner, S.L., Woudenberg, S., Waters, S., Vissage, J., MacLean, C., Thompson, M., and Hansen, M. 2003. National algorithms for determining stocking class, stand size class, and forest type for Forest Inventory and Analysis plots. USDA Forest Service Northeastern Research Station, Newtown Square, PA. [online] http://www.fia.fs.fed.us/library/sampling/docs/supplement4_121704.pdf (accessed 6 April 2021).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Azuma, D.L., Dunham, P.A., Hiserote, B.A., and Veneklase, C.A. 2004a. Timber resource statistics for eastern Oregon, 1999. USDA For. Serv. Resour. Bull. PNW-238. U.S. Department of Agriculture, Forest Service, Pacific Northwest Research Station, Portland, OR. https://doi.org/10.2737/PNW-RB-238.",
+    "doi": "10.2737/PNW-RB-238",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Azuma, D.L., Bednar, L.F., Hiserote, B.A., and Veneklase, C.A. 2004b. Timber resource statistics for western Oregon, 1997. USDA For. Serv. Resour. Bull. PNW-237. U.S. Department of Agriculture, Forest Service, Pacific Northwest Research Station, Portland, OR. https://doi.org/10.2737/PNW-RB-237.",
+    "doi": "10.2737/PNW-RB-237",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Crookston, N.L. and Stage, A.R. 1999. Percent Canopy Cover and Stand Structure Statistics from the Forest Vegetation Simulator. USDA For. Serv. Gen. Tech. Rep. RMRS-24. U.S. Department of Agriculture, Forest Service, Rocky Mountain Research Station, Ogden, UT. https://doi.org/10.2737/RMRS-GTR-24.",
+    "doi": "10.2737/RMRS-GTR-24",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Davis, R.J., Ohmann, J.L., Kennedy, R.E., Cohen, W.B., Gregory, M.J., Yang, Z., Roberts, H.M., Gray, A.N., and Spies, T.A. 2015. Northwest Forest Plan-The First 20 Years (1994-2013): Status and Trends of Late-successional and Old-growth Forests. USDA For. Serv. Gen. Tech. Rep. PNW-911. U.S. Department of Agriculture, Forest Service, Pacific Northwest Research Station, Portland, Oregon. https://doi.org/10.2737/PNW-GTR-911.",
+    "doi": "10.2737/PNW-GTR-911",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Franklin, J.F. and Dyrness, C.T. 1973. Natural Vegetation of Oregon and Washington. USDA For. Serv. Gen. Tech. Rep. PNW-8. U.S. Department of Agriculture, Forest Service, Pacific Northwest Research Station, Portland, OR. https://www.fs.usda.gov/treesearch/pubs/26203.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Gatziolis, D. and Andersen, H.-E. 2008. A guide to LIDAR data acquisition and processing for the forests of the Pacific Northwest. USDA For. Serv. Gen. Tech. Rep. PNW-768. U.S. Department of Agriculture, Forest Service, Pacific Northwest Research Station, Portland, OR. https://doi.org/10.2737/PNW-GTR-768.",
+    "doi": "10.2737/PNW-GTR-768",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Hall, F.C. 1998. Pacific Northwest ecoclass codes for seral and potential natural communities. USDA For. Serv. Gen. Tech. Rep. PNW-418. U.S. Department of Agriculture, Forest Service, Pacific Northwest Research Station,,Portland, OR. https://www.fs.usda.gov/treesearch/pubs/5567.",
+    "doi": "10.2737/PNW-GTR-418",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Hann, D.W. 1997. Equations for predicting the largest crown width of stand-grown trees in western Oregon. Res. Contrib. 17. Forest Research Lab, College of Forestry, Oregon State University, Corvallis, OR. https://ir.library.oregonstate.edu/concern/technical_reports/x633f2231.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Hanson, E.J., Azuma, D.L., and Hiserote, B.A. 2002. Site Index Equations and Mean Annual Increment Equations for Pacific Northwest Research Station Forest Inventory and Analysis Inventories, 1985-2001. USDA For. Serv. Res. Note PNW-533. U.S. Department of Agriculture, Forest Service, Pacific Northwest Research Station, Portland, OR. https://doi.org/10.2737/PNW-RN-533.",
+    "doi": "10.5962/bhl.title.70810",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Henderson, J.A. 2009. Modeled potential natural vegetation zones of Washington and Oregon. USDA Forest Service. [online]. Available from https://ecoshare.info/category/gis-data-vegzones/ (accessed 6 April 2021).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Ishii, H.T., Van Pelt, R., Parker, G.G., and Nadkarni, N.M. 2004. Age-Related Development of Canopy Structure and Its Ecological Functions. In Forest Canopies (Second Edition). Edited by M.D. Lowman and H.B. Rinker. Academic Press, San Diego. pp. 102-117.https://doi.org/10.1016/B978-012457553-0/50009-5.",
+    "doi": "10.1016/B978-012457553-0/50009-5",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Keyser, C.E. 2018 (revised). Pacific Northwest Coast (PN) Variant Overview – Forest Vegetation Simulator. U. S. Department of Agriculture, Forest Service, Forest Management Service Center, Ft. Collins, CO. [online] https://www.fs.fed.us/fmsc/ftp/fvs/docs/overviews/FVSpn_Overview.pdf (accessed 6 April 2021).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Palmer, M., Kuegler, O., and Christensen, G. 2018. Oregon’s forest resources, 2006–2015: ten-year Forest Inventory and Analysis report. USDA For. Serv. Gen. Tech. Rep. PNW-971. U.S. Department of Agriculture, Forest Service, Pacific Northwest Research Station, Portland, OR. https://doi.org/10.2737/PNW-GTR-971.",
+    "doi": "10.2737/PNW-GTR-971",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Shaw, J.D. 2005. Models for estimation and simulation of crown and canopy cover. In Proceedings of the fifth annual forest inventory and analysis symposium; 2003 November 18-20, New Orleans, LA Edited by R.E. McRoberts, G.A. Reams, P.C.V. Deusen, and W.H. McWilliams. USDA For. Serv. Gen. Tech. Rep. WO-69. U.S. Department of Agriculture, Forest Service, Washington DC. pp. 183-191. https://doi.org/10.2737/WO-GTR-69.",
+    "doi": "10.2737/WO-GTR-69",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Toney, C., Shaw, J.D., and Nelson, M.D. 2009. A stem-map model for predicting tree canopy cover of Forest Inventory and Analysis (FIA) plots. In Forest Inventory and Analysis (FIA) Symposium 2008; October 21-23, 2008; Park City, UT. Edited by W. McWilliams, G. Moisen, and R. Czaplewski. Proc. RMRS-P-56CD. U.S. Department of Agriculture, Forest Service, Rocky Mountain Research Station, Fort Collins, CO. Section 53. https://www.fs.usda.gov/treesearch/pubs/33381.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Shettles, M.A., Smith-Mateja, E. 2017. Adjusting Canopy Cover Estimates for Non-Random Spatial Distributions in FVS. In Proceedings of the 2017 Forest Vegetation Simulator (FVS) e-Conference fifth annual forest inventory and analysis symposium; February 28–March 2, 2017 Edited by C.E. Keyser and T.L. Keyser. USDA For. Serv. Gen. Tech. Rep. SRS-224. U.S. Department of Agriculture, Forest Service, Asheville, NC. pp. 57-59. https://www.fs.usda.gov/treesearch/pubs/54844.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Woudenberg, S.W., Conkling, B.L., O’Connell, B.M., LaPoint, E.B., Turner, J.A., and Waddell, K.L. 2010. The Forest Inventory and Analysis Database: Database description and users manual version 4.0 for Phase 2. USDA For. Serv. Gen. Tech. Rep. RMRS-245. U.S. Department of Agriculture, Forest Service, Rocky Mountain Research Station, Fort Collins, CO. https://doi.org/10.2737/RMRS-GTR-245.",
+    "doi": "10.2737/RMRS-GTR-245",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Zielinski, W.J., Gray, A.N., Dunk, J.R., Sherlock, J.W., and Dixon, G.E. 2010. Using forest inventory and analysis data and the forest vegetation simulator to predict and monitor fisher (Martes pennanti) resting habitat suitability. USDA For. Serv. Gen. Tech. Rep. PSW-232. U.S. Department of Agriculture, Forest Service, Pacific Southwest Research Station, Albany, CA. https://doi.org/10.2737/PSW-GTR-232.",
+    "doi": "10.2737/PSW-GTR-232",
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ },
+ {
+  "subject": "coral reef oceanography",
+  "doi": "10.5670/oceanog.2018.214",
+  "title": "Ocean Warming and the Reefs of Palau",
+  "journal": "Oceanography",
+  "year": "2018",
+  "refs": [
+   {
+    "text": "Ainsworth, T.D., S.F. Heron, J.C. Ortiz, P.J. Mumby, A. Grech, D. Ogawa, C.M. Eakin, and W. Leggat. 2016. Climate change disables coral bleaching protection on the Great Barrier Reef. Science 352(6283):338-342, https://doi.org/10.1126/science.aac7125.",
+    "doi": "10.1126/science.aac7125",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Baker, E.K., K.A. Puglise, and P.T. Harris, eds. 2016. Mesophotic Coral Ecosystems: A Lifeboat for Coral Reefs? The United Nations Environment Programme and GRID-Arendal, Nairobi and Arendal, 98 pp.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Bruno, J.F., C.E. Siddon, J.D. Whitman, P.L. Colin, and M.A. Toscano. 2001. El Niño related coral bleaching in Palau, western Caroline Islands. Coral Reefs 20:127-136, https://doi.org/10.1007/s003380100151.",
+    "doi": "10.1007/s003380100151",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Castillo, K.D., and F.P. Lima. 2010. Comparison of in situ and satellite-derived (MODIS-Aqua/Terra) methods for assessing temperatures on coral reefs. Limnology and Oceanography: Methods 8:107-117, https://doi.org/10.4319/lom.2010.8.0107.",
+    "doi": "10.4319/lom.2010.8.0107",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Colin, P.L. 2009. Marine Environments of Palau. Indo-Pacific Press, 414 pp, http://coralreefpalau.org/wp-content/uploads/2017/04/Colin-PL-2009-Marine-Environments-of-Palau.pdf.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Colin, P.L., and S.G. Lindfield. In press. Palau. In Mesophotic Coral Reefs of the World. Y. Loya, K. Puglise, and T. Bridge, eds, Springer.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Golbuu, Y., S. Victor, L. Penland, D. Idip, C. Emaurois, K. Okaji, H. Yukihira, A. Iwase, and R. Van Woesik. 2007. Palau's coral reefs show differential habitat recovery following the 1998-bleaching event. Coral Reefs 26:319-332, https://doi.org/10.1007/s00338-007-0200-7.",
+    "doi": "10.1007/s00338-007-0200-7",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Guest, J.R., A.H. Baird, J.A. Maynard, E. Muttaqin, A.J. Edwards, S.J. Campbell, K. Yewdall, and Y.A. Affendi. 2012. Contrasting patterns of coral bleaching susceptibility in 2010 suggest adaptive response to the thermal stress. PLoS One 7(3):e33353, https://doi.org/10.1371/journal.pone.0033353.",
+    "doi": "10.1371/journal.pone.0033353",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Hausfather, Z., K. Cowtan, D.C. Clarke, P. Jacobs, M. Richardson, and R. Rohde. 2017. Assessing recent warming using instrumentally homogeneous sea surface temperature records. Science Advances 3(1):e1601207, https://doi.org/10.1126/sciadv.1601207.",
+    "doi": "10.1126/sciadv.1601207",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Heron, S.F., J.A. Maynard, R. van Hooidonk, and C.M. Eakin. 2016. Warming trends and bleaching stress of the world's coral reefs 1985-2012. Scientific Reports 6:38402, https://doi.org/10.1038/srep38402.",
+    "doi": "10.1038/srep38402",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Hsin, Y., and B. Qui. 2012. Seasonal fluctuations of the surface North Equatorial Countercurrent (NECC) across the Pacific basin. Journal of Geophysical Research 117, C06001, https://doi.org/10.1029/2011JC007794.",
+    "doi": "10.1029/2011JC007794",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Hughes, T.P., J.T. Kerry, M. Álvarez-Noriega, J.G. Álvarez-Romero, K.D. Anderson, A.H. Baird, R.C. Babcock, M. Beger, D.R. Bellwood, R. Berkelmans, and T.C. Bridge. 2018. Global warming and recurrent mass bleaching of corals. Nature 543(7645):373-377, https://doi.org/10.1038/nature21707.",
+    "doi": "10.1038/nature21707",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Kleypas, J.A., J.W. McManus, and L.A. Meñez. 1999. Environmental limits to coral reef development: Where do we draw the line? Integrative and Comparative Biology 39(1):146-159, https://doi.org/10.1093/icb/39.1.146.",
+    "doi": "10.1093/icb/39.1.146",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Mumby, P.J., W. Skirving, A.E. Strong, J.T. Hardy, E.F. LeDrew, E.J. Hochberg, E.P. Stumpf, and L.T. David. 2004. Remote sensing of coral reefs and their physical environment. Marine Pollution Bulletin 48:219-228, https://doi.org/10.1016/j.marpolbul.2003.10.031.",
+    "doi": "10.1016/j.marpolbul.2003.10.031",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Peñaflor, E.L., W.J. Skirving, A.E. Strong, S.F. Heron, and L.T. David. 2009. Sea-surface temperature and thermal stress in the Coral Triangle over the past two decades. Coral Reefs 28:841-850, https://doi.org/10.1007/s00338-009-0522-8.",
+    "doi": "10.1007/s00338-009-0522-8",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Rudnick, D.L. 2016. Ocean research enabled by underwater gliders. Annual Review of Marine Science 8:519-541, https://doi.org/10.1146/annurev-marine-122414-033913.",
+    "doi": "10.1146/annurev-marine-122414-033913",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Safaie, A., N.J. Silbiger, T.R. McClanahan, G. Pawlak, D.J. Barshis, J.L. Hench, J.S. Rogers, G.J. Williams, and K.A. Davis. 2018. High frequency temperature variability reduces the risk of coral bleaching. Nature Communications 9:1671, https://doi.org/10.1038/s41467-018-04074-2.",
+    "doi": "10.1038/s41467-018-04074-2",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Skirving, W.J., S.F. Heron, C.R. Steinberg, C. McLean, B.A.A. Parker, C.M. Eakin, M.L. Heron, A.E. Strong, and L.F. Arzayus. 2010. Determining Thermal Capacitance for Protected Area Network Design in Palau. NOAA Coral Reef Conservation Program, Silver Spring, MD,NOAA Technical Memorandum CRCP 12, 317 pp.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Stobart, B., N. Downing, R. Buckley, and K. Teleki. 2008. Comparison of in situ temperature data from the southern Seychelles with SST data: Can satellite data alone be used to predict coral bleaching events? Proceedings of the 11th International Coral Reef Symposium 1:652-656.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Thomas, L., N.H. Rose, R.A. Bay, E.H. López, M.M. Morikawa, L. Ruiz-Jones, and S.R. Palumbi. 2017. Mechanisms of thermal tolerance in reef-building corals across a fine-grained environmental mosaic: Lessons from Ofu, American Samoa. Frontiers in Marine Science 4:434, https://doi.org/10.3389/fmars.2017.00434.",
+    "doi": "10.3389/fmars.2017.00434",
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ },
+ {
+  "subject": "autonomous robotics navigation",
+  "doi": "10.1016/j.robot.2021.103890",
+  "title": "Delay compensated state estimation for Telepresence robot navigation",
+  "journal": "Robotics and Autonomous Systems",
+  "year": "2021",
+  "refs": [
+   {
+    "text": "I. Vittorias, J. Kammerl, S. Hirche, E. Steinbach, Perceptual coding of haptic data in time-delayed teleoperation, in: World Haptics 2009 - Third Joint EuroHaptics Conference and Symposium on Haptic Interfaces for Virtual Environment and Teleoperator Systems, 2009, pp. 208–213.",
+    "doi": "10.1109/WHC.2009.4810811",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "M. Hernando, E. Gambao, A robot teleprogramming architecture, in: Proceedings 2003 IEEE/ASME International Conference on Advanced Intelligent Mechatronics (AIM 2003), Vol. 2, 2003, pp. 1113–1118.",
+    "doi": "10.1109/AIM.2003.1225498",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "K. Brady, T. Tarn, Internet-based teleoperation, in: Proceedings 2001 ICRA. IEEE International Conference on Robotics and Automation (Cat. No.01CH37164), Vol. 1, 2001, pp. 644–649.",
+    "doi": "10.1109/ROBOT.2001.932623",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "A.K. Bejczy, W.S. Kim, S.C. Venema, The phantom robot: predictive displays for teleoperation with time delay, in: Proceedings., IEEE International Conference on Robotics and Automation, Vol. 1, 1990, pp. 546–551.",
+    "doi": "10.1109/ROBOT.1990.126037",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "J. Kikuchi, K. Takeo, K. Kosuge, Teleoperation system via computer network for dynamic environment, in: Proceedings. 1998 IEEE International Conference on Robotics and Automation (Cat. No.98CH36146), Vol. 4, 1998, pp. 3534–3539.",
+    "doi": "10.1109/ROBOT.1998.680988",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "R. Van Der Merwe, E.A. Wan, S. Julier, Sigma-point Kalman filters for nonlinear estimation and sensor-fusion: Applications to integrated navigation, in: Proceedings of the AIAA Guidance, Navigation and Control Conference, 2004, pp. 16–19.",
+    "doi": "10.2514/6.2004-5120",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "B. Das, G. Dobie, S. Pierce, State estimation of delays in telepresence robot navigation using Bayesian approaches, in: 19th Annual Conference, Towards Autonomous Robotic Systems Conference (TAROS), 2018.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "B. Das, G. Dobie, S. Pierce, AS-EKF: a delay aware state estimation technique for telepresence robot navigation, in: IEEE International Conference on Robotic Computing (IRC), 2019.",
+    "doi": "10.1109/IRC.2019.00126",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "E. Ivanjko, M. Vasak, I. Petrovic, Kalman filter theory based mobile robot pose tracking using occupancy grid maps, in: International Conference on Control and Automation (ICCA2005), Vol. 2, 2005, pp. 869–874.",
+    "doi": "10.1109/ICCA.2005.1528244",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "T.T. Andersen, H.B. Amor, N.A. Andersen, O. Ravn, Measuring and modelling delays in robot manipulators for temporally precise control using machine learning, in: 2015 IEEE 14th International Conference on Machine Learning and Applications (ICMLA), pp. 168–175.",
+    "doi": "10.1109/ICMLA.2015.98",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "D. Chen, X. Fu, W. Ding, H. Li, N. Xi, Y. Wang, Shifted gamma distribution and long-range prediction of Round Trip Timedelay for Internet-based teleoperation, in: 2008 IEEE International Conference on Robotics and Biomimetics, 2009, pp. 1261–1266.",
+    "doi": "10.1109/ROBIO.2009.4913181",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "J. Hua, Y. Cui, Y. Yang, H. Li, Analysis and prediction of jitter of internet one-way time-delay for teleoperation systems, in: 2013 11th IEEE International Conference on Industrial Informatics (INDIN), 2013, pp. 612–617.",
+    "doi": "10.1109/INDIN.2013.6622954",
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ },
+ {
+  "subject": "architectural acoustics reverberation",
+  "doi": "10.1177/1351010x19893593",
+  "title": "The acoustic designer: Joining soundscape and architectural acoustics in architectural design education",
+  "journal": "Building Acoustics",
+  "year": "2020",
+  "refs": [
+   {
+    "text": "World Health Organization (WHO). Environmental noise guidelines for the European region, 2018. http://www.euro.who.int/en/health-topics/environment-and-health/noise/publications/2018/environmental-noise-guidelines-for-the-european-region-2018",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Mijic M, Sumarac-Pavlovic D, kralja Aleksandra B. Acoustic resonators in Serbian orthodox churches. Forum Acusticum, 2002. http://www.sea-acustica.es/fileadmin/publicaciones/Sevilla02_rba05001.pdf",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Desarnaulds V. De l’acoustique des églises en suisse–une approche pluridisciplinaire, 2002. https://www.arauacustica.com/files/publicaciones_relacionados/pdf_esp_124.pdf",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Vovolis T. Acoustical masks and sound aspects of ancient Greek theatre, 2012, https://digitalis-dsp.uc.pt/bitstream/10316.2/36286/1/Acoustical%20masks%20and%20sound%20aspects%20of%20ancient%20Greek%20theatre.pdf?ln=pt-pt",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "ISO3382-1. Acoustics – measurement of room acoustic parameters – part 1: performance spaces. Standard ISO/TC 43/SC 2 3382-1:2009. Geneva: ISO, 2009. https://www.iso.org/standard/40979.html",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "ISO3382-2. Acoustics – measurement of room acoustic parameters – part 2: reverberation time in ordinary rooms. Standard ISO/TC 43/SC 2 3382-2:2008. Geneva: ISO, 2008. https://www.iso.org/standard/36201.html",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "ISO3382-3. Acoustics – measurement of room acoustic parameters – part 3: open plan offices. Standard ISO/TC 43/SC 2 3382-3:2012. Geneva: ISO, 2012. https://www.iso.org/standard/46520.html",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Kleiner M, Svensson P, Dalenbäck BI. Auralization: experiments in acoustical cad, 1990. http://www.aes.org/e-lib/browse.cfm?elib=5703",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Ahnert W, Feistel R. Ears auralization software, 1992. http://www.aes.org/e-lib/online/browse.cfm?elib=6745",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Milo A, Reiss J. Designing spaces and soundscapes: integrating sonic previews in architectural modelling applications, 2019. https://www.researchgate.net/publication/334031809_Designing_spaces_and_soundscapes_Integrating_sonic_previews_in_architectural_modelling_applications",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Schröder D, Vorländer M. Raven: a real-time framework for the auralization of interactive virtual environments. In: Forum acusticum. Aalborg, 2011, pp. 1541–1546. https://www2.ak.tu-berlin.de/~akgroup/ak_pub/seacen/2011/Schroeder_2011b_P2_RAVEN_A_Real_Time_Framework.pdf",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Aspöck L, Pelzer S, Wefers F, et al. A real-time auralization plugin for architectural design and education, 2014. https://pdfs.semanticscholar.org/8f93/38fd891cc8611f372e2e6d1f28a537c39383.pdf",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Poirier-Quinot D, Katz B, Noisternig M. EVERTims: Open source framework for real-time auralization in architectural acoustics and virtual reality, 2017. http://www.dafx17.eca.ed.ac.uk/papers/DAFx17_paper_50.pdf",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Godin K, Gamper H, Raghuvanshi N. Aesthetic modification of room impulse responses for interactive auralization. Audio Eng Soc 2019. https://www.microsoft.com/en-us/research/publication/aesthetic-modification-of-room-impulse-responses-for-interactive-auralization/",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Chaitanya CRA, Snyder J, Godin K, et al. Adaptive sampling for sound propagation. IEEE Trans Visual Comput Graph 2019; 25(5): 1846–1854. https://www.microsoft.com/en-us/research/publication/adaptive-sampling-for-sound-propagation/",
+    "doi": "10.1109/TVCG.2019.2898765",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Mirra G, Pignatelli E, Di Rosario S. An automated design methodology for acoustic shells in outdoor concerts, 2018. http://www.euronoise2018.eu/docs/papers/354_Euronoise2018.pdf",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Lercher P, Schulte-Fortkamp B. The relevance of soundscape research to the assessment of noise annoyance at the community level. In: Proceedings of the 8th international congress on noise as a public health problem, 2003, pp. 225–231. https://hdl.handle.net/11245/1.274614",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Harvey L. The auditory centre: research and design of acoustic environments and spatial sound projects, 2008. http://researchbank.rmit.edu.au/view/rmit:7887",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Drever JL. Soundwalking: aural excursions into the everyday, 2009. http://research.gold.ac.uk/7836/",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Kitapci K. Room acoustics education in interior architecture programs: a course structure proposal, 2019. http://www.sea-acustica.es/fileadmin//INTERNOISE_2019/Fchrs/Proceedings/2135.pdf",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ },
+ {
+  "subject": "migration demography fertility",
+  "doi": "10.1215/00703370-9424636",
+  "title": "Interrelationships Among Fertility, Internal Migration,and Proximity to Nonresident Family:A Multilevel Multiprocess Analysis",
+  "journal": "Demography",
+  "year": "2021",
+  "refs": [
+   {
+    "text": "ClarkW. A. V., & LisowskiW. (2017). Prospect theory and the decision to move or stay. Proceedings of the National Academy of Sciences, 114, E7432–E7440. https://doi.org/10.1073/pnas.1708505114",
+    "doi": "10.1073/pnas.1708505114",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "ClarkW. A. V., & WithersS. D. (2007). Family migration and mobility sequences in the United States: Spatial mobility in the context of the life course. Demographic Research, 17, 591–662. https://doi.org/10.4054/DemRes.2007.17.20",
+    "doi": "10.4054/DemRes.2007.17.20",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "DommermuthL., & KlüsenerS. (2019). Formation and realisation of moving intentions across the adult life course. Population, Space and Place, 25, e2212. https://doi.org/10.1002/psp.2212",
+    "doi": "10.1002/psp.2212",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "EibichP., & SiedlerT. (2020). Retirement, intergenerational time transfers, and fertility. European Economic Review, 124, 103392. https://doi.org/10.1016/j.euroecorev.2020.103392",
+    "doi": "10.1016/j.euroecorev.2020.103392",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Eurostat. (2020). Fertility indicators. Total fertility rate (Table). Retrieved from https://ec.europa.eu/eurostat/statistics-explained/index.php?title=File:Table_1_Total_fertility_rate,_1960%E2%80%932019_(live_births_per_woman).png",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "KravdalØ. (2001). The high fertility of college educated women in Norway: An artefact of the separate modelling of each parity transition. Demographic Research, 5, 187–216. https://doi.org/10.4054/DemRes.2001.5.6",
+    "doi": "10.4054/DemRes.2001.5.6",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "KravdalØ. (2016). Not so low fertility in Norway—A result of affluence, liberal values, gender-equality ideals, and the welfare state. In RindfussR. & ChoeM. (Eds.), Low fertility, institutions, and their policies (pp. 13–47). Cham, Switzerland: Springer. https://doi.org/10.1007/978-3-319-32997-0_2",
+    "doi": "10.1007/978-3-319-32997-0_2",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "KuluH., & MilewskiN. (2007). Family change and migration in the life course: An introduction. Demographic Research, 17, 567–590. https://doi.org/10.4054/DemRes.2007.17.19",
+    "doi": "10.4054/DemRes.2007.17.19",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "KuluH., MilewskiN., HannemannT., & MikolaiJ. (2019). A decade of life-course research on fertility of immigrants and their descendants in Europe. Demographic Research, 40, 1345–1374. https://doi.org/10.4054/DemRes.2019.40.46",
+    "doi": "10.4054/DemRes.2019.40.46",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "KuluH., & VikatA. (2007). Fertility differences by housing type: The effect of housing conditions or of selective moves? Demographic Research, 17, 775–802. https://doi.org/10.4054/DemRes.2007.17.26",
+    "doi": "10.4054/DemRes.2007.17.26",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "SchwanitzK., MulderC. H., & ToulemonL. (2017). Differences in leaving home by individual and parental education among young adults in Europe. Demographic Research, 37, 1975–2010. https://doi.org/10.4054/DemRes.2017.37.63",
+    "doi": "10.4054/DemRes.2017.37.63",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Statistics Norway. (2020a). Main figures—Kindergartens (Table). Retrieved from https://www.ssb.no/en/utdanning/statistikker/barnehager",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Statistics Norway. (2020b). Births: Main figures (Table). Retrieved from https://www.ssb.no/en/befolkning/statistikker/fodte",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "ThomasM. J. (2019). Employment, education, and family: Revealing the motives behind internal migration in Great Britain. Population, Space and Place, 25, e2233. https://doi.org/10.1002/psp.2233",
+    "doi": "10.1002/psp.2233",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "WolfK., & MulderC. H. (2019). Comparing the fertility of Ghanaian migrants in Europe with nonmigrants in Ghana. Population, Space and Place, 25, e2171. https://doi.org/10.1002/psp.2171",
+    "doi": "10.1002/psp.2171",
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ },
+ {
+  "subject": "building energy retrofit",
+  "doi": "10.1016/j.rser.2021.110990",
+  "title": "Review of data-driven energy modelling techniques for building retrofit",
+  "journal": "Renewable and Sustainable Energy Reviews",
+  "year": "2021",
+  "refs": [
+   {
+    "text": "Baraniuk C. Smart buildings predict when critical systems are about to fail. New Sci n.d. https://www.newscientist.com/article/2118499-smart-buildings-predict-when-critical-systems-are-about-to-fail/(accessed April 17, 2019).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Molnar C. Interpretable machine learning. n.d.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Retrofitting Existing Buildings to Improve Sustainability and Energy Performance | WBDG - Whole Building Design Guide n.d. https://www.wbdg.org/resources/retrofitting-existing-buildings-improve-sustainability-and-energy-performance (accessed July 1, 2019).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "ecoinvent n.d. https://www.ecoinvent.org/(accessed March 11, 2021).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "KBOB C de coordination des services de la construction et des immeubles des maîtres d’ouvrage publics. KBOB n.d. https://www.kbob.admin.ch/kbob/fr/home.html (accessed March 11, 2021).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Selection of optimization objectives for decision-making in building energy retrofits - ScienceDirect n.d. https://www.sciencedirect.com/science/article/pii/S0360132317305954 (accessed February 3, 2018).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "DDC Home n.d. https://www.ipcc-data.org/(accessed April 4, 2019).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Team C. 4RinEU at the clustering workshop for deep renovation – 4RinEU project | Renovation of Residential buildings in EU n.d. http://4RinEU.eu/2018/07/12/4rineu-at-the-clustering-workshop-for-deep-renovation/(accessed July 1, 2019).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "MORE-CONNECT. MORE-CONNECT n.d. https://www.more-connect.eu/more-connect/(accessed July 1, 2019).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "ProGETonE | Project n.d. https://www.progetone.eu/(accessed July 1, 2019).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "P2Endure | Home n.d. https://www.p2endure-project.eu/en (accessed July 1, 2019).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Heart Project – Heart Project n.d. https://heartproject.eu/(accessed July 1, 2019).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Envision. Envision n.d. http://www.energy-envision.eu/(accessed July 1, 2019).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Home | Eensulate.eu n.d. http://www.eensulate.eu/(accessed July 1, 2019).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Home - E2VENT n.d. http://www.e2vent.eu/(accessed July 1, 2019).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "BuildHeat. BuildHeat n.d. http://www.buildheat.eu/(accessed July 1, 2019).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Project – Abracadabra-Project n.d. http://www.abracadabra-project.eu/project/(accessed July 1, 2019).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "iBRoad Project – Individual Building Renovation Roadmaps n.d. https://ibroad-project.eu/(accessed July 3, 2019).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ },
+ {
+  "subject": "virology vaccine immunity",
+  "doi": "10.1016/j.vaccine.2020.10.013",
+  "title": "COVID-19 vaccine and boosted immunity: Nothing ad interim to do?",
+  "journal": "Vaccine",
+  "year": "2020",
+  "refs": [
+   {
+    "text": "U.S. National Library of Medicine. Reducing health care workers absenteeism in Covid-19 pandemic through BCG vaccine (BCG-CORONA). ClinicalTrials.gov identifier: NCT04328441; 2020 [last accessed April 29, 2020].",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "U.S. National Library of Medicine. BCG vaccination to protect healthcare workers against COVID-19 (BRACE). ClinicalTrials.gov identifier: NCT04327206; 2020 [last accessed July 8, 2020].",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "U.S. National Library of Medicine. BCG vaccine for health care workers as defense against COVID-19 (BADAS). ClinicalTrials.gov identifier: NCT04348370; 2020 [last accessed May 27, 2020].",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "U.S. National Library of Medicine. Study to assess VPM1002 in reducing healthcare professionals' absenteeism in COVID-19 pandemic. ClinicalTrials.gov identifier: NCT04387409; 2020 [last accessed June 16, 2020].",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "U.S. National Library of Medicine. Efficacy of BCG vaccination in the prevention of COVID19 via the strengthening of innate immunity in health care workers (COVID-BCG). ClinicalTrials.gov identifier: NCT04384549; 2020 [last accessed May 12, 2020].",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "U.S. National Library of Medicine. Using BCG vaccine to protect health care workers in the COVID-19 pandemic. ClinicalTrials.gov identifier: NCT04373291; 2020 [last accessed May 5, 2020].",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "U.S. National Library of Medicine. Performance evaluation of BCG vaccination in healthcare personnel to reduce the severity of SARS-COV-2 infection. ClinicalTrials.gov identifier: NCT04362124; 2020 [last accessed April 28, 2020].",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "U.S. National Library of Medicine. Prevention, efficacy, and safety of BCG vaccine in COVID-19 among healthcare workers. ClinicalTrials.gov identifier: NCT04461379; 2020 [last accessed July 14, 2020].",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "U.S. National Library of Medicine. Application of BCG vaccine for immune-prophylaxis among Egyptian healthcare workers during the pandemic of COVID-19. ClinicalTrials.gov identifier: NCT04350931; 2020 [last accessed April 20, 2020].",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "U.S. National Library of Medicine. BCG vaccination for healthcare workers in COVID-19 pandemic. ClinicalTrials.gov identifier: NCT04379336; 2020 [last accessed May 7, 2020].",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "U.S. National Library of Medicine. Reducing COVID-19 related hospital admission in elderly by BCG vaccination. ClinicalTrials.gov identifier: NCT04417335; 2020 [last accessed June 4, 2020].",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "U.S. National Library of Medicine. Study to assess VPM1002 in reducing hospital admissions and/or severe respiratory infectious diseases in elderly in COVID-19 pandemic. ClinicalTrials.gov identifier: NCT04435379; 2020 [last accessed August 6, 2020].",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "U.S. National Library of Medicine. Bacillus Calmette-Guérin vaccination to prevent COVID-19 (ACTIVATEII). ClinicalTrials.gov identifier: NCT04414267; 2020 [last accessed July 14, 2020].",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "U.S. National Library of Medicine. BCG vaccine in reducing morbidity and mortality in elderly individuals in COVID-19 hotspots. ClinicalTrials.gov identifier: NCT04475302; 2020 [last accessed July 23, 2020].",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "U.S. National Library of Medicine. COVID-19: BCG as therapeutic vaccine, transmission limitation, and immunoglobulin enhancement (BATTLE). ClinicalTrials.gov identifier: NCT04369794; 2020 [last accessed August 7, 2020].",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "U.S. National Library of Medicine. Efficacy and safety of VPM1002 in reducing SARS-CoV-2 (COVID-19) infection rate and severity (COBRA). ClinicalTrials.gov identifier: NCT04439045; 2020 [last accessed June 19, 2020].",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ },
+ {
+  "subject": "heavy metal toxicology",
+  "doi": "10.15406/mojt.2018.04.00138",
+  "title": "Soil organic matter: application for heavy metal source diagnostics in sediments of the Middleton River, bayelsa state, Nigeria",
+  "journal": "MOJ Toxicology",
+  "year": "2018",
+  "refs": [
+   {
+    "text": "Farombi EO, Adelowo OA, Ajimoko YR. Biomarkers of oxidative stress and heavy metal levels as indicators of environmental pollution in African cat fish (Clarias gariepinus) from Nigeria Ogun River. Int J Environ Res Publ Hlth. 2008;4:158–165.",
+    "doi": "10.3390/ijerph2007040011",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Atici T, Ahiska S, Altindag A, et al. Ecological effects of some heavy metals (Cd, Pb, Hg, Cr) pollution of phytoplanktonic algae and zooplanktonic organisms in Sarıyar Dam Reservoir in Turkey. Afr J Biotechnol. 2008;7:1972–1977.",
+    "doi": "10.5897/AJB2008.000-5044",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Moslen M, Aigberua A. Sediment contamination and ecological risk assessment in the upper reaches of the Bonny Estuary, Niger Delta, Nigeria. Journal of Environmental Toxicology and Public Health. 2018;3:1–8.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "de Mora S, Fowler SW, Wyse E, et al. Distribution of heavy metals in marine bivalves, fish and coastal sediments in the Gulf and Gulf of Oman. Mar Pollut Bul. 2004;49(5-6):410–424.",
+    "doi": "10.1016/j.marpolbul.2004.02.029",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Zheng N, Wang QC, Liang ZZ, et al. Characterization of heavy metal concentrations in the sediments of three freshwater rivers in Huludao City, Northeast China. Environ Pollut. 2008;154(1):135–142.",
+    "doi": "10.1016/j.envpol.2008.01.001",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Ogbeibu AE, Iyobosa SE. Illegal crude oil bunker in Nigeria: proximate and ultimate factors. Journal of Nigeria Environmental Society. 2013;7(4):1–18.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Aigberua AO, Ekubo AT, Inengite AK, et al. Assessment of some selected heavy metals and their pollution indices in an oil spill contaminated soil in the Niger Delta: a case of Rumuolukwu community. Biotechnol Res. 2017a;3(1):1–5.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Ambe BA, Eja IE, Agbor CE. Assessment of the impacts and people's perception of bush burning on the grasslands and montane ecosystems of the Obanliku Hills/Plateau, Cross River State, Nigeria. Journal of Natural Sciences Research. 2015;5(6):12–20.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Fatoba PO, Ogunkunle CO, Ihaza CO. Assessment of Metal Pollution of Soil and Diagnostic Species Associated with Oil Spills in the Niger Delta, Nigeria. Environmental Research, Engineering and Management. 2015;71(3):13–22.",
+    "doi": "10.5755/j01.erem.71.3.12474",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Greenwood NN, Earnshaw A. Chemistry of the elements. 2nd ed. Butterworth-Heinemann, Oxford, 1998.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Eisler R. 'Nickel Hazards to Fish, Wildlife, and Invertebrates: A Synoptic Review'. MD: U.S. Geological Survey. (Contaminant Hazard Reviews Report No. 34), 1998.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Kabata Pendias A, Pendias H. Trace Metals in Soils and Plants. 3rd edn, CRC Press LLC, Boca Raton, New York: Washington; 2000.",
+    "doi": "10.1201/9781420039900",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Sauve S, Dumestre A, McBride MB, et al. Soil quality criteria using chemical speciation of Pb2+ and Cu2+. Environ. Toxicol Chem. 1998;17:1481–1489.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Sauve S, Parker DR. Chemical speciation of trace elements in soil solution. In: Tabatabai MA, Sparks DL editor. Chemical processes in soils. SSSA Book series, SSSA, Madison, WI, 2005. p. 655–688.",
+    "doi": "10.2136/sssabookser8.c14",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Bigham JM. Methods of Soil Analysis Part 3 Chemical Methods. Sparks DL, Page AL, Helmke PA, editors.Wisconsin: Soil Science Society of America; 1996.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Fijalkowski K, Kacprzak M, Grobelak A, et al. The influence of selected soil parameters on the mobility of heavy metals in soils. Engineering and Environmental Protection. 2012;15(1):81–92.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "McBride MB. Toxic Metal Accumulation from Agricultural Use of Sludge: Are USEPA Regulations Protective?' Journal of Environmental Quality. 1995;24(1):5–18.",
+    "doi": "10.2134/jeq1995.00472425002400010002x",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Ross SM. 'Retention, Transformation and Mobility of Toxic Metals in Soils'. In: Ross SM. editor, Toxic Metals in Soil-Plant Systems. Chichester: John Wiley & Sons; 1994.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Spurgeon DJ, Hopkin SP. Effects of variations of the organic matter content and pH of soils on the availability and toxicity of zinc to the earthworm Eisenia fetidia. Pedobiologia. 1996;40:80–96.",
+    "doi": "10.1016/S0031-4056(24)00334-2",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Intawongse M. Uptake of heavy metals by vegetable plants grown on contaminated soils, their bioavailability and speciation, 2007.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ },
+ {
+  "subject": "agricultural soil carbon",
+  "doi": "10.56093/ijas.v88i7.81543",
+  "title": "Soil organic carbon, carbon sequestration, soil microbial biomass carbon and nitrogen, and soil enzymatic activity as influenced by conservation agriculture in pigeonpea (Cajanus cajan) + soybean (Gycine max) intercropping system",
+  "journal": "The Indian Journal of Agricultural Sciences",
+  "year": "2018",
+  "refs": [
+   {
+    "text": "Bot A and Benites J. 2005. The role of conservation agriculture in organic matter deposition and carbon sequestration. In The Importance of Soil Organic Matter: Key to Drought-Resistant Soil and Sustained Food Production. FAO Soils Bulletin, FAO Land and Plant Nutrition Management Service, Food and Agriculture Organization of the United Nations Rome 80: 47–50.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Bujarbaruah K M. 2004. Organic farming: opportunities and challenges in North-eastern region of India. (In) Souvenir, International Conference on Organic Food. 14-17 February 2004,ICAR Research Complex for NEH Region, Umiam, Meghalaya, pp 7–13.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Derpsch R. 2005. The extent of conservation agriculture adoption worldwide: Implications and impact. Proceedings of the Third International Congress of Conservation Agriculture, 3-7 October, Nairobi, Kenya, pp 15.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Ghosh P K. 2010. Effect of land configuration on water economy, crop yield and profitability under rice based cropping systems in north east India. Indian Journal of Agricultural Sciences 80(1): 16–20.",
+    "doi": "10.56093/ijas.v80i1.2789",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Gomez K A and Gomez A A. 1984. Statistical Procedures for Agricultural Research, An international Rice Research Institute Book, Wiley- Inter Science Publication, New York, USA.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Jackson M L. 1967. Soil Chemical Analysis. Prentice Hall of India Pvt Ltd, New Delhi. India.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Kevizhalhou K, Munda G C, Anup D and Verma B C. 2014. Soil health as affected by altered land configuration and conservation tillagein a groundnut (Arachis hypogaea) - toria (Brassica campestris vartoria) cropping system. Indian Journal of Agricultural Sciences 84(2): 241–7.",
+    "doi": "10.56093/ijas.v84i2.38041",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Kumar R. 2012. Effect of conservation tillage on growth, yield and quality of pigeonpea based Intercropping system under rainfed. Journal of Indian Society of Soil Science 56(1): 80–5.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Prashanth K M. 2013. Nutrient management as influenced by tillage and crop residues in maize (Zea mays L.). M. Sc. (Agri.) Thesis, University Agriculture Sciences, Raichuru (India).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Rangaswamy R. 2000. Effect of different tillage methods on weed infestation under different crops viz., sorghum, chilli, groundnut and cowpea. M. Sc. (Agri.) Thesis, University Agriculture Sciences, Dharwad (India).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Singh G, Marwaha T S and Kumar D. 2009. Effect of resource conserving techniques on soil microbiological activities parameters under long term maize (Zea mays) – wheat (Triticum aestivum) crop rotation. Indian Journal of Agricultural Sciences 79(2): 94–100.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Srinivasulu K, Singh R P and Madhavi K. 2000. Performance of rainfed pigeonpea-based intercropping systems under varying plantings. Crop Research 20: 56–61.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ },
+ {
+  "subject": "urban transport accessibility",
+  "doi": "10.3390/su11143879",
+  "title": "Towards Sustainable Urban Logistics: Creating Sustainable Urban Freight Transport on the Example of a Limited Accessibility Zone in Gdansk",
+  "journal": "Sustainability",
+  "year": "2019",
+  "refs": [
+   {
+    "text": "Dolan, S. (2018, February 01). The Challenges of Last Mile Logistics & Delivery Technology Solutions. Available online: https://www.businessinsider.com/last-mile-delivery-shipping-explained?IR=T.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Kaszubowski, D. (2015, January 17–19). Recommendations for urban freight policy development in Gdynia, Transportation Research Procedia 12. Proceedings of the 9th International Conference on City Logistics, Tenerife, Canary Islands, Spain.",
+    "doi": "10.1016/j.trpro.2016.02.041",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "European Commission (2013, January 17). Communication from the Commission to the European Parliament, The Council, The European Economic and Social Committee and the Committee of the Regions. Proceedings of the Together towards Competitive and Resource-Efficient Urban Mobility, COM (2013) 913 final, Brussels, Belgium.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "(2019, May 10). ENCLOSE, Project Website. Available online: http://www.enclose.eu/content.php?p=1.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "(2019, May 10). SULPiTER, Project Website. Available online: https://www.interreg-central.eu.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Ambrosino, G., Liberato, A., and Pettinelli, I. (2015, January 7–9). Sustainable Urban Logistics Plans (SULP) Guidelines. Proceedings of the Civitas Forum, Ljubljana, Slovenia.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Debyser, A. (2014). Urban Mobility. Shifting Towards Sustainable Transport Systems, European Parliamentary Research Service.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Foltynski, M. (2018, January 13–14). New challenges for transport systems beyond 2020—SULPiTER project. Proceedings of the 3rd International Conference Green Cities 2018–Green Logistics for Greener Cities, Szczecin, Poland.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Giuliano, G. (2018, January 17–19). The challenges of urban freight: A research perspective. Proceedings of the 2018 VREF Conference on Urban Freight, Gothenburg, Sweden.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "UM Gdansk (2019, February 17). Gdansk in Numbers. Available online: https://www.gdansk.pl/biznes/gdansk-w-liczbach,a,33608.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "CIVITAS (2019, March 02). Smart Choices for Cities. Cycling in the City. Available online: https://civitas.eu/sites/default/files/civ_pol-09_m_web.pdf.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "(2019, July 12). Statistics Poland, Available online: https://stat.gov.pl/en/.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Tundys, B. (2009, January 22–24). City-logistics as a Factor Regional Development (in a Aspect Quality Management of the Air). Proceedings of the 8th European Conference of Young Research and Scientific Workers Transcom Proceedings, Žilina, Slovakia. Section 2, Economics and Management, Part 2.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Transportation Research Board (2018, February 09). Guidebook for Freight Policy, Planning, and Programming in Small-and Medium-Sized Metropolitan Areas, Washington, DC, Available online: http://www.dot.ca.gov/hq/tpp/offices/ogm/key_reports_files/National,%20Technical%20studies/NCHRP_guide_to_small_and_med_metro_freight_planning.pdf.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "ZDiZ (2018, February 11). Zarząd Dróg i Zieleni w Gdansku. Sustainable Urban Mobility Plan for Gdansk. Available online: https://gzdiz.gda.pl/download/2019-01/360.pdf.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Amundsen, A.H., and Sundvor, I. (2019, February 12). Low Emission Zones in Europe Requirements, enforcement and air quality, Institute of Transport Economics, Norwegian Centre of Transport Research. Available online: https://www.toi.no/getfile.php?mmfileid=49204.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "Jiang, W., Manfred, B., Groer, S., and Scheuvens, D. (2016, January 10–15). Impacts of low emission zones in Germany on air pollution levels. Proceedings of the World Conference on Transport Research-WCTR 2016 Shanghai, Shanghai, China. Transportation Research Procedia 25.",
+    "doi": "10.1016/j.trpro.2017.05.217",
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ },
+ {
+  "subject": "constitutional law jurisprudence",
+  "doi": "10.15388/teise.2019.113.5",
+  "title": "A Preliminary Ruling Instrument in the Constitutional Jurisprudence of Lithuania",
+  "journal": "Teisė",
+  "year": "2019",
+  "refs": [
+   {
+    "text": "15. ABRAMAVIČIUS, A. Europos Sąjungos teisės standartai Lietuvos Respublikos baudžiamojoje teisėje. Iš Teisė besikeičiančioje Europoje. Liber Amicorum Pranas Kūris. Vilnius: MRU, 2008.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "16. ABRAMAVIČIUS, A. Pranešimo \"Narystė Europos Sąjungoje ir Lietuvos Respublikos Konstitucinio Teismo įgaliojimai\" tezės. Lietuvos Respublikos Konstitucinio Teismo biuletenis \"Konstitucinė jurisprudencija\", 2006, nr. 2.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "17. BALTŪSIS, I; BALTŪSIENĖ, J. ESTT ir konstitucinės kontrolės institucijų jurisdikcijos santykis. Iš Konstitucionalizmas ir teisės politika Europos Sąjungoje. Vilnius: MRU, 2013.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "18. GRICIŪNAS, P. Europos Sąjungos teisės taikymo tipai Lietuvos Respublikos Konstitucinio Teismo jurisprudencijoje. Teisė, 2018, nr. 109, <https://doi.org/10.15388/teise.2018.109.11986>.",
+    "doi": "10.15388/Teise.2018.109.11986",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "19. JARAŠIŪNAS, E. Kelios mintys apie Lietuvos dalyvavimo tarptautiniuose santykiuose konstitucinius pagrindus. Iš Teisė besikeičiančioje Europoje. Liber Amicorum Pranas Kūris. Vilnius: MRU, 2008.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "20. JARAŠIŪNAS, E. Keletas nacionalinių teismų ir ESTT veiksmingo bendradarbiavimo užtikrinimo aspektų. Lietuvos Respublikos Konstitucinio Teismo biuletenis \"Konstitucinė jurisprudencija\", 2013, nr. 4 (32).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "21. JARAŠIŪNAS, E. Pagarba nacionaliniam tapatumui pagal Europos Sąjungos teisę: aiškinimo potencialas ir Europos Sąjungos Teisingumo Teismo jurisprudencija. Teisė, 2014, t. 93, p. 24, <https://doi.org/10.15388/teise.2014.93.5073>.",
+    "doi": "10.15388/Teise.2014.93.5073",
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "22. JARAŠIŪNAS, E. Apie bylų Melloni, Jeremy F. ir Gauweiler ir kt. įnašą į Europos Sąjungos Teisingumo Teismo ir konstitucinių teismų bendradarbiavimo plėtotę. Lietuvos Respublikos Konstitucinio Teismo biuletenis \"Konstitucinė jurisprudencija\", 2016, nr. 2 (42).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "23. JARUKAITIS, I. Adoption of the third Constitutional act and its impact on national Constitutional system. Teisė, 2006, t. 60.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "24. JARUKAITIS, I. Europos Sąjungos teisės inkorporavimo ir taikymo Lietuvos Respublikoje konstituciniai pagrindai. Justitia, 2006, nr. 4 (62).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "25. JARUKAITIS, I. Europos Sąjungos ir nacionalinės teisės sistemų sąveika: ES konstitucinės sutarties ir Lisabonos sutarties viražai. Justitia, 2008, nr. 4 (70).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "26. JARUKAITIS, I. Europos Sąjunga ir Lietuvos Respublika: konstituciniai narystės pagrindai. Vilnius: Justitia, 2011.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "27. JARUKAITIS, I. Europos žmogaus teisių konvencija ir Europos Sąjungos teisė: požiūrių konvergencija Baltijos valstybių teismų praktikoje. Iš Žmogus, teisinė valstybė ir administracinė justicija: mokslo studija, skirta Lietuvos vyriausiojo administracinio teismo dešimtmečiui. Vilnius: Lietuvos vyriausiasis administracinis teismas, 2012.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "28. JARUKAITIS, I. Europos Sąjungos ekonominė konstitucija kaip papildoma Lietuvos Respublikos Konstitucijos dimensija: tyrimų kontūrai. Teisės problemos, 2014, nr. 2 (84).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "29. JARUKAITIS, I. Pagarba valstybių narių nacionaliniam tapatumui kaip bendrasis Europos Sąjungos principas. Iš Europos Sąjungos teisės įtaka Lietuvos teisinei sistemai. Vilnius: Vilniaus universiteto Teisės fakultetas, 2014.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "30. KŪRIS, E. The Constitutional Court of Lithuania and Lithuania's Membership in the European Union [interaktyvus. Žiūrėta 2019-09-27]. Prieiga per internetą: <http://www.us-rs.si/media/zbornik.pdf>.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "31. KŪRIS, E. Ekstranacionaliniai veiksniai Lietuvos Respublikos Konstituciniam Teismui aiškinant Konstituciją. Teisė, 2004, t. 50.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "32. KŪRIS, E. Lietuvos Respublikos Konstitucija ir Europos teisės iššūkiai. Justitia, 2004, nr. 6 (54).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "33. KŪRIS, E. Europos Sąjungos teisė Lietuvos Respublikos Konstitucinio Teismo jurisprudencijoje: sambūvio algoritmo paieškos. Iš Teisė besikeičiančioje Europoje. Liber Amicorum Pranas Kūris. Vilnius: MRU, 2008.",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   },
+   {
+    "text": "34. KŪRIS, P. Prejudicinio sprendimo procedūra Europos Bendrijų Teisingumo Teisme. Jurisprudencija, 2006, nr. 6 (84).",
+    "doi": null,
+    "pmid": null,
+    "type": ""
+   }
+  ]
+ }
+]

@@ -17,16 +17,18 @@ function cleanDoi(raw: string | null): string | null {
   return raw.replace(/[.,;)\]]+$/, '').trim();
 }
 
-const NUMBERED_RE = /^(\[\d{1,3}\]|\d{1,3}[.)])\s+/;
+const NUMBERED_RE = /^(\[\d{1,3}\]|\d{1,3}[.)]|\d{1,3}(?=\s+\p{Lu}))\s+/u;
 const PARTICLES = '(?:(?:van|von|de|der|den|del|della|da|di|dos|du|la|le|el|al|bin|ibn|ten|ter)\\s+){0,3}';
 // "Smith, J." · "van der Berg, J." · Vancouver "Smith JA, ..." · Chicago/MLA "Smith, John."
 const PERSON_START_RE = new RegExp(`^${PARTICLES}\\p{Lu}[\\p{L}'’\\-]*(?:[ \\-]\\p{Lu}[\\p{L}'’\\-]*){0,3}(?:,\\s*\\p{Lu}|\\s+\\p{Lu}{1,4}[,.])`, 'u');
-// IEEE "A. B. Smith" · organisations and mononyms directly followed by the year: "OpenAI. (2023)"
+// IEEE "A. B. Smith" · BibTeX/ACL full names "Gaurav Arora, Shreya Jain," or "Thomas G. Dietterich."
 const INITIALS_START_RE = /^(?:\p{Lu}\.\s*){1,3}\p{Lu}[\p{L}'’\-]+/u;
-const NAME_YEAR_START_RE = new RegExp(`^${PARTICLES}\\p{Lu}[\\p{L}&'’\\-]*\\.?(?:,?\\s+(?:\\p{Lu}[\\p{L}&'’\\-]*\\.?|of|and|for|the|on|&)){0,9}\\s*\\((?:19|20)\\d{2}[a-z]?[,)]`, 'u');
+const FULLNAME_START_RE = new RegExp(`^${PARTICLES}\\p{Lu}[\\p{L}'’\\-]{1,24}\\s+(?:\\p{Lu}\\.\\s+)?${PARTICLES}\\p{Lu}[\\p{L}'’\\-]{1,24}(?:,|\\s+and\\s+|\\.)`, 'u');
+// Organisations / author-year prefixes: "OpenAI. (2023)", "Dhuliawala et al. (2024)", "Bhardwaj et al. [2024]"
+const NAME_YEAR_START_RE = new RegExp(`^${PARTICLES}\\p{Lu}[\\p{L}&'’\\-]*\\.?(?:,?\\s+(?:\\p{Lu}[\\p{L}&'’\\-]*\\.?|of|and|for|the|on|&|et|al\\.?)){0,9}\\s*[\\[(](?:19|20)\\d{2}[a-z]?[,\\])]`, 'u');
 
 const looksLikeStart = (line: string) =>
-  PERSON_START_RE.test(line) || INITIALS_START_RE.test(line) || NAME_YEAR_START_RE.test(line);
+  PERSON_START_RE.test(line) || INITIALS_START_RE.test(line) || FULLNAME_START_RE.test(line) || NAME_YEAR_START_RE.test(line);
 
 /**
  * Groups the lines of a reference list into entries. PDF text arrives hard-wrapped, so a line only starts a new
@@ -94,12 +96,12 @@ export function unglueInitials(s: string): string {
 export function parseReference(raw0: string): { authors: string; year: number | null; title: string } {
   // Strip leading reference number (with or without dot/bracket, e.g. "[14] ", "14. ", "14 X. Zhu")
   let cleaned = raw0.trim().replace(/^(?:\[\d{1,3}\]|\d{1,3}[.)]?)\s+(?=\p{Lu})/u, '');
-  // Strip arXiv/natbib repeated author-year citation label prefix: "Kakutani (1948) Kakutani, S. (1948)."
-  const dupLabel = cleaned.match(/^[\p{L}'’\- ]{2,40}(?:\s+et al\.?)?\s*\((?:19|20)\d{2}[a-z]?\)\s+(?=[\p{L}'’\-]{2,})/u);
+  // Strip arXiv/natbib repeated author-year citation label prefix: "Kakutani (1948) Kakutani, S. (1948)." or "Bhardwaj et al. [2024] Rishabh Bhardwaj..."
+  const dupLabel = cleaned.match(/^[\p{L}'’\- ]{2,40}(?:\s+et al\.?)?\s*[\[(](?:19|20)\d{2}[a-z]?[\])]\s+(?=[\p{L}'’\-]{2,})/u);
   if (dupLabel) {
     const after = cleaned.slice(dupLabel[0].length);
-    const firstWord = dupLabel[0].trim().split(/[\s,(]/)[0].toLowerCase();
-    if (firstWord.length >= 2 && after.toLowerCase().startsWith(firstWord)) {
+    const firstWord = dupLabel[0].trim().split(/[\s,([]/)[0].toLowerCase();
+    if (firstWord.length >= 2 && (after.toLowerCase().startsWith(firstWord) || after.toLowerCase().slice(0, 60).includes(firstWord))) {
       cleaned = after;
     }
   }

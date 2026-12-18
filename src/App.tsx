@@ -14,9 +14,9 @@ import claimEval from '../eval/results_nli.json';
 
 const STATUS: Record<VerificationStatus, { label: string; short: string; icon: React.ElementType }> = {
   VERIFIED: { label: 'Verified', short: 'Found and matches', icon: ShieldCheck },
-  MISMATCH: { label: 'Mismatch', short: 'Found, details differ', icon: AlertTriangle },
-  HALLUCINATED: { label: 'Likely fabricated', short: 'Not in any registry', icon: XCircle },
-  NOT_FOUND: { label: 'Not found', short: 'Not in Crossref', icon: SearchX },
+  NOT_FOUND: { label: 'Unverified (not in registries)', short: 'Not found in open registries', icon: SearchX },
+  MISMATCH: { label: 'Conflicting metadata', short: 'Found, title/author/year differs', icon: AlertTriangle },
+  HALLUCINATED: { label: 'Likely fabricated', short: 'Strong conflict: fake or mismatched DOI', icon: XCircle },
   RETRACTED: { label: 'Retracted', short: 'Officially retracted', icon: Ban },
   UNABLE_TO_VERIFY: { label: 'Could not check', short: 'Registry unreachable', icon: HelpCircle },
 };
