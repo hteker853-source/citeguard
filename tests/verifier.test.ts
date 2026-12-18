@@ -1,0 +1,132 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { verifySingleCitation, listedSurnames } from '../src/engine/verifier';
+import { extractCitations } from '../src/engine/citationParser';
+
+function mockFetch(routes: (url: string) => { status: number; body: any }) {
+  const orig = globalThis.fetch;
+  globalThis.fetch = (async (input: any) => {
+    const url = String(input);
+    const res = routes(url);
+    return {
+      ok: res.status >= 200 && res.status < 300,
+      status: res.status,
+      json: async () => res.body,
+      headers: new Headers(),
+    } as any;
+  }) as any;
+  return () => { globalThis.fetch = orig; };
+}
+
+test('verifier: ±1 year tolerance and subtitle/diacritic tolerance verify real DOI citation', async () => {
+  const restore = mockFetch((url) => {
+    if (url.includes('api.crossref.org/works/10.1000')) {
+      return {
+        status: 200,
+        body: {
+          message: {
+            DOI: '10.1000/test-1',
+            title: ['Urban Microclimate Modeling: A Comprehensive Field Study'],
+            author: [{ given: 'Hans-Christian', family: 'Müller' }, { given: 'Ana', family: 'García' }],
+            published: { 'date-parts': [[2016]] },
+            'container-title': ['Journal of Urban Climate'],
+          },
+        },
+      };
+    }
+    if (url.includes('api.crossref.org/works?filter=updates:')) {
+      return { status: 200, body: { message: { items: [] } } };
+    }
+    return { status: 404, body: {} };
+  });
+  try {
+    const [cit] = extractCitations('References\nMüller H-C, Garcia A. (2015). Urban Microclimate Modeling [Online]. Journal of Urban Climate. https://doi.org/10.1000/test-1');
+    const out = await verifySingleCitation(cit);
+    assert.equal(out.status, 'VERIFIED', `Expected VERIFIED, got ${out.status}: ${out.issues.join('; ')}`);
+  } finally {
+    restore();
+  }
+});
+
+test('verifier: >=2 year difference is flagged as MISMATCH', async () => {
+  const restore = mockFetch((url) => {
+    if (url.includes('api.crossref.org/works/10.1000')) {
+      return {
+        status: 200,
+        body: {
+          message: {
+            DOI: '10.1000/test-2',
+            title: ['Quantum Error Correction Codes'],
+            author: [{ given: 'Jane', family: 'Smith' }],
+            published: { 'date-parts': [[2015]] },
+          },
+        },
+      };
+    }
+    if (url.includes('api.crossref.org/works?filter=updates:')) {
+      return { status: 200, body: { message: { items: [] } } };
+    }
+    return { status: 404, body: {} };
+  });
+  try {
+    const [cit] = extractCitations('References\nSmith, J. (2019). Quantum Error Correction Codes. https://doi.org/10.1000/test-2');
+    const out = await verifySingleCitation(cit);
+    assert.equal(out.status, 'MISMATCH');
+    assert.match(out.issues[0], /year mismatch/i);
+  } finally {
+    restore();
+  }
+});
+
+test('verifier: missing non-DOI reference is NOT_FOUND (never HALLUCINATED)', async () => {
+  const restore = mockFetch(() => ({ status: 404, body: { message: { items: [] }, results: [] } }));
+  try {
+    const [cit] = extractCitations('References\nAnokhin, V. A. (1989). Regional Coinage Monograph of the Northern Black Sea. Kyiv: Naukova Dumka.');
+    const out = await verifySingleCitation(cit);
+    assert.equal(out.status, 'NOT_FOUND');
+  } finally {
+    restore();
+  }
+});
+
+test('verifier: explicit 404 DOI across Crossref, DataCite and OpenAlex is HALLUCINATED', async () => {
+  const restore = mockFetch(() => ({ status: 404, body: { message: { items: [] }, results: [] } }));
+  try {
+    const [cit] = extractCitations('References\nDoe, J. (2022). Completely Invented Paper Title. https://doi.org/10.9999/fake-doi-404');
+    const out = await verifySingleCitation(cit);
+    assert.equal(out.status, 'HALLUCINATED');
+  } finally {
+    restore();
+  }
+});
+
+test('verifier: retracted paper is flagged RETRACTED', async () => {
+  const restore = mockFetch((url) => {
+    if (url.includes('api.crossref.org/works/10.1000')) {
+      return {
+        status: 200,
+        body: {
+          message: {
+            DOI: '10.1000/ret-1',
+            title: ['RETRACTED: Miracle Cure Study'],
+            author: [{ given: 'A.', family: 'Badactor' }],
+            published: { 'date-parts': [[2017]] },
+          },
+        },
+      };
+    }
+    return { status: 404, body: {} };
+  });
+  try {
+    const [cit] = extractCitations('References\nBadactor, A. (2017). Miracle Cure Study. https://doi.org/10.1000/ret-1');
+    const out = await verifySingleCitation(cit);
+    assert.equal(out.status, 'RETRACTED');
+  } finally {
+    restore();
+  }
+});
+
+test('listedSurnames ignores years and hyphenated/spaced initials', () => {
+  assert.deepEqual(listedSurnames('Flemming H-C, Wingender J, 1998'), ['Flemming', 'Wingender']);
+  assert.deepEqual(listedSurnames('Ghosh P K, Roy S'), ['Ghosh', 'Roy']);
+});

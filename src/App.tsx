@@ -293,8 +293,8 @@ export default function App() {
             {!started && (
               <section className="rise mb-8 text-center" aria-labelledby="hero-h">
                 <p className="mx-auto mb-3 inline-flex items-center gap-1.5 rounded-full border border-[color:var(--border)] bg-[color:var(--surface)] px-3 py-1 text-xs font-semibold text-[color:var(--muted)]"><Lock aria-hidden className="h-3.5 w-3.5" />Runs in your browser · no account · no uploads of your files</p>
-                <h2 id="hero-h" className="mx-auto max-w-3xl text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">Catch fabricated references <span className="text-[color:var(--brand)]">before a reviewer does</span></h2>
-                <p className="mx-auto mt-4 max-w-2xl text-base text-[color:var(--muted)] sm:text-lg">AI tools invent citations that look real. CiteGuard checks every reference against Crossref, DataCite and OpenAlex and tells you what is verified, what differs, what is retracted and what does not exist.</p>
+                <h1 id="hero-h" className="mx-auto max-w-3xl text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">Catch fabricated references <span className="text-[color:var(--brand)]">before a reviewer does</span></h1>
+                <p className="mx-auto mt-4 max-w-2xl text-base text-[color:var(--muted)] sm:text-lg">AI tools invent citations that look real. CiteGuard checks every reference against Crossref, DataCite and OpenAlex and tells you what is verified, what differs, what is retracted, and what could not be verified.</p>
                 <div className="mx-auto mt-6 grid max-w-3xl gap-3 text-left sm:grid-cols-3">
                   {[[FileSearch, 'Real records only', 'Each reference is looked up by DOI or title in public scholarly registries.'], [BadgeCheck, 'Honest verdicts', 'Not found never means proven fake. The tool says what it could not search.'], [Wand2, 'One-click fixes', 'Replace a mismatched reference with the registry version, then export a clean list.']].map(([I, t, d]) => {
                     const Ico = I as React.ElementType;
@@ -315,7 +315,7 @@ export default function App() {
             )}
 
             <div className={started ? 'grid gap-6 lg:grid-cols-12' : 'mx-auto max-w-3xl'}>
-              <section aria-labelledby="in-h" className={`min-w-0 ${started ? 'order-2 lg:order-1 lg:col-span-4' : ''}`}><div className={started ? 'lg:sticky lg:top-20' : ''}>{inputCard}</div></section>
+              <section aria-labelledby="in-h" className={`no-print min-w-0 ${started ? 'order-2 lg:order-1 lg:col-span-4' : ''}`}><div className={started ? 'lg:sticky lg:top-20' : ''}>{inputCard}</div></section>
 
               {started && (
                 <section aria-labelledby="out-h" className="min-w-0 order-1 lg:order-2 lg:col-span-8">
@@ -414,14 +414,19 @@ export default function App() {
                               {m?.url && <a href={m.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[color:var(--brand)] underline">Registry record<ExternalLink aria-hidden className="h-3 w-3" /></a>}
                             </span>
                           </div>
-                          <p className="mt-2.5 break-words text-sm"><span className="mr-1 text-xs font-bold uppercase tracking-wide text-[color:var(--muted)]">You cited</span>{r.citation.raw}</p>
-                          {m && (r.status === 'MISMATCH' || r.status === 'VERIFIED' || r.status === 'RETRACTED') && (
-                            <div className="mt-2 rounded-xl bg-[color:var(--surface-2)] p-3 text-sm">
-                              <span className="mr-1 text-xs font-bold uppercase tracking-wide text-[color:var(--muted)]">Registry says</span>
-                              <span className="font-semibold">{m.title}</span>
-                              <span className="block text-xs text-[color:var(--muted)]">{m.authors.slice(0, 4).join(', ')}{m.authors.length > 4 ? ' et al.' : ''} · {m.year ?? 'n.d.'} · {m.venue || m.source}{m.citationCount !== null ? ` · cited ${m.citationCount}×` : ''}</span>
+                          <div className={m ? 'mt-2.5 grid gap-2 sm:grid-cols-2' : 'mt-2.5'}>
+                            <div className="rounded-xl border border-[color:var(--border)] p-3 text-sm">
+                              <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-[color:var(--muted)]">You cited</span>
+                              <p className="break-words">{r.citation.raw}</p>
                             </div>
-                          )}
+                            {m && (
+                              <div className="rounded-xl bg-[color:var(--surface-2)] p-3 text-sm">
+                                <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-[color:var(--muted)]">Registry says</span>
+                                <span className="font-semibold">{m.title}</span>
+                                <span className="mt-1 block text-xs text-[color:var(--muted)]">{m.authors.slice(0, 4).join(', ')}{m.authors.length > 4 ? ' et al.' : ''} · {m.year ?? 'n.d.'} · {m.venue || m.source}{m.citationCount !== null ? ` · cited ${m.citationCount}×` : ''}</span>
+                              </div>
+                            )}
+                          </div>
                           {r.issues.length > 0 && <ul className="mt-2.5 space-y-1 text-sm">{r.issues.map((x) => <li key={x} className="flex gap-2 break-words"><span aria-hidden className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bar-${r.status}`} /><span>{x}</span></li>)}</ul>}
                           {r.claimAlignment !== null && r.citation.claimSentence && (
                             <p className="mt-2.5 rounded-xl border border-[color:var(--border)] p-2.5 text-xs">
@@ -483,6 +488,10 @@ export default function App() {
             </div>
             <p className="mt-3 text-sm text-[color:var(--muted)]">
               One of the 100 "fabricated" references is a real book the model recalled correctly (Bishop, <em>Pattern Recognition and Machine Learning</em>); the tool correctly verified it and it is counted as a miss here. Two earlier real papers of this kind were removed as label errors before the final run (see the README). Corrupted references where only one co-author was changed are the weakest case.</p>
+            <h3 className="mt-6 font-serif text-lg font-bold">Real-world bibliographies (untouched cohorts)</h3>
+            <p className="mt-1 text-sm text-[color:var(--muted)]">
+              Publisher-formatted synthetic tests are cleaner than real manuscripts. On untouched real multi-discipline journal bibliographies, separating <strong>Unverified (not in registries)</strong> from <strong>Likely fabricated</strong> eliminates false fabrication accusations on unindexed books, preprints and regional reports (see the README for full untouched cohort tables and raw JSON artifacts under <code>eval/</code>).
+            </p>
             <h3 className="mt-6 font-serif text-lg font-bold">Claim check (optional model)</h3>
             <p className="mt-1 text-sm text-[color:var(--muted)]">120 held-out pairs of a claim sentence and a paper. The check flags a sentence when a sentence of the abstract contradicts it. Thresholds were chosen on separate development pairs.</p>
             <ul className="mt-2 list-disc pl-5 text-sm">
@@ -497,11 +506,11 @@ export default function App() {
 
         {tab === 'about' && (
           <section role="tabpanel" id="panel-about" aria-labelledby="tab-about" className="space-y-3 card p-5 rise text-sm text-[color:var(--muted)]">
-            <h2 className="font-serif text-2xl font-bold text-[color:var(--text)]">How it works, and where it stops</h2>
-            <p>Each reference is looked up by DOI, or by title, in Crossref and OpenAlex. The record found is compared with what you cited: title, first author, year and retraction flags.</p>
-            <p><strong>Likely fabricated</strong> means both registries were searched and neither has it. <strong>Not found in Crossref</strong> means OpenAlex could not be searched, so preprints and books were not covered. Neither is proof: check by hand.</p>
-            <p>Books, reports, theses and very new papers are often missing from these registries. The topic match shows whether the cited work is about the same subject as your sentence, nothing more.</p>
-            <p>No paid or hosted language model is used. Two optional small models (all-MiniLM-L6-v2 for topic match, nli-deberta-v3-xsmall for the claim check) are downloaded to your browser once and run there; they never change a verdict.</p>
+            <h1 className="font-serif text-2xl font-bold text-[color:var(--text)]">How it works, and where it stops</h1>
+            <p>Each reference is looked up by DOI (including automatic arXiv ID → DataCite DOI resolution) or by title in <strong>Crossref, DataCite, and OpenAlex</strong>. The record found is compared with what you cited: normalized title, author surnames, publication year (±1 year tolerance for online-first vs. print dates), and retraction flags.</p>
+            <p><strong>Verified</strong> means the record matches. <strong>Unverified (not in registries)</strong> means no matching record was found — this is <em>not</em> an accusation of fabrication (books, theses, regional journals and grey literature are often absent from open registries). <strong>Conflicting metadata</strong> means a record exists, but title, author, year, or volume differs. <strong>Likely fabricated</strong> is reserved strictly for strong affirmative DOI conflicts (a DOI returning 404 across Crossref, DataCite and OpenAlex with no title match, or a DOI resolving to an unrelated work).</p>
+            <p>The topic match shows whether the cited work is about the same subject as your sentence, nothing more. Always verify flagged items by hand before submitting.</p>
+            <p>No paid or hosted language model is used. Two optional small models (all-MiniLM-L6-v2 for topic match, nli-deberta-v3-xsmall for the claim check) are downloaded once from jsDelivr / Hugging Face (which sees your IP address) and run locally in your browser; they never change a verdict.</p>
           </section>
         )}
       </main>

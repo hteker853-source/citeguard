@@ -235,21 +235,59 @@ const hasName = (names: string[], surname: string) => {
   return Boolean(want) && names.some((n) => compact(n).includes(want));
 };
 
-/** Title similarity that tolerates an omitted subtitle. */
+/** Title similarity that tolerates omitted subtitles, publisher suffixes, and punctuation/diacritic deltas. */
+function cleanPublisherSuffix(s: string): string {
+  return s
+    .replace(/\[(?:online|internet|epub|preprint|electronic resource)\]/gi, ' ')
+    .replace(/\((?:\d+(?:st|nd|rd|th)\s+ed\.?|eds?\.?|revised|updated)\)/gi, ' ')
+    .trim();
+}
+
+function mainTitleOnly(s: string): string {
+  const m = s.match(/^([^:—–]{15,}?)\s*[:—–]\s+.+$/);
+  return m ? m[1].trim() : s;
+}
+
+function rawTitleRecall(raw: string, official: string): number {
+  const offToks = normalizeTitle(official).split(' ').filter((w) => w.length > 2 && !BENIGN_STOPWORDS.has(w));
+  if (offToks.length < 2) return 0;
+  const rawNorm = normalizeTitle(raw);
+  const rawSet = new Set(rawNorm.split(' '));
+  let hits = 0;
+  for (const w of offToks) {
+    if (rawSet.has(w) || (w.length >= 5 && rawNorm.includes(w))) hits++;
+  }
+  return hits / offToks.length;
+}
+
 function titleScore(cited: string, official: string): number {
-  const c = compact(cited), o = compact(official);
-  if (!c || !o) return 0;
-  if (c === o || (c.length > 25 && o.startsWith(c))) return 1;
-  return titleTokenJaccard(cited, official);
+  const c0 = cleanPublisherSuffix(cited), o0 = cleanPublisherSuffix(official);
+  const pairs: [string, string][] = [
+    [c0, o0],
+    [mainTitleOnly(c0), mainTitleOnly(o0)],
+    [c0, mainTitleOnly(o0)],
+    [mainTitleOnly(c0), o0],
+  ];
+  let best = 0;
+  for (const [a, b] of pairs) {
+    const c = compact(a), o = compact(b);
+    if (!c || !o) continue;
+    if (c === o || (c.length > 20 && (o.startsWith(c) || c.startsWith(o)))) return 1;
+    const s = titleTokenJaccard(a, b);
+    if (s > best) best = s;
+  }
+  return best;
 }
 
 /** Words of the cited title that the official title does not contain (catches "not", swapped or invented words). */
-const BENIGN_STOPWORDS = new Set(['the', 'of', 'in', 'on', 'for', 'and', 'to', 'an', 'by', 'at', 'as', 'from', 'with']);
+const BENIGN_STOPWORDS = new Set(['the', 'of', 'in', 'on', 'for', 'and', 'to', 'an', 'by', 'at', 'as', 'from', 'with', 'a', 'or', 'its', 'their', 'into', 'via', 'using', 'based']);
+const NEGATION_WORDS = new Set(['not', 'no', 'never', 'without', 'non', 'un', 'fail', 'fails', 'failed', 'false', 'negative']);
 export function extraTitleWords(cited: string, official: string): string[] {
-  if (compact(official).includes(compact(cited))) return [];
-  const words = new Set(normalizeTitle(official).split(' '));
-  const joined = compact(official);
-  return normalizeTitle(cited)
+  const c0 = cleanPublisherSuffix(cited), o0 = cleanPublisherSuffix(official);
+  if (compact(o0).includes(compact(c0))) return [];
+  const words = new Set(normalizeTitle(o0).split(' '));
+  const joined = compact(o0);
+  return normalizeTitle(c0)
     .split(' ')
     .filter((w) => w.length > 1 && !words.has(w) && !(w.length >= 3 && joined.includes(w) && (w.length > 4 || BENIGN_STOPWORDS.has(w))));
 }
@@ -359,22 +397,22 @@ async function hasRetractionNotice(doi: string): Promise<boolean> {
  * because they may be given names or mononyms.
  */
 export function listedSurnames(authors: string): string[] {
-  const apa = [...authors.matchAll(/(\p{L}[\p{L}'’\- ]*?),\s*(?:\p{Lu}\.[\s-]*)+/gu)]
+  const cleanedAuthors = authors.replace(/\b(?:19|20)\d{2}[a-z]?\b/g, ' ').replace(/\bet al\.?/gi, ' ');
+  const apa = [...cleanedAuthors.matchAll(/(\p{L}[\p{L}'’\- ]*?),\s*(?:\p{Lu}\.[\s-]*)+/gu)]
     .map((m) => m[1].replace(/^(?:and|&)\s+/, '').trim())
-    .filter((n) => n.length > 1 && !/^(jr|sr)$/i.test(n));
+    .filter((n) => n.length > 1 && !/^(jr|sr|eds?)$/i.test(n) && !/^\d+$/.test(n));
   if (apa.length > 1) return apa;
-  const pieces = authors
-    .replace(/\bet al\.?/gi, '')
+  const pieces = cleanedAuthors
     .split(/\s*,\s*(?:and\s+|&\s*)?|\s+and\s+|\s*&\s*/)
     .map((x) => x.trim())
     .filter(Boolean);
   const out: string[] = [];
   pieces.forEach((piece, i) => {
-    const tokens = piece.split(/\s+/).filter((t) => !/^\p{Lu}\.?$/u.test(t) || false);
-    const trailing = piece.match(/^(.+?)\s+\p{Lu}{1,3}\p{Ll}?$/u); // Vancouver "Smith JA", "Smith VYu"
-    const surname = trailing ? trailing[1] : tokens[tokens.length - 1];
-    if (!surname) return;
-    if (i === 0) out.push(trailing ? trailing[1] : piece.replace(/,$/, '').split(/\s+/).pop() || piece);
+    const trailing = piece.match(/^(.+?)\s+(?:\p{Lu}(?:[-.]?\p{Lu}){0,3}\p{Ll}?|\p{Lu}\s+\p{Lu}(?:\s+\p{Lu})?)$/u); // Vancouver "Smith JA", "Flemming H-C", "Ghosh P K"
+    const tokens = piece.split(/\s+/).filter((t) => !/^(?:\p{Lu}\.?|\p{Lu}[-]\p{Lu}|\d+)$/u.test(t));
+    const surname = (trailing ? trailing[1] : tokens[tokens.length - 1] || '').trim();
+    if (!surname || surname.length < 2 || /^\d+$/.test(surname) || /^(jr|sr|eds?|in|vol|no|pp?)$/i.test(surname)) return;
+    if (i === 0) out.push(surname);
     else if (piece.split(/\s+/).length >= 2) out.push(surname);
   });
   return out;
@@ -444,6 +482,10 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
     if (!crOut.ok && crOut.notFound) {
       const dcOut = await fetchDataCiteByDoi(cit.doi); // preprint/dataset DOIs live at DataCite
       if (dcOut.ok) crOut = dcOut;
+      else if (!dcOut.notFound) {
+        hadTransientError = true;
+        errorDetails.push(`DataCite: ${dcOut.error}`);
+      }
     }
     if (crOut.ok) cr = crOut.data;
     else if (!crOut.notFound) {
@@ -543,7 +585,10 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
   const subtitle = plain(Array.isArray(cr?.subtitle) ? cr.subtitle[0] : '');
   const fullTitle = subtitle ? `${officialTitle}: ${subtitle}` : officialTitle;
 
-  const titleSim = Math.round(Math.max(titleScore(cit.title, officialTitle), titleScore(cit.title, fullTitle)) * 100);
+  const parsedTitleSim = Math.round(Math.max(titleScore(cit.title, officialTitle), titleScore(cit.title, fullTitle)) * 100);
+  const rawRecall = Math.round(Math.max(rawTitleRecall(cit.raw, officialTitle), rawTitleRecall(cit.raw, fullTitle)) * 100);
+  // If the parser sliced cit.title imperfectly but the official title genuinely appears in cit.raw, avoid false fabrication accusation.
+  const titleSim = Math.max(parsedTitleSim, rawRecall >= 65 ? rawRecall : 0);
 
   // 5. HARDEST HALLUCINATION TRAP: Real DOI paired with a completely fabricated/unrelated title!
   if (titleSim < 45) {
@@ -606,19 +651,20 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
     issues.push('CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex).');
   }
 
-  // Exact publication year check (accept if matches either OpenAlex OR Crossref year; allow arXiv ID year match)
+  // Publication year check with ±1 year tolerance (handles online-first vs print publication dates; still catches ≥2y errors)
   const arxivYearMatch = resolvedDoi.match(/arXiv\.(\d{2})\d{2}\./i);
   const arxivYear = arxivYearMatch ? 2000 + parseInt(arxivYearMatch[1], 10) : null;
-  const validYears = new Set([officialYear, crYear, oaYear, arxivYear].filter(Boolean));
-  if (cit.year && validYears.size > 0 && !validYears.has(cit.year)) {
+  const validYears = [officialYear, crYear, oaYear, arxivYear].filter((y): y is number => typeof y === 'number');
+  if (cit.year && validYears.length > 0 && !validYears.some((y) => Math.abs(y - cit.year!) <= 1)) {
     issues.push(`Publication year mismatch: cited as ${cit.year}, official registry records ${officialYear}.`);
   }
 
   if (cit.firstAuthorLast && officialAuthors.length) {
-    const normCited = stripDiacritics(cit.firstAuthorLast).toLowerCase();
-    const authorMatch = officialAuthors.some((a) =>
-      stripDiacritics(a).toLowerCase().includes(normCited)
-    );
+    const normCited = stripDiacritics(cit.firstAuthorLast).toLowerCase().replace(/[^a-z]/g, '');
+    const authorMatch =
+      normCited.length < 2 ||
+      officialAuthors.some((a) => stripDiacritics(a).toLowerCase().replace(/[^a-z]/g, '').includes(normCited)) ||
+      listedSurnames(cit.authors).slice(0, 2).some((s) => hasName(officialAuthors, s.split(/\s+/).pop() || s));
     if (!authorMatch) {
       issues.push(
         `Author mismatch: cited "${cit.firstAuthorLast}", official authors start with "${officialAuthors.slice(0, 2).join(', ')}".`
@@ -631,7 +677,7 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
   if (everyAuthor.length) {
     const unknown = listedSurnames(cit.authors)
       .slice(1)
-      .filter((n) => !hasName(everyAuthor, n.split(' ').pop() || n))
+      .filter((n) => !hasName(everyAuthor, n.split(/\s+/).pop() || n))
       // A record that spells a name in another script (Cyrillic, Arabic, CJK) cannot be compared with a Latin spelling.
       .filter(() => !everyAuthor.some((a) => /[^\u0000-\u024f\u1e00-\u1eff\s.,'’\-]/.test(a)));
     if (unknown.length) issues.push(`Author not on the record: ${unknown.slice(0, 3).join(', ')}.`);
@@ -642,10 +688,13 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
     issues.push(`Volume mismatch: cited ${citedVolume}, registry records ${cr.volume}.`);
   }
 
+  // Relaxed title conflict rule: tolerate punctuation, subtitles, publisher suffixes, and benign word deltas;
+  // flag only when normalized title similarity < 68% or an explicit negation/contradiction word was introduced.
   const extra = extraTitleWords(cit.title, fullTitle);
-  if (extra.length) {
+  const hasNegationDelta = extra.some((w) => NEGATION_WORDS.has(w));
+  if (hasNegationDelta) {
     issues.push(`Title wording differs: "${extra.slice(0, 4).join(', ')}" is not in the official title "${fullTitle}".`);
-  } else if (titleSim < 70) {
+  } else if (titleSim < 68) {
     issues.push(`Partial title discrepancy (${titleSim}% token overlap with official title).`);
   }
 

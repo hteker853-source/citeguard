@@ -67,12 +67,16 @@ function isBibliographyLine(l: string): boolean {
   return looksLikeStart(l);
 }
 
-/** Surname of the first author for "Smith, J.", "J. Smith", "Smith JA", "John Smith" and organisation names. */
+/** Surname of the first author for "Smith, J.", "J. Smith", "Smith JA", "Smith H-C", "Smith P K", "John Smith" and organisation names. */
 function surnameOf(authors: string): string {
-  let first = (authors.split(/[,&;]|\s+and\s+|\s+et al\b/)[0] || '').trim().replace(/\.$/, '');
-  const vancouver = first.match(/^(.+?)\s+\p{Lu}{1,4}$/u);
-  if (vancouver) first = vancouver[1];
-  return first.split(/\s+/).pop() || '';
+  let first = (authors.split(/[,&;]|\s+and\s+|\s+et al\b/i)[0] || '').trim().replace(/\.$/, '');
+  // Strip trailing Vancouver/hyphenated/spaced initials: "Flemming H-C", "Ghosh P K", "Smith JA", "Smith VYu"
+  const vancouver = first.match(/^(.+?)\s+(?:\p{Lu}(?:[-.]?\p{Lu}){0,3}\p{Ll}?|\p{Lu}\s+\p{Lu}(?:\s+\p{Lu})?)$/u);
+  if (vancouver && vancouver[1].length >= 2) first = vancouver[1].trim();
+  // Strip trailing 4-digit year if glued into author block
+  first = first.replace(/\s+(?:19|20)\d{2}[a-z]?$/, '').trim();
+  const toks = first.split(/\s+/).filter((t) => !/^(?:\p{Lu}\.?|[\p{Lu}][-]\p{Lu})$/u.test(t));
+  return toks.pop() || first.split(/\s+/).pop() || '';
 }
 
 /** Splits one reference into authors, year and title for APA, MLA, IEEE, Vancouver, Harvard and Chicago shapes. */
