@@ -1,4 +1,6 @@
 export default {
+  darkMode: 'class',
+  safelist: [{ pattern: /^(bar|s)-(VERIFIED|MISMATCH|HALLUCINATED|NOT_FOUND|RETRACTED|UNABLE_TO_VERIFY)$/ }],
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {

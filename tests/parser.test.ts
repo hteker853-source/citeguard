@@ -75,6 +75,7 @@ const real: [string, string, number, string][] = [
   ['initials glued to the surname', 'BohmD. (1990). A new theory of the relationship of mind and matter. Philos Psychol. 3, 271–286.', 1990, 'A new theory of the relationship of mind and matter'],
   ['glued initials without punctuation', 'ZhaoH LuC YiC . Physical activity and sleep quality association in different populations: a meta-analysis. Int J Environ Res Public Health. (2023) 20:5', 2023, 'Physical activity and sleep quality association in different populations: a meta-analysis'],
   ['quoted word inside the title', 'Seely KD, Higgs JA, Nigh A. Utilizing the “teach-back” method to improve surgical informed consent. Patient Saf Surg. (2022) 16:12', 2022, 'Utilizing the “teach-back” method to improve surgical informed consent'],
+  ['APA with many initials (regression)', 'Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., & Polosukhin, I. (2017). Attention Is All You Need. Advances in Neural Information Processing Systems.', 2017, 'Attention Is All You Need'],
 ];
 for (const [name, text, year, title] of real) {
   test(`real-bibliography format: ${name}`, () => {

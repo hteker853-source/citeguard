@@ -102,7 +102,7 @@ export function parseReference(raw0: string): { authors: string; year: number | 
 
   const quoted = quoted0 && quoted0.index !== undefined && /[.,)\d]$/.test(noUrl.slice(0, quoted0.index).trimEnd()) ? quoted0 : null;
   // Nature style: "Surname, A. B., Surname, C. & Surname, D. Title. Journal vol, pages (year)."
-  const nature = noUrl.match(/^((?:[\p{L}'’\- ]+?, (?:\p{Lu}\.[ \-]?)+)(?:(?:,| &|, &| and) [\p{L}'’\- ]+?, (?:\p{Lu}\.[ \-]?)+)*(?: et al\.)?)\s+(?=\p{Lu})/u);
+  const nature = noUrl.match(/^((?:[\p{L}'’\- ]+?, (?:\p{Lu}\.[ \-]?)+)(?:(?:,| &|, &| and) [\p{L}'’\- ]+?, (?:\p{Lu}\.[ \-]?)+)*(?: et al\.)?)\s+(?=\p{Lu})(?!\p{Lu}\.)(?![\p{L}'’\- ]+, \p{Lu}\.)(?!&)/u);
 
   let authors = '';
   let rest = noUrl;

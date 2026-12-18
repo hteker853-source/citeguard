@@ -115,16 +115,43 @@ function reconstructAbstract(inverted: Record<string, number[]> | null | undefin
  * Crossref's public pool allows about one list query per second, one at a time, and its throttling responses carry no
  * CORS header (the browser only sees a network error). List queries are therefore serialised and retried.
  */
+/** Optional contact address for the "polite pool" of Crossref/OpenAlex. Kept only in this browser; never set by default. */
+export const CONTACT_STORAGE = 'citeguard_contact';
+const withContact = (url: string) => {
+  const m = getStorage()?.getItem(CONTACT_STORAGE)?.trim();
+  return m && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m) ? `${url}${url.includes('?') ? '&' : '?'}mailto=${encodeURIComponent(m)}` : url;
+};
 let crossrefQueue: Promise<unknown> = Promise.resolve();
+let openAlexQueue: Promise<unknown> = Promise.resolve();
+/** Set once OpenAlex answered "daily budget used": further calls would only fail, so skip them for this session. */
+let openAlexExhausted = false;
+export const resetRegistryState = () => { openAlexExhausted = false; };
 const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
 async function fetchJsonSafe(url: string): Promise<FetchOutcome<any>> {
+  if (url.startsWith('https://api.openalex.org/')) {
+    if (openAlexExhausted) return { ok: false, notFound: false, error: 'daily limit reached' };
+    const turn = openAlexQueue.then(async () => {
+      if (openAlexExhausted) return { ok: false, notFound: false, error: 'daily limit reached' } as FetchOutcome<any>;
+      let out = await fetchOnce(withContact(url));
+      if (!out.ok && !out.notFound && /429/.test(out.error)) {
+        await sleep(2500); // respect Retry-After style back-off once, then give up for this session
+        out = await fetchOnce(withContact(url));
+        if (!out.ok && /429/.test(out.error)) openAlexExhausted = true;
+      }
+      await sleep(120); // ≤ ~8 requests/s, under OpenAlex's 10/s guideline
+      return out;
+    });
+    openAlexQueue = turn.catch(() => undefined);
+    return turn;
+  }
+  if (url.startsWith('https://api.crossref.org/works/')) return fetchOnce(withContact(url));
   if (!url.startsWith('https://api.crossref.org/works?')) return fetchOnce(url);
   const turn = crossrefQueue.then(async () => {
-    let out = await fetchOnce(url);
+    let out = await fetchOnce(withContact(url));
     for (let attempt = 1; attempt <= 2 && !out.ok && !out.notFound; attempt++) {
       await sleep(2000 * attempt);
-      out = await fetchOnce(url);
+      out = await fetchOnce(withContact(url));
     }
     await sleep(1100);
     return out;
@@ -165,6 +192,32 @@ async function fetchCrossrefByDoi(doi: string): Promise<FetchOutcome<any>> {
   }
   if (out.notFound) setCached(key, null); // Only cache genuine 404s, NEVER transient 429/5xx/offline!
   return out;
+}
+
+/** arXiv, Zenodo, OSF, figshare… register DOIs at DataCite, not Crossref. Mapped to a Crossref-shaped record. */
+async function fetchDataCiteByDoi(doi: string): Promise<FetchOutcome<any>> {
+  const key = `dc_doi_${doi.toLowerCase()}`;
+  const c = getCached<any>(key);
+  if (c.hit) return c.value ? { ok: true, data: c.value } : { ok: false, notFound: true, error: 'cached 404' };
+  const out = await fetchJsonSafe(`https://api.datacite.org/dois/${encodeURIComponent(doi)}`);
+  if (!out.ok) {
+    if (out.notFound) setCached(key, null);
+    return out;
+  }
+  const a = out.data?.data?.attributes;
+  if (!a) return { ok: false, notFound: true, error: 'empty' };
+  const rec = {
+    DOI: a.doi || doi,
+    title: [a.titles?.[0]?.title || ''],
+    author: (a.creators || []).map((x: any) => ({ given: x.givenName || '', family: x.familyName || x.name || '', name: x.familyName ? undefined : x.name })),
+    issued: { 'date-parts': [[a.publicationYear || null]] },
+    'container-title': [a.container?.title || a.publisher || ''],
+    type: 'posted-content',
+    publisher: a.publisher || '',
+    _source: 'datacite',
+  };
+  setCached(key, rec);
+  return { ok: true, data: rec };
 }
 
 const compact = (t: string) => normalizeTitle(t).replace(/ /g, '');
@@ -380,10 +433,14 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
 
   // 1. If a DOI was provided, query OpenAlex & Crossref directly by DOI first (never overwrite a valid DOI!)
   if (cit.doi) {
-    const [crOut, oaOut] = await Promise.all([
+    let [crOut, oaOut] = await Promise.all([
       fetchCrossrefByDoi(cit.doi),
       fetchOpenAlex(cit.doi, cit.title),
     ]);
+    if (!crOut.ok && crOut.notFound) {
+      const dcOut = await fetchDataCiteByDoi(cit.doi); // preprint/dataset DOIs live at DataCite
+      if (dcOut.ok) crOut = dcOut;
+    }
     if (crOut.ok) cr = crOut.data;
     else if (!crOut.notFound) {
       hadTransientError = true;
