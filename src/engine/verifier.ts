@@ -475,26 +475,30 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
   let errorDetails: string[] = [];
 
   // 1. If a DOI was provided, query OpenAlex & Crossref directly by DOI first (never overwrite a valid DOI!)
+  let doiConfirmed404ByRegistrars = false;
   if (cit.doi) {
     let [crOut, oaOut] = await Promise.all([
       fetchCrossrefByDoi(cit.doi),
       fetchOpenAlex(cit.doi, cit.title),
     ]);
+    let dcNotFound = false;
     if (!crOut.ok && crOut.notFound) {
       const dcOut = await fetchDataCiteByDoi(cit.doi); // preprint/dataset DOIs live at DataCite
       if (dcOut.ok) crOut = dcOut;
-      else if (!dcOut.notFound) {
+      else if (dcOut.notFound) dcNotFound = true;
+      else {
         hadTransientError = true;
         errorDetails.push(`DataCite: ${dcOut.error}`);
       }
     }
+    if (!crOut.ok && crOut.notFound && dcNotFound) doiConfirmed404ByRegistrars = true;
     if (crOut.ok) cr = crOut.data;
     else if (!crOut.notFound) {
       hadTransientError = true;
       errorDetails.push(`Crossref: ${crOut.error}`);
     }
     if (oaOut.ok) oa = oaOut.data;
-    else if (!oaOut.notFound) {
+    else if (!oaOut.notFound && !doiConfirmed404ByRegistrars) {
       hadTransientError = true;
       errorDetails.push(`OpenAlex: ${oaOut.error}`);
     }
@@ -547,7 +551,8 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
   // (books, workshops, grey literature, very new preprints) are labelled NOT_FOUND ("Unverified"),
   // never falsely accused of fabrication.
   if (!cr && !oa) {
-    const confirmedFakeDoi = Boolean(cit.doi && !openAlexUnavailable && !hadTransientError);
+    // Authoritative DOI registrars (Crossref + DataCite) both confirmed 404 AND Crossref title search found nothing -> HALLUCINATED
+    const confirmedFakeDoi = Boolean(cit.doi && (doiConfirmed404ByRegistrars || (!openAlexUnavailable && !hadTransientError)));
     return {
       citation: cit,
       status: confirmedFakeDoi ? 'HALLUCINATED' : 'NOT_FOUND',
@@ -608,12 +613,14 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
     : [];
   const officialAuthors = crAuthors.length ? crAuthors : oaAuthors;
 
-  const crYear =
-    cr?.published?.['date-parts']?.[0]?.[0] ||
-    cr?.['published-print']?.['date-parts']?.[0]?.[0] ||
-    cr?.['published-online']?.['date-parts']?.[0]?.[0] ||
-    cr?.issued?.['date-parts']?.[0]?.[0] ||
-    null;
+  const crYears = [
+    cr?.published?.['date-parts']?.[0]?.[0],
+    cr?.['published-print']?.['date-parts']?.[0]?.[0],
+    cr?.['published-online']?.['date-parts']?.[0]?.[0],
+    cr?.issued?.['date-parts']?.[0]?.[0],
+    cr?.created?.['date-parts']?.[0]?.[0],
+  ].filter((y): y is number => typeof y === 'number');
+  const crYear = crYears[0] || null;
   const oaYear: number | null = oa?.publication_year || null;
   const officialYear: number | null = oaYear || crYear || null;
 
@@ -624,19 +631,22 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
 
   const arxivYearMatch = resolvedDoi.match(/arXiv\.(\d{2})\d{2}\./i);
   const arxivYear = arxivYearMatch ? 2000 + parseInt(arxivYearMatch[1], 10) : null;
-  const validYears = [officialYear, crYear, oaYear, arxivYear].filter((y): y is number => typeof y === 'number');
-  const yearAgrees = !cit.year || validYears.length === 0 || validYears.some((y) => Math.abs(y - cit.year!) <= 1);
+  // Accept any official registry year (published-online, published-print, issued, OpenAlex, arXiv) — handles
+  // real online-first vs print ±1 yr differences without accepting arbitrary ±1 yr corruptions on single-date papers.
+  const validYears = new Set([...crYears, oaYear, arxivYear].filter((y): y is number => typeof y === 'number'));
+  const yearAgrees = !cit.year || validYears.size === 0 || validYears.has(cit.year);
 
   const normCitedFirst = stripDiacritics(cit.firstAuthorLast || '').toLowerCase().replace(/[^a-z]/g, '');
+  const rawWords = new Set(stripDiacritics(cit.raw).toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 2));
+  const isStub = looksTitlelessOrStub(cit);
   const authorAgrees =
     !officialAuthors.length ||
     normCitedFirst.length < 2 ||
     officialAuthors.some((a) => stripDiacritics(a).toLowerCase().replace(/[^a-z]/g, '').includes(normCitedFirst)) ||
-    listedSurnames(cit.authors).slice(0, 2).some((s) => hasName(officialAuthors, s.split(/\s+/).pop() || s)) ||
-    officialAuthors.some((a) => {
+    (isStub && officialAuthors.some((a) => {
       const last = stripDiacritics(a.split(/\s+/).pop() || '').toLowerCase().replace(/[^a-z]/g, '');
-      return last.length >= 3 && stripDiacritics(cit.raw).toLowerCase().replace(/[^a-z]/g, '').includes(last);
-    });
+      return last.length >= 3 && rawWords.has(last);
+    }));
 
   const isRetracted = Boolean(oa?.is_retracted || detectCrossrefRetraction(cr)) || (await hasRetractionNotice(resolvedDoi));
   const abstract = reconstructAbstract(oa?.abstract_inverted_index);
@@ -695,27 +705,27 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
     }
 
     const metadata = buildMeta();
-    // If author and year agree on the resolved record, this is conflicting/unparsed metadata — NOT proof of fabrication.
-    if (authorAgrees && yearAgrees) {
+    // If the citation is title-less/stub and author agrees (even if year differs) -> MISMATCH (not fabricated).
+    // If a full, parseable title WAS present and <45% matches while author agrees -> MISMATCH (never silently VERIFIED!).
+    if (authorAgrees) {
       return {
         citation: cit,
-        status: isRetracted ? 'RETRACTED' : (cit.doi ? 'VERIFIED' : 'MISMATCH'),
-        doiOnlyVerified: Boolean(cit.doi && !isRetracted),
+        status: isRetracted ? 'RETRACTED' : 'MISMATCH',
         titleSimilarity: titleSim,
         claimAlignment: null,
         alignmentMethod: null,
         alignmentBasis: null,
         issues: isRetracted
           ? ['CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex).']
-          : cit.doi
-          ? ['Verified by DOI only (title could not be compared directly with the citation text; author and year agree).']
-          : [`Title could not be matched closely (${titleSim}% overlap), though author and year match "${officialTitle}".`],
+          : !yearAgrees
+          ? [`Publication year mismatch: cited as ${cit.year}, official registry records ${officialYear} (and title overlap is ${titleSim}%).`]
+          : [`Conflicting title: cited "${cit.title}" (${titleSim}% overlap) differs from registry title "${officialTitle}", though author matches.`],
         metadata,
         ...formatCitations(metadata),
       };
     }
 
-    // Strong conflict: BOTH title (<45%) AND author/year disagree on the resolved DOI!
+    // Strong conflict: BOTH title (<45%) AND author disagree on the resolved DOI!
     return {
       citation: cit,
       status: 'HALLUCINATED',
@@ -765,13 +775,12 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
     issues.push(`Volume mismatch: cited ${citedVolume}, registry records ${cr.volume}.`);
   }
 
-  // Relaxed title conflict rule: tolerate punctuation, subtitles, publisher suffixes, and benign word deltas;
-  // flag only when normalized title similarity < 68% or an explicit negation/contradiction word was introduced.
-  const extra = extraTitleWords(cit.title, fullTitle);
-  const hasNegationDelta = extra.some((w) => NEGATION_WORDS.has(w));
-  if (hasNegationDelta) {
+  // Balanced title conflict rule: tolerate omitted subtitles, diacritics, publisher suffixes, and benign stopwords,
+  // while still catching substituted/invented content words and low overall token overlap (<70%).
+  const extra = extraTitleWords(cit.title, fullTitle).filter((w) => !BENIGN_STOPWORDS.has(w));
+  if (extra.length) {
     issues.push(`Title wording differs: "${extra.slice(0, 4).join(', ')}" is not in the official title "${fullTitle}".`);
-  } else if (titleSim < 68) {
+  } else if (titleSim < 70) {
     issues.push(`Partial title discrepancy (${titleSim}% token overlap with official title).`);
   }
 

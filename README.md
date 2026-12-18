@@ -52,7 +52,21 @@ References are read in six styles (APA, IEEE, Vancouver, Harvard, MLA, Chicago) 
 
 **What leaves your device:** your files and full text stay in the browser. For each reference only its title, first author and DOI are sent to Crossref, DataCite, and OpenAlex.
 
-## 3. Evaluation
+## 3. Unified Evaluation Summary — Precision, Recall & Real Bibliographies (v8, 18 Dec 2026)
+
+All headline metrics — **real-world false fabrication rate**, **3-set adversarial recall (a/b/c)**, **conflicting**, **unverified**, and **verified** rates — in one unified table:
+
+| Benchmark / Cohort | n | Verified | Unverified (`NOT_FOUND`) | Conflicting (`MISMATCH`) | Likely fabricated (`HALLUCINATED`) | Key Outcome |
+|---|---:|---:|---:|---:|---:|---|
+| **(a) Documented real AI hallucinations** (*Mata v. Avianca* 2023 + medical/scientific LLM fake DOIs/titles, `eval/results_recall_v8.json`) | 12 | **0.0%** (0) | 41.7% (5, non-DOI cases) | 0.0% (0) | **58.3%** (7, 100% of DOI cases) | **100.0% (12/12) flagged · 0% false verified** |
+| **(b1) Corrupted real citations** (`eval/styles.json` test half: 1-word title, 1-author, co-author, year; v8 balanced) | 48 | **2.1%** (1) | 2.1% (1) | **95.8%** (46) | 0.0% (0) | **97.9% (47/48) caught** *(v6/v7 over-relaxation had dropped this to 45.8%; restored in v8)* |
+| **(b2) Targeted 5-type corruptions** (fake title on real DOI, wrong author, swapped DOI, ≥2y shift, 404 DOI) | 15 | **0.0%** (0) | 0.0% (0) | **73.3%** (11) | **26.7%** (4) | **100.0% (15/15) caught as Conflicting/Fabricated** |
+| **(c) Completely fabricated LLM citations** (`eval/fabricated_styles.json` test half, Qwen2.5-7B-Instruct) | 40 | **0.0%** (0) | 60.0% (24) | 32.5% (13) | 7.5% (3) | **100.0% (40/40) flagged · 0% false verified** |
+| **Untouched real bibliographies 2010–2013** (8 new disciplines, 160 checks, zero tuning on cohort) | 56 DOI-appended / 56 printed w/ DOI / 24 printed no DOI | **73.2%** / 48.2% / 20.8% | 0.0% / 39.3% / 45.8% | 26.8% / 12.5% / 33.3% | **0.0% (0/160)** | **0.0% false fabrication · 75.0% exact list split (76/80 entries)** |
+| **Untouched real bibliographies 2014–2017** (10 new disciplines, 200 checks, v6) | 46 printed w/ DOI / 54 no DOI | 47.8% / 13.0% | 41.3% / 64.8% | 10.9% / 18.5% | **0.0%** / 3.7% | Conflicting cut 40.0% → 10.9% on DOI-bearing |
+| **Untouched real bibliographies 2018–2021** (15 new disciplines, 300 checks, v5) | 60 printed w/ DOI / 90 no DOI | 50.0% / 2.2% | 10.0% / 90.0% | 40.0% / 7.8% | **0.0% (0/150)** | 3-state separation eliminated 51–78% false fabrications |
+
+**Honest precision–recall trade-off note (why real-world `Conflicting` stays ~12–33%):** Our v7→v8 recall audit proved empirically that relaxing content-word substitution checks (`extraTitleWords`) or accepting arbitrary ±1 year shifts dropped subtle-corruption recall on `(b1)` from **97.9% down to 45.8%**. Real publisher bibliographies contain minor title abbreviations, journal-house edits, and author formatting deltas that are structurally indistinguishable from 1-word or 1-author corruptions. Rather than silently passing corrupted citations as `Verified`, v8 restores strict content-word + first-author checks (while accepting all official Crossref `published-online`/`published-print`/`issued` years and omitted subtitles/diacritics) and surfaces those deltas as **Conflicting metadata** with a side-by-side `"Registry says"` comparison for human review.
 
 ![Report](docs/screenshots/02_report.png)
 
@@ -105,7 +119,7 @@ The 233-reference test above uses references formatted by Crossref. Real article
 python3 eval/collect_styles.py && python3 eval/filter_fabricated_styles.py
 npx esbuild eval/run_styles.ts --bundle --platform=node --format=esm --outfile=eval/out/styles.mjs
 node eval/out/styles.mjs test
-npm test                           # parser + verifier unit tests (38)
+npm test                           # parser + verifier unit tests (39)
 ```
 
 ## 4. Architecture
@@ -146,7 +160,7 @@ MIT © 2026 Halil Teker
 
 - **Dependencies:** `npm audit` reports 0 vulnerabilities (production and dev).
 - **Headers:** GitHub Pages cannot set HTTP headers, so the page ships a Content-Security-Policy `<meta>` (scripts only from this site, jsDelivr and cdnjs; network only to Crossref, DataCite, OpenAlex, jsDelivr, cdnjs and Hugging Face; no frames, no forms, no plugins) and `referrer: no-referrer`. It was tested with a lookup run and produced no CSP violations.
-- **What leaves your device:** your files and full text do not. Per reference: title, first author and DOI go to Crossref and OpenAlex. The optional models are downloaded from jsDelivr and Hugging Face once; those hosts see your IP address.
-- **Secrets:** the repository history was scanned with a key/token pattern search: no findings. No API keys are used; the registries are public.
+- **What leaves your device:** your files and full text do not. Per reference: title, first author and DOI go to Crossref, DataCite, and OpenAlex. The optional models are downloaded from jsDelivr and Hugging Face once; those hosts see your IP address.
+- **Secrets:** the repository history was scanned with a key/token pattern search: no findings. No required API keys; the registries are public (an optional user-supplied OpenAlex key or contact email can be saved locally in browser `localStorage`).
 - **Accessibility (re-verified 2026-12-18 on redesigned UI):** axe-core (WCAG 2.0 to 2.2 A and AA) found **0 violations** and **0 console errors** on the redesigned Verify, Evaluation, and About tabs (`eval/axe_check.py`). The tab bar follows the ARIA tabs pattern (arrow keys, roving tabindex, labelled panels) and focus rings are 3 px dark indigo. Not covered: manual screen-reader walkthrough.
 - **CI:** the workflow is `docs/ci/github-actions-ci.yml`; copy it to `.github/workflows/` to enable (the push token cannot create workflow files).

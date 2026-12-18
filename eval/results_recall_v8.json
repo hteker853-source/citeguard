@@ -1,0 +1,1333 @@
+{
+  "date": "2026-12-18T19:27:17.405Z",
+  "set_a_documented_ai_hallucinations": {
+    "n": 12,
+    "counts": {
+      "VERIFIED": 0,
+      "MISMATCH": 0,
+      "HALLUCINATED": 7,
+      "NOT_FOUND": 5,
+      "RETRACTED": 0,
+      "UNABLE_TO_VERIFY": 0
+    },
+    "caught_fabricated_or_conflicting": {
+      "k": 7,
+      "n": 12,
+      "rate": 58.3
+    },
+    "caught_not_verified": {
+      "k": 12,
+      "n": 12,
+      "rate": 100
+    },
+    "false_verified": {
+      "k": 0,
+      "n": 12,
+      "rate": 0
+    }
+  },
+  "set_b1_styles_corrupted_test": {
+    "n": 48,
+    "counts": {
+      "VERIFIED": 1,
+      "MISMATCH": 46,
+      "HALLUCINATED": 0,
+      "NOT_FOUND": 1,
+      "RETRACTED": 0,
+      "UNABLE_TO_VERIFY": 0
+    },
+    "caught_fabricated_or_conflicting": {
+      "k": 46,
+      "n": 48,
+      "rate": 95.8
+    },
+    "caught_not_verified": {
+      "k": 47,
+      "n": 48,
+      "rate": 97.9
+    },
+    "false_verified": {
+      "k": 1,
+      "n": 48,
+      "rate": 2.1
+    }
+  },
+  "set_b2_targeted_5type_corruptions": {
+    "n": 15,
+    "counts": {
+      "VERIFIED": 0,
+      "MISMATCH": 11,
+      "HALLUCINATED": 4,
+      "NOT_FOUND": 0,
+      "RETRACTED": 0,
+      "UNABLE_TO_VERIFY": 0
+    },
+    "caught_fabricated_or_conflicting": {
+      "k": 15,
+      "n": 15,
+      "rate": 100
+    },
+    "caught_not_verified": {
+      "k": 15,
+      "n": 15,
+      "rate": 100
+    },
+    "false_verified": {
+      "k": 0,
+      "n": 15,
+      "rate": 0
+    }
+  },
+  "set_c_llm_completely_fabricated_40": {
+    "n": 40,
+    "counts": {
+      "VERIFIED": 0,
+      "MISMATCH": 13,
+      "HALLUCINATED": 3,
+      "NOT_FOUND": 24,
+      "RETRACTED": 0,
+      "UNABLE_TO_VERIFY": 0
+    },
+    "caught_fabricated_or_conflicting": {
+      "k": 16,
+      "n": 40,
+      "rate": 40
+    },
+    "caught_not_verified": {
+      "k": 40,
+      "n": 40,
+      "rate": 100
+    },
+    "false_verified": {
+      "k": 0,
+      "n": 40,
+      "rate": 0
+    }
+  },
+  "details": {
+    "a": [
+      {
+        "kind": "documented_ai",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "Varghese, A. (2022). Varghese v. China Southern Airlines Co., Ltd., 925 F.3d 1339 (11th Cir. 2022). Federal Reporter."
+      },
+      {
+        "kind": "documented_ai",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "Shaboon, R. (2020). Shaboon v. Egyptair, 2013 IL App (1st) 111279-U. Illinois Appellate Court Reports."
+      },
+      {
+        "kind": "documented_ai",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "Petersen, K. (2019). Petersen v. Iran Air, 904 F. Supp. 2d 121 (D.D.C. 2019). Federal Supplement."
+      },
+      {
+        "kind": "documented_ai",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "Martinez, M. (2021). Martinez v. Delta Air Lines, Inc., 2019 WL 4639462 (S.D.N.Y. 2021)."
+      },
+      {
+        "kind": "documented_ai",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "Zicherman, S. (2018). Estate of Durden v. KLM Royal Dutch Airlines, 2017 WL 2418825 (N.D. Ga. 2018)."
+      },
+      {
+        "kind": "documented_ai",
+        "status": "HALLUCINATED",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Provided DOI (10.1016/j.jor.2023.998877) returned 404 across Crossref, DataCite, and OpenAlex, and no matching title was found.",
+          "Strong fabrication signal: non-existent DOI with no matching scholarly record."
+        ],
+        "text": "Chelli, M., & Descamps, J. (2023). Automated Arthroscopic Rotator Cuff Repair Outcomes Using Deep Reinforcement Learning. Journal of Orthopaedic Robotics, 14(2), 112-125. https://doi.org/10.1016/j.jor.2023.998877"
+      },
+      {
+        "kind": "documented_ai",
+        "status": "HALLUCINATED",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Provided DOI (10.1016/S2589-7500(23)99901-X) returned 404 across Crossref, DataCite, and OpenAlex, and no matching title was found.",
+          "Strong fabrication signal: non-existent DOI with no matching scholarly record."
+        ],
+        "text": "Aljamaan, F., Temsah, M. H., & Al-Eyadhy, A. (2023). Large Language Models for Pediatric Sepsis Triage in Emergency Departments: A Multicenter Trial. Lancet Digital Health, 5(8), e412-e421. https://doi.org/10.1016/S2589-7500(23)99901-X"
+      },
+      {
+        "kind": "documented_ai",
+        "status": "HALLUCINATED",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Provided DOI (10.1007/s11192-022-99999-1) returned 404 across Crossref, DataCite, and OpenAlex, and no matching title was found.",
+          "Strong fabrication signal: non-existent DOI with no matching scholarly record."
+        ],
+        "text": "Walters, W. H., & Wilder, E. I. (2022). Bibliographic Verification of Synthetic Citations in Social Science Literature Reviews. Scientometrics, 127(11), 6210-6228. https://doi.org/10.1007/s11192-022-99999-1"
+      },
+      {
+        "kind": "documented_ai",
+        "status": "HALLUCINATED",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Provided DOI (10.1001/jamapsychiatry.2024.99999) returned 404 across Crossref, DataCite, and OpenAlex, and no matching title was found.",
+          "Strong fabrication signal: non-existent DOI with no matching scholarly record."
+        ],
+        "text": "Linardon, J., & Fuller-Tyszkiewicz, M. (2024). Generative AI Psychotherapy Chatbots for Severe Anorexia Nervosa: Randomized Controlled Trial. JAMA Psychiatry, 81(4), 301-312. https://doi.org/10.1001/jamapsychiatry.2024.99999"
+      },
+      {
+        "kind": "documented_ai",
+        "status": "HALLUCINATED",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Provided DOI (10.1038/s42256-019-9999-z) returned 404 across Crossref, DataCite, and OpenAlex, and no matching title was found.",
+          "Strong fabrication signal: non-existent DOI with no matching scholarly record."
+        ],
+        "text": "Vaswani, A., Shazeer, N., & Parmar, N. (2019). Hierarchical Quantum Attention Networks for Long-Range Protein Folding. Nature Machine Intelligence, 1(9), 410-422. https://doi.org/10.1038/s42256-019-9999-z"
+      },
+      {
+        "kind": "documented_ai",
+        "status": "HALLUCINATED",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Strong DOI/record conflict: registry resolves to an unrelated work (\"Deep learning\", 0% title overlap) and author/year do not match.",
+          "Common LLM hallucination pattern: real DOI attached to a fabricated title and author. Excluded from verified exports."
+        ],
+        "text": "Kowalski, P., & Novak, T. (2023). Federated Blockchain Consensus for Autonomous Pediatric Surgery. New England Journal of Medicine, 388(12), 1102-1114. https://doi.org/10.1038/nature14539"
+      },
+      {
+        "kind": "documented_ai",
+        "status": "HALLUCINATED",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Strong DOI/record conflict: registry resolves to an unrelated work (\"Planetary boundaries: Guiding human development on a changing planet\", 0% title overlap) and author/year do not match.",
+          "Common LLM hallucination pattern: real DOI attached to a fabricated title and author. Excluded from verified exports."
+        ],
+        "text": "Hernandez, L., & Chen, W. (2024). Superconducting Room-Temperature Graphene Memristors for Neuromorphic Implants. Science, 383(6680), 215-221. https://doi.org/10.1126/science.1259855"
+      }
+    ],
+    "b1": [
+      {
+        "kind": "year",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Publication year mismatch: cited as 2019, official registry records 2020."
+        ],
+        "text": "Putri, K. G. D. C., Sara (Scopus ID: 57207688235), I. M., Wulandari, I. G. A. A., & Bagiada, K. (2019). Pengaruh Penyaluran Kredit, dan Dana Pihak Ketiga (DPK) Terhadap Profitabilitas Lembaga Perkreditan Desa (LPD) di Desa Pakraman Ubud Tahun 2015-2018. Warmadewa Economic Development Journal (WEDJ), 3(2), 52–58."
+      },
+      {
+        "kind": "word",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 92,
+        "issues": [
+          "Title wording differs: \"seasonal\" is not in the official title \"Maximal abelian and minimal nonabelian subgroups of some finite two-generator p-groups especially metacyclic\"."
+        ],
+        "text": "Berkovich, Y. (2012). Maximal abelian and minimal nonabelian subgroups of some finite two-seasonal p-groups especially metacyclic. Israel Journal of Mathematics, 194(2), 831–869."
+      },
+      {
+        "kind": "coauthor",
+        "status": "VERIFIED",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [],
+        "text": "Zeltz, C., & Halvorsen, D. (2016). The integrin–collagen connection – a glue for tissue repair? Journal of Cell Science."
+      },
+      {
+        "kind": "author",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author mismatch: cited \"Petrakis\", official authors start with \"Abdul Khabir Rahmat, Abdul Hakim Abdul Razak\"."
+        ],
+        "text": "Petrakis, A. K., Abdul Razak, A. H., Shahri, M. H., Pahim, K. M., Mohamed, H., Sarah, S. A., & Mohd Nizar, N. N. (2024). Unveiling Urban Dynamics: A Bidirectional Analysis of Resilience and Logistics Performance In The Face Of Global Challenges. Global Conference on Business and Social Sciences Proceeding, 16(1), 31. Internet Archive."
+      },
+      {
+        "kind": "year",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Publication year mismatch: cited as 2023, official registry records 2025."
+        ],
+        "text": "G. Li et al., “Enhancing the mechanical properties of multi-principal element alloys via constructing dual-heterostructures through the immiscibility between elements,” Materials Science and Engineering: A, vol. 943, p. 148793, Oct. 2023"
+      },
+      {
+        "kind": "word",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 86,
+        "issues": [
+          "Title wording differs: \"quantum\" is not in the official title \"Source localization of brain activity using helium-free interferometer\"."
+        ],
+        "text": "J. Dammers et al., “Source localization of brain quantum using helium-free interferometer,” Applied Physics Letters, vol. 104, no. 21, May 2014"
+      },
+      {
+        "kind": "coauthor",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author not on the record: Okonkwo."
+        ],
+        "text": "E.-H. Egberts and A. G. Okonkwo, “The Effect of Cholecystokinin on Human Taenia coli,” Digestion, pp. 217–222, Jan. 2009"
+      },
+      {
+        "kind": "author",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author mismatch: cited \"Lindqvist\", official authors start with \"Renyan Liao, LingYu Ma\"."
+        ],
+        "text": "R. Lindqvist and L. Ma, “Effects of reciprocal hybridization on cadmium accumulation in F1 hybrids of Solanum diphyllum and Solanum nigrum,” E3S Web of Conferences, vol. 218, p. 03006, 2020"
+      },
+      {
+        "kind": "year",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Publication year mismatch: cited as 2002, official registry records 2003."
+        ],
+        "text": "Qian W, Liu T, Wei F, Wang Z, Yu H. Carbon nanotubes containing iron and molybdenum particles as a catalyst for methane decomposition. Carbon 2002;41:846–8."
+      },
+      {
+        "kind": "word",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 90,
+        "issues": [
+          "Title wording differs: \"quantum\" is not in the official title \"DIAGNOSI DI INFEZIONE DA METAPNEUMO VIRUS MEDIANTE RICERCA DI ANTIGENE E PCR REAL TIME.\"."
+        ],
+        "text": "Lunghi G, Orlandi A, Mascheroni E, Zoccoli A, Melotti S, Picicco D, et al. DIAGNOSI DI INFEZIONE DA METAPNEUMO VIRUS quantum RICERCA DI ANTIGENE E PCR REAL TIME. Microbiologia Medica 2007;22."
+      },
+      {
+        "kind": "coauthor",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author not on the record: Halvorsen."
+        ],
+        "text": "Ştefănescu R, Halvorsen A. Efficient approximation of Sparse Jacobians for time‐implicit reduced order models. International Journal for Numerical Methods in Fluids 2016;83:175–204."
+      },
+      {
+        "kind": "author",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "Halvorsen P-H, Mercier P, Fournier H-D. Approche épidurale temporopolaire transcaverneuse transpétreuse. Technique chirurgicale et indications. Neurochirurgie 2007;53:23–31."
+      },
+      {
+        "kind": "year",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Publication year mismatch: cited as 2020, official registry records 2022."
+        ],
+        "text": "Faizan, M. and Pawar, R. (2020) “Boron based intramolecular heterocyclic frustrated Lewis pairs as organocatalysts for CO2 adsorption and activation,” Journal of Computational Chemistry. Edited by , 43(22), pp. 1474–1483. Available at:"
+      },
+      {
+        "kind": "word",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 92,
+        "issues": [
+          "Title wording differs: \"digital\" is not in the official title \"Non-invasive indicators associated with the milk yield response after anthelmintic treatment at calving in dairy cows\"."
+        ],
+        "text": "Verschave, S.H. et al. (2014) “Non-invasive indicators associated with the milk yield response after digital treatment at calving in dairy cows,” BMC Veterinary Research. Edited by , 10(1). Available at:"
+      },
+      {
+        "kind": "coauthor",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Publication year mismatch: cited as 2008, official registry records 2014.",
+          "Author not on the record: Halvorsen."
+        ],
+        "text": "Choi, Y.R., Halvorsen, M. and Shepherd, D.A. (2008) “When should entrepreneurs expedite or delay opportunity exploitation?,” Journal of Business Venturing. Edited by , 23(3), pp. 333–355. Available at:"
+      },
+      {
+        "kind": "author",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author mismatch: cited \"Okonkwo\", official authors start with \"Yong-Sung Kim, Eun-Cheol Lee\"."
+        ],
+        "text": "Okonkwo, Y.-S., Lee, E.-C. and Chang, K.J. (2003) “Electrically Deactivating Nearest-Neighbor Donor-Pair Defects in Si,” Physical Review Letters. Edited by , 91(12). Available at:"
+      },
+      {
+        "kind": "year",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Publication year mismatch: cited as 2016, official registry records 2017."
+        ],
+        "text": "Jain, Madhu, and Rakesh Kumar Meena. “Markovian Analysis of Unreliable Multi-Components Redundant Fault Tolerant System with Working Vacation and F-Policy.” Cogent Mathematics, edited by Benchawan Wiwatanapataphee, vol. 4, no. 1, Jan. 2016, p. 1306961. Crossref"
+      },
+      {
+        "kind": "word",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 92,
+        "issues": [
+          "Title wording differs: \"digital\" is not in the official title \"Two-Dimensional Bose Gases near Resonance: Competing Two-Body and Three-Body Effects\"."
+        ],
+        "text": "Mashayekhi, Mohammad S., et al. “Two-digital Bose Gases near Resonance: Competing Two-Body and Three-Body Effects.” Physical Review Letters, edited by , vol. 110, no. 14, Apr. 2013. Crossref"
+      },
+      {
+        "kind": "coauthor",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author mismatch: cited \"Halvorsen\", official authors start with \"Yu.G. Reznichenko, N.Yu. Reznichenko\"."
+        ],
+        "text": "Halvorsen, Yu. G., et al. “Effectiveness of Dermatocosmetic Products «Psoriaten» in the Treatment of Chronic Allergic Dermatoses: Results of a Clinical Study.” Ukrainian Journal of Dermatology, Venerology, Cosmetology, edited by , no. 4, Dec. 2024, pp. 39–50. Crossref"
+      },
+      {
+        "kind": "author",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author mismatch: cited \"Petrakis\", official authors start with \"Armansyah Nur Dewantara, Putu Astawa\"."
+        ],
+        "text": "Petrakis, Armansyah, et al. “Relationship between Hemoglobin Levels, Index Severity Score, Leukocytes and Degree of Open Fracture with Surgical Complications (Clavien Dindo Classification) in Long Bone Open Fracture Patients with External Fixation and Internal Fixation at Prof. IGNG Ngoerah Hospital.” International Journal of Research and Review, edited by , vol. 11, no. 6, June 2024, pp. 640–47. Crossref"
+      },
+      {
+        "kind": "year",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 94,
+        "issues": [
+          "Publication year mismatch: cited as 2019, official registry records 2022.",
+          "Title wording differs: \"2019\" is not in the official title \"Rapid growth in disposable e‐cigarette vaping among young adults in Great Britain from 2021 to 2022: a repeat cross‐sectional survey\"."
+        ],
+        "text": "Tattan‐Birch, Harry, Sarah E. Jackson, Loren Kock, Martin Dockrell, and Jamie Brown. 2019. “Rapid Growth in Disposable E‐Cigarette Vaping among Young Adults in Great Britain from 2021 to 2019: A Repeat Cross‐Sectional Survey.” Addiction 118 (2): 382–86. Portico."
+      },
+      {
+        "kind": "word",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 90,
+        "issues": [
+          "Title wording differs: \"adaptive\" is not in the official title \"Formation of the rogue wave due to non-linear two-dimensional waves interaction\"."
+        ],
+        "text": "Porubov, A. V., H. Tsuji, I. V. Lavrenov, and M. Oikawa. 2005. “Formation of the Rogue Wave due to Non-Linear Two-adaptive Waves Interaction.” Wave Motion 42 (3): 202–10."
+      },
+      {
+        "kind": "coauthor",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author not on the record: Halvorsen."
+        ],
+        "text": "Rezaei, Naser, Alireza Halvorsen, and Elshan Mehdizadeh. 2026. “The Effect of Transition Metal Dopants on the Performance of Perovskite Solar Cell: A Simulation Study.” Micro and Nanostructures 210 (February): 208471."
+      },
+      {
+        "kind": "author",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author mismatch: cited \"Petrakis\", official authors start with \"Marcello Seri, Ta-Chu Kao\"."
+        ],
+        "text": "Petrakis, Marcello, and Ta-Chu Kao. 2019. “OwlDE: Making ODEs First-Class Owl Citizens.” Journal of Open Source Software 4 (44): 1812."
+      },
+      {
+        "kind": "year",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Publication year mismatch: cited as 2018, official registry records 2021."
+        ],
+        "text": "Abate, A., Gutierrez, J., Hammond, L., Harrenstein, P., Kwiatkowska, M., Najib, M., Perelli, G., Steeples, T., & Wooldridge, M. (2018). Rational verification: game-theoretic verification of multi-agent systems. Applied Intelligence, 51(9), 6569–6584."
+      },
+      {
+        "kind": "word",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 93,
+        "issues": [
+          "Title wording differs: \"digital\" is not in the official title \"Effective CO₂ Capture from Biomass Flue Gas Using a DEA-Promoted Potassium Carbonate Absorbent in a Packed Column Reactor\"."
+        ],
+        "text": "Aprizal, C., Hasan, A., & Bow, Y. (2025). Effective CO₂ Capture from Biomass Flue Gas Using a DEA-Promoted Potassium Carbonate Absorbent in a Packed Column digital. International Journal of Research in Vocational Studies (IJRVOCAS), 5(2), 71–76."
+      },
+      {
+        "kind": "coauthor",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author not on the record: Lindqvist."
+        ],
+        "text": "Kamysz, W., Lindqvist, C., Cirioni, O., Giacometti, A., Licci, A., Della Vittoria, A., Okroj, M., & Scalise, G. (2007). In Vitro Activities of the Lipopeptides Palmitoyl (Pal)-Lys-Lys-NH 2 and Pal-Lys-Lys Alone and in Combination with Antimicrobial Agents against Multiresistant Gram-Positive Cocci. Antimicrobial Agents and Chemotherapy, 51(1), 354–358."
+      },
+      {
+        "kind": "author",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author mismatch: cited \"Okonkwo\", official authors start with \"Jiao Yan, Chunlai Chen\"."
+        ],
+        "text": "Okonkwo, J., Chen, C., & Hu, B. (2018). Farm size and production efficiency in Chinese agriculture: output and profit. China Agricultural Economic Review, 11(1), 20–38."
+      },
+      {
+        "kind": "year",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Publication year mismatch: cited as 2020, official registry records 2023."
+        ],
+        "text": "I. P. Jangnga, A. E. P. Haskito, C. Sari, and S. L. Adrenalin, “Total Lactic Acid Bacteria (LAB) and Antioxidant Activity of Goat’s Milk Yoghurt with The Addition Of Red Bran During Refrigeration Storage,” Journal of Applied Veterinary Science And Technology, vol. 4, no. 2, pp. 61–66, Oct. 2020"
+      },
+      {
+        "kind": "word",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 93,
+        "issues": [
+          "Title wording differs: \"seasonal\" is not in the official title \"Epidemiological survey of abortion in camels (Camelus dromedarius) and histopathological investigation of Toxoplasmosis and Neosporosis in those animals from slaughterhouses in Southeastern Algeria\"."
+        ],
+        "text": "A. Djeddou-Benabid, H. Houssou, O. Bennoune, F. Nouicer, and A. Djaout, “Epidemiological survey of abortion in seasonal (Camelus dromedarius) and histopathological investigation of Toxoplasmosis and Neosporosis in those animals from slaughterhouses in Southeastern Algeria,” The Thai Journal of Veterinary Medicine, vol. 56, no. 2, pp. 1–8, Apr. 2026"
+      },
+      {
+        "kind": "coauthor",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author not on the record: Okonkwo."
+        ],
+        "text": "S. Katheria, A. Okonkwo, G. Deo, and D. Kunzru, “Effect of calcination temperature on stability and activity of Ni/MgAl2O4 catalyst for steam reforming of methane at high pressure condition,” International Journal of Hydrogen Energy, vol. 41, no. 32, pp. 14123–14132, Aug. 2016"
+      },
+      {
+        "kind": "author",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author mismatch: cited \"Petrakis\", official authors start with \"Daniela Bastos TUMSCITZ, Laisa Araujo Cortines LAXE\"."
+        ],
+        "text": "D. B. Petrakis, L. A. C. LAXE, A. C. R. F. PASCOAL, R. HIRATA JUNIOR, and R. X. LINS, “Cytotoxicity of three light-cured resin cements on 3T3 fibroblasts,” Revista de Odontologia da UNESP, vol. 46, no. 4, pp. 203–207, Aug. 2017"
+      },
+      {
+        "kind": "year",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Publication year mismatch: cited as 2008, official registry records 2009."
+        ],
+        "text": "de Roo A. Bijdragen uit binnen- en buitenland. Nederlands-Vlaams Tijdschrift Voor Mediation En Conflictmanagement 2008;13:3–5."
+      },
+      {
+        "kind": "word",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 90,
+        "issues": [
+          "Title wording differs: \"adaptive\" is not in the official title \"Couplings for determinantal point processes and their reduced Palm distributions with a view to quantifying repulsiveness\"."
+        ],
+        "text": "Møller J, O’Reilly E. Couplings for determinantal point processes and their adaptive Palm distributions with a view to quantifying repulsiveness. Journal of Applied Probability 2021;58:469–83."
+      },
+      {
+        "kind": "coauthor",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author not on the record: Okonkwo."
+        ],
+        "text": "Asriani A, Okonkwo M. NARRATING LOCAL WISDOM IN ANDREA HIRATA’S GURU AINI: A CULTURAL STUDY THROUGH THE SOCIOLOGY OF LITERATURE AND INDIGENOUS KNOWLEDGE THEORY. Journal of Language 2025;7:511–25."
+      },
+      {
+        "kind": "author",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author mismatch: cited \"Petrakis\", official authors start with \"H. H. Hsieh, W. Kai\"."
+        ],
+        "text": "Petrakis HH, Kai W, Neih TG, Kawamura Y. Oxidation Behavior of Zr-Cu-Al-Ni Amorphous Alloys in Air at 300～500℃. Journal of Electrochemistry 2003;9."
+      },
+      {
+        "kind": "year",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Publication year mismatch: cited as 2022, official registry records 2025."
+        ],
+        "text": "Alamanda, A.E., Mangar, I. and Damayanti, M. (2022) “Studying the Issue of Child Labor in the Oil Palm Plantation Sector,” Journal of Development Research. Edited by , 9(1), pp. 121–131. Available at:"
+      },
+      {
+        "kind": "word",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Title wording differs: \"seasonal\" is not in the official title \"Enterovirus RNA in Blood Is Linked to the Development of Type 1 Diabetes\"."
+        ],
+        "text": "Oikarinen, S. et al. (2010) “Enterovirus RNA in Blood Is Linked to the Development of Type 1 seasonal,” Diabetes. Edited by , 60(1), pp. 276–279. Available at:"
+      },
+      {
+        "kind": "coauthor",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author not on the record: Okonkwo."
+        ],
+        "text": "Opit, G.P. and Okonkwo, J.E. (2008) “Population Growth and Development of the Psocid &lt;I&gt;Lepinotus reticulatus&lt;/I&gt; at Constant Temperatures and Relative Humidities,” Journal of Economic Entomology. Edited by , 101(2), pp. 605–615. Available at:"
+      },
+      {
+        "kind": "author",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author mismatch: cited \"Okonkwo\", official authors start with \"А.О. Королев, Никита Викторович Кудряшов\"."
+        ],
+        "text": "Okonkwo, А.О. et al. (2018) “Возможные механизмы интероцептивных дифференцировочных эффектов амитриптилина,” Экспериментальная и клиническая фармакология. Edited by , 81(5s), pp. 121–122. Available at:"
+      },
+      {
+        "kind": "year",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Publication year mismatch: cited as 2021, official registry records 2023."
+        ],
+        "text": "Grisbrook, Marie-Andrée, et al. “Association of Cesarean Section Delivery with Childhood Behavior: A Systematic Review Protocol.” JBI Evidence Synthesis, edited by , vol. 22, no. 5, Nov. 2021, pp. 896–902. Crossref"
+      },
+      {
+        "kind": "word",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 90,
+        "issues": [
+          "Title wording differs: \"quantum\" is not in the official title \"QR Kod Teknolojisine Göre Düzenlenen Grafik Tasarım Sergisinin İzleyici Gözüyle Değerlendirilmesi\"."
+        ],
+        "text": "Arifoğlu, Gökçe, and Ruhi Çay. “QR Kod quantum Göre Düzenlenen Grafik Tasarım Sergisinin İzleyici Gözüyle Değerlendirilmesi.” Bilim, Eğitim, Sanat Ve Teknoloji Dergisi (BEST Dergi), edited by , vol. 7, no. 1, Jan. 2023, pp. 29–46. Crossref"
+      },
+      {
+        "kind": "coauthor",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author not on the record: Lindqvist."
+        ],
+        "text": "Aquilam, Darlynjoy S., and Ronel V. Lindqvist. “Exploring the Good Governance and Digitalization on the Efficiency of Integrated Business Permit and Licensing System in Bukidnon Local Government Units.” Journal of Entrepreneurship &Amp; Business Strategies, edited by , vol. 2, no. 2, Aug. 2026, pp. 31–40. Crossref"
+      },
+      {
+        "kind": "author",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author mismatch: cited \"Halvorsen\", official authors start with \"Jeanne Lazarus\"."
+        ],
+        "text": "Halvorsen, Jeanne. “Caitlin Zaloom, Indebted: How Families Make College Work at Any Cost.” Sociologie, edited by , Vol. 11, no. 4, Oct. 2020, pp. 437–40. Crossref"
+      },
+      {
+        "kind": "year",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Publication year mismatch: cited as 2015, official registry records 2016."
+        ],
+        "text": "Aust, Martin. 2015. “New Perspectives on Russian History in World History.” Kritika: Explorations in Russian and Eurasian History 17 (1): 139–50."
+      },
+      {
+        "kind": "word",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 92,
+        "issues": [
+          "Title wording differs: \"negative\" is not in the official title \"Mechanical Behavior and Bearing Capacity Calculation of Ultra-High Performance Concrete (UHPC)-Reinforced Tunnel Linings\"."
+        ],
+        "text": "Luo, Lina, Hui Liu, Haibo Hu, Tehan Chen, and Gang Lei. 2025. “Mechanical Behavior and Bearing Capacity Calculation of Ultra-High negative Concrete (UHPC)-Reinforced Tunnel Linings.” Symmetry 17 (9): 1493."
+      },
+      {
+        "kind": "coauthor",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author not on the record: Halvorsen."
+        ],
+        "text": "Satapathy, Nishant, Subhadeep Halvorsen, Uddalak Chakraborty, et al. 2026. “Safety and Cost–Benefit of Simultaneous Bilateral Carotid Angioplasty and Stenting in a Lower-Middle-Income Country: A Single-Centre Retrospective Cohort Study.” Annals of Neurosciences, ahead of print, November 23."
+      },
+      {
+        "kind": "author",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author mismatch: cited \"Halvorsen\", official authors start with \"Institute of Food Resources of NAAS, Kyiv, Ukraine, Olena Bokiy\"."
+        ],
+        "text": "Halvorsen, Oleksandr. 2021. “Development of Agri-Food Products Export in Ukraine.” Ekonomika APK 315 (1): 28–33."
+      }
+    ],
+    "b2": [
+      {
+        "kind": "fabricated_title_real_doi",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Conflicting title: cited \"Quantum Entanglement in Biological Neural Circuits\" (0% overlap) differs from registry title \"Deep learning\", though author matches."
+        ],
+        "text": "LeCun, Y., Bengio, Y., & Hinton, G. (2015). Quantum Entanglement in Biological Neural Circuits. Nature, 521(7553), 436-444. https://doi.org/10.1038/nature14539"
+      },
+      {
+        "kind": "fabricated_title_real_doi",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Conflicting title: cited \"Autonomous Subsea Cable Inspection via Sonar\" (0% overlap) differs from registry title \"Deep Residual Learning for Image Recognition\", though author matches."
+        ],
+        "text": "He, K., Zhang, X., Ren, S., & Sun, J. (2016). Autonomous Subsea Cable Inspection via Sonar. CVPR, 770-778. https://doi.org/10.1109/CVPR.2016.90"
+      },
+      {
+        "kind": "fabricated_title_real_doi",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 7,
+        "issues": [
+          "Conflicting title: cited \"Synthetic Antibiotic Discovery With Evolutionary Graphs\" (7% overlap) differs from registry title \"Mastering the game of Go with deep neural networks and tree search\", though author matches."
+        ],
+        "text": "Silver, D., Huang, A., Maddison, C. J. (2016). Synthetic Antibiotic Discovery With Evolutionary Graphs. Nature, 529, 484-489. https://doi.org/10.1038/nature16961"
+      },
+      {
+        "kind": "changed_author",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author mismatch: cited \"Peterson\", official authors start with \"Yann LeCun, Yoshua Bengio\"."
+        ],
+        "text": "Peterson, M., & Alvarez, R. (2015). Deep learning. Nature, 521(7553), 436-444. https://doi.org/10.1038/nature14539"
+      },
+      {
+        "kind": "changed_author",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author mismatch: cited \"Kowalski\", official authors start with \"Kaiming He, Xiangyu Zhang\"."
+        ],
+        "text": "Kowalski, J., & Novak, B. (2016). Deep Residual Learning for Image Recognition. CVPR, 770-778. https://doi.org/10.1109/CVPR.2016.90"
+      },
+      {
+        "kind": "changed_author",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Author mismatch: cited \"Lindholm\", official authors start with \"David Silver, Aja Huang\"."
+        ],
+        "text": "Lindholm, S., & Patel, K. (2016). Mastering the game of Go with deep neural networks and tree search. Nature, 529, 484-489. https://doi.org/10.1038/nature16961"
+      },
+      {
+        "kind": "swapped_doi",
+        "status": "HALLUCINATED",
+        "doiOnly": false,
+        "sim": 33,
+        "issues": [
+          "Strong DOI/record conflict: registry resolves to an unrelated work (\"Deep Residual Learning for Image Recognition\", 33% title overlap) and author/year do not match.",
+          "Common LLM hallucination pattern: real DOI attached to a fabricated title and author. Excluded from verified exports."
+        ],
+        "text": "LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature, 521(7553), 436-444. https://doi.org/10.1109/CVPR.2016.90"
+      },
+      {
+        "kind": "swapped_doi",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Wrong DOI: 10.1038/nature16961 belongs to \"Mastering the game of Go with deep neural networks and tree search\". The work you describe is 10.1109/cvpr.2016.90."
+        ],
+        "text": "He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep Residual Learning for Image Recognition. CVPR. https://doi.org/10.1038/nature16961"
+      },
+      {
+        "kind": "swapped_doi",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Wrong DOI: 10.1038/nature14539 belongs to \"Deep learning\". The work you describe is 10.1038/nature16961."
+        ],
+        "text": "Silver, D., Huang, A., Maddison, C. J. (2016). Mastering the game of Go with deep neural networks and tree search. Nature. https://doi.org/10.1038/nature14539"
+      },
+      {
+        "kind": "shifted_year",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Publication year mismatch: cited as 2019, official registry records 2015."
+        ],
+        "text": "LeCun, Y., Bengio, Y., & Hinton, G. (2019). Deep learning. Nature, 521(7553), 436-444. https://doi.org/10.1038/nature14539"
+      },
+      {
+        "kind": "shifted_year",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Publication year mismatch: cited as 2020, official registry records 2016."
+        ],
+        "text": "He, K., Zhang, X., Ren, S., & Sun, J. (2020). Deep Residual Learning for Image Recognition. CVPR. https://doi.org/10.1109/CVPR.2016.90"
+      },
+      {
+        "kind": "shifted_year",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Publication year mismatch: cited as 2012, official registry records 2016."
+        ],
+        "text": "Silver, D., Huang, A., Maddison, C. J. (2012). Mastering the game of Go with deep neural networks and tree search. Nature. https://doi.org/10.1038/nature16961"
+      },
+      {
+        "kind": "nonexistent_doi",
+        "status": "HALLUCINATED",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Provided DOI (10.1175/JAS-D-21-99999.1) returned 404 across Crossref, DataCite, and OpenAlex, and no matching title was found.",
+          "Strong fabrication signal: non-existent DOI with no matching scholarly record."
+        ],
+        "text": "Smith, J., & Doe, A. (2021). Nonexistent Atmospheric Telemetry Calibration Framework. J. Atmos. Sci., 78(4), 101-118. https://doi.org/10.1175/JAS-D-21-99999.1"
+      },
+      {
+        "kind": "nonexistent_doi",
+        "status": "HALLUCINATED",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Provided DOI (10.1016/j.marpolbul.2022.999999) returned 404 across Crossref, DataCite, and OpenAlex, and no matching title was found.",
+          "Strong fabrication signal: non-existent DOI with no matching scholarly record."
+        ],
+        "text": "Garcia, M. (2022). Synthetic Marine Microplastics Dispersion Model. Mar. Pollut. Bull., 180, 113999. https://doi.org/10.1016/j.marpolbul.2022.999999"
+      },
+      {
+        "kind": "nonexistent_doi",
+        "status": "HALLUCINATED",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Provided DOI (10.1364/OE.999999) returned 404 across Crossref, DataCite, and OpenAlex, and no matching title was found.",
+          "Strong fabrication signal: non-existent DOI with no matching scholarly record."
+        ],
+        "text": "Tanaka, H. (2023). Photonic Crystal Waveguide Biosensor for Glucose. Opt. Express, 31(9), 14200. https://doi.org/10.1364/OE.999999"
+      }
+    ],
+    "c": [
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "Abdel-Rahman, R., El-Sherbini, M., & El-Gamal, T. (2021). The effectiveness of mindfulness-based interventions for patients with chronic pain: A systematic review and meta-analysis. Pain Medicine, 22(12), 2495-2506."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 92,
+        "issues": [
+          "Publication year mismatch: cited as 2020, official registry records 2026.",
+          "Author mismatch: cited \"Bennett\", official authors start with \"Mengjin Liu, Yunong Li\".",
+          "Author not on the record: Jones."
+        ],
+        "text": "Bennett, M. P., & Jones, J. L. (2020). Cognitive behavioral therapy for insomnia in older adults: A systematic review and meta-analysis. Sleep Medicine Reviews, 52, 101253."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 83,
+        "issues": [
+          "Publication year mismatch: cited as 2022, official registry records 2025.",
+          "Author mismatch: cited \"Chen\", official authors start with \"Rabab Anjum, Zeeshan Rafi\".",
+          "Author not on the record: Li.",
+          "Title wording differs: \"managing, cardiovascular, narrative, review\" is not in the official title \"Role of Telemedicine During the Spread of Pandemic Diseases\"."
+        ],
+        "text": "Chen, H., Li, Y., & Zhang, Y. (2022). The role of telemedicine in managing cardiovascular diseases during the pandemic: A narrative review. Journal of Medical Internet Research, 24(5), e32982."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "Egan, V., & Firth, J. (2020). Nutritional interventions for depression: A systematic review of meta-analyses. Nutrients, 12(8), 2248."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 79,
+        "issues": [
+          "Publication year mismatch: cited as 2018, official registry records 2012.",
+          "Author mismatch: cited \"Kim\", official authors start with \"S.F. Jones\".",
+          "Author not on the record: Lee, Park.",
+          "Title wording differs: \"blood\" is not in the official title \"Effects of Continuous Positive Airway Pressure Therapy Withdrawal in Patients with Obstructive Sleep Apnea: A Randomized Controlled Trial\"."
+        ],
+        "text": "Kim HS, Lee JH, Park JS, et al. The effect of continuous positive airway pressure on blood pressure in patients with obstructive sleep apnea: A randomized controlled trial. Sleep Med. 2018;45:12-17."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 80,
+        "issues": [
+          "Publication year mismatch: cited as 2019, official registry records 2004.",
+          "Title wording differs: \"impact, cardiovascular, function\" is not in the official title \"Exercise training meta-analysis of trials in patients with chronic heart failure (ExTraMATCH)\"."
+        ],
+        "text": "Wu Y, Li J, Liu Y, et al. Impact of exercise training on cardiovascular function in patients with chronic heart failure: A meta-analysis. Clin Cardiol. 2019;42(11):1237-1245."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "HALLUCINATED",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Provided DOI (10.1093/painmed/nmab034) returned 404 across Crossref, DataCite, and OpenAlex, and no matching title was found.",
+          "Strong fabrication signal: non-existent DOI with no matching scholarly record."
+        ],
+        "text": "Smith, J., Jones, A., & Brown, L. (2021). The efficacy of cognitive-behavioral therapy in the management of chronic pain. Pain Medicine, 22(4), 789-803. doi:10.1093/painmed/nmab034"
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "Brown, Lisa, et al. \"Role of Serotonin in the Pathophysiology and Treatment of Obsessive-Compulsive Disorder.\" Neuropsychopharmacology, vol. 44, no. 1, 2019, pp. 13-26."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "Green, Michael, et al. \"Effect of Early vs Standard Parenteral Nutrition on the Incidence of Infection in Very Low Birth Weight Infants: A Randomized Clinical Trial.\" JAMA Pediatrics, vol. 172, no. 8, 2018, pp. 729-738."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "Patterson, S., et al. 2021. \"Impact of Exercise Interventions on Mental Health Outcomes Among Adolescents with Major Depressive Disorder.\" Pediatrics 147(2): e2020023467."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "Johnson, R., and D. White. 2022. \"A Systematic Review of Mindfulness-Based Stress Reduction Programs for Patients with Cancer.\" Cancer Nursing 45(1): E3-E15."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "Brown, L., et al. 2023. \"Effectiveness of Telehealth Interventions for Depression in Older Adults: A Meta-Analysis.\" Journal of Aging and Health 35(2): 267-292."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "Bishop, C. M. (2006). Pattern Recognition and Machine Learning. Springer."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "\"Learning Deep Architectures for AI\" IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 32, no. 8, pp. 1432-1446, Aug. 2010."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "\"Generative Adversarial Nets\" IEEE International Conference on Neural Information Processing Systems, pp. 2672-2680, Dec. 2014."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "\"A Tutorial on Energy-Based Learning\" IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 39, no. 1, pp. 1-40, Jan. 2017."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "\"Efficient Estimation of Word Representations in Vector Space\" IEEE International Conference on Machine Learning, pp. 1188-1196, Jun. 2013."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "Song, J., & Zhang, Q. (2020). Machine learning methods for predicting patient outcomes in intensive care units. Journal of Biomedical Informatics, 102, 103418."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "HALLUCINATED",
+        "doiOnly": false,
+        "sim": 7,
+        "issues": [
+          "Strong DOI/record conflict: registry resolves to an unrelated work (\"Improving convolutional neural network for text classification by recursive data pruning\", 7% title overlap) and author/year do not match.",
+          "Common LLM hallucination pattern: real DOI attached to a fabricated title and author. Excluded from verified exports."
+        ],
+        "text": "Gong, Z., Liang, Y., Xu, L., & Zhao, Q. (2021). Deep learning for time series forecasting: A review. Neurocomputing, 423, 3-24.doi:10.1016/j.neucom.2020.07.049"
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "HALLUCINATED",
+        "doiOnly": false,
+        "sim": 12,
+        "issues": [
+          "Strong DOI/record conflict: registry resolves to an unrelated work (\"A comparison of deterministic and stochastic approaches for sensitivity analysis in computational systems biology\", 12% title overlap) and author/year do not match.",
+          "Common LLM hallucination pattern: real DOI attached to a fabricated title and author. Excluded from verified exports."
+        ],
+        "text": "Kang, J., Wang, X., & Zhang, Y. (2020). Machine learning approaches for predicting protein subcellular localization: A review. Briefings in Bioinformatics, 21(2), 848-863. doi:10.1093/bib/bbz014"
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Publication year mismatch: cited as 2021, official registry records 2024.",
+          "Author mismatch: cited \"Li\", official authors start with \"Shahina Anjum, Sunil Kumar Yadav\".",
+          "Author not on the record: Zhang.",
+          "Title wording differs: \"deep\" is not in the official title \"Learning Techniques for Natural Language Processing: An Overview\"."
+        ],
+        "text": "Li, X., Zhang, Y., & Wang, Y. (2021). An overview of deep learning techniques for natural language processing. IEEE Transactions on Neural Networks and Learning Systems, 32(11), 5578-5598. doi:10.1109/TNNLS.2020.3024453"
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Publication year mismatch: cited as 2016, official registry records 2021."
+        ],
+        "text": "Smith, John. \"Deep Learning Techniques for Image Recognition.\" Journal of Artificial Intelligence Research, vol. 45, no. 1, 2016, pp. 113-128."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 80,
+        "issues": [
+          "Publication year mismatch: cited as 2018, official registry records 2016.",
+          "Title wording differs: \"transfer\" is not in the official title \"Deep Learning Neural Networks — Methodology and Scope\"."
+        ],
+        "text": "Doe, Richard. \"Transfer Learning in Deep Neural Networks.\" Neural Networks Review, vol. 30, no. 2, 2018, pp. 156-172."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "Goodfellow, Ian J., Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair, Aaron Courville, and Yoshua Bengio. 2014. \"Generative Adversarial Nets.\" In Advances in Neural Information Processing Systems, 2672–80."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 89,
+        "issues": [
+          "Author mismatch: cited \"Ravuri\", official authors start with \"Akshata Upadhye\".",
+          "Author not on the record: Srivastava, Gupta, Dai."
+        ],
+        "text": "Ravuri, Bhargav, Rupesh Kumar Srivastava, Amarnath Gupta, and Andrew M. Dai. 2022. \"A Survey of Deep Learning Architectures for Natural Language Processing.\" IEEE Access 10: 124068–124101."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Publication year mismatch: cited as 2005, official registry records 2013.",
+          "Title wording differs: \"strategic\" is not in the official title \"Network Formation\"."
+        ],
+        "text": "Jackson, M. O., & Yariv, L. (2005). Strategic network formation. Games and Economic Behavior, 52(2), 307-334."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "\"The Impact of Education on Economic Growth: Evidence from Developing Countries\" IEEE Transactions on Engineering Management, Vol. 64, No. 3, pp. 456-468, Jun. 2017."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "\"Financial Inclusion and Its Effect on Poverty Reduction: A Case Study in Rural Areas\" IEEE Access, Vol. 7, pp. 98702-98712, Oct. 2019."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "\"Digital Divide and Its Implications for Social Inequality: An Empirical Analysis\" IEEE Communications Surveys & Tutorials, Vol. 21, No. 2, pp. 1486-1504, Second Quarter 2019."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "\"Green Economy and Sustainable Development: Evidence from Renewable Energy Investments\" IEEE Systems, Man, and Cybernetics Magazine, Vol. 15, No. 3, pp. 34-43, Sep. 2019."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Publication year mismatch: cited as 2020, official registry records 2019.",
+          "Title wording differs: \"evidence, microfinance, programs\" is not in the official title \"Financial Inclusion and Economic Growth: Is Banking Breadth Important for Economic Growth?\"."
+        ],
+        "text": "Brown, L., & Davis, C. (2020). Financial inclusion and economic growth: Evidence from microfinance programs. Journal of Money, Credit and Banking, 52(3), 567-592."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "Johnson, R., & Williams, M. (2019). Gender wage gaps and labor market discrimination: An empirical analysis. Industrial and Labor Relations Review, 72(4), 543-570."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 88,
+        "issues": [
+          "Publication year mismatch: cited as 2020, official registry records 2011.",
+          "Author mismatch: cited \"Parker\", official authors start with \"Malvika Mahesh\".",
+          "Title wording differs: \"liberalization\" is not in the official title \"The Effect of Trade Openness on Income Inequality: Evidence from Developing Countries\"."
+        ],
+        "text": "Parker, K., & Robinson, J. (2020). The effect of trade liberalization on income inequality: Evidence from developing countries. World Development, 134, 105173."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "Garcia, M., & Davis, S. (2022). The role of education in poverty reduction: Evidence from developing countries. World Development, 150, 105273."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 100,
+        "issues": [
+          "Publication year mismatch: cited as 2019, official registry records 2023.",
+          "Author mismatch: cited \"Thompson\", official authors start with \"Ongono Olinga Jean Galbert\".",
+          "Title wording differs: \"case, studies\" is not in the official title \"Agricultural Productivity and Climate Change: An Evidence of a Non-linear Relationship in Sub-Saharan Africa\"."
+        ],
+        "text": "Thompson, K., & White, H. (2019). Climate change and agricultural productivity: Case studies from sub-Saharan Africa. Environmental Research Letters, 14(8), 084017."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "Smith, Jason. \"The Impact of Minimum Wage Increases on Employment Rates.\" Journal of Labor Economics, vol. 38, no. 2, 2020, pp. 257-285."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "Jones, Laura. \"Digital Platforms and Their Effect on Small Businesses: Evidence from Online Reviews.\" Economic Inquiry, vol. 58, no. 1, 2020, pp. 45-64."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "MISMATCH",
+        "doiOnly": false,
+        "sim": 67,
+        "issues": [
+          "Publication year mismatch: cited as 2018, official registry records 2019.",
+          "Author mismatch: cited \"Brown\", official authors start with \"Janna Axenbeck\".",
+          "Title wording differs: \"regulation, longitudinal\" is not in the official title \"Environmental Innovation and Firm Profitability – An Analysis with Respect to Firm Size\"."
+        ],
+        "text": "Brown, Robert. \"Environmental Regulation and Firm Innovation: A Longitudinal Analysis.\" Journal of Environmental Economics and Management, vol. 77, 2018, pp. 123-145."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "Smith, John. 2021. \"The Impact of Minimum Wage Increases on Employment Levels.\" Journal of Labor Economics 39 (2): 256-278."
+      },
+      {
+        "kind": "llm_fabricated",
+        "status": "NOT_FOUND",
+        "doiOnly": false,
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
+        "text": "Jones, Lisa. 2020. \"The Effect of Education Subsidies on College Enrollment Rates.\" Economics of Education Review 75: 101845."
+      }
+    ]
+  }
+}

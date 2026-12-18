@@ -28,7 +28,8 @@ test('verifier: ±1 year tolerance and subtitle/diacritic tolerance verify real 
             DOI: '10.1000/test-1',
             title: ['Urban Microclimate Modeling: A Comprehensive Field Study'],
             author: [{ given: 'Hans-Christian', family: 'Müller' }, { given: 'Ana', family: 'García' }],
-            published: { 'date-parts': [[2016]] },
+            'published-online': { 'date-parts': [[2015]] },
+            'published-print': { 'date-parts': [[2016]] },
             'container-title': ['Journal of Urban Climate'],
           },
         },
@@ -182,6 +183,32 @@ test('verifier: strong conflict on BOTH title and author on resolved DOI is HALL
     const [cit] = extractCitations('References\nFaker, Z. (2023). Deep Neural Networks for Quantum Teleportation. https://doi.org/10.1000/real-other');
     const out = await verifySingleCitation(cit);
     assert.equal(out.status, 'HALLUCINATED');
+  } finally {
+    restore();
+  }
+});
+
+test('verifier: full fabricated title attached to real author+year+DOI is MISMATCH (never VERIFIED)', async () => {
+  const restore = mockFetch((url) => {
+    if (url.includes('api.crossref.org/works/10.1000')) {
+      return {
+        status: 200,
+        body: {
+          message: {
+            DOI: '10.1000/real-paper',
+            title: ['Atmospheric Carbon Dioxide Measurements Over Antarctica'],
+            author: [{ given: 'R.', family: 'Smith' }],
+            published: { 'date-parts': [[2018]] },
+          },
+        },
+      };
+    }
+    return { status: 404, body: { message: { items: [] } } };
+  });
+  try {
+    const [cit] = extractCitations('References\nSmith, R. (2018). Quantum Teleportation in Superconducting Qubits. https://doi.org/10.1000/real-paper');
+    const out = await verifySingleCitation(cit);
+    assert.equal(out.status, 'MISMATCH');
   } finally {
     restore();
   }

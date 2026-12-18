@@ -34,14 +34,16 @@ function download(name: string, type: string, content: string) {
 // A leading =, +, - or @ would be run as a formula by spreadsheet programs.
 const csvCell = (v: unknown) => `"${String(v ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
 
+const statusText = (r: VerificationResult) => r.doiOnlyVerified ? 'Verified (DOI only — title not comparable)' : STATUS[r.status].label;
+
 function toCsv(rs: VerificationResult[]) {
   const head = ['#', 'status', 'cited reference', 'registry title', 'doi', 'notes'];
-  return [head, ...rs.map((r, i) => [i + 1, STATUS[r.status].label, r.citation.raw, r.metadata?.title, r.metadata?.doi, r.issues.join(' | ')])]
+  return [head, ...rs.map((r, i) => [i + 1, statusText(r), r.citation.raw, r.metadata?.title, r.metadata?.doi, r.issues.join(' | ')])]
     .map((row) => row.map(csvCell).join(',')).join('\r\n');
 }
 function toMarkdown(rs: VerificationResult[]) {
   return ['# CiteGuard report', `Generated ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC · ${rs.length} references`, '',
-    ...rs.map((r, i) => [`## ${i + 1}. ${STATUS[r.status].label}`, `> ${r.citation.raw}`, ...r.issues.map((x) => `- ${x}`),
+    ...rs.map((r, i) => [`## ${i + 1}. ${statusText(r)}`, `> ${r.citation.raw}`, ...r.issues.map((x) => `- ${x}`),
       r.metadata?.url ? `- Registry record: ${r.metadata.url}` : '', ''].filter(Boolean).join('\n'))].join('\n');
 }
 
@@ -301,7 +303,7 @@ export default function App() {
                     return <div key={t as string} className="card p-4"><Ico aria-hidden className="mb-2 h-5 w-5 text-[color:var(--brand)]" /><h3 className="text-sm font-bold">{t as string}</h3><p className="mt-1 text-xs text-[color:var(--muted)]">{d as string}</p></div>;
                   })}
                 </div>
-                <h3 className="mt-8 text-sm font-bold uppercase tracking-wide text-[color:var(--muted)]">Try an example in one click</h3>
+                <h2 className="mt-8 text-sm font-bold uppercase tracking-wide text-[color:var(--muted)]">Try an example in one click</h2>
                 <div className="mx-auto mt-3 grid max-w-4xl gap-3 sm:grid-cols-3">
                   {DEMO_PRESETS.map((p) => (
                     <button key={p.id} className="card group p-4 text-left transition hover:-translate-y-0.5" disabled={loading} onClick={() => { setText(p.text); verify(p.text); }}>
@@ -488,11 +490,11 @@ export default function App() {
             </div>
             <p className="mt-3 text-sm text-[color:var(--muted)]">
               One of the 100 "fabricated" references is a real book the model recalled correctly (Bishop, <em>Pattern Recognition and Machine Learning</em>); the tool correctly verified it and it is counted as a miss here. Two earlier real papers of this kind were removed as label errors before the final run (see the README). Corrupted references where only one co-author was changed are the weakest case.</p>
-            <h3 className="mt-6 font-serif text-lg font-bold">Real-world bibliographies (untouched cohorts)</h3>
+            <h2 className="mt-6 font-serif text-lg font-bold">Real-world bibliographies (untouched cohorts)</h2>
             <p className="mt-1 text-sm text-[color:var(--muted)]">
-              Publisher-formatted synthetic tests are cleaner than real manuscripts. On untouched real multi-discipline journal bibliographies, separating <strong>Unverified (not in registries)</strong> from <strong>Likely fabricated</strong> eliminates false fabrication accusations on unindexed books, preprints and regional reports (see the README for full untouched cohort tables and raw JSON artifacts under <code>eval/</code>).
+              Publisher-formatted synthetic tests are cleaner than real manuscripts. Across three untouched multi-discipline Crossref cohorts (2018–2021, 2014–2017, 2010–2013), v7/v8 achieved <strong>0.0% (0/160) false fabrication accusations</strong> and <strong>73.2% DOI-appended verification</strong> (2010–2013; full unified recall + real-cohort table in README and raw JSON under <code>eval/</code>).
             </p>
-            <h3 className="mt-6 font-serif text-lg font-bold">Claim check (optional model)</h3>
+            <h2 className="mt-6 font-serif text-lg font-bold">Claim check (optional model)</h2>
             <p className="mt-1 text-sm text-[color:var(--muted)]">120 held-out pairs of a claim sentence and a paper. The check flags a sentence when a sentence of the abstract contradicts it. Thresholds were chosen on separate development pairs.</p>
             <ul className="mt-2 list-disc pl-5 text-sm">
               <li>Opposite finding flagged: {claimEval.test.contradiction.flagged} of {claimEval.test.contradiction.n}</li>
@@ -508,7 +510,7 @@ export default function App() {
           <section role="tabpanel" id="panel-about" aria-labelledby="tab-about" className="space-y-3 card p-5 rise text-sm text-[color:var(--muted)]">
             <h1 className="font-serif text-2xl font-bold text-[color:var(--text)]">How it works, and where it stops</h1>
             <p>Each reference is looked up by DOI (including automatic arXiv ID → DataCite DOI resolution) or by title in <strong>Crossref, DataCite, and OpenAlex</strong>. The record found is compared with what you cited: normalized title, author surnames, publication year (±1 year tolerance for online-first vs. print dates), and retraction flags.</p>
-            <p><strong>Verified</strong> means the record matches. <strong>Unverified (not in registries)</strong> means no matching record was found — this is <em>not</em> an accusation of fabrication (books, theses, regional journals and grey literature are often absent from open registries). <strong>Conflicting metadata</strong> means a record exists, but title, author, year, or volume differs. <strong>Likely fabricated</strong> is reserved strictly for strong affirmative DOI conflicts (a DOI returning 404 across Crossref, DataCite and OpenAlex with no title match, or a DOI resolving to an unrelated work).</p>
+            <p><strong>Verified</strong> means the record matches; for title-less STEM citations whose DOI resolves and whose author and year agree, it is labelled <strong>Verified (DOI only — title not comparable)</strong>. <strong>Unverified (not in registries)</strong> means no matching record was found — <em>not</em> an accusation of fabrication. <strong>Conflicting metadata</strong> means a record exists, but title, author, year, or volume differs. <strong>Likely fabricated</strong> is reserved strictly for strong affirmative conflicts (an explicit DOI returning 404 across Crossref, DataCite and OpenAlex with no title match, or a resolved DOI where <em>both</em> title and author disagree). <strong>Retracted</strong> flags officially retracted works, and <strong>Could not check</strong> marks temporary network/rate-limit errors with retry.</p>
             <p>The topic match shows whether the cited work is about the same subject as your sentence, nothing more. Always verify flagged items by hand before submitting.</p>
             <p>No paid or hosted language model is used. Two optional small models (all-MiniLM-L6-v2 for topic match, nli-deberta-v3-xsmall for the claim check) are downloaded once from jsDelivr / Hugging Face (which sees your IP address) and run locally in your browser; they never change a verdict.</p>
           </section>

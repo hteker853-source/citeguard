@@ -67,8 +67,9 @@ textarea:focus-visible, input:focus-visible { box-shadow: none; }
     --warn: #b45309; --warn-bg: #fffbeb; --warn-bd: #fde68a;
     --bad: #b91c1c; --bad-bg: #fef2f2; --bad-bd: #fecaca;
     --nf: #c2410c; --nf-bg: #fff7ed; --nf-bd: #fed7aa;
-    --ret: #6d28d9; --ret-bg: #f5f3ff; --ret-bd: #ddd6fe;
+    --ret: #9f1239; --ret-bg: #fff1f2; --ret-bd: #fecdd3;
     --unk: #475569; --unk-bg: #f1f5f9; --unk-bd: #cbd5e1;
+    --shadow: none;
   }
   body { background: #fff; color: #0f172a; }
 }
