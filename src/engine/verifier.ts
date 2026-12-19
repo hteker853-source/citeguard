@@ -26,7 +26,7 @@ export interface VerifiedMetadata {
   citationCount: number | null;
   abstract: string;
   abstractAvailable: boolean;
-  source: 'Crossref + OpenAlex' | 'Crossref' | 'DataCite + OpenAlex' | 'DataCite' | 'OpenAlex';
+  source: 'Crossref + OpenAlex' | 'Crossref' | 'DataCite + OpenAlex' | 'DataCite' | 'OpenAlex' | 'Europe PMC';
 }
 
 export interface VerificationResult {
@@ -326,6 +326,67 @@ async function searchCrossrefByTitle(title: string, authorLast: string): Promise
   return matched ? { ok: true, data: matched } : { ok: false, notFound: true, error: 'no match' };
 }
 
+async function searchCrossrefByTitleOnly(title: string, authorLast: string): Promise<FetchOutcome<any>> {
+  const key = `cr_t_${normalizeTitle(title).slice(0, 64)}`;
+  const c = getCached<any>(key);
+  if (c.hit) return c.value ? { ok: true, data: c.value } : { ok: false, notFound: true, error: 'cached miss' };
+  const out = await fetchJsonSafe(`https://api.crossref.org/works?query.title=${encodeURIComponent(title)}&rows=5`);
+  if (!out.ok) return out;
+  const items = out.data?.message?.items || [];
+  let matched: any = null;
+  let bestRank = 0;
+  for (const item of items) {
+    if (/^(peer-review|component)$/.test(item.type || '')) continue;
+    const candTitle = plain(Array.isArray(item.title) ? item.title[0] : item.title || '');
+    const sim = titleScore(title, candTitle);
+    const sameAuthor = !authorLast || hasName(authorNames(item), authorLast);
+    if (sim < 0.72 || !sameAuthor) continue;
+    const rank = sim + (sameAuthor ? 0.4 : 0);
+    if (rank > bestRank) { bestRank = rank; matched = item; }
+  }
+  setCached(key, matched);
+  return matched ? { ok: true, data: matched } : { ok: false, notFound: true, error: 'no match' };
+}
+
+async function searchEuropePmcByTitle(title: string, authorLast: string): Promise<FetchOutcome<any>> {
+  const q = `TITLE:"${title.slice(0, 120)}"${authorLast ? ` AND AUTH:${authorLast}` : ''}`;
+  const key = `epmc_q_${normalizeTitle(q).slice(0, 64)}`;
+  const c = getCached<any>(key);
+  if (c.hit) return c.value ? { ok: true, data: c.value } : { ok: false, notFound: true, error: 'cached miss' };
+  const out = await fetchJsonSafe(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(q)}&format=json&pageSize=5`);
+  if (!out.ok) return out;
+  const items = out.data?.resultList?.result || [];
+  let matched: any = null;
+  let bestRank = 0;
+  for (const it of items) {
+    if (!it?.title) continue;
+    const candTitle = plain(String(it.title).replace(/\.$/, ''));
+    const sim = titleScore(title, candTitle);
+    const authorStr = String(it.authorString || '');
+    const sameAuthor = !authorLast || authorStr.toLowerCase().includes(authorLast.toLowerCase());
+    if (sim < 0.72 || !sameAuthor) continue;
+    const rank = sim + (sameAuthor ? 0.4 : 0);
+    if (rank > bestRank) {
+      bestRank = rank;
+      matched = {
+        _source: 'Europe PMC',
+        title: [candTitle],
+        author: authorStr.split(/,\s*/).filter(Boolean).map((n) => {
+          const parts = n.trim().split(/\s+/);
+          return { family: parts[0] || n, given: parts.slice(1).join(' ') };
+        }),
+        issued: it.pubYear ? { 'date-parts': [[Number(it.pubYear)]] } : undefined,
+        DOI: it.doi || undefined,
+        URL: it.doi ? `https://doi.org/${it.doi}` : undefined,
+        'container-title': it.journalTitle ? [String(it.journalTitle)] : [],
+        abstract: it.abstractText || undefined,
+      };
+    }
+  }
+  setCached(key, matched);
+  return matched ? { ok: true, data: matched } : { ok: false, notFound: true, error: 'no match' };
+}
+
 async function fetchOpenAlex(doi: string | null, title: string): Promise<FetchOutcome<any>> {
   const key = doi ? `oa_doi_${doi.toLowerCase()}` : `oa_t_${normalizeTitle(title).slice(0, 64)}`;
   const c = getCached<any>(key);
@@ -522,6 +583,15 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
         openAlexUnavailable = true;
         errorDetails.push(`OpenAlex: ${oaSearch.error}`);
       }
+      // Unmetered fallbacks when OpenAlex is unavailable or misses (Crossref query.title + Europe PMC)
+      if (!cr && !oa && cit.title.length >= 12) {
+        const crTitle = await searchCrossrefByTitleOnly(cit.title, cit.firstAuthorLast);
+        if (crTitle.ok) cr = crTitle.data;
+        else {
+          const epmc = await searchEuropePmcByTitle(cit.title, cit.firstAuthorLast);
+          if (epmc.ok) cr = epmc.data;
+        }
+      }
     }
   }
 
@@ -663,7 +733,9 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
     citationCount: typeof oa?.cited_by_count === 'number' ? oa.cited_by_count : null,
     abstract,
     abstractAvailable,
-    source: cr?._source === 'datacite'
+    source: cr?._source === 'Europe PMC'
+      ? 'Europe PMC'
+      : cr?._source === 'datacite'
       ? (oa ? 'DataCite + OpenAlex' : 'DataCite')
       : (cr && oa ? 'Crossref + OpenAlex' : cr ? 'Crossref' : 'OpenAlex'),
   });
@@ -811,7 +883,9 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
     citationCount: typeof oa?.cited_by_count === 'number' ? oa.cited_by_count : null,
     abstract,
     abstractAvailable,
-    source: cr?._source === 'datacite'
+    source: cr?._source === 'Europe PMC'
+      ? 'Europe PMC'
+      : cr?._source === 'datacite'
       ? (oa ? 'DataCite + OpenAlex' : 'DataCite')
       : (cr && oa ? 'Crossref + OpenAlex' : cr ? 'Crossref' : 'OpenAlex'),
   };

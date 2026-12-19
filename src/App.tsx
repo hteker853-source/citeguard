@@ -83,6 +83,8 @@ export default function App() {
   const [format, setFormat] = useState<'apa7' | 'mla9' | 'bibtex'>('apa7');
   const [copied, setCopied] = useState('');
   const [message, setMessage] = useState('');
+  const [pendingFix, setPendingFix] = useState<string | null>(null);
+  const [undoMap, setUndoMap] = useState<Record<string, { before: string; after: string }>>({});
   const [dragging, setDragging] = useState(false);
   const [online, setOnline] = useState(() => navigator.onLine);
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
@@ -172,12 +174,33 @@ export default function App() {
     if (texts.length) setText(texts.join('\n\n'));
     setMessage(failed.length ? `Could not read ${failed.join('; ')}` : '');
   }
-  function applyFix(r: VerificationResult) {
+  function requestFix(r: VerificationResult) {
+    setPendingFix(r.citation.id);
+  }
+  function confirmFix(r: VerificationResult) {
     const fixed = r[format];
     if (!fixed) return;
-    if (text.includes(r.citation.raw)) setText(text.replace(r.citation.raw, fixed.replace(/\n/g, ' ')));
+    const after = fixed.replace(/\n/g, ' ');
+    const before = r.citation.raw;
+    if (text.includes(before)) {
+      setText(text.replace(before, after));
+      setUndoMap((prev) => ({ ...prev, [r.citation.id]: { before, after } }));
+      setMessage('Replaced citation in your text. You can undo this change at any time.');
+    }
+    setPendingFix(null);
     setCopied('fix-' + r.citation.id);
-    setTimeout(() => setCopied(''), 1800);
+    setTimeout(() => setCopied(''), 2200);
+  }
+  function undoFix(id: string) {
+    const entry = undoMap[id];
+    if (!entry) return;
+    setText((cur) => (cur.includes(entry.after) ? cur.replace(entry.after, entry.before) : cur));
+    setUndoMap((prev) => {
+      const next = { ...prev };
+      delete next[id];
+      return next;
+    });
+    setMessage('Reverted citation back to your original text.');
   }
 
   const counts = useMemo(() => Object.fromEntries(ORDER.map((s) => [s, results.filter((r) => r.status === s).length])) as Record<VerificationStatus, number>, [results]);
@@ -445,8 +468,22 @@ export default function App() {
                           )}
                           {r[format] && r.status !== 'RETRACTED' && (
                             <div className="no-print mt-3 flex flex-wrap gap-2">
-                              {r.status === 'MISMATCH' && text.includes(r.citation.raw) && (
-                                <button className="btn btn-primary" onClick={() => applyFix(r)}>{copied === 'fix-' + r.citation.id ? <Check aria-hidden className="h-4 w-4" /> : <Wand2 aria-hidden className="h-4 w-4" />}{copied === 'fix-' + r.citation.id ? 'Replaced in your text' : 'Use registry version'}</button>
+                              {r.status === 'MISMATCH' && text.includes(r.citation.raw) && pendingFix !== r.citation.id && (
+                                <button className="btn btn-primary" onClick={() => requestFix(r)}>{copied === 'fix-' + r.citation.id ? <Check aria-hidden className="h-4 w-4" /> : <Wand2 aria-hidden className="h-4 w-4" />}{copied === 'fix-' + r.citation.id ? 'Replaced in your text' : 'Use registry version'}</button>
+                              )}
+                              {pendingFix === r.citation.id && (
+                                <div className="w-full rounded-xl border border-[color:var(--border)] bg-[color:var(--surface-2)] p-3 text-xs">
+                                  <p className="font-semibold">Confirm replacement ({format.toUpperCase()}):</p>
+                                  <p className="mt-1 line-through opacity-75">{r.citation.raw}</p>
+                                  <p className="mt-1 font-medium text-[color:var(--ok)]">{r[format].replace(/\n/g, ' ')}</p>
+                                  <div className="mt-2 flex flex-wrap gap-2">
+                                    <button className="btn btn-primary" onClick={() => confirmFix(r)}><Check aria-hidden className="h-4 w-4" />Confirm replace</button>
+                                    <button className="btn" onClick={() => setPendingFix(null)}>Cancel</button>
+                                  </div>
+                                </div>
+                              )}
+                              {undoMap[r.citation.id] && (
+                                <button className="btn" onClick={() => undoFix(r.citation.id)}>Undo replacement</button>
                               )}
                               <button className="btn" onClick={() => { void navigator.clipboard.writeText(r[format]); setCopied(r.citation.id); setTimeout(() => setCopied(''), 1500); }}>
                                 {copied === r.citation.id ? <Check aria-hidden className="h-4 w-4" /> : <Copy aria-hidden className="h-4 w-4" />}{copied === r.citation.id ? 'Copied' : 'Copy citation'}
