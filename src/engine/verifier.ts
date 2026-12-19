@@ -589,16 +589,16 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
       errorDetails.push(`Crossref: ${crOut.error}`);
     }
     if (oaOut.ok) oa = oaOut.data;
-    else if (!oaOut.notFound) {
-      // NEVER treat OpenAlex 429 / 5xx / timeout as 404 or fabricated!
+    else if (!oaOut.notFound && !doiConfirmed404ByRegistrars) {
+      // If Crossref+DataCite already confirmed the explicit DOI does not exist (both 404),
+      // DOI-bearing decisions do NOT depend on OpenAlex (even when OpenAlex returns 429).
       hadTransientError = true;
       errorDetails.push(`OpenAlex: ${oaOut.error}`);
     }
   }
 
-  // 2. No DOI (or DOI unknown): Crossref title search first — it is free and unmetered. OpenAlex title search has a
-  // small shared daily budget per IP; if it returns 429 / 5xx / timeout and no other registry matched,
-  // mark hadTransientError so the result becomes UNABLE_TO_VERIFY ("Could not verify (service limit)"), NEVER NOT_FOUND/HALLUCINATED.
+  // 2. No DOI (or DOI unknown): Unmetered registries FIRST (Crossref bibliographic -> Crossref title -> Europe PMC).
+  // OpenAlex is ONLY used as a last fallback when all three unmetered registries miss!
   let openAlexUnavailable = false;
   if (!cr && !oa) {
     const crSearch = await searchCrossrefByTitle(cit.title, cit.firstAuthorLast);
@@ -608,15 +608,7 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
         hadTransientError = true;
         errorDetails.push(`Crossref: ${crSearch.error}`);
       }
-      const oaSearch = await fetchOpenAlex(null, cit.title);
-      if (oaSearch.ok) oa = oaSearch.data;
-      else if (!oaSearch.notFound) {
-        openAlexUnavailable = true;
-        hadTransientError = true;
-        errorDetails.push(`OpenAlex: ${oaSearch.error}`);
-      }
-      // Unmetered fallbacks when OpenAlex is unavailable or misses (Crossref query.title + Europe PMC)
-      if (!cr && !oa && cit.title.length >= 12) {
+      if (cit.title.length >= 12) {
         const crTitle = await searchCrossrefByTitleOnly(cit.title, cit.firstAuthorLast);
         if (crTitle.ok) cr = crTitle.data;
         else {
@@ -632,10 +624,41 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
           }
         }
       }
+      // Last fallback: OpenAlex (only for DOI-less / unresolved title lookup; never blocks DOI 404 decisions)
+      if (!cr && !oa && !doiConfirmed404ByRegistrars) {
+        const oaSearch = await fetchOpenAlex(null, cit.title);
+        if (oaSearch.ok) oa = oaSearch.data;
+        else if (!oaSearch.notFound) {
+          openAlexUnavailable = true;
+          hadTransientError = true;
+          errorDetails.push(`OpenAlex: ${oaSearch.error}`);
+        }
+      }
     }
   }
 
-  // 3. If any registry failed due to 429 rate-limit / 5xx / network / timeout and no record was found -> UNABLE_TO_VERIFY (never NOT_FOUND or HALLUCINATED!)
+  // 3. Explicit DOI confirmed 404 by BOTH authoritative DOI registrars (Crossref + DataCite) with no title match -> HALLUCINATED
+  //    even if OpenAlex is rate-limited (429)!
+  if (!cr && !oa && cit.doi && doiConfirmed404ByRegistrars) {
+    return {
+      citation: cit,
+      status: 'HALLUCINATED',
+      titleSimilarity: 0,
+      claimAlignment: null,
+      alignmentMethod: null,
+      alignmentBasis: null,
+      issues: [
+        `Provided DOI (${cit.doi}) returned 404 at both Crossref and DataCite, and no matching title was found in Crossref or Europe PMC.`,
+        'Strong fabrication signal: non-existent DOI confirmed by authoritative DOI registrars.',
+      ],
+      metadata: null,
+      apa7: '',
+      mla9: '',
+      bibtex: '',
+    };
+  }
+
+  // 4. If any registry failed due to 429 rate-limit / 5xx / network / timeout and no record was found -> UNABLE_TO_VERIFY (never NOT_FOUND or HALLUCINATED!)
   if (!cr && !oa && hadTransientError) {
     const isLimit = openAlexUnavailable || errorDetails.some((e) => /429|limit/i.test(e));
     return {
@@ -657,11 +680,9 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
     };
   }
 
-  // 4. Not found in registries:
-  // Reserve HALLUCINATED strictly for strong affirmative evidence (an explicit non-existent DOI
-  // confirmed 404 across Crossref, DataCite, AND OpenAlex with zero transient/429 errors).
+  // 5. Not found in registries (DOI-less entry absent from Crossref, Europe PMC, and OpenAlex with zero transient errors)
   if (!cr && !oa) {
-    const confirmedFakeDoi = Boolean(cit.doi && doiConfirmed404ByRegistrars && !openAlexUnavailable && !hadTransientError);
+    const confirmedFakeDoi = Boolean(cit.doi && doiConfirmed404ByRegistrars && !hadTransientError);
     return {
       citation: cit,
       status: confirmedFakeDoi ? 'HALLUCINATED' : 'NOT_FOUND',

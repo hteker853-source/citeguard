@@ -7,7 +7,19 @@
  */
 import fs from 'node:fs';
 import { extractCitations } from '../src/engine/citationParser';
-import { verifySingleCitation } from '../src/engine/verifier';
+import { OPENALEX_KEY_STORAGE, verifySingleCitation } from '../src/engine/verifier';
+
+// Optional free OpenAlex API key via env var (no paid plan)
+if (process.env.OPENALEX_API_KEY && typeof (globalThis as any).localStorage === 'undefined') {
+  const store = new Map<string, string>([[OPENALEX_KEY_STORAGE, process.env.OPENALEX_API_KEY]]);
+  (globalThis as any).localStorage = {
+    getItem: (k: string) => store.get(k) ?? null,
+    setItem: (k: string, v: string) => { store.set(k, String(v)); },
+    removeItem: (k: string) => { store.delete(k); },
+  };
+}
+
+const OUT_PATH = process.argv[2] || 'eval/results_recall_v94.json';
 
 // (a) Documented real-world AI-hallucinated citations (Mata v. Avianca S.D.N.Y. 2023 & documented LLM citation fabrications)
 const DOCUMENTED_AI_HALLUCINATIONS = [
@@ -53,7 +65,7 @@ const TARGETED_CORRUPTIONS: { kind: string; text: string }[] = [
   { kind: 'nonexistent_doi', text: 'Tanaka, H. (2023). Photonic Crystal Waveguide Biosensor for Glucose. Opt. Express, 31(9), 14200. https://doi.org/10.1364/OE.999999' },
 ];
 
-async function evalList(items: { text: string; kind?: string }[]) {
+async function evalList(items: { text: string; kind?: string }[], cache: Map<string, any>) {
   const counts: Record<string, number> = {
     VERIFIED: 0,
     MISMATCH: 0,
@@ -64,25 +76,38 @@ async function evalList(items: { text: string; kind?: string }[]) {
   };
   const rows: any[] = [];
   for (const it of items) {
+    const hit = cache.get(it.text);
+    if (hit && hit.status && hit.status !== 'UNABLE_TO_VERIFY') {
+      counts[hit.status] = (counts[hit.status] || 0) + 1;
+      rows.push(hit);
+      continue;
+    }
     const cits = extractCitations('References\n' + it.text);
     if (!cits.length) {
       counts.NOT_FOUND++;
       rows.push({ kind: it.kind || '', status: 'PARSE_EMPTY', text: it.text });
       continue;
     }
-    const r = await verifySingleCitation(cits[0]);
+    let r = await verifySingleCitation(cits[0]);
+    for (let a = 0; a < 2 && r.status === 'UNABLE_TO_VERIFY' && !(r.issues || []).some((m: string) => /429|service limit/i.test(m)); a++) {
+      await new Promise((ok) => setTimeout(ok, 3000 * (a + 1)));
+      r = await verifySingleCitation(cits[0]);
+    }
     counts[r.status] = (counts[r.status] || 0) + 1;
     rows.push({ kind: it.kind || '', status: r.status, doiOnly: Boolean(r.doiOnlyVerified), sim: r.titleSimilarity, issues: r.issues, text: it.text });
   }
   const n = items.length;
+  const completed = n - counts.UNABLE_TO_VERIFY;
   const caughtStrict = counts.HALLUCINATED + counts.MISMATCH;
-  const caughtAllNonVerified = n - counts.VERIFIED - counts.UNABLE_TO_VERIFY;
+  const caughtAllNonVerified = completed - counts.VERIFIED;
   return {
     n,
+    completed,
+    unable: counts.UNABLE_TO_VERIFY,
     counts,
-    caught_fabricated_or_conflicting: { k: caughtStrict, n, rate: Math.round((caughtStrict / n) * 1000) / 10 },
-    caught_not_verified: { k: caughtAllNonVerified, n, rate: Math.round((caughtAllNonVerified / n) * 1000) / 10 },
-    false_verified: { k: counts.VERIFIED, n, rate: Math.round((counts.VERIFIED / n) * 1000) / 10 },
+    caught_fabricated_or_conflicting: { k: caughtStrict, n: completed, rate: completed ? Math.round((caughtStrict / completed) * 1000) / 10 : 0 },
+    caught_not_verified: { k: caughtAllNonVerified, n: completed, rate: completed ? Math.round((caughtAllNonVerified / completed) * 1000) / 10 : 0 },
+    false_verified: { k: counts.VERIFIED, n: completed, rate: completed ? Math.round((counts.VERIFIED / completed) * 1000) / 10 : 0 },
     rows,
   };
 }
@@ -91,15 +116,27 @@ async function main() {
   const styles = JSON.parse(fs.readFileSync('eval/styles.json', 'utf8'));
   const fab = JSON.parse(fs.readFileSync('eval/fabricated_styles.json', 'utf8'));
 
+  const cache = new Map<string, any>();
+  if (fs.existsSync(OUT_PATH)) {
+    try {
+      const prev = JSON.parse(fs.readFileSync(OUT_PATH, 'utf8'));
+      for (const k of ['a', 'b1', 'b2', 'c']) {
+        for (const r of (prev.details?.[k] || [])) {
+          if (r.text && r.status && r.status !== 'UNABLE_TO_VERIFY') cache.set(r.text, r);
+        }
+      }
+    } catch {}
+  }
+
   // (a) Official documented AI hallucinations
-  const resA = await evalList(DOCUMENTED_AI_HALLUCINATIONS.map((t) => ({ text: t, kind: 'documented_ai' })));
+  const resA = await evalList(DOCUMENTED_AI_HALLUCINATIONS.map((t) => ({ text: t, kind: 'documented_ai' })), cache);
 
   // (b1) eval/styles.json test-half corrupted (48 items) + (b2) 15 targeted 5-type corruptions
   const styleCorrupted = (Array.isArray(styles) ? styles : [])
     .filter((x: any) => x.split === 'test' && x.label === 'corrupted')
     .map((x: any) => ({ text: x.reference || x.formatted || x.text, kind: x.corruption || x.style || 'style_corrupted' }));
-  const resB_styles = await evalList(styleCorrupted);
-  const resB_targeted = await evalList(TARGETED_CORRUPTIONS);
+  const resB_styles = await evalList(styleCorrupted, cache);
+  const resB_targeted = await evalList(TARGETED_CORRUPTIONS, cache);
 
   // (c) Completely fabricated citations (eval/fabricated_styles.json test half, first 40)
   const fabArr = Array.isArray(fab) ? fab : (fab.items || []);
@@ -107,7 +144,7 @@ async function main() {
     .filter((x: any) => x.split === 'test')
     .slice(0, 40)
     .map((x: any) => ({ text: x.reference || x.formatted || x.text, kind: 'llm_fabricated' }));
-  const resC = await evalList(fabTest);
+  const resC = await evalList(fabTest, cache);
 
   const out = {
     date: new Date().toISOString(),
@@ -117,7 +154,7 @@ async function main() {
     set_c_llm_completely_fabricated_40: { ...resC, rows: undefined },
     details: { a: resA.rows, b1: resB_styles.rows, b2: resB_targeted.rows, c: resC.rows },
   };
-  fs.writeFileSync('eval/results_recall_v8.json', JSON.stringify(out, null, 2));
+  fs.writeFileSync(OUT_PATH, JSON.stringify(out, null, 2));
   console.log(JSON.stringify({
     a_documented: out.set_a_documented_ai_hallucinations,
     b1_styles_corrupted: out.set_b1_styles_corrupted_test,

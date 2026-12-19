@@ -227,7 +227,7 @@ test('verifier: transient 503 across registries returns UNABLE_TO_VERIFY', async
   }
 });
 
-test('verifier: OpenAlex 429 rate-limit is NEVER treated as NOT_FOUND or HALLUCINATED (returns UNABLE_TO_VERIFY with service limit)', async () => {
+test('verifier: explicit DOI 404 at BOTH Crossref and DataCite is HALLUCINATED even when OpenAlex returns 429', async () => {
   resetRegistryState();
   const restore = mockFetch((url) => {
     if (url.includes('api.openalex.org')) return { status: 429, body: { error: 'rate limit' } };
@@ -236,8 +236,57 @@ test('verifier: OpenAlex 429 rate-limit is NEVER treated as NOT_FOUND or HALLUCI
   try {
     const [cit] = extractCitations('References\nKaya, M. (2021). Rate Limit Handling Under OpenAlex Budget Caps. https://doi.org/10.9999/oa-429-test');
     const out = await verifySingleCitation(cit);
+    assert.equal(out.status, 'HALLUCINATED');
+    assert.match(out.issues[0], /Crossref and DataCite/i);
+  } finally {
+    resetRegistryState();
+    restore();
+  }
+});
+
+test('verifier: DOI-less citation where Crossref & Europe PMC miss and OpenAlex returns 429 returns UNABLE_TO_VERIFY (service limit)', async () => {
+  resetRegistryState();
+  const restore = mockFetch((url) => {
+    if (url.includes('api.openalex.org')) return { status: 429, body: { error: 'rate limit' } };
+    return { status: 404, body: { message: { items: [] }, resultList: { result: [] } } };
+  });
+  try {
+    const [cit] = extractCitations('References\nKaya, M. (2021). Rate Limit Handling Under OpenAlex Budget Caps Without Any DOI.');
+    const out = await verifySingleCitation(cit);
     assert.equal(out.status, 'UNABLE_TO_VERIFY');
     assert.match(out.issues[0], /service limit/i);
+  } finally {
+    resetRegistryState();
+    restore();
+  }
+});
+
+test('verifier: DOI-less title search succeeds via Europe PMC primary fallback even when OpenAlex returns 429', async () => {
+  resetRegistryState();
+  const restore = mockFetch((url) => {
+    if (url.includes('api.openalex.org')) return { status: 429, body: { error: 'rate limit' } };
+    if (url.includes('ebi.ac.uk/europepmc')) {
+      return {
+        status: 200,
+        body: {
+          resultList: {
+            result: [{
+              title: 'CRISPR Gene Editing in Clinical Oncology Trials',
+              authorString: 'Chen L, Patel R',
+              pubYear: '2022',
+              journalTitle: 'Clinical Genetics',
+            }],
+          },
+        },
+      };
+    }
+    return { status: 404, body: { message: { items: [] } } };
+  });
+  try {
+    const [cit] = extractCitations('References\nChen, L. (2022). CRISPR Gene Editing in Clinical Oncology Trials. Clinical Genetics.');
+    const out = await verifySingleCitation(cit);
+    assert.equal(out.status, 'VERIFIED');
+    assert.equal(out.metadata?.source, 'Europe PMC');
   } finally {
     resetRegistryState();
     restore();

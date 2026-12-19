@@ -1,0 +1,2411 @@
+{
+ "metrics": {
+  "date": "2026-12-19T19:06:20.097Z",
+  "articles": 10,
+  "ref_checks": 200,
+  "completed": 111,
+  "unable": 89,
+  "cache_hits": 0,
+  "fresh_queries": 200,
+  "list_parse_exact": {
+   "k": 5,
+   "n": 10,
+   "rate": 50,
+   "ci95": [
+    23.7,
+    76.3
+   ]
+  },
+  "list_parse_total": {
+   "entries": 100,
+   "parsed": 86
+  },
+  "printed__with_id": {
+   "total": 46,
+   "completed": 27,
+   "unable": 19,
+   "verified": {
+    "k": 19,
+    "n": 27,
+    "rate": 70.4,
+    "ci95": [
+     51.5,
+     84.1
+    ]
+   },
+   "unverified_not_found": {
+    "k": 0,
+    "n": 27,
+    "rate": 0,
+    "ci95": [
+     0,
+     12.5
+    ]
+   },
+   "mismatch": {
+    "k": 8,
+    "n": 27,
+    "rate": 29.6,
+    "ci95": [
+     15.9,
+     48.5
+    ]
+   },
+   "wrongly_called_fabricated": {
+    "k": 0,
+    "n": 27,
+    "rate": 0,
+    "ci95": [
+     0,
+     12.5
+    ]
+   },
+   "parse_failed": {
+    "k": 0,
+    "n": 27,
+    "rate": 0,
+    "ci95": [
+     0,
+     12.5
+    ]
+   },
+   "retracted": 0
+  },
+  "printed__no_id": {
+   "total": 54,
+   "completed": 19,
+   "unable": 35,
+   "verified": {
+    "k": 5,
+    "n": 19,
+    "rate": 26.3,
+    "ci95": [
+     11.8,
+     48.8
+    ]
+   },
+   "unverified_not_found": {
+    "k": 0,
+    "n": 19,
+    "rate": 0,
+    "ci95": [
+     0,
+     16.8
+    ]
+   },
+   "mismatch": {
+    "k": 14,
+    "n": 19,
+    "rate": 73.7,
+    "ci95": [
+     51.2,
+     88.2
+    ]
+   },
+   "wrongly_called_fabricated": {
+    "k": 0,
+    "n": 19,
+    "rate": 0,
+    "ci95": [
+     0,
+     16.8
+    ]
+   },
+   "parse_failed": {
+    "k": 0,
+    "n": 19,
+    "rate": 0,
+    "ci95": [
+     0,
+     16.8
+    ]
+   },
+   "retracted": 0
+  },
+  "with_doi__with_id": {
+   "total": 46,
+   "completed": 46,
+   "unable": 0,
+   "verified": {
+    "k": 27,
+    "n": 46,
+    "rate": 58.7,
+    "ci95": [
+     44.3,
+     71.7
+    ]
+   },
+   "unverified_not_found": {
+    "k": 0,
+    "n": 46,
+    "rate": 0,
+    "ci95": [
+     0,
+     7.7
+    ]
+   },
+   "mismatch": {
+    "k": 18,
+    "n": 46,
+    "rate": 39.1,
+    "ci95": [
+     26.4,
+     53.5
+    ]
+   },
+   "wrongly_called_fabricated": {
+    "k": 1,
+    "n": 46,
+    "rate": 2.2,
+    "ci95": [
+     0.4,
+     11.3
+    ]
+   },
+   "parse_failed": {
+    "k": 0,
+    "n": 46,
+    "rate": 0,
+    "ci95": [
+     0,
+     7.7
+    ]
+   },
+   "retracted": 0
+  },
+  "with_doi__no_id": {
+   "total": 54,
+   "completed": 19,
+   "unable": 35,
+   "verified": {
+    "k": 5,
+    "n": 19,
+    "rate": 26.3,
+    "ci95": [
+     11.8,
+     48.8
+    ]
+   },
+   "unverified_not_found": {
+    "k": 0,
+    "n": 19,
+    "rate": 0,
+    "ci95": [
+     0,
+     16.8
+    ]
+   },
+   "mismatch": {
+    "k": 14,
+    "n": 19,
+    "rate": 73.7,
+    "ci95": [
+     51.2,
+     88.2
+    ]
+   },
+   "wrongly_called_fabricated": {
+    "k": 0,
+    "n": 19,
+    "rate": 0,
+    "ci95": [
+     0,
+     16.8
+    ]
+   },
+   "parse_failed": {
+    "k": 0,
+    "n": 19,
+    "rate": 0,
+    "ci95": [
+     0,
+     16.8
+    ]
+   },
+   "retracted": 0
+  }
+ },
+ "rows": [
+  {
+   "kind": "listparse",
+   "subject": "astrophysics exoplanet transit",
+   "n": 10,
+   "parsed": 8
+  },
+  {
+   "kind": "ref",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Baglin, A., Auvergne, M., Barge, P., et al. 2006a, in ESA SP 1306, eds. M. Fridlund, A. Baglin, J. Lochard, & L. Conroy, 33",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Baglin, A., Auvergne, M., Barge, P., et al. 2006a, in ESA SP 1306, eds. M. Fridlund, A. Baglin, J. Lochard, & L. Conroy, 33",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429. Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Baglin, A., Auvergne, M., Boisnard, L., et al. 2006b, in COSPAR Meeting 36, 36th COSPAR Scientific Assembly, 3749",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Baglin, A., Auvergne, M., Boisnard, L., et al. 2006b, in COSPAR Meeting 36, 36th COSPAR Scientific Assembly, 3749",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Lites, B. W., Elmore, D. F., & Streander, K. V. 2001, in Advanced Solar Polarimetry – Theory, Observation, and Instrumentation, ed. M. Sigwarth, ASP Conf. Ser., 236, 33",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Lites, B. W., Elmore, D. F., & Streander, K. V. 2001, in Advanced Solar Polarimetry – Theory, Observation, and Instrumentation, ed. M. Sigwarth, ASP Conf. Ser., 236, 33",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Stempels, H. C., Piskunov, N., & Barklem, P. S. 2001, in 11th Cambridge Workshop on Cool Stars, Stellar Systems and the Sun, eds. R. J. Garcia Lopez, R. Rebolo, & M. R. Zapaterio Osorio, ASP Conf. Ser., 223, 878",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Stempels, H. C., Piskunov, N., & Barklem, P. S. 2001, in 11th Cambridge Workshop on Cool Stars, Stellar Systems and the Sun, eds. R. J. Garcia Lopez, R. Rebolo, & M. R. Zapaterio Osorio, ASP Conf. Ser., 223, 878",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Rauer, H., Catala, C., Aerts, C., et al. 2014, Exper. Astron. (Dordrecht: Springer Science Business Media) [arXiv:1310.0696]",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2014, official registry records 2013 (and title overlap is 0%)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Rauer, H., Catala, C., Aerts, C., et al. 2014, Exper. Astron. (Dordrecht: Springer Science Business Media) [arXiv:1310.0696]",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2014, official registry records 2013 (and title overlap is 0%)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Wheatley, P. J., Pollacco, D. L., Queloz, D., et al. 2013, in EPJ Web Conf., 47, 13002",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Wheatley, P. J., Pollacco, D. L., Queloz, D., et al. 2013, in EPJ Web Conf., 47, 13002 https://doi.org/10.1051/epjconf/20134713002",
+   "status": "MISMATCH",
+   "issues": [
+    "Conflicting title: cited \"Wheatley, P. J., Pollacco, D. L., Queloz, D., et al\" (0% overlap) differs from registry title \"The Next Generation Transit Survey (NGTS)\", though author matches."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Madhusudhan, N., Knutson, H., Fortney, J., & Barman, T. 2014, in Protostars and Planets VI, eds. H. Beuther, et al. (University of Arizona Press), 739",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Madhusudhan, N., Knutson, H., Fortney, J., & Barman, T. 2014, in Protostars and Planets VI, eds. H. Beuther, et al. (University of Arizona Press), 739",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Marov, M. Y. 2005, in Transits of Venus: New Views of the Solar System and Galaxy, ed. D. W. Kurtz, IAU Colloq. 196, 209",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Marov, M. Y. 2005, in Transits of Venus: New Views of the Solar System and Galaxy, ed. D. W. Kurtz, IAU Colloq. 196, 209",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Broeg, C., Fortier, A., Ehrenreich, D., et al. 2013, in EPJ Web Conf., 47, 3005",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Broeg, C., Fortier, A., Ehrenreich, D., et al. 2013, in EPJ Web Conf., 47, 3005 https://doi.org/10.1051/epjconf/20134703005",
+   "status": "MISMATCH",
+   "issues": [
+    "Conflicting title: cited \"Broeg, C., Fortier, A., Ehrenreich, D., et al\" (0% overlap) differs from registry title \"CHEOPS: A transit photometry mission for ESA's small mission programme\", though author matches."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Dravins, D., Ludwig, H.-G., Dahlén, E., & Pazira, H. 2014, in Proc. Lowell Observatory, eds. G. van Belle, & H. Harris, in press [arXiv:1408.1402]",
+   "status": "MISMATCH",
+   "issues": [
+    "Conflicting title: cited \"Lowell Observatory, eds\" (0% overlap) differs from registry title \"Stellar Spectroscopy during Exoplanet Transits: Dissecting fine structure across stellar surfaces\", though author matches."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Dravins, D., Ludwig, H.-G., Dahlén, E., & Pazira, H. 2014, in Proc. Lowell Observatory, eds. G. van Belle, & H. Harris, in press [arXiv:1408.1402]",
+   "status": "MISMATCH",
+   "issues": [
+    "Conflicting title: cited \"Lowell Observatory, eds\" (0% overlap) differs from registry title \"Stellar Spectroscopy during Exoplanet Transits: Dissecting fine structure across stellar surfaces\", though author matches."
+   ]
+  },
+  {
+   "kind": "listparse",
+   "subject": "battery lithium cathode electrochemistry",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "subject": "battery lithium cathode electrochemistry",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "7) D. Kim, G. Sandi, J. R. Croy, K. G. Gallagher, and M. M. Thackeray, <i>J. Electrochem. Soc.</i>, <b>160</b>, A31 (2013).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "battery lithium cathode electrochemistry",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "7) D. Kim, G. Sandi, J. R. Croy, K. G. Gallagher, and M. M. Thackeray, <i>J. Electrochem. Soc.</i>, <b>160</b>, A31 (2013). https://doi.org/10.1149/2.049301jes",
+   "status": "MISMATCH",
+   "issues": [
+    "Conflicting title: cited \"D. Kim, G. Sandi, J. R. Croy, K. G. Gallagher, and M. M. Thackeray, <i>J. Electrochem. Soc\" (0% overlap) differs from registry title \"Composite ‘Layered-Layered-Spinel’ Cathode Structures for Lithium-Ion Batteries\", though author matches."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "battery lithium cathode electrochemistry",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "15) D. Wang, R. Z. Yu, X. Y. Wang, L. Ge, and X. K. Yang, <i>Sci Rep.</i>, <b>5</b>, 8403 (2015).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "battery lithium cathode electrochemistry",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "15) D. Wang, R. Z. Yu, X. Y. Wang, L. Ge, and X. K. Yang, <i>Sci Rep.</i>, <b>5</b>, 8403 (2015). https://doi.org/10.1038/srep08403",
+   "status": "MISMATCH",
+   "issues": [
+    "Conflicting title: cited \"D. Wang, R. Z. Yu, X. Y. Wang, L. Ge, and X. K. Yang, <i>Sci Rep.</i>, <b>5</b>, 8403 (201\" (5% overlap) differs from registry title \"Dependence of structure and temperature for lithium-rich layered-spinel microspheres cathode material of lithium ion batteries\", though author matches."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "battery lithium cathode electrochemistry",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "6) S. Park, S. Kang, C. Johnson, K. Amine, and M. Thackeray, <i>Electrochem. Commun.</i>, <b>9</b>, 262 (2007).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "battery lithium cathode electrochemistry",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "6) S. Park, S. Kang, C. Johnson, K. Amine, and M. Thackeray, <i>Electrochem. Commun.</i>, <b>9</b>, 262 (2007). https://doi.org/10.1016/j.elecom.2006.09.014",
+   "status": "MISMATCH",
+   "issues": [
+    "Conflicting title: cited \"S. Park, S. Kang, C. Johnson, K. Amine, and M. Thackeray, <i>Electrochem. Commun.</i>, <b>\" (0% overlap) differs from registry title \"Lithium–manganese–nickel-oxide electrodes with integrated layered–spinel structures for lithium batteries\", though author matches."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "battery lithium cathode electrochemistry",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "12) Y. J. Liu, Y. Y. Gao, and A. C. Dou, <i>J. Power Sources</i>, <b>248</b>, 679 (2014).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "battery lithium cathode electrochemistry",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "12) Y. J. Liu, Y. Y. Gao, and A. C. Dou, <i>J. Power Sources</i>, <b>248</b>, 679 (2014). https://doi.org/10.1016/j.jpowsour.2013.10.006",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "battery lithium cathode electrochemistry",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "18) Y. Cho, S. Lee, Y. Lee, T. Hong, and J. Cho, <i>Adv. Energy Mater.</i>, <b>1</b>, 821 (2011).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "battery lithium cathode electrochemistry",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "18) Y. Cho, S. Lee, Y. Lee, T. Hong, and J. Cho, <i>Adv. Energy Mater.</i>, <b>1</b>, 821 (2011). https://doi.org/10.1002/aenm.201100239",
+   "status": "MISMATCH",
+   "issues": [
+    "Conflicting title: cited \"Y. Cho, S. Lee, Y. Lee, T. Hong, and J. Cho, <i>Adv. Energy Mater.</i>, <b>1</b>, 821 (201\" (0% overlap) differs from registry title \"Spinel‐Layered Core‐Shell Cathode Materials for Li‐Ion Batteries\", though author matches."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "battery lithium cathode electrochemistry",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "10) E. S. Lee, A. Huq, and A. Manthiram, <i>J. Power Sources</i>, <b>240</b>, 193 (2013).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "battery lithium cathode electrochemistry",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "10) E. S. Lee, A. Huq, and A. Manthiram, <i>J. Power Sources</i>, <b>240</b>, 193 (2013). https://doi.org/10.1016/j.jpowsour.2013.04.010",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "battery lithium cathode electrochemistry",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "11) Z. Zhu and L. Zhu, <i>Electrochim. Acta</i>, <b>138</b>, 79 (2014).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "battery lithium cathode electrochemistry",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "11) Z. Zhu and L. Zhu, <i>Electrochim. Acta</i>, <b>138</b>, 79 (2014). https://doi.org/10.1016/j.electacta.2014.06.115",
+   "status": "MISMATCH",
+   "issues": [
+    "Conflicting title: cited \"Z. Zhu and L. Zhu, <i>Electrochim. Acta</i>, <b>138</b>, 79 (2014). https://doi.org/10.101\" (4% overlap) differs from registry title \"Influence of Li2O content on the structural and electrochemical properties of layered-layered-spinel composite cathode materials Li Mn4/6Ni1/6Co1/6O(1.75+0.5)\", though author matches."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "battery lithium cathode electrochemistry",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "13) T. L. Zhao, S. Chen, R. J. Chen, L. Li, X. X. Zhang, M. Xie, and F. Wu, <i>ACS Appl. Mater. Interfaces</i>, <b>6</b>, 21711 (2014).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "battery lithium cathode electrochemistry",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "13) T. L. Zhao, S. Chen, R. J. Chen, L. Li, X. X. Zhang, M. Xie, and F. Wu, <i>ACS Appl. Mater. Interfaces</i>, <b>6</b>, 21711 (2014). https://doi.org/10.1021/am506934j",
+   "status": "MISMATCH",
+   "issues": [
+    "Conflicting title: cited \"T. L. Zhao, S. Chen, R. J. Chen, L. Li, X. X. Zhang, M. Xie, and F. Wu, <i>ACS Appl. Mater\" (0% overlap) differs from registry title \"The Positive Roles of Integrated Layered-Spinel Structures Combined with Nanocoating in Low-Cost Li-Rich Cathode Li[Li0.2Fe0.1Ni0.15Mn0.55]O2 for Lithium-Ion Batteries\", though author matches."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "battery lithium cathode electrochemistry",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "8) B. R. Long, J. R. Croy, J. S. Park, J. Wen, D. J. Miller, and M. M. Thackeray, <i>J. Electrochem. Soc.</i>, <b>161</b>, A2160 (2014).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "battery lithium cathode electrochemistry",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "8) B. R. Long, J. R. Croy, J. S. Park, J. Wen, D. J. Miller, and M. M. Thackeray, <i>J. Electrochem. Soc.</i>, <b>161</b>, A2160 (2014). https://doi.org/10.1149/2.0681414jes",
+   "status": "MISMATCH",
+   "issues": [
+    "Conflicting title: cited \"B. R. Long, J. R. Croy, J. S. Park, J. Wen, D. J. Miller, and M. M. Thackeray, <i>J. Elect\" (0% overlap) differs from registry title \"Advances in Stabilizing ‘Layered-Layered’ xLi2MnO3·(1-x)LiMO2(M=Mn, Ni, Co) Electrodes with a Spinel Component\", though author matches."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "battery lithium cathode electrochemistry",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "9) E. S. Lee, A. Huq, H. Y. Chang, and A. Manthiram, <i>Chem. Mater.</i>, <b>24</b>, 600 (2012).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "battery lithium cathode electrochemistry",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "9) E. S. Lee, A. Huq, H. Y. Chang, and A. Manthiram, <i>Chem. Mater.</i>, <b>24</b>, 600 (2012). https://doi.org/10.1021/cm2034992",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "listparse",
+   "subject": "linguistics syntax acquisition",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "subject": "linguistics syntax acquisition",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Auli, Michael and Adam Lopez. 2011. Training a log-linear parser with loss functions via softmax-margin. In Proceedings of the 2011 Conference on Empirical Methods in Natural Language Processing, pages 333–343, Edinburgh.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "linguistics syntax acquisition",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Auli, Michael and Adam Lopez. 2011. Training a log-linear parser with loss functions via softmax-margin. In Proceedings of the 2011 Conference on Empirical Methods in Natural Language Processing, pages 333–343, Edinburgh.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "linguistics syntax acquisition",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Belz, Anja, Michael White, Dominic Espinosa, Eric Kow, Deirdre Hogan, and Amanda Stent. 2011. The first surface realisation shared task: Overview and evaluation results. In Proceedings of the 13th European Workshop on Natural Language Generation, ENLG '11, pages 217–226, Stroudsburg, PA.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2011, official registry records 2018.",
+    "Author not on the record: White, Espinosa, Kow."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "linguistics syntax acquisition",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Belz, Anja, Michael White, Dominic Espinosa, Eric Kow, Deirdre Hogan, and Amanda Stent. 2011. The first surface realisation shared task: Overview and evaluation results. In Proceedings of the 13th European Workshop on Natural Language Generation, ENLG '11, pages 217–226, Stroudsburg, PA.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2011, official registry records 2018.",
+    "Author not on the record: White, Espinosa, Kow."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "linguistics syntax acquisition",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Huang, Liang and Kenji Sagae. 2010. Dynamic programming for linear-time incremental parsing. In Proceedings of ACL, pages 1077–1086, Uppsala.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "linguistics syntax acquisition",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Huang, Liang and Kenji Sagae. 2010. Dynamic programming for linear-time incremental parsing. In Proceedings of ACL, pages 1077–1086, Uppsala.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "linguistics syntax acquisition",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Crammer, Koby, Ofer Dekel, Joseph Keshet, Shai Shalev-Shwartz, and Yoram Singer. 2006. Online passive-aggressive algorithms. Journal of Machine Learning Research, 7:551–585.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "linguistics syntax acquisition",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Crammer, Koby, Ofer Dekel, Joseph Keshet, Shai Shalev-Shwartz, and Yoram Singer. 2006. Online passive-aggressive algorithms. Journal of Machine Learning Research, 7:551–585.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "linguistics syntax acquisition",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Chang, Pi-Chuan and Kristina Toutanova. 2007. A discriminative syntactic word order model for machine translation. In Proceedings of ACL, pages 9–16, Prague.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "linguistics syntax acquisition",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Chang, Pi-Chuan and Kristina Toutanova. 2007. A discriminative syntactic word order model for machine translation. In Proceedings of ACL, pages 9–16, Prague.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "linguistics syntax acquisition",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "He, Wei, Haifeng Wang, Yuqing Guo, and Ting Liu. 2009. Dependency based Chinese sentence realization. In Proceedings of the Joint Conference of the 47th Annual Meeting of the ACL and the 4th International Joint Conference on Natural Language Processing of the AFNLP, pages 809–816, Suntec.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "linguistics syntax acquisition",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "He, Wei, Haifeng Wang, Yuqing Guo, and Ting Liu. 2009. Dependency based Chinese sentence realization. In Proceedings of the Joint Conference of the 47th Annual Meeting of the ACL and the 4th International Joint Conference on Natural Language Processing of the AFNLP, pages 809–816, Suntec. https://doi.org/10.3115/1690219.1690260",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "linguistics syntax acquisition",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Hockenmaier, Julia. 2003. Data and Models for Statistical Parsing with Combinatory Categorial Grammar. Ph.D. thesis, School of Informatics, University of Edinburgh.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2003, official registry records 2001.",
+    "Title wording differs: \"data\" is not in the official title \"Generative models for statistical parsing with Combinatory Categorial Grammar\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "linguistics syntax acquisition",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Hockenmaier, Julia. 2003. Data and Models for Statistical Parsing with Combinatory Categorial Grammar. Ph.D. thesis, School of Informatics, University of Edinburgh.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2003, official registry records 2001.",
+    "Title wording differs: \"data\" is not in the official title \"Generative models for statistical parsing with Combinatory Categorial Grammar\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "linguistics syntax acquisition",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Guo, Yuqing, Deirdre Hogan, and Josef van Genabith. 2011. DCU at generation challenges 2011 surface realisation track. In Proceedings of the Generation Challenges Session at the 13th European Workshop on Natural Language Generation, pages 227–229, Nancy.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "linguistics syntax acquisition",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Guo, Yuqing, Deirdre Hogan, and Josef van Genabith. 2011. DCU at generation challenges 2011 surface realisation track. In Proceedings of the Generation Challenges Session at the 13th European Workshop on Natural Language Generation, pages 227–229, Nancy.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "linguistics syntax acquisition",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Carroll, John and Stephan Oepen. 2005. High efficiency realization for a wide-coverage unification grammar. In Proceedings of the Second International Joint Conference on Natural Language Processing, IJCNLP'05, pages 165–176, Berlin.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "linguistics syntax acquisition",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Carroll, John and Stephan Oepen. 2005. High efficiency realization for a wide-coverage unification grammar. In Proceedings of the Second International Joint Conference on Natural Language Processing, IJCNLP'05, pages 165–176, Berlin. https://doi.org/10.1007/11562214_15",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "linguistics syntax acquisition",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Blackwood, Graeme, Adrià de Gispert, and William Byrne. 2010. Fluency constraints for minimum Bayes-risk decoding of statistical machine translation lattices. In Proceedings of the 23rd International Conference on Computational Linguistics (Coling 2010), pages 71–79, Beijing.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "linguistics syntax acquisition",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Blackwood, Graeme, Adrià de Gispert, and William Byrne. 2010. Fluency constraints for minimum Bayes-risk decoding of statistical machine translation lattices. In Proceedings of the 23rd International Conference on Computational Linguistics (Coling 2010), pages 71–79, Beijing.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "listparse",
+   "subject": "photovoltaics perovskite solar cell",
+   "n": 10,
+   "parsed": 5
+  },
+  {
+   "kind": "ref",
+   "subject": "photovoltaics perovskite solar cell",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Albrecht, S. et al. Energy Environ. Sci. 9, 81–88 (2016).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "photovoltaics perovskite solar cell",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Albrecht, S. et al. Energy Environ. Sci. 9, 81–88 (2016). https://doi.org/10.1039/C5EE02965A",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "photovoltaics perovskite solar cell",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "McMeekin, D. P. et al. Science 351, 151–155 (2016).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "photovoltaics perovskite solar cell",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "McMeekin, D. P. et al. Science 351, 151–155 (2016). https://doi.org/10.1126/science.aad5845",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "photovoltaics perovskite solar cell",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Fu, F. et al. Nat. Commun. 6, 8932 (2015).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "photovoltaics perovskite solar cell",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Fu, F. et al. Nat. Commun. 6, 8932 (2015). https://doi.org/10.1038/ncomms9932",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "photovoltaics perovskite solar cell",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Saliba, M. et al. Science 354, 206–209 (2016).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "photovoltaics perovskite solar cell",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Saliba, M. et al. Science 354, 206–209 (2016). https://doi.org/10.1126/science.aah5557",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "photovoltaics perovskite solar cell",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Werner, J. et al. J. Phys. Chem. Lett. 7, 161–166 (2016).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "photovoltaics perovskite solar cell",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Werner, J. et al. J. Phys. Chem. Lett. 7, 161–166 (2016). https://doi.org/10.1021/acs.jpclett.5b02686",
+   "status": "MISMATCH",
+   "issues": [
+    "Conflicting title: cited \"Werner, J. et al. J. Phys. Chem. Lett. 7, 161–166 (2016). https://doi.org/10.1021/acs.jpcl\" (0% overlap) differs from registry title \"Efficient Monolithic Perovskite/Silicon Tandem Solar Cell with Cell Area &gt;1 cm 2\", though author matches."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "photovoltaics perovskite solar cell",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "International Technology Roadmap for Photovoltaic Seventh Edition 2016 (ITRPV, 2016); http://go.nature.com/2gGSTMt",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "photovoltaics perovskite solar cell",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "International Technology Roadmap for Photovoltaic Seventh Edition 2016 (ITRPV, 2016); http://go.nature.com/2gGSTMt",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "photovoltaics perovskite solar cell",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Takashi, K., Hiroyuki, F. & Michio, K. Jpn. J. Appl. Phys. 46 L685–L687 (2007).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "photovoltaics perovskite solar cell",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Takashi, K., Hiroyuki, F. & Michio, K. Jpn. J. Appl. Phys. 46 L685–L687 (2007). https://doi.org/10.1143/JJAP.46.L685",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "photovoltaics perovskite solar cell",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Best Research-Cell Efficiencies (NREL, 2016); http://go.nature.com/2exvaq0",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "photovoltaics perovskite solar cell",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Best Research-Cell Efficiencies (NREL, 2016); http://go.nature.com/2exvaq0",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "photovoltaics perovskite solar cell",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "White Paper for CIGS Thin Film Solar Cell Technology (CIGS, 2015); http://go.nature.com/2hA0QEK",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "photovoltaics perovskite solar cell",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "White Paper for CIGS Thin Film Solar Cell Technology (CIGS, 2015); http://go.nature.com/2hA0QEK",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "photovoltaics perovskite solar cell",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Record for Perovskite/CIGS Tandem Solar Module Press Release (KIT, 2016); http://go.nature.com/2hIEltx",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "photovoltaics perovskite solar cell",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Record for Perovskite/CIGS Tandem Solar Module Press Release (KIT, 2016); http://go.nature.com/2hIEltx",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "listparse",
+   "subject": "metallurgy titanium alloy fatigue",
+   "n": 10,
+   "parsed": 9
+  },
+  {
+   "kind": "ref",
+   "subject": "metallurgy titanium alloy fatigue",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "R. Z. Valiev, “Nanostructuring of metals by severe plastic deformation for advanced properties,” Nature Mater. 3, 511 (2004).",
+   "status": "MISMATCH",
+   "issues": [
+    "Volume mismatch: cited 511, registry records 3."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "metallurgy titanium alloy fatigue",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "R. Z. Valiev, “Nanostructuring of metals by severe plastic deformation for advanced properties,” Nature Mater. 3, 511 (2004). https://doi.org/10.1038/nmat1180",
+   "status": "MISMATCH",
+   "issues": [
+    "Volume mismatch: cited 511, registry records 3."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "metallurgy titanium alloy fatigue",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "G. S. Garibov, “Metallurgy of granules in aviation propulsion engineering,” Tekhnologiya Legkikh Splavov, No. 5–6, 138 (2001).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "metallurgy titanium alloy fatigue",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "G. S. Garibov, “Metallurgy of granules in aviation propulsion engineering,” Tekhnologiya Legkikh Splavov, No. 5–6, 138 (2001).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "metallurgy titanium alloy fatigue",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "A. P. Dyupin, N. N. Kuranova, V. G. Pushin, and R. Z. Valiev, “Effect of severe plastic deformation by torsion on the structure and properties of titanium nickelide-based shape memory alloys,” Izv. Ross. Akad. Nauk, Ser. Fiz. 72(4), 583 (2008).",
+   "status": "MISMATCH",
+   "issues": [
+    "Volume mismatch: cited 583, registry records 72.",
+    "Title wording differs: \"titanium, nickelide\" is not in the official title \"Effect of severe plastic deformation by torsion on the structure and properties of TiNi-based alloys with shape memory effects\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "metallurgy titanium alloy fatigue",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "A. P. Dyupin, N. N. Kuranova, V. G. Pushin, and R. Z. Valiev, “Effect of severe plastic deformation by torsion on the structure and properties of titanium nickelide-based shape memory alloys,” Izv. Ross. Akad. Nauk, Ser. Fiz. 72(4), 583 (2008).",
+   "status": "MISMATCH",
+   "issues": [
+    "Volume mismatch: cited 583, registry records 72.",
+    "Title wording differs: \"titanium, nickelide\" is not in the official title \"Effect of severe plastic deformation by torsion on the structure and properties of TiNi-based alloys with shape memory effects\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "metallurgy titanium alloy fatigue",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "V. V. Stolyarov, E. A. Prokof’ev, S. D. Prokoshkin, S. V. Dobatkin, I. B. Trubitsina, I. Yu. Khmelevskaya, V. G. Pushin, and R. Z. Valiev, “Structural features, mechanical properties, and the shape-memory effect in alloys subjected to equal-channel angular pressing,” Phys. Met. Metallogr. 100(6), 608–618 (2005).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "metallurgy titanium alloy fatigue",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "V. V. Stolyarov, E. A. Prokof’ev, S. D. Prokoshkin, S. V. Dobatkin, I. B. Trubitsina, I. Yu. Khmelevskaya, V. G. Pushin, and R. Z. Valiev, “Structural features, mechanical properties, and the shape-memory effect in alloys subjected to equal-channel angular pressing,” Phys. Met. Metallogr. 100(6), 608–618 (2005).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "metallurgy titanium alloy fatigue",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "G. A. Bochvar, “Formation of the structure of titanium alloys in the as-cast state and the methods of its optimization,” Tekhnologiya Legkikh Splavov, No. 1–4, 45 (2005).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "metallurgy titanium alloy fatigue",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "G. A. Bochvar, “Formation of the structure of titanium alloys in the as-cast state and the methods of its optimization,” Tekhnologiya Legkikh Splavov, No. 1–4, 45 (2005).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "metallurgy titanium alloy fatigue",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "N. A. Vorob’ev, K. M. Borzetsovskaya, and T. I. Barmina, “Mechanical properties and structure of granular VT3-1 alloy disks,” in Metallurgy of Alloys (VILS, Moscow, 1984), Vol. 2, p. 176.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "metallurgy titanium alloy fatigue",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "N. A. Vorob’ev, K. M. Borzetsovskaya, and T. I. Barmina, “Mechanical properties and structure of granular VT3-1 alloy disks,” in Metallurgy of Alloys (VILS, Moscow, 1984), Vol. 2, p. 176.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "metallurgy titanium alloy fatigue",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "R. U. Cahn, Development of Materials Science (NNGU, Nizhni Novgorod, 2011).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "metallurgy titanium alloy fatigue",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "R. U. Cahn, Development of Materials Science (NNGU, Nizhni Novgorod, 2011).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "metallurgy titanium alloy fatigue",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "O. Kh. Fatkullin, “State of the art of the physical metallurgy of rapidly quenched superalloys,” Tekhnologiya Legkikh Splavov, No. 1–4, 24 (2005).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "metallurgy titanium alloy fatigue",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "O. Kh. Fatkullin, “State of the art of the physical metallurgy of rapidly quenched superalloys,” Tekhnologiya Legkikh Splavov, No. 1–4, 24 (2005).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "metallurgy titanium alloy fatigue",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "V. V. Khachin, V. G. Pushin, and V. V. Kondrat’ev, Titanium Nickelide: Structure and Properties (Nauka, Moscow, 1992).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "metallurgy titanium alloy fatigue",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "V. V. Khachin, V. G. Pushin, and V. V. Kondrat’ev, Titanium Nickelide: Structure and Properties (Nauka, Moscow, 1992).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "metallurgy titanium alloy fatigue",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Yu. G. Bykov and I. M. Razumovskii, “Effect of the microstructure dispersity on the mechanical properties of a nickel superalloy,” Perspektivnye Materialy, No. 1, 10 (2010).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "metallurgy titanium alloy fatigue",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Yu. G. Bykov and I. M. Razumovskii, “Effect of the microstructure dispersity on the mechanical properties of a nickel superalloy,” Perspektivnye Materialy, No. 1, 10 (2010).",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "listparse",
+   "subject": "botany photosynthesis stomata",
+   "n": 10,
+   "parsed": 8
+  },
+  {
+   "kind": "ref",
+   "subject": "botany photosynthesis stomata",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "王兰香, 侯智慧, 侯丽霞, 赵方贵, 刘新 (2012). H2O2介导的H2S产生参与干旱诱导的拟南芥气孔关闭. 植物学报 47, 217–225.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "botany photosynthesis stomata",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "王兰香, 侯智慧, 侯丽霞, 赵方贵, 刘新 (2012). H2O2介导的H2S产生参与干旱诱导的拟南芥气孔关闭. 植物学报 47, 217–225.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "botany photosynthesis stomata",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Bright J, Desikan R, Hancock JT, Weir IS, Neill SJ (2006). ABA-induced NO generation and stomatal closure in Arabidopsis are dependent on H2O2 synthesis. Plant J 45, 113–122.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "botany photosynthesis stomata",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Bright J, Desikan R, Hancock JT, Weir IS, Neill SJ (2006). ABA-induced NO generation and stomatal closure in Arabidopsis are dependent on H2O2 synthesis. Plant J 45, 113–122.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "botany photosynthesis stomata",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Allan AC, Fluhr R (1997). Two distinct sources of elicited reactive oxygen species in tobacco epidermal cells. Plant Cell 9, 1559–1572.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "botany photosynthesis stomata",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Allan AC, Fluhr R (1997). Two distinct sources of elicited reactive oxygen species in tobacco epidermal cells. Plant Cell 9, 1559–1572.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "botany photosynthesis stomata",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Allen GJ, Chu SP, Schumacher K, Shimazaki CT, Vafeados D, Kemper A, Hawke SD, Tallman G, Tsien RY, Harper JF, Chory J, Schroeder JI (2000). Alteration of stimulus-specific guard cell calcium oscillations and stomatal closing in Arabidopsis det3 mutant. Science 289, 2338–2342.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "botany photosynthesis stomata",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Allen GJ, Chu SP, Schumacher K, Shimazaki CT, Vafeados D, Kemper A, Hawke SD, Tallman G, Tsien RY, Harper JF, Chory J, Schroeder JI (2000). Alteration of stimulus-specific guard cell calcium oscillations and stomatal closing in Arabidopsis det3 mutant. Science 289, 2338–2342.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "botany photosynthesis stomata",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Bolwell GP, Bindschedler LV, Blee KA, Butt VS, Davies DR, Gardner SL, Gerrish C, Minibayeva F (2002). The apoplastic oxidative burst in response to biotic stress in plants: a three-component system. J Exp Bot 53, 1367–1376.",
+   "status": "MISMATCH",
+   "issues": [
+    "Author not on the record: Bindschedler, Blee, Butt."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "botany photosynthesis stomata",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Bolwell GP, Bindschedler LV, Blee KA, Butt VS, Davies DR, Gardner SL, Gerrish C, Minibayeva F (2002). The apoplastic oxidative burst in response to biotic stress in plants: a three-component system. J Exp Bot 53, 1367–1376.",
+   "status": "MISMATCH",
+   "issues": [
+    "Author not on the record: Bindschedler, Blee, Butt."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "botany photosynthesis stomata",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "刘菁, 刘国华, 侯丽霞, 刘新 (2010). 胞质pH变化介导乙烯诱导的拟南芥保卫细胞NO产生和气孔关闭. 科学通报 55, 2003–2009.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "botany photosynthesis stomata",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "刘菁, 刘国华, 侯丽霞, 刘新 (2010). 胞质pH变化介导乙烯诱导的拟南芥保卫细胞NO产生和气孔关闭. 科学通报 55, 2003–2009.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "botany photosynthesis stomata",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Akter N, Sobahan MA, Uraji M, Ye WX, Hossain MA, Mori IC, Nakamura Y, Murata Y (2012). Effects of depletion of glutathione on abscisic acid- and methyl jasmonate-induced stomatal closure in Arabidopsis thaliana. Biosci Biotechnol Biochem 76, 2032–2037.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "botany photosynthesis stomata",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Akter N, Sobahan MA, Uraji M, Ye WX, Hossain MA, Mori IC, Nakamura Y, Murata Y (2012). Effects of depletion of glutathione on abscisic acid- and methyl jasmonate-induced stomatal closure in Arabidopsis thaliana. Biosci Biotechnol Biochem 76, 2032–2037.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "botany photosynthesis stomata",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Biernet GP, Møller ALB, Kristiansen KA, Schulz A, Møller IM, Schjoerring JK, Jahn TP (2007). Specific aquaporins facilitate the diffusion of hydrogen peroxide across membranes. J Biol Chem 282, 1183–1192.",
+   "status": "MISMATCH",
+   "issues": [
+    "Author mismatch: cited \"Biernet\", official authors start with \"Gerd P. Bienert, Anders L.B. Møller\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "botany photosynthesis stomata",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Biernet GP, Møller ALB, Kristiansen KA, Schulz A, Møller IM, Schjoerring JK, Jahn TP (2007). Specific aquaporins facilitate the diffusion of hydrogen peroxide across membranes. J Biol Chem 282, 1183–1192.",
+   "status": "MISMATCH",
+   "issues": [
+    "Author mismatch: cited \"Biernet\", official authors start with \"Gerd P. Bienert, Anders L.B. Møller\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "botany photosynthesis stomata",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "刘菁, 侯丽霞, 刘国华, 刘新, 王学臣 (2011). NO介导的H2S合成参与乙烯诱导的拟南芥气孔关闭. 科学通报 56, 2515–2522.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "botany photosynthesis stomata",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "刘菁, 侯丽霞, 刘国华, 刘新, 王学臣 (2011). NO介导的H2S合成参与乙烯诱导的拟南芥气孔关闭. 科学通报 56, 2515–2522.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "botany photosynthesis stomata",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Cessna SG, Sears VE, Dickman MB, Low PS (2000). Oxalic acid, a pathogenicity factor for Sclerotinia sclerotiorum, suppresses the oxidative burst of the host plant. Plant Cell 12, 2191–2200.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "botany photosynthesis stomata",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Cessna SG, Sears VE, Dickman MB, Low PS (2000). Oxalic acid, a pathogenicity factor for Sclerotinia sclerotiorum, suppresses the oxidative burst of the host plant. Plant Cell 12, 2191–2200.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "listparse",
+   "subject": "epidemiology malaria vector",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "subject": "epidemiology malaria vector",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Asia Pacific Malaria Elimination Network (APMEN). Country briefing: eliminating malaria in BHUTAN;. http://apmen.org/storage/country-briefings/Bhutan.pdf . Accessed 15 Oct 2014.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "epidemiology malaria vector",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Asia Pacific Malaria Elimination Network (APMEN). Country briefing: eliminating malaria in BHUTAN;. http://apmen.org/storage/country-briefings/Bhutan.pdf . Accessed 15 Oct 2014.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "epidemiology malaria vector",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Alam MS, Khan MGM, Chaudhury N, Deloer S, Nazib F, Bangali AM, et al. Prevalence of anopheline species and their Plasmodium infection status in epidemic-prone border areas of Bangladesh. Malaria J. 2010;9:15.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "epidemiology malaria vector",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Alam MS, Khan MGM, Chaudhury N, Deloer S, Nazib F, Bangali AM, et al. Prevalence of anopheline species and their Plasmodium infection status in epidemic-prone border areas of Bangladesh. Malaria J. 2010;9:15. https://doi.org/10.1186/1475-2875-9-15",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "epidemiology malaria vector",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Elyazar IRF, Sinka ME, Gething PW, Tarmidzi SN, Surya A, Kusriastuti R. The distribution and bionomics of Anopheles malaria vector mosquitoes in Indonesia. Adv Parasitol. 2013;83(3):173–209.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "epidemiology malaria vector",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Elyazar IRF, Sinka ME, Gething PW, Tarmidzi SN, Surya A, Kusriastuti R. The distribution and bionomics of Anopheles malaria vector mosquitoes in Indonesia. Adv Parasitol. 2013;83(3):173–209. https://doi.org/10.1016/B978-0-12-407705-8.00003-3",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "epidemiology malaria vector",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Maheswary NP, Majumdar S, Chowdhury AR, Faruque MS, Montanari RM. Incrmination of Anopheles vagus Donitz, 1902 as an epidemic malaria vector in Bangladesh. Indian J Malariol. 1994;31:35–8.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "epidemiology malaria vector",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Maheswary NP, Majumdar S, Chowdhury AR, Faruque MS, Montanari RM. Incrmination of Anopheles vagus Donitz, 1902 as an epidemic malaria vector in Bangladesh. Indian J Malariol. 1994;31:35–8.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "epidemiology malaria vector",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Haque U, Overgaard HJ, Clements ACA, Norris DE, Islam N, Karim J, et al. Malaria burden and control in Bangladesh and prospects for elimination: an epidemiological and economic assessment. Lancet Glob Health. 2014;2:e98–105.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "epidemiology malaria vector",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Haque U, Overgaard HJ, Clements ACA, Norris DE, Islam N, Karim J, et al. Malaria burden and control in Bangladesh and prospects for elimination: an epidemiological and economic assessment. Lancet Glob Health. 2014;2:e98–105. https://doi.org/10.1016/S2214-109X(13)70176-1",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "epidemiology malaria vector",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Wardrop NA, Barnett AG, Atkinson JA, Clements AC. Plasmodium vivax malaria incidence over time and its association with temperature and rainfall in four counties of Yunnan Province, China. Malaria J. 2013;12:452.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "epidemiology malaria vector",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Wardrop NA, Barnett AG, Atkinson JA, Clements AC. Plasmodium vivax malaria incidence over time and its association with temperature and rainfall in four counties of Yunnan Province, China. Malaria J. 2013;12:452. https://doi.org/10.1186/1475-2875-12-452",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "epidemiology malaria vector",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Manguin S, Bangs MJ, Pothikasikorn J, Chareonviriyaphap T. Review on global co-transmission of human Plasmodium species and Wuchereria bancrofti by Anopheles mosquitoes. Infect Genet Evol. 2010;10:159–77.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "epidemiology malaria vector",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Manguin S, Bangs MJ, Pothikasikorn J, Chareonviriyaphap T. Review on global co-transmission of human Plasmodium species and Wuchereria bancrofti by Anopheles mosquitoes. Infect Genet Evol. 2010;10:159–77. https://doi.org/10.1016/j.meegid.2009.11.014",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "epidemiology malaria vector",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Haque U, Ahmed SM, Hossain S, Huda M, Hossain A, Alam MS. Malaria prevalence in endemic districts of Bangladesh. PLoS ONE. 2009;4:e6737.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "epidemiology malaria vector",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Haque U, Ahmed SM, Hossain S, Huda M, Hossain A, Alam MS. Malaria prevalence in endemic districts of Bangladesh. PLoS ONE. 2009;4:e6737. https://doi.org/10.1371/journal.pone.0006737",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "epidemiology malaria vector",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Haque U, Magalhães RJS, Reid HL, Clements AC, Ahmed SM, Islam A. Spatial prediction of malaria prevalence in an endemic area of Bangladesh. Malaria J. 2010;9:120.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "epidemiology malaria vector",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Haque U, Magalhães RJS, Reid HL, Clements AC, Ahmed SM, Islam A. Spatial prediction of malaria prevalence in an endemic area of Bangladesh. Malaria J. 2010;9:120. https://doi.org/10.1186/1475-2875-9-120",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "epidemiology malaria vector",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Gu W, Novak RJ. Agent-based modelling of mosquito foraging behavior for malaria control. Trans R Soc Trop Med Hyg. 2009;103(11):1105–12.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "epidemiology malaria vector",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Gu W, Novak RJ. Agent-based modelling of mosquito foraging behavior for malaria control. Trans R Soc Trop Med Hyg. 2009;103(11):1105–12. https://doi.org/10.1016/j.trstmh.2009.01.006",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "listparse",
+   "subject": "crystallography protein diffraction",
+   "n": 10,
+   "parsed": 6
+  },
+  {
+   "kind": "ref",
+   "subject": "crystallography protein diffraction",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Friedrich W, Knipping P, Laue M. Interferenz-Erscheinungen bei Röntgenstrahlen. Sitz Bayer Akad Wiss. 1912;42:303–322.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "crystallography protein diffraction",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Friedrich W, Knipping P, Laue M. Interferenz-Erscheinungen bei Röntgenstrahlen. Sitz Bayer Akad Wiss. 1912;42:303–322.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "crystallography protein diffraction",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Bergfors TM. Protein crystallization. 2nd ed. La Jolla (CA): International University Line; 2009.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2009, official registry records 1987.",
+    "Partial title discrepancy (67% token overlap with official title)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "crystallography protein diffraction",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Bergfors TM. Protein crystallization. 2nd ed. La Jolla (CA): International University Line; 2009.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2009, official registry records 1987.",
+    "Partial title discrepancy (67% token overlap with official title)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "crystallography protein diffraction",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Funke OZ. Über das milzvenenblut. Z Rat Med. 1851;1:172–218.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "crystallography protein diffraction",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Funke OZ. Über das milzvenenblut. Z Rat Med. 1851;1:172–218.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "crystallography protein diffraction",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Helliwell JR. Macromolecular crystallography with synchrotron radiation. Cambridge: Cambridge University Press; 2005.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2005, official registry records 1992."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "crystallography protein diffraction",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Helliwell JR. Macromolecular crystallography with synchrotron radiation. Cambridge: Cambridge University Press; 2005.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2005, official registry records 1992."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "crystallography protein diffraction",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Lehmann CC. Lehrbuch der Physlologlschen Cherme. 2nd ed. Leipzig: Wilhelm Engelmann; 1853.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "crystallography protein diffraction",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Lehmann CC. Lehrbuch der Physlologlschen Cherme. 2nd ed. Leipzig: Wilhelm Engelmann; 1853.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "crystallography protein diffraction",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Leydig F Zeit F. Wissensch Zoologic 1849;1:116–116..",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "crystallography protein diffraction",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Leydig F Zeit F. Wissensch Zoologic 1849;1:116–116.. https://doi.org/10.1093/nq/s1-I.8.116b",
+   "status": "HALLUCINATED",
+   "issues": [
+    "Strong DOI/record conflict: registry resolves to an unrelated work (\"Tower Royal\", 0% title overlap) and author/year do not match.",
+    "Common LLM hallucination pattern: real DOI attached to a fabricated title and author. Excluded from verified exports."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "crystallography protein diffraction",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Helliwell JR. Synchrotron-radiation instrumentation methods and scientific utilization. In: Arnold E Himmel DM Rossmann MG editors. International Tables for Crystallography Volume F: Crystallography of biological macromolecules 2nd ed. Ch. 8.1. Heidelberg: Springer; 2012. p. 189–204.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "crystallography protein diffraction",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Helliwell JR. Synchrotron-radiation instrumentation methods and scientific utilization. In: Arnold E Himmel DM Rossmann MG editors. International Tables for Crystallography Volume F: Crystallography of biological macromolecules 2nd ed. Ch. 8.1. Heidelberg: Springer; 2012. p. 189–204. https://doi.org/10.1107/97809553602060000822",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "crystallography protein diffraction",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Osborne TB. Crystallized vegetable proteids. Amer Chem J. 1892;14:662–689.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "crystallography protein diffraction",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Osborne TB. Crystallized vegetable proteids. Amer Chem J. 1892;14:662–689.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "crystallography protein diffraction",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "McPherson A. Preparation and analysis of protein crystals. New York: Wiley and Sons; 1982.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 1982, official registry records 1983.",
+    "Author mismatch: cited \"McPherson\", official authors start with \"Raghupathy Sarma\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "crystallography protein diffraction",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "McPherson A. Preparation and analysis of protein crystals. New York: Wiley and Sons; 1982.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 1982, official registry records 1983.",
+    "Author mismatch: cited \"McPherson\", official authors start with \"Raghupathy Sarma\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "crystallography protein diffraction",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Fourier J. Theorie analytique de la chaleur par M. Fourier: Chez Firmin Didot père et fils; 1822.",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"par, fourier, chez, firmin\" is not in the official title \"Théorie Analytique de la Chaleur\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "crystallography protein diffraction",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Fourier J. Theorie analytique de la chaleur par M. Fourier: Chez Firmin Didot père et fils; 1822.",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"par, fourier, chez, firmin\" is not in the official title \"Théorie Analytique de la Chaleur\"."
+   ]
+  },
+  {
+   "kind": "listparse",
+   "subject": "econometrics monetary inflation",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "subject": "econometrics monetary inflation",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Gouriéroux, Christian, Jasiak, Joann, and Monfort, Alain (2016). Stationary Bubble Equilibria in Rational Expectation Models, CRESTWorking Paper.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2016, official registry records 2020.",
+    "Title wording differs: \"crestworking, paper\" is not in the official title \"Stationary bubble equilibria in rational expectation models\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "econometrics monetary inflation",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Gouriéroux, Christian, Jasiak, Joann, and Monfort, Alain (2016). Stationary Bubble Equilibria in Rational Expectation Models, CRESTWorking Paper.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2016, official registry records 2020.",
+    "Title wording differs: \"crestworking, paper\" is not in the official title \"Stationary bubble equilibria in rational expectation models\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "econometrics monetary inflation",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Wei, William W. S. (2006). Time Series Analysis, Pearson Addison Wesley.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "econometrics monetary inflation",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Wei, William W. S. (2006). Time Series Analysis, Pearson Addison Wesley.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "econometrics monetary inflation",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Gouriéroux, Christian, and Jasiak, Joann (2017). Misspecification of Noncausal Order in Autoregressive Processes. Journal of Econometrics, forthcoming.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2017, official registry records 2018."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "econometrics monetary inflation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Gouriéroux, Christian, and Jasiak, Joann (2017). Misspecification of Noncausal Order in Autoregressive Processes. Journal of Econometrics, forthcoming. https://doi.org/10.1016/j.jeconom.2018.03.012",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2017, official registry records 2018."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "econometrics monetary inflation",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Hamilton, James D. (1994). Time Series Analysis, Princeton University Press.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 1994, official registry records 2003."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "econometrics monetary inflation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Hamilton, James D. (1994). Time Series Analysis, Princeton University Press. https://doi.org/10.1515/9780691218632",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"princeton, university, press\" is not in the official title \"Time Series Analysis\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "econometrics monetary inflation",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Fries, Sébastien, and Zakoïan, Jean-Michel (2017). Mixed Causal-Noncausal AR Processes and the Modelling of Explosive Bubbles, MPRA Paper 81345.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2017, official registry records 2019.",
+    "Title wording differs: \"mpra, paper, 81345\" is not in the official title \"MIXED CAUSAL-NONCAUSAL AR PROCESSES AND THE MODELLING OF EXPLOSIVE BUBBLES\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "econometrics monetary inflation",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Fries, Sébastien, and Zakoïan, Jean-Michel (2017). Mixed Causal-Noncausal AR Processes and the Modelling of Explosive Bubbles, MPRA Paper 81345.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2017, official registry records 2019.",
+    "Title wording differs: \"mpra, paper, 81345\" is not in the official title \"MIXED CAUSAL-NONCAUSAL AR PROCESSES AND THE MODELLING OF EXPLOSIVE BUBBLES\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "econometrics monetary inflation",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Gouriéroux, Christian, and Zakoïan, Jean-Michel (2016). Local Explosion Modelling by Noncausal Process. Journal of the Royal Statistical Society, Series B.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "econometrics monetary inflation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Gouriéroux, Christian, and Zakoïan, Jean-Michel (2016). Local Explosion Modelling by Noncausal Process. Journal of the Royal Statistical Society, Series B. https://doi.org/10.1111/rssb.12193",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "econometrics monetary inflation",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Del Barrio Castro, Tomás, Rodrigues, Paolo M. M., and Taylor, A. M. Robert (2017). Semi-Parametric Seasonal Unit Root Tests. Econometric Theory, 1–30.",
+   "status": "MISMATCH",
+   "issues": [
+    "Author not on the record: Paolo."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "econometrics monetary inflation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Del Barrio Castro, Tomás, Rodrigues, Paolo M. M., and Taylor, A. M. Robert (2017). Semi-Parametric Seasonal Unit Root Tests. Econometric Theory, 1–30. https://doi.org/10.1017/S0266466617000135",
+   "status": "MISMATCH",
+   "issues": [
+    "Author not on the record: Paolo."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "econometrics monetary inflation",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Kaiser, Regina, and Maravall, Agustin (2001). Measuring Business Cycles in Economic Time Series, Springer.",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"springer\" is not in the official title \"Measuring Business Cycles in Economic Time Series\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "econometrics monetary inflation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Kaiser, Regina, and Maravall, Agustin (2001). Measuring Business Cycles in Economic Time Series, Springer. https://doi.org/10.1007/978-1-4613-0129-5",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"springer\" is not in the official title \"Measuring Business Cycles in Economic Time Series\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "econometrics monetary inflation",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Cavaliere, Giuseppe, Nielsen, Heino Bohn, and Rahbek, Anders (2017). Bootstrapping Non-Causal Autoregressions: with an Application to Explosive Bubble Modelling, Working Paper.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2017, official registry records 2018.",
+    "Title wording differs: \"non, working, paper\" is not in the official title \"Bootstrapping Noncausal Autoregressions: With Applications to Explosive Bubble Modeling\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "econometrics monetary inflation",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Cavaliere, Giuseppe, Nielsen, Heino Bohn, and Rahbek, Anders (2017). Bootstrapping Non-Causal Autoregressions: with an Application to Explosive Bubble Modelling, Working Paper.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2017, official registry records 2018.",
+    "Title wording differs: \"non, working, paper\" is not in the official title \"Bootstrapping Noncausal Autoregressions: With Applications to Explosive Bubble Modeling\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "econometrics monetary inflation",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Lanne, Marrku, and Saikkonen, Pentti (2011). Noncausal Autoregressions for Economic Time Series. Journal of Time Series Econometrics, 3.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "econometrics monetary inflation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Lanne, Marrku, and Saikkonen, Pentti (2011). Noncausal Autoregressions for Economic Time Series. Journal of Time Series Econometrics, 3. https://doi.org/10.2202/1941-1928.1080",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "listparse",
+   "subject": "polymer hydrogel drug delivery",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "subject": "polymer hydrogel drug delivery",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Reich G (2007) From collagen to leather-the theoretical background. Basf, Ludwigshafen, pp 1–329",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "polymer hydrogel drug delivery",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Reich G (2007) From collagen to leather-the theoretical background. Basf, Ludwigshafen, pp 1–329",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "polymer hydrogel drug delivery",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Li J, Mak A (2007) Transfer of collagen coating from porogen to scaffold: collagen coating within poly(dl-lactic-co-glycolic acid) scaffold. Compos B 38:317–323",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "polymer hydrogel drug delivery",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Li J, Mak A (2007) Transfer of collagen coating from porogen to scaffold: collagen coating within poly(dl-lactic-co-glycolic acid) scaffold. Compos B 38:317–323 https://doi.org/10.1016/j.compositesb.2006.06.009",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "polymer hydrogel drug delivery",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Cheng Z, Teoh S (2004) Surface modification of ultrathin poly (epsilon-caprolactone) films using acrylic acid and collagen. Biomaterials 25:1991–2001",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"epsilon\" is not in the official title \"Surface modification of ultra thin poly (ε-caprolactone) films using acrylic acid and collagen\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "polymer hydrogel drug delivery",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Cheng Z, Teoh S (2004) Surface modification of ultrathin poly (epsilon-caprolactone) films using acrylic acid and collagen. Biomaterials 25:1991–2001 https://doi.org/10.1016/j.biomaterials.2003.08.038",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"epsilon\" is not in the official title \"Surface modification of ultra thin poly (ε-caprolactone) films using acrylic acid and collagen\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "polymer hydrogel drug delivery",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Hoyer B, Bernhardt A, Heinemann S et al (2009) Biomimetically mineralized salmon collagen scaffolds for application in bone tissue engineering. Biomacromolecules 13:1059–1066",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2009, official registry records 2012."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "polymer hydrogel drug delivery",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Hoyer B, Bernhardt A, Heinemann S et al (2009) Biomimetically mineralized salmon collagen scaffolds for application in bone tissue engineering. Biomacromolecules 13:1059–1066 https://doi.org/10.1021/bm201776r",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2009, official registry records 2012."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "polymer hydrogel drug delivery",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Maeda M, Tani S, Sano A et al (1999) Microstructure and release characteristics of the minipellet, a collagen-based drug delivery system for controlled release of protein drugs. J Controlled Release 62:313–324",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "polymer hydrogel drug delivery",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Maeda M, Tani S, Sano A et al (1999) Microstructure and release characteristics of the minipellet, a collagen-based drug delivery system for controlled release of protein drugs. J Controlled Release 62:313–324 https://doi.org/10.1016/S0168-3659(99)00156-X",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "polymer hydrogel drug delivery",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Ayyala RS, Duarte JL, Sahiner N (2006) Glaucoma drainage devices: state of the art. Expert Rev Med Devices 3:509–521",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "polymer hydrogel drug delivery",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Ayyala RS, Duarte JL, Sahiner N (2006) Glaucoma drainage devices: state of the art. Expert Rev Med Devices 3:509–521 https://doi.org/10.1586/17434440.3.4.509",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "polymer hydrogel drug delivery",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Blake DA, Sahiner N, John VT et al (2006) Inhibition of cell proliferation by mitomycin C incorporated into p(HEMA) hydrogels. J Glaucoma 15:291–298",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "polymer hydrogel drug delivery",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Blake DA, Sahiner N, John VT et al (2006) Inhibition of cell proliferation by mitomycin C incorporated into p(HEMA) hydrogels. J Glaucoma 15:291–298 https://doi.org/10.1097/01.ijg.0000212236.96039.9c",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "polymer hydrogel drug delivery",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Hebeish A, El-Rafie MH, EL-Sheikh MA, Seleem AA, El-Naggar ME (2014) Antimicrobial wound dressing and anti-inflammatory efficacy of silver nanoparticles. Int J Biol Macromol 65:509–515",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "polymer hydrogel drug delivery",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Hebeish A, El-Rafie MH, EL-Sheikh MA, Seleem AA, El-Naggar ME (2014) Antimicrobial wound dressing and anti-inflammatory efficacy of silver nanoparticles. Int J Biol Macromol 65:509–515 https://doi.org/10.1016/j.ijbiomac.2014.01.071",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "polymer hydrogel drug delivery",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Omidian H, Park K, Kalam U et al (2010) Swelling and mechanical properties of modified hema-based superporous hydrogels. J Bioact Compat Polym 25:483–497",
+   "status": "MISMATCH",
+   "issues": [
+    "Author not on the record: Kalam."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "polymer hydrogel drug delivery",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Omidian H, Park K, Kalam U et al (2010) Swelling and mechanical properties of modified hema-based superporous hydrogels. J Bioact Compat Polym 25:483–497 https://doi.org/10.1177/0883911510375175",
+   "status": "MISMATCH",
+   "issues": [
+    "Author not on the record: Kalam."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "polymer hydrogel drug delivery",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Ekici S, Ilgin P, Butun S, Sahiner N (2011) Hyaluronic acid hydrogel particles with tunable charges as potential drug delivery devices. Carbohydr Polym 84:1306–1313",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "polymer hydrogel drug delivery",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Ekici S, Ilgin P, Butun S, Sahiner N (2011) Hyaluronic acid hydrogel particles with tunable charges as potential drug delivery devices. Carbohydr Polym 84:1306–1313 https://doi.org/10.1016/j.carbpol.2011.01.028",
+   "status": "VERIFIED",
+   "issues": []
+  }
+ ]
+}
