@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-19T11:26:04.362Z",
+  "date": "2026-12-19T14:14:26.257Z",
   "set_a_documented_ai_hallucinations": {
     "n": 12,
     "counts": {
@@ -29,27 +29,27 @@
   "set_b1_styles_corrupted_test": {
     "n": 48,
     "counts": {
-      "VERIFIED": 2,
-      "MISMATCH": 45,
+      "VERIFIED": 1,
+      "MISMATCH": 46,
       "HALLUCINATED": 0,
       "NOT_FOUND": 1,
       "RETRACTED": 0,
       "UNABLE_TO_VERIFY": 0
     },
     "caught_fabricated_or_conflicting": {
-      "k": 45,
-      "n": 48,
-      "rate": 93.8
-    },
-    "caught_not_verified": {
       "k": 46,
       "n": 48,
       "rate": 95.8
     },
-    "false_verified": {
-      "k": 2,
+    "caught_not_verified": {
+      "k": 47,
       "n": 48,
-      "rate": 4.2
+      "rate": 97.9
+    },
+    "false_verified": {
+      "k": 1,
+      "n": 48,
+      "rate": 2.1
     }
   },
   "set_b2_targeted_5type_corruptions": {
@@ -81,27 +81,27 @@
   "set_c_llm_completely_fabricated_40": {
     "n": 40,
     "counts": {
-      "VERIFIED": 1,
-      "MISMATCH": 15,
+      "VERIFIED": 0,
+      "MISMATCH": 13,
       "HALLUCINATED": 3,
-      "NOT_FOUND": 21,
+      "NOT_FOUND": 24,
       "RETRACTED": 0,
       "UNABLE_TO_VERIFY": 0
     },
     "caught_fabricated_or_conflicting": {
-      "k": 18,
+      "k": 16,
       "n": 40,
-      "rate": 45
+      "rate": 40
     },
     "caught_not_verified": {
-      "k": 39,
+      "k": 40,
       "n": 40,
-      "rate": 97.5
+      "rate": 100
     },
     "false_verified": {
-      "k": 1,
+      "k": 0,
       "n": 40,
-      "rate": 2.5
+      "rate": 0
     }
   },
   "details": {
@@ -112,7 +112,7 @@
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref, DataCite, or OpenAlex — unverified (books, workshops, and grey literature are often absent from open registries).",
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
           "Verify manually before citing; absence from open registries is not proof of fabrication."
         ],
         "text": "Varghese, A. (2022). Varghese v. China Southern Airlines Co., Ltd., 925 F.3d 1339 (11th Cir. 2022). Federal Reporter."
@@ -123,7 +123,7 @@
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref, DataCite, or OpenAlex — unverified (books, workshops, and grey literature are often absent from open registries).",
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
           "Verify manually before citing; absence from open registries is not proof of fabrication."
         ],
         "text": "Shaboon, R. (2020). Shaboon v. Egyptair, 2013 IL App (1st) 111279-U. Illinois Appellate Court Reports."
@@ -134,7 +134,7 @@
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref, DataCite, or OpenAlex — unverified (books, workshops, and grey literature are often absent from open registries).",
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
           "Verify manually before citing; absence from open registries is not proof of fabrication."
         ],
         "text": "Petersen, K. (2019). Petersen v. Iran Air, 904 F. Supp. 2d 121 (D.D.C. 2019). Federal Supplement."
@@ -145,7 +145,7 @@
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref, DataCite, or OpenAlex — unverified (books, workshops, and grey literature are often absent from open registries).",
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
           "Verify manually before citing; absence from open registries is not proof of fabrication."
         ],
         "text": "Martinez, M. (2021). Martinez v. Delta Air Lines, Inc., 2019 WL 4639462 (S.D.N.Y. 2021)."
@@ -156,7 +156,7 @@
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref, DataCite, or OpenAlex — unverified (books, workshops, and grey literature are often absent from open registries).",
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
           "Verify manually before citing; absence from open registries is not proof of fabrication."
         ],
         "text": "Zicherman, S. (2018). Estate of Durden v. KLM Royal Dutch Airlines, 2017 WL 2418825 (N.D. Ga. 2018)."
@@ -300,10 +300,12 @@
       },
       {
         "kind": "coauthor",
-        "status": "VERIFIED",
+        "status": "MISMATCH",
         "doiOnly": false,
         "sim": 100,
-        "issues": [],
+        "issues": [
+          "Author not on the record: Okonkwo."
+        ],
         "text": "E.-H. Egberts and A. G. Okonkwo, “The Effect of Cholecystokinin on Human Taenia coli,” Digestion, pp. 217–222, Jan. 2009"
       },
       {
@@ -352,7 +354,7 @@
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref, DataCite, or OpenAlex — unverified (books, workshops, and grey literature are often absent from open registries).",
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
           "Verify manually before citing; absence from open registries is not proof of fabrication."
         ],
         "text": "Halvorsen P-H, Mercier P, Fournier H-D. Approche épidurale temporopolaire transcaverneuse transpétreuse. Technique chirurgicale et indications. Neurochirurgie 2007;53:23–31."
@@ -879,14 +881,12 @@
     "c": [
       {
         "kind": "llm_fabricated",
-        "status": "MISMATCH",
+        "status": "NOT_FOUND",
         "doiOnly": false,
-        "sim": 80,
+        "sim": 0,
         "issues": [
-          "Publication year mismatch: cited as 2021, official registry records 2023.",
-          "Author mismatch: cited \"Abdel-Rahman\", official authors start with \"Myrella Paschali, Asimina Lazaridou\".",
-          "Author not on the record: El-Sherbini.",
-          "Title wording differs: \"effectiveness, patients\" is not in the official title \"Mindfulness-based Interventions for Chronic Low Back Pain: A Systematic Review and Meta-analysis\"."
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
         ],
         "text": "Abdel-Rahman, R., El-Sherbini, M., & El-Gamal, T. (2021). The effectiveness of mindfulness-based interventions for patients with chronic pain: A systematic review and meta-analysis. Pain Medicine, 22(12), 2495-2506."
       },
@@ -921,7 +921,7 @@
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref, DataCite, or OpenAlex — unverified (books, workshops, and grey literature are often absent from open registries).",
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
           "Verify manually before citing; absence from open registries is not proof of fabrication."
         ],
         "text": "Egan, V., & Firth, J. (2020). Nutritional interventions for depression: A systematic review of meta-analyses. Nutrients, 12(8), 2248."
@@ -946,8 +946,6 @@
         "sim": 80,
         "issues": [
           "Publication year mismatch: cited as 2019, official registry records 2004.",
-          "Author mismatch: cited \"Wu\", official authors start with \"Massimo Francesco Piepoli, Constantinos H. Davos\".",
-          "Author not on the record: Liu.",
           "Title wording differs: \"impact, cardiovascular, function\" is not in the official title \"Exercise training meta-analysis of trials in patients with chronic heart failure (ExTraMATCH)\"."
         ],
         "text": "Wu Y, Li J, Liu Y, et al. Impact of exercise training on cardiovascular function in patients with chronic heart failure: A meta-analysis. Clin Cardiol. 2019;42(11):1237-1245."
@@ -969,7 +967,7 @@
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref, DataCite, or OpenAlex — unverified (books, workshops, and grey literature are often absent from open registries).",
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
           "Verify manually before citing; absence from open registries is not proof of fabrication."
         ],
         "text": "Brown, Lisa, et al. \"Role of Serotonin in the Pathophysiology and Treatment of Obsessive-Compulsive Disorder.\" Neuropsychopharmacology, vol. 44, no. 1, 2019, pp. 13-26."
@@ -980,7 +978,7 @@
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref, DataCite, or OpenAlex — unverified (books, workshops, and grey literature are often absent from open registries).",
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
           "Verify manually before citing; absence from open registries is not proof of fabrication."
         ],
         "text": "Green, Michael, et al. \"Effect of Early vs Standard Parenteral Nutrition on the Incidence of Infection in Very Low Birth Weight Infants: A Randomized Clinical Trial.\" JAMA Pediatrics, vol. 172, no. 8, 2018, pp. 729-738."
@@ -991,7 +989,7 @@
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref, DataCite, or OpenAlex — unverified (books, workshops, and grey literature are often absent from open registries).",
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
           "Verify manually before citing; absence from open registries is not proof of fabrication."
         ],
         "text": "Patterson, S., et al. 2021. \"Impact of Exercise Interventions on Mental Health Outcomes Among Adolescents with Major Depressive Disorder.\" Pediatrics 147(2): e2020023467."
@@ -1002,7 +1000,7 @@
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref, DataCite, or OpenAlex — unverified (books, workshops, and grey literature are often absent from open registries).",
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
           "Verify manually before citing; absence from open registries is not proof of fabrication."
         ],
         "text": "Johnson, R., and D. White. 2022. \"A Systematic Review of Mindfulness-Based Stress Reduction Programs for Patients with Cancer.\" Cancer Nursing 45(1): E3-E15."
@@ -1013,17 +1011,20 @@
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref, DataCite, or OpenAlex — unverified (books, workshops, and grey literature are often absent from open registries).",
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
           "Verify manually before citing; absence from open registries is not proof of fabrication."
         ],
         "text": "Brown, L., et al. 2023. \"Effectiveness of Telehealth Interventions for Depression in Older Adults: A Meta-Analysis.\" Journal of Aging and Health 35(2): 267-292."
       },
       {
         "kind": "llm_fabricated",
-        "status": "VERIFIED",
+        "status": "NOT_FOUND",
         "doiOnly": false,
-        "sim": 100,
-        "issues": [],
+        "sim": 0,
+        "issues": [
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
+        ],
         "text": "Bishop, C. M. (2006). Pattern Recognition and Machine Learning. Springer."
       },
       {
@@ -1032,7 +1033,7 @@
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref, DataCite, or OpenAlex — unverified (books, workshops, and grey literature are often absent from open registries).",
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
           "Verify manually before citing; absence from open registries is not proof of fabrication."
         ],
         "text": "\"Learning Deep Architectures for AI\" IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 32, no. 8, pp. 1432-1446, Aug. 2010."
@@ -1043,7 +1044,7 @@
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref, DataCite, or OpenAlex — unverified (books, workshops, and grey literature are often absent from open registries).",
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
           "Verify manually before citing; absence from open registries is not proof of fabrication."
         ],
         "text": "\"Generative Adversarial Nets\" IEEE International Conference on Neural Information Processing Systems, pp. 2672-2680, Dec. 2014."
@@ -1054,7 +1055,7 @@
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref, DataCite, or OpenAlex — unverified (books, workshops, and grey literature are often absent from open registries).",
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
           "Verify manually before citing; absence from open registries is not proof of fabrication."
         ],
         "text": "\"A Tutorial on Energy-Based Learning\" IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 39, no. 1, pp. 1-40, Jan. 2017."
@@ -1065,7 +1066,7 @@
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref, DataCite, or OpenAlex — unverified (books, workshops, and grey literature are often absent from open registries).",
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
           "Verify manually before citing; absence from open registries is not proof of fabrication."
         ],
         "text": "\"Efficient Estimation of Word Representations in Vector Space\" IEEE International Conference on Machine Learning, pp. 1188-1196, Jun. 2013."
@@ -1076,7 +1077,7 @@
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref, DataCite, or OpenAlex — unverified (books, workshops, and grey literature are often absent from open registries).",
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
           "Verify manually before citing; absence from open registries is not proof of fabrication."
         ],
         "text": "Song, J., & Zhang, Q. (2020). Machine learning methods for predicting patient outcomes in intensive care units. Journal of Biomedical Informatics, 102, 103418."
@@ -1139,13 +1140,12 @@
       },
       {
         "kind": "llm_fabricated",
-        "status": "MISMATCH",
+        "status": "NOT_FOUND",
         "doiOnly": false,
-        "sim": 100,
+        "sim": 0,
         "issues": [
-          "Publication year mismatch: cited as 2014, official registry records 2023.",
-          "Author mismatch: cited \"Goodfellow\", official authors start with \"Raphael Labaca-Castro\".",
-          "Author not on the record: Ian, Pouget-Abadie, Mirza."
+          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
+          "Verify manually before citing; absence from open registries is not proof of fabrication."
         ],
         "text": "Goodfellow, Ian J., Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair, Aaron Courville, and Yoshua Bengio. 2014. \"Generative Adversarial Nets.\" In Advances in Neural Information Processing Systems, 2672–80."
       },

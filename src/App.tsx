@@ -83,6 +83,7 @@ export default function App() {
   const [format, setFormat] = useState<'apa7' | 'mla9' | 'bibtex'>('apa7');
   const [copied, setCopied] = useState('');
   const [message, setMessage] = useState('');
+  const [messageTone, setMessageTone] = useState<'ok' | 'bad'>('bad');
   const [pendingFix, setPendingFix] = useState<string | null>(null);
   const [undoMap, setUndoMap] = useState<Record<string, { before: string; after: string }>>({});
   const [dragging, setDragging] = useState(false);
@@ -150,6 +151,7 @@ export default function App() {
     const parsed = extractCitations(input);
     setFilter('ALL'); setQuery(''); setPendingFix(null); setUndoMap({});
     if (!parsed.length) {
+      setMessageTone('bad');
       setMessage('No references found. Add a "References" heading followed by one reference per entry, paste BibTeX, or try an example.');
       return;
     }
@@ -158,7 +160,7 @@ export default function App() {
     void checkAll(parsed, []);
   }
   function cancel() { run.current++; setProgress(null); }
-  function reset() { run.current++; setProgress(null); setResults([]); setFilter('ALL'); setQuery(''); setPendingFix(null); setUndoMap({}); }
+  function reset() { run.current++; setProgress(null); setResults([]); setFilter('ALL'); setQuery(''); setPendingFix(null); setUndoMap({}); setMessage(''); }
 
   async function readFiles(files: FileList | File[]) {
     setMessage('Reading files…');
@@ -171,7 +173,13 @@ export default function App() {
         texts.push(r.text);
       } catch (err) { failed.push(`${file.name}: ${(err as Error).message}`); }
     }
-    if (texts.length) setText(texts.join('\n\n'));
+    if (texts.length) {
+      setText(texts.join('\n\n'));
+      setResults([]);
+      setPendingFix(null);
+      setUndoMap({});
+    }
+    setMessageTone('bad');
     setMessage(failed.length ? `Could not read ${failed.join('; ')}` : '');
   }
   function requestFix(r: VerificationResult) {
@@ -185,7 +193,11 @@ export default function App() {
     if (text.includes(before)) {
       setText(text.replace(before, after));
       setUndoMap((prev) => ({ ...prev, [r.citation.id]: { before, after } }));
+      setMessageTone('ok');
       setMessage('Replaced citation in your text. You can undo this change at any time.');
+    } else {
+      setMessageTone('bad');
+      setMessage('Could not apply replacement: original citation text was already modified.');
     }
     setPendingFix(null);
     setCopied('fix-' + r.citation.id);
@@ -194,12 +206,19 @@ export default function App() {
   function undoFix(id: string) {
     const entry = undoMap[id];
     if (!entry) return;
-    setText((cur) => (cur.includes(entry.after) ? cur.replace(entry.after, entry.before) : cur));
+    if (!text.includes(entry.after)) {
+      setMessageTone('bad');
+      setMessage('Could not undo: that citation was edited manually after replacement.');
+      setUndoMap((prev) => { const next = { ...prev }; delete next[id]; return next; });
+      return;
+    }
+    setText(text.replace(entry.after, entry.before));
     setUndoMap((prev) => {
       const next = { ...prev };
       delete next[id];
       return next;
     });
+    setMessageTone('ok');
     setMessage('Reverted citation back to your original text.');
   }
 
@@ -232,7 +251,7 @@ export default function App() {
       <label htmlFor="refs" className="sr-only">Manuscript and reference list</label>
       <textarea id="refs" rows={started ? 9 : 10} value={text} onChange={(e) => setText(e.target.value)} placeholder={'Paste your references here (or the whole manuscript with a "References" heading).\nPDF, DOCX, BibTeX, TXT and MD files can be dropped on this box.'}
         className="field font-mono text-xs leading-relaxed" />
-      {message && <p role="status" className="mt-2 text-sm font-semibold text-[color:var(--bad)]">{message}</p>}
+      {message && <p role="status" className={`mt-2 text-sm font-semibold ${messageTone === 'ok' ? 'text-[color:var(--ok)]' : 'text-[color:var(--bad)]'}`}>{message}</p>}
       <div className="mt-3 flex flex-wrap items-center gap-3">
         {loading ? (
           <button onClick={cancel} className="btn btn-lg flex-1">Stop</button>
@@ -319,11 +338,11 @@ export default function App() {
               <section className="rise mb-8 text-center" aria-labelledby="hero-h">
                 <p className="mx-auto mb-3 inline-flex items-center gap-1.5 rounded-full border border-[color:var(--border)] bg-[color:var(--surface)] px-3 py-1 text-xs font-semibold text-[color:var(--muted)]"><Lock aria-hidden className="h-3.5 w-3.5" />Runs in your browser · no account · no uploads of your files</p>
                 <h1 id="hero-h" className="mx-auto max-w-3xl text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">Catch fabricated references <span className="text-[color:var(--brand)]">before a reviewer does</span></h1>
-                <p className="mx-auto mt-4 max-w-2xl text-base text-[color:var(--muted)] sm:text-lg">AI tools invent citations that look real. CiteGuard checks every reference against Crossref, DataCite and OpenAlex and tells you what is verified, what differs, what is retracted, and what could not be verified.</p>
+                <p className="mx-auto mt-4 max-w-2xl text-base text-[color:var(--muted)] sm:text-lg">AI tools invent citations that look real. CiteGuard checks every reference against Crossref, DataCite, OpenAlex and Europe PMC and tells you what is verified, what differs, what is retracted, and what could not be verified.</p>
                 <div className="mx-auto mt-6 grid max-w-3xl gap-3 text-left sm:grid-cols-3">
                   {[[FileSearch, 'Real records only', 'Each reference is looked up by DOI or title in public scholarly registries.'], [BadgeCheck, 'Honest verdicts', 'Not found never means proven fake. The tool says what it could not search.'], [Wand2, 'One-click fixes', 'Replace a mismatched reference with the registry version, then export a clean list.']].map(([I, t, d]) => {
                     const Ico = I as React.ElementType;
-                    return <div key={t as string} className="card p-4"><Ico aria-hidden className="mb-2 h-5 w-5 text-[color:var(--brand)]" /><h3 className="text-sm font-bold">{t as string}</h3><p className="mt-1 text-xs text-[color:var(--muted)]">{d as string}</p></div>;
+                    return <div key={t as string} className="card p-4"><Ico aria-hidden className="mb-2 h-5 w-5 text-[color:var(--brand)]" /><h2 className="text-sm font-bold">{t as string}</h2><p className="mt-1 text-xs text-[color:var(--muted)]">{d as string}</p></div>;
                   })}
                 </div>
                 <h2 className="mt-8 text-sm font-bold uppercase tracking-wide text-[color:var(--muted)]">Try an example in one click</h2>
@@ -546,7 +565,7 @@ export default function App() {
         {tab === 'about' && (
           <section role="tabpanel" id="panel-about" aria-labelledby="tab-about" className="space-y-3 card p-5 rise text-sm text-[color:var(--muted)]">
             <h1 className="font-serif text-2xl font-bold text-[color:var(--text)]">How it works, and where it stops</h1>
-            <p>Each reference is looked up by DOI (including automatic arXiv ID → DataCite DOI resolution) or by title in <strong>Crossref, DataCite, and OpenAlex</strong>. The record found is compared with what you cited: normalized title, author surnames, publication year (±1 year tolerance for online-first vs. print dates), and retraction flags.</p>
+            <p>Each reference is looked up by DOI (including automatic arXiv ID → DataCite DOI resolution) or by title in <strong>Crossref, DataCite, OpenAlex, and Europe PMC</strong>. The record found is compared with what you cited: normalized title (including harmless UK/US spelling variants), author surnames, official publication years (published-online, published-print, issued), and retraction flags.</p>
             <p><strong>Verified</strong> means the record matches; for title-less STEM citations whose DOI resolves and whose author and year agree, it is labelled <strong>Verified (DOI only — title not comparable)</strong>. <strong>Unverified (not in registries)</strong> means no matching record was found — <em>not</em> an accusation of fabrication. <strong>Conflicting metadata</strong> means a record exists, but title, author, year, or volume differs. <strong>Likely fabricated</strong> is reserved strictly for strong affirmative conflicts (an explicit DOI returning 404 across Crossref, DataCite and OpenAlex with no title match, or a resolved DOI where <em>both</em> title and author disagree). <strong>Retracted</strong> flags officially retracted works, and <strong>Could not check</strong> marks temporary network/rate-limit errors with retry.</p>
             <p>The topic match shows whether the cited work is about the same subject as your sentence, nothing more. Always verify flagged items by hand before submitting.</p>
             <p>No paid or hosted language model is used. Two optional small models (all-MiniLM-L6-v2 for topic match, nli-deberta-v3-xsmall for the claim check) are downloaded once from jsDelivr / Hugging Face (which sees your IP address) and run locally in your browser; they never change a verdict.</p>
@@ -554,7 +573,7 @@ export default function App() {
         )}
       </main>
       <footer className="no-print mx-auto max-w-6xl px-4 pb-8 pt-2 text-center text-xs text-[color:var(--muted)] sm:px-6">
-        <FileText aria-hidden className="mr-1 inline h-3.5 w-3.5" />Data from Crossref, DataCite and OpenAlex. Verdicts are evidence, not proof: always check the source.
+        <FileText aria-hidden className="mr-1 inline h-3.5 w-3.5" />Data from Crossref, DataCite, OpenAlex and Europe PMC. Verdicts are evidence, not proof: always check the source.
       </footer>
     </div>
   );

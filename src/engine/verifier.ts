@@ -90,8 +90,24 @@ export function stripDiacritics(s: string): string {
   return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[‐-―−]/g, '-').replace(/[‘’]/g, "'");
 }
 
+const UK_US_MAP: Record<string, string> = {
+  disc: 'disk', discs: 'disks', colour: 'color', colours: 'colors', coloured: 'colored',
+  behaviour: 'behavior', behaviours: 'behaviors', behavioural: 'behavioral',
+  analyse: 'analyze', analysed: 'analyzed', analysing: 'analyzing',
+  modelling: 'modeling', modelled: 'modeled', centre: 'center', centres: 'centers',
+  organisation: 'organization', organisations: 'organizations', organisational: 'organizational',
+  optimisation: 'optimization', optimise: 'optimize', optimised: 'optimized',
+  programme: 'program', programmes: 'programs', tumour: 'tumor', tumours: 'tumors',
+  catalogue: 'catalog', defence: 'defense', grey: 'gray', fibre: 'fiber', fibres: 'fibers',
+  characterisation: 'characterization', characterise: 'characterize', characterised: 'characterized',
+  localisation: 'localization', localised: 'localized', generalisation: 'generalization',
+  visualisation: 'visualization', synchronised: 'synchronized', synchronisation: 'synchronization',
+  normalised: 'normalized', normalisation: 'normalization', polarised: 'polarized', polarisation: 'polarization',
+};
+
 function normalizeTitle(t: string): string {
-  return stripDiacritics(t).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+  const cleaned = stripDiacritics(t).toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').replace(/\s+/g, ' ').trim();
+  return cleaned.split(' ').map((w) => UK_US_MAP[w] || w).join(' ');
 }
 
 export function titleTokenJaccard(a: string, b: string): number {
@@ -719,7 +735,7 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
     }));
 
   const isRetracted = Boolean(oa?.is_retracted || detectCrossrefRetraction(cr)) || (await hasRetractionNotice(resolvedDoi));
-  const abstract = reconstructAbstract(oa?.abstract_inverted_index);
+  const abstract = reconstructAbstract(oa?.abstract_inverted_index) || (typeof cr?.abstract === 'string' ? cr.abstract.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : '');
   const abstractAvailable = abstract.length >= 40;
 
   const buildMeta = (): VerifiedMetadata => ({
