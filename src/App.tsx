@@ -148,7 +148,7 @@ export default function App() {
   function verify(source = text) {
     const input = /^\s*@\w+\s*\{/.test(source) ? bibtexToReferences(source) : source;
     const parsed = extractCitations(input);
-    setFilter('ALL'); setQuery('');
+    setFilter('ALL'); setQuery(''); setPendingFix(null); setUndoMap({});
     if (!parsed.length) {
       setMessage('No references found. Add a "References" heading followed by one reference per entry, paste BibTeX, or try an example.');
       return;
@@ -158,7 +158,7 @@ export default function App() {
     void checkAll(parsed, []);
   }
   function cancel() { run.current++; setProgress(null); }
-  function reset() { run.current++; setProgress(null); setResults([]); setFilter('ALL'); setQuery(''); }
+  function reset() { run.current++; setProgress(null); setResults([]); setFilter('ALL'); setQuery(''); setPendingFix(null); setUndoMap({}); }
 
   async function readFiles(files: FileList | File[]) {
     setMessage('Reading files…');
@@ -243,7 +243,7 @@ export default function App() {
       </div>
       <p className="mt-3 flex gap-2 text-xs text-[color:var(--muted)]">
         <Lock aria-hidden className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-        Files are read in this tab. Only each reference's title, first author and DOI go to Crossref, DataCite and OpenAlex.
+        Files are read in this tab. Only each reference's title, first author and DOI go to Crossref, DataCite, OpenAlex and Europe PMC.
       </p>
       <details className="mt-3 text-xs text-[color:var(--muted)]">
         <summary className="cursor-pointer font-semibold text-[color:var(--text)]">What will be sent ({detected.length} reference{detected.length === 1 ? '' : 's'})</summary>
