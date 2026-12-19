@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { verifySingleCitation, listedSurnames } from '../src/engine/verifier';
+import { verifySingleCitation, listedSurnames, resetRegistryState } from '../src/engine/verifier';
 import { extractCitations } from '../src/engine/citationParser';
 
 function mockFetch(routes: (url: string) => { status: number; body: any }) {
@@ -215,12 +215,63 @@ test('verifier: full fabricated title attached to real author+year+DOI is MISMAT
 });
 
 test('verifier: transient 503 across registries returns UNABLE_TO_VERIFY', async () => {
+  resetRegistryState();
   const restore = mockFetch(() => ({ status: 503, body: {} }));
   try {
     const [cit] = extractCitations('References\nSmith, J. (2020). Network Resilience Test Paper. https://doi.org/10.1000/net-err');
     const out = await verifySingleCitation(cit);
     assert.equal(out.status, 'UNABLE_TO_VERIFY');
   } finally {
+    resetRegistryState();
     restore();
+  }
+});
+
+test('verifier: OpenAlex 429 rate-limit is NEVER treated as NOT_FOUND or HALLUCINATED (returns UNABLE_TO_VERIFY with service limit)', async () => {
+  resetRegistryState();
+  const restore = mockFetch((url) => {
+    if (url.includes('api.openalex.org')) return { status: 429, body: { error: 'rate limit' } };
+    return { status: 404, body: { message: { items: [] }, resultList: { result: [] } } };
+  });
+  try {
+    const [cit] = extractCitations('References\nKaya, M. (2021). Rate Limit Handling Under OpenAlex Budget Caps. https://doi.org/10.9999/oa-429-test');
+    const out = await verifySingleCitation(cit);
+    assert.equal(out.status, 'UNABLE_TO_VERIFY');
+    assert.match(out.issues[0], /service limit/i);
+  } finally {
+    resetRegistryState();
+    restore();
+  }
+});
+
+test('verifier: HTTP 500 server error returns UNABLE_TO_VERIFY (never NOT_FOUND or HALLUCINATED)', async () => {
+  resetRegistryState();
+  const restore = mockFetch(() => ({ status: 500, body: { error: 'internal error' } }));
+  try {
+    const [cit] = extractCitations('References\nDemir, A. (2022). Distributed Registry Fault Tolerance Study.');
+    const out = await verifySingleCitation(cit);
+    assert.equal(out.status, 'UNABLE_TO_VERIFY');
+  } finally {
+    resetRegistryState();
+    restore();
+  }
+});
+
+test('verifier: registry TimeoutError returns UNABLE_TO_VERIFY (never NOT_FOUND or HALLUCINATED)', async () => {
+  resetRegistryState();
+  const orig = globalThis.fetch;
+  globalThis.fetch = (async () => {
+    const err = new Error('The operation timed out');
+    err.name = 'TimeoutError';
+    throw err;
+  }) as any;
+  try {
+    const [cit] = extractCitations('References\nYilmaz, E. (2023). Timeout Safety Verification in Client Apps.');
+    const out = await verifySingleCitation(cit);
+    assert.equal(out.status, 'UNABLE_TO_VERIFY');
+    assert.match(out.issues[0], /timed out/i);
+  } finally {
+    globalThis.fetch = orig;
+    resetRegistryState();
   }
 });

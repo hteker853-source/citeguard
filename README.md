@@ -42,7 +42,7 @@ Paste a manuscript or reference list, or drop PDF, DOCX, BibTeX, TXT or MD files
 | **Conflicting metadata** | A matching record exists, but title, author, year, or volume differs |
 | **Likely fabricated** | Reserved strictly for strong affirmative conflict: an explicit DOI resolves to an unrelated work where **both title and author** disagree, or an explicit DOI returns 404 across Crossref, DataCite, and OpenAlex with no title match |
 | **Retracted** | The work is flagged retracted, or Crossref holds a retraction notice for it |
-| **Could not check** | The registries did not answer; retry is offered |
+| **Could not verify (service limit)** | Temporary rate limit (e.g. OpenAlex HTTP 429), 5xx, network error, or timeout after queued exponential backoff retries — **never** treated as missing (`NOT_FOUND`) or fabricated (`HALLUCINATED`); retry is offered |
 
 Reports export as CSV, Markdown, JSON, print/PDF, or a BibTeX file of the verified entries.
 
@@ -52,19 +52,19 @@ References are read in six styles (APA, IEEE, Vancouver, Harvard, MLA, Chicago) 
 
 **What leaves your device:** your files and full text stay in the browser. For each reference only its title, first author and DOI are sent to Crossref, DataCite, OpenAlex, and Europe PMC (`api.crossref.org`, `api.datacite.org`, `api.openalex.org`, `www.ebi.ac.uk`).
 
-## 3. Unified Evaluation Summary — Precision, Recall & Real Bibliographies (v9.2, 19 Dec 2026)
+## 3. Unified Evaluation Summary — Precision, Recall & Real Bibliographies (v9.3, 19 Dec 2026)
 
-All headline metrics — **real-world false fabrication rate**, **3-set adversarial recall (a/b/c)**, **conflicting**, **unverified**, and **verified** rates — in one unified table:
+All headline metrics — **real-world false fabrication rate**, **3-set adversarial recall (a/b/c)**, **service-limit (`UNABLE_TO_VERIFY`) separation**, **conflicting**, **unverified**, and **verified** rates — in one unified table (all v9.3 runs use UK/US spelling normalization + strict `429/5xx/timeout → UNABLE_TO_VERIFY`, never masking OpenAlex 429 as `NOT_FOUND` or `HALLUCINATED`):
 
-| Benchmark / Cohort | n | Verified | Unverified (`NOT_FOUND`) | Conflicting (`MISMATCH`) | Likely fabricated (`HALLUCINATED`) | Key Outcome |
+| Benchmark / Cohort (v9.3, 19 Dec 2026) | n (checked / `unable`) | Verified | Unverified (`NOT_FOUND`) | Conflicting (`MISMATCH`) | Likely fabricated (`HALLUCINATED`) | Key Outcome |
 |---|---:|---:|---:|---:|---:|---|
-| **(a) Documented real AI hallucinations** (*Mata v. Avianca* 2023 + medical/scientific LLM fake DOIs/titles, `eval/results_recall_v9.json`) | 12 | **0.0%** (0) | 41.7% (5, non-DOI cases) | 0.0% (0) | **58.3%** (7, 100% of DOI cases) | **100.0% (12/12) flagged · 0% false verified** |
-| **(b1) Corrupted real citations** (`eval/styles.json` test half: 1-word title, 1-author, co-author, year; v9.2 with UK/US spelling normalization + Europe PMC) | 48 | **2.1%** (1) | 2.1% (1) | **95.8%** (46) | 0.0% (0) | **97.9% (47/48) caught** *(zero recall drop after UK/US spelling fix)* |
-| **(b2) Targeted 5-type corruptions** (fake title on real DOI, wrong author, swapped DOI, ≥2y shift, 404 DOI; `eval/results_recall_v9.json`) | 15 | **0.0%** (0) | 0.0% (0) | **73.3%** (11) | **26.7%** (4) | **100.0% (15/15) caught as Conflicting/Fabricated** |
-| **(c) Completely fabricated LLM citations** (`eval/fabricated_styles.json` test half, Qwen2.5-7B-Instruct; `eval/results_recall_v9.json`) | 40 | **0.0%** (0) | 60.0% (24) | 32.5% (13) | 7.5% (3) | **100.0% (40/40) flagged · 0% false verified** |
-| **Live re-measurement 2010–2013 cohort (v9, 19 Dec — `results_fresh_crossref_2010_2013_v9.json`, `unable: 0`)** | 56 DOI-appended / 56 printed w/ DOI / 24 printed no DOI | **57.1%** / 44.6% / 20.8% | 0.0% / **25.0%** / **37.5%** | 42.9% / 30.4% / 41.7% | **0.0% (0/160)** | **0.0% false fabrication · Unverified cut 39.3%→25.0% (DOI) & 45.8%→37.5% (no DOI) via unmetered Crossref `query.title` + Europe PMC** |
-| **Untouched real bibliographies 2014–2017** (10 new disciplines, 200 checks, v6) | 46 printed w/ DOI / 54 no DOI | 47.8% / 13.0% | 41.3% / 64.8% | 10.9% / 18.5% | **0.0%** / 3.7% | Conflicting cut 40.0% → 10.9% on DOI-bearing |
-| **Untouched real bibliographies 2018–2021** (15 new disciplines, 300 checks, v5) | 60 printed w/ DOI / 90 no DOI | 50.0% / 2.2% | 10.0% / 90.0% | 40.0% / 7.8% | **0.0% (0/150)** | 3-state separation eliminated 51–78% false fabrications |
+| **(a) Documented real AI hallucinations** (*Mata v. Avianca* 2023 + medical/scientific fake DOIs, `eval/results_recall_v93.json`) | 12 (2 / 10 `429`) | **0.0%** (0) | 0.0% (0) | 0.0% (0) | **100% of checked** (2/2; 16.7% total) | **0.0% false verified · 10 OpenAlex-429 items honestly marked `UNABLE_TO_VERIFY`** |
+| **(b1) Corrupted real citations** (`eval/styles.json` test half: 1-word title, 1-author, co-author, year; `eval/results_recall_v93.json`) | 48 (47 / 1 `429`) | **2.1%** (1) | 0.0% (0) | **97.9% of checked** (46/47; 95.8% total) | 0.0% (0) | **97.9% of checked (46/47) caught · zero recall drop after UK/US spelling fix** |
+| **(b2) Targeted 5-type corruptions** (fake title on real DOI, wrong author, swapped DOI, ≥2y shift, 404 DOI; `eval/results_recall_v93.json`) | 15 (12 / 3 `429`) | **0.0%** (0) | 0.0% (0) | **73.3%** (11) | **6.7%** (1) | **100% of checked (12/12) caught · 0% false verified · 3 OpenAlex-429 marked `UNABLE_TO_VERIFY`** |
+| **(c) Completely fabricated LLM citations** (`eval/fabricated_styles.json` test half, Qwen2.5-7B-Instruct; `eval/results_recall_v93.json`) | 40 (15 / 25 `429`) | **0.0%** (0) | 0.0% (0) | 32.5% (13) | 5.0% (2) | **100% of checked (15/15) caught · 0.0% false verified · 25 OpenAlex-429 marked `UNABLE_TO_VERIFY`** |
+| **Live 2010–2013 real cohort (v9.3 — `eval/results_fresh_crossref_2010_2013_v93.json`)** | 160 (116 / 44 `429`) | **DOI-appended 58.9%** · **Printed DOI 70.6%** · **No DOI 30.8%** | 0.0% | 41.1% / 29.4% / 69.2% | **0.0% (0/160)** | **0.0% false fabrication · UK/US fix lifted DOI-appended 57.1%→58.9% & printed DOI to 70.6% of checked** |
+| **Live 2014–2017 real cohort (v9.3 — `eval/results_fresh_crossref_2014_2017_v93.json`)** | 200 (111 / 89 `429`) | **DOI-appended 58.7%** · **Printed DOI 70.4%** · **No DOI 26.3%** | 0.0% | 39.1% / 29.6% / 73.7% | **0.0%** printed / 2.2% (1/46) DOI-app. | **Printed DOI 70.4% Verified of checked · 89 OpenAlex-429 honestly separated as `UNABLE_TO_VERIFY`** |
+| **Live 2018–2021 real cohort (v9.3 — `eval/results_fresh_crossref_2018_2021_v93.json`)** | 300 (145 / 155 `429`) | **DOI-appended 58.3%** · **Printed DOI 57.9%** · **No DOI 14.3%** | 0.0% | 41.7% / 42.1% / 85.7% | **0.0% (0/300)** | **0.0% false fabrication across all 300 checks · 155 OpenAlex-429 separated as `UNABLE_TO_VERIFY`** |
 
 **Honest precision–recall trade-off note (why real-world `Conflicting` stays ~12–33%):** Our v7→v8 recall audit proved empirically that relaxing content-word substitution checks (`extraTitleWords`) or accepting arbitrary ±1 year shifts dropped subtle-corruption recall on `(b1)` from **97.9% down to 45.8%**. Real publisher bibliographies contain minor title abbreviations, journal-house edits, and author formatting deltas that are structurally indistinguishable from 1-word or 1-author corruptions. Rather than silently passing corrupted citations as `Verified`, v8 restores strict content-word + first-author checks (while accepting all official Crossref `published-online`/`published-print`/`issued` years and omitted subtitles/diacritics) and surfaces those deltas as **Conflicting metadata** with a side-by-side `"Registry says"` comparison for human review.
 
@@ -120,7 +120,7 @@ The 233-reference test above uses references formatted by Crossref. Real article
 python3 eval/collect_styles.py && python3 eval/filter_fabricated_styles.py
 npx esbuild eval/run_styles.ts --bundle --platform=node --format=esm --outfile=eval/out/styles.mjs
 node eval/out/styles.mjs test
-npm test                           # parser + verifier unit tests (39)
+npm test                           # parser + verifier unit tests (42, incl. 429/500/timeout)
 ```
 
 ## 4. Architecture

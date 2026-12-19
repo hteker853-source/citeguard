@@ -148,27 +148,41 @@ const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
 async function fetchJsonSafe(url: string): Promise<FetchOutcome<any>> {
   if (url.startsWith('https://api.openalex.org/')) {
-    if (openAlexExhausted) return { ok: false, notFound: false, error: 'daily limit reached' };
+    if (openAlexExhausted) return { ok: false, notFound: false, error: 'HTTP 429 (service limit reached)' };
     const turn = openAlexQueue.then(async () => {
-      if (openAlexExhausted) return { ok: false, notFound: false, error: 'daily limit reached' } as FetchOutcome<any>;
+      if (openAlexExhausted) return { ok: false, notFound: false, error: 'HTTP 429 (service limit reached)' } as FetchOutcome<any>;
       let out = await fetchOnce(withContact(url));
-      if (!out.ok && !out.notFound && /429/.test(out.error)) {
-        await sleep(2500); // respect Retry-After style back-off once, then give up for this session
+      for (let attempt = 1; attempt <= 2 && !out.ok && !out.notFound; attempt++) {
+        await sleep(1000 * attempt); // queued exponential backoff on 429 / 5xx / timeout
         out = await fetchOnce(withContact(url));
-        if (!out.ok && /429/.test(out.error)) openAlexExhausted = true;
       }
+      if (!out.ok && !out.notFound && /429/.test(out.error)) openAlexExhausted = true;
       await sleep(120); // ≤ ~8 requests/s, under OpenAlex's 10/s guideline
       return out;
     });
     openAlexQueue = turn.catch(() => undefined);
     return turn;
   }
-  if (url.startsWith('https://api.crossref.org/works/')) return fetchOnce(withContact(url));
-  if (!url.startsWith('https://api.crossref.org/works?')) return fetchOnce(url);
+  if (url.startsWith('https://api.crossref.org/works/')) {
+    let out = await fetchOnce(withContact(url));
+    for (let attempt = 1; attempt <= 2 && !out.ok && !out.notFound; attempt++) {
+      await sleep(1000 * attempt);
+      out = await fetchOnce(withContact(url));
+    }
+    return out;
+  }
+  if (!url.startsWith('https://api.crossref.org/works?')) {
+    let out = await fetchOnce(url);
+    for (let attempt = 1; attempt <= 1 && !out.ok && !out.notFound; attempt++) {
+      await sleep(1000);
+      out = await fetchOnce(url);
+    }
+    return out;
+  }
   const turn = crossrefQueue.then(async () => {
     let out = await fetchOnce(withContact(url));
     for (let attempt = 1; attempt <= 2 && !out.ok && !out.notFound; attempt++) {
-      await sleep(2000 * attempt);
+      await sleep(1500 * attempt);
       out = await fetchOnce(withContact(url));
     }
     await sleep(1100);
@@ -575,15 +589,16 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
       errorDetails.push(`Crossref: ${crOut.error}`);
     }
     if (oaOut.ok) oa = oaOut.data;
-    else if (!oaOut.notFound && !doiConfirmed404ByRegistrars) {
+    else if (!oaOut.notFound) {
+      // NEVER treat OpenAlex 429 / 5xx / timeout as 404 or fabricated!
       hadTransientError = true;
       errorDetails.push(`OpenAlex: ${oaOut.error}`);
     }
   }
 
   // 2. No DOI (or DOI unknown): Crossref title search first — it is free and unmetered. OpenAlex title search has a
-  // small shared daily budget per IP, so it is only used when Crossref has no match. If it is unavailable,
-  // preprints are then not covered, and the result says so (NOT_FOUND).
+  // small shared daily budget per IP; if it returns 429 / 5xx / timeout and no other registry matched,
+  // mark hadTransientError so the result becomes UNABLE_TO_VERIFY ("Could not verify (service limit)"), NEVER NOT_FOUND/HALLUCINATED.
   let openAlexUnavailable = false;
   if (!cr && !oa) {
     const crSearch = await searchCrossrefByTitle(cit.title, cit.firstAuthorLast);
@@ -597,6 +612,7 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
       if (oaSearch.ok) oa = oaSearch.data;
       else if (!oaSearch.notFound) {
         openAlexUnavailable = true;
+        hadTransientError = true;
         errorDetails.push(`OpenAlex: ${oaSearch.error}`);
       }
       // Unmetered fallbacks when OpenAlex is unavailable or misses (Crossref query.title + Europe PMC)
@@ -604,15 +620,24 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
         const crTitle = await searchCrossrefByTitleOnly(cit.title, cit.firstAuthorLast);
         if (crTitle.ok) cr = crTitle.data;
         else {
+          if (!crTitle.notFound) {
+            hadTransientError = true;
+            errorDetails.push(`Crossref title: ${crTitle.error}`);
+          }
           const epmc = await searchEuropePmcByTitle(cit.title, cit.firstAuthorLast);
           if (epmc.ok) cr = epmc.data;
+          else if (!epmc.notFound) {
+            hadTransientError = true;
+            errorDetails.push(`Europe PMC: ${epmc.error}`);
+          }
         }
       }
     }
   }
 
-  // 3. If both failed due to network/rate-limit -> UNABLE_TO_VERIFY (never falsely accuse!)
+  // 3. If any registry failed due to 429 rate-limit / 5xx / network / timeout and no record was found -> UNABLE_TO_VERIFY (never NOT_FOUND or HALLUCINATED!)
   if (!cr && !oa && hadTransientError) {
+    const isLimit = openAlexUnavailable || errorDetails.some((e) => /429|limit/i.test(e));
     return {
       citation: cit,
       status: 'UNABLE_TO_VERIFY',
@@ -621,7 +646,9 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
       alignmentMethod: null,
       alignmentBasis: null,
       issues: [
-        `Could not reach scholarly registries (${errorDetails.join('; ')}). Please retry.`,
+        isLimit
+          ? `Could not verify (service limit) — ${errorDetails.join('; ')}. Not treated as missing or fabricated; please retry.`
+          : `Could not verify (temporary registry error) — ${errorDetails.join('; ')}. Please retry.`,
       ],
       metadata: null,
       apa7: '',
@@ -631,14 +658,10 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
   }
 
   // 4. Not found in registries:
-  // Reserve HALLUCINATED strictly for strong affirmative evidence (e.g., an explicit non-existent DOI
-  // confirmed 404 across Crossref, DataCite and OpenAlex with no title match, or a DOI resolving to
-  // an unrelated work in step 5). Entries without a DOI that are simply absent from open registries
-  // (books, workshops, grey literature, very new preprints) are labelled NOT_FOUND ("Unverified"),
-  // never falsely accused of fabrication.
+  // Reserve HALLUCINATED strictly for strong affirmative evidence (an explicit non-existent DOI
+  // confirmed 404 across Crossref, DataCite, AND OpenAlex with zero transient/429 errors).
   if (!cr && !oa) {
-    // Authoritative DOI registrars (Crossref + DataCite) both confirmed 404 AND Crossref title search found nothing -> HALLUCINATED
-    const confirmedFakeDoi = Boolean(cit.doi && (doiConfirmed404ByRegistrars || (!openAlexUnavailable && !hadTransientError)));
+    const confirmedFakeDoi = Boolean(cit.doi && doiConfirmed404ByRegistrars && !openAlexUnavailable && !hadTransientError);
     return {
       citation: cit,
       status: confirmedFakeDoi ? 'HALLUCINATED' : 'NOT_FOUND',

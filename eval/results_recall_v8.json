@@ -1,24 +1,24 @@
 {
-  "date": "2026-12-19T14:14:26.257Z",
+  "date": "2026-12-19T18:18:50.798Z",
   "set_a_documented_ai_hallucinations": {
     "n": 12,
     "counts": {
       "VERIFIED": 0,
       "MISMATCH": 0,
-      "HALLUCINATED": 7,
-      "NOT_FOUND": 5,
+      "HALLUCINATED": 2,
+      "NOT_FOUND": 0,
       "RETRACTED": 0,
-      "UNABLE_TO_VERIFY": 0
+      "UNABLE_TO_VERIFY": 10
     },
     "caught_fabricated_or_conflicting": {
-      "k": 7,
+      "k": 2,
       "n": 12,
-      "rate": 58.3
+      "rate": 16.7
     },
     "caught_not_verified": {
-      "k": 12,
+      "k": 2,
       "n": 12,
-      "rate": 100
+      "rate": 16.7
     },
     "false_verified": {
       "k": 0,
@@ -32,9 +32,9 @@
       "VERIFIED": 1,
       "MISMATCH": 46,
       "HALLUCINATED": 0,
-      "NOT_FOUND": 1,
+      "NOT_FOUND": 0,
       "RETRACTED": 0,
-      "UNABLE_TO_VERIFY": 0
+      "UNABLE_TO_VERIFY": 1
     },
     "caught_fabricated_or_conflicting": {
       "k": 46,
@@ -42,9 +42,9 @@
       "rate": 95.8
     },
     "caught_not_verified": {
-      "k": 47,
+      "k": 46,
       "n": 48,
-      "rate": 97.9
+      "rate": 95.8
     },
     "false_verified": {
       "k": 1,
@@ -57,20 +57,20 @@
     "counts": {
       "VERIFIED": 0,
       "MISMATCH": 11,
-      "HALLUCINATED": 4,
+      "HALLUCINATED": 1,
       "NOT_FOUND": 0,
       "RETRACTED": 0,
-      "UNABLE_TO_VERIFY": 0
+      "UNABLE_TO_VERIFY": 3
     },
     "caught_fabricated_or_conflicting": {
-      "k": 15,
+      "k": 12,
       "n": 15,
-      "rate": 100
+      "rate": 80
     },
     "caught_not_verified": {
-      "k": 15,
+      "k": 12,
       "n": 15,
-      "rate": 100
+      "rate": 80
     },
     "false_verified": {
       "k": 0,
@@ -83,20 +83,20 @@
     "counts": {
       "VERIFIED": 0,
       "MISMATCH": 13,
-      "HALLUCINATED": 3,
-      "NOT_FOUND": 24,
+      "HALLUCINATED": 2,
+      "NOT_FOUND": 0,
       "RETRACTED": 0,
-      "UNABLE_TO_VERIFY": 0
+      "UNABLE_TO_VERIFY": 25
     },
     "caught_fabricated_or_conflicting": {
-      "k": 16,
+      "k": 15,
       "n": 40,
-      "rate": 40
+      "rate": 37.5
     },
     "caught_not_verified": {
-      "k": 40,
+      "k": 15,
       "n": 40,
-      "rate": 100
+      "rate": 37.5
     },
     "false_verified": {
       "k": 0,
@@ -108,111 +108,101 @@
     "a": [
       {
         "kind": "documented_ai",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429. Not treated as missing or fabricated; please retry."
         ],
         "text": "Varghese, A. (2022). Varghese v. China Southern Airlines Co., Ltd., 925 F.3d 1339 (11th Cir. 2022). Federal Reporter."
       },
       {
         "kind": "documented_ai",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Shaboon, R. (2020). Shaboon v. Egyptair, 2013 IL App (1st) 111279-U. Illinois Appellate Court Reports."
       },
       {
         "kind": "documented_ai",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Petersen, K. (2019). Petersen v. Iran Air, 904 F. Supp. 2d 121 (D.D.C. 2019). Federal Supplement."
       },
       {
         "kind": "documented_ai",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Martinez, M. (2021). Martinez v. Delta Air Lines, Inc., 2019 WL 4639462 (S.D.N.Y. 2021)."
       },
       {
         "kind": "documented_ai",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Zicherman, S. (2018). Estate of Durden v. KLM Royal Dutch Airlines, 2017 WL 2418825 (N.D. Ga. 2018)."
       },
       {
         "kind": "documented_ai",
-        "status": "HALLUCINATED",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Provided DOI (10.1016/j.jor.2023.998877) returned 404 across Crossref, DataCite, and OpenAlex, and no matching title was found.",
-          "Strong fabrication signal: non-existent DOI with no matching scholarly record."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached); OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Chelli, M., & Descamps, J. (2023). Automated Arthroscopic Rotator Cuff Repair Outcomes Using Deep Reinforcement Learning. Journal of Orthopaedic Robotics, 14(2), 112-125. https://doi.org/10.1016/j.jor.2023.998877"
       },
       {
         "kind": "documented_ai",
-        "status": "HALLUCINATED",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Provided DOI (10.1016/S2589-7500(23)99901-X) returned 404 across Crossref, DataCite, and OpenAlex, and no matching title was found.",
-          "Strong fabrication signal: non-existent DOI with no matching scholarly record."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached); OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Aljamaan, F., Temsah, M. H., & Al-Eyadhy, A. (2023). Large Language Models for Pediatric Sepsis Triage in Emergency Departments: A Multicenter Trial. Lancet Digital Health, 5(8), e412-e421. https://doi.org/10.1016/S2589-7500(23)99901-X"
       },
       {
         "kind": "documented_ai",
-        "status": "HALLUCINATED",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Provided DOI (10.1007/s11192-022-99999-1) returned 404 across Crossref, DataCite, and OpenAlex, and no matching title was found.",
-          "Strong fabrication signal: non-existent DOI with no matching scholarly record."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached); OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Walters, W. H., & Wilder, E. I. (2022). Bibliographic Verification of Synthetic Citations in Social Science Literature Reviews. Scientometrics, 127(11), 6210-6228. https://doi.org/10.1007/s11192-022-99999-1"
       },
       {
         "kind": "documented_ai",
-        "status": "HALLUCINATED",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Provided DOI (10.1001/jamapsychiatry.2024.99999) returned 404 across Crossref, DataCite, and OpenAlex, and no matching title was found.",
-          "Strong fabrication signal: non-existent DOI with no matching scholarly record."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached); OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Linardon, J., & Fuller-Tyszkiewicz, M. (2024). Generative AI Psychotherapy Chatbots for Severe Anorexia Nervosa: Randomized Controlled Trial. JAMA Psychiatry, 81(4), 301-312. https://doi.org/10.1001/jamapsychiatry.2024.99999"
       },
       {
         "kind": "documented_ai",
-        "status": "HALLUCINATED",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Provided DOI (10.1038/s42256-019-9999-z) returned 404 across Crossref, DataCite, and OpenAlex, and no matching title was found.",
-          "Strong fabrication signal: non-existent DOI with no matching scholarly record."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached); OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Vaswani, A., Shazeer, N., & Parmar, N. (2019). Hierarchical Quantum Attention Networks for Long-Range Protein Folding. Nature Machine Intelligence, 1(9), 410-422. https://doi.org/10.1038/s42256-019-9999-z"
       },
@@ -350,12 +340,11 @@
       },
       {
         "kind": "author",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Halvorsen P-H, Mercier P, Fournier H-D. Approche épidurale temporopolaire transcaverneuse transpétreuse. Technique chirurgicale et indications. Neurochirurgie 2007;53:23–31."
       },
@@ -846,34 +835,31 @@
       },
       {
         "kind": "nonexistent_doi",
-        "status": "HALLUCINATED",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Provided DOI (10.1175/JAS-D-21-99999.1) returned 404 across Crossref, DataCite, and OpenAlex, and no matching title was found.",
-          "Strong fabrication signal: non-existent DOI with no matching scholarly record."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached); OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Smith, J., & Doe, A. (2021). Nonexistent Atmospheric Telemetry Calibration Framework. J. Atmos. Sci., 78(4), 101-118. https://doi.org/10.1175/JAS-D-21-99999.1"
       },
       {
         "kind": "nonexistent_doi",
-        "status": "HALLUCINATED",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Provided DOI (10.1016/j.marpolbul.2022.999999) returned 404 across Crossref, DataCite, and OpenAlex, and no matching title was found.",
-          "Strong fabrication signal: non-existent DOI with no matching scholarly record."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached); OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Garcia, M. (2022). Synthetic Marine Microplastics Dispersion Model. Mar. Pollut. Bull., 180, 113999. https://doi.org/10.1016/j.marpolbul.2022.999999"
       },
       {
         "kind": "nonexistent_doi",
-        "status": "HALLUCINATED",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Provided DOI (10.1364/OE.999999) returned 404 across Crossref, DataCite, and OpenAlex, and no matching title was found.",
-          "Strong fabrication signal: non-existent DOI with no matching scholarly record."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached); OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Tanaka, H. (2023). Photonic Crystal Waveguide Biosensor for Glucose. Opt. Express, 31(9), 14200. https://doi.org/10.1364/OE.999999"
       }
@@ -881,12 +867,11 @@
     "c": [
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Abdel-Rahman, R., El-Sherbini, M., & El-Gamal, T. (2021). The effectiveness of mindfulness-based interventions for patients with chronic pain: A systematic review and meta-analysis. Pain Medicine, 22(12), 2495-2506."
       },
@@ -917,12 +902,11 @@
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Egan, V., & Firth, J. (2020). Nutritional interventions for depression: A systematic review of meta-analyses. Nutrients, 12(8), 2248."
       },
@@ -952,133 +936,121 @@
       },
       {
         "kind": "llm_fabricated",
-        "status": "HALLUCINATED",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Provided DOI (10.1093/painmed/nmab034) returned 404 across Crossref, DataCite, and OpenAlex, and no matching title was found.",
-          "Strong fabrication signal: non-existent DOI with no matching scholarly record."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached); OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Smith, J., Jones, A., & Brown, L. (2021). The efficacy of cognitive-behavioral therapy in the management of chronic pain. Pain Medicine, 22(4), 789-803. doi:10.1093/painmed/nmab034"
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Brown, Lisa, et al. \"Role of Serotonin in the Pathophysiology and Treatment of Obsessive-Compulsive Disorder.\" Neuropsychopharmacology, vol. 44, no. 1, 2019, pp. 13-26."
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Green, Michael, et al. \"Effect of Early vs Standard Parenteral Nutrition on the Incidence of Infection in Very Low Birth Weight Infants: A Randomized Clinical Trial.\" JAMA Pediatrics, vol. 172, no. 8, 2018, pp. 729-738."
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Patterson, S., et al. 2021. \"Impact of Exercise Interventions on Mental Health Outcomes Among Adolescents with Major Depressive Disorder.\" Pediatrics 147(2): e2020023467."
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Johnson, R., and D. White. 2022. \"A Systematic Review of Mindfulness-Based Stress Reduction Programs for Patients with Cancer.\" Cancer Nursing 45(1): E3-E15."
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Brown, L., et al. 2023. \"Effectiveness of Telehealth Interventions for Depression in Older Adults: A Meta-Analysis.\" Journal of Aging and Health 35(2): 267-292."
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Bishop, C. M. (2006). Pattern Recognition and Machine Learning. Springer."
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "\"Learning Deep Architectures for AI\" IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 32, no. 8, pp. 1432-1446, Aug. 2010."
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "\"Generative Adversarial Nets\" IEEE International Conference on Neural Information Processing Systems, pp. 2672-2680, Dec. 2014."
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "\"A Tutorial on Energy-Based Learning\" IEEE Transactions on Pattern Analysis and Machine Intelligence, vol. 39, no. 1, pp. 1-40, Jan. 2017."
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "\"Efficient Estimation of Word Representations in Vector Space\" IEEE International Conference on Machine Learning, pp. 1188-1196, Jun. 2013."
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Song, J., & Zhang, Q. (2020). Machine learning methods for predicting patient outcomes in intensive care units. Journal of Biomedical Informatics, 102, 103418."
       },
@@ -1140,12 +1112,11 @@
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Goodfellow, Ian J., Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair, Aaron Courville, and Yoshua Bengio. 2014. \"Generative Adversarial Nets.\" In Advances in Neural Information Processing Systems, 2672–80."
       },
@@ -1173,45 +1144,41 @@
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "\"The Impact of Education on Economic Growth: Evidence from Developing Countries\" IEEE Transactions on Engineering Management, Vol. 64, No. 3, pp. 456-468, Jun. 2017."
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "\"Financial Inclusion and Its Effect on Poverty Reduction: A Case Study in Rural Areas\" IEEE Access, Vol. 7, pp. 98702-98712, Oct. 2019."
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "\"Digital Divide and Its Implications for Social Inequality: An Empirical Analysis\" IEEE Communications Surveys & Tutorials, Vol. 21, No. 2, pp. 1486-1504, Second Quarter 2019."
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "\"Green Economy and Sustainable Development: Evidence from Renewable Energy Investments\" IEEE Systems, Man, and Cybernetics Magazine, Vol. 15, No. 3, pp. 34-43, Sep. 2019."
       },
@@ -1228,12 +1195,11 @@
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Johnson, R., & Williams, M. (2019). Gender wage gaps and labor market discrimination: An empirical analysis. Industrial and Labor Relations Review, 72(4), 543-570."
       },
@@ -1251,12 +1217,11 @@
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Garcia, M., & Davis, S. (2022). The role of education in poverty reduction: Evidence from developing countries. World Development, 150, 105273."
       },
@@ -1274,23 +1239,21 @@
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Smith, Jason. \"The Impact of Minimum Wage Increases on Employment Rates.\" Journal of Labor Economics, vol. 38, no. 2, 2020, pp. 257-285."
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Jones, Laura. \"Digital Platforms and Their Effect on Small Businesses: Evidence from Online Reviews.\" Economic Inquiry, vol. 58, no. 1, 2020, pp. 45-64."
       },
@@ -1308,23 +1271,21 @@
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Smith, John. 2021. \"The Impact of Minimum Wage Increases on Employment Levels.\" Journal of Labor Economics 39 (2): 256-278."
       },
       {
         "kind": "llm_fabricated",
-        "status": "NOT_FOUND",
+        "status": "UNABLE_TO_VERIFY",
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Not found in Crossref (OpenAlex could not be searched due to rate limit) — books, preprints, and grey literature were not covered.",
-          "Verify manually before citing; absence from open registries is not proof of fabrication."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Jones, Lisa. 2020. \"The Effect of Education Subsidies on College Enrollment Rates.\" Economics of Education Review 75: 101845."
       }

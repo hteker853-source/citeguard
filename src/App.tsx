@@ -18,7 +18,7 @@ const STATUS: Record<VerificationStatus, { label: string; short: string; icon: R
   MISMATCH: { label: 'Conflicting metadata', short: 'Found, title/author/year differs', icon: AlertTriangle },
   HALLUCINATED: { label: 'Likely fabricated', short: 'Strong conflict: fake or mismatched DOI', icon: XCircle },
   RETRACTED: { label: 'Retracted', short: 'Officially retracted', icon: Ban },
-  UNABLE_TO_VERIFY: { label: 'Could not check', short: 'Registry unreachable', icon: HelpCircle },
+  UNABLE_TO_VERIFY: { label: 'Could not verify (service limit)', short: 'Rate limit / timeout — retry', icon: HelpCircle },
 };
 const ORDER = Object.keys(STATUS) as VerificationStatus[];
 const CONCURRENCY = 3;
