@@ -512,6 +512,8 @@ export function listedSurnames(authors: string): string[] {
     .filter(Boolean);
   const out: string[] = [];
   pieces.forEach((piece, i) => {
+    // "Surname, Given M. M.": the second piece is the given name of the surname before it.
+    if (i > 0 && /^\p{Lu}\p{Ll}+(?:\s+\p{Lu}\.)+$/u.test(piece) && /^\p{Lu}[\p{L}'’\-]+$/u.test(pieces[i - 1])) return;
     const trailing = piece.match(/^(.+?)\s+(?:\p{Lu}(?:[-.]?\p{Lu}){0,3}\p{Ll}?|\p{Lu}\s+\p{Lu}(?:\s+\p{Lu})?)$/u); // Vancouver "Smith JA", "Flemming H-C", "Ghosh P K"
     const tokens = piece.split(/\s+/).filter((t) => !/^(?:\p{Lu}\.?|\p{Lu}[-]\p{Lu}|\d+)$/u.test(t));
     const surname = (trailing ? trailing[1] : tokens[tokens.length - 1] || '').trim();
@@ -580,6 +582,23 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
   let oa: any = null;
   let hadTransientError = false;
   let errorDetails: string[] = [];
+
+  // A reference with neither a title nor a DOI gives a registry search nothing to match on.
+  if (cit.titleless && !cit.doi) {
+    return {
+      citation: cit,
+      status: 'UNABLE_TO_VERIFY',
+      titleSimilarity: 0,
+      claimAlignment: null,
+      alignmentMethod: null,
+      alignmentBasis: null,
+      issues: ['This reference prints no title and no DOI, so it cannot be checked automatically. Verify it by hand; this is not a sign of fabrication.'],
+      metadata: null,
+      apa7: '',
+      mla9: '',
+      bibtex: '',
+    };
+  }
 
   // 1. If a DOI was provided, query OpenAlex & Crossref directly by DOI first (never overwrite a valid DOI!)
   let doiConfirmed404ByRegistrars = false;
@@ -753,7 +772,7 @@ function isSurnameOf(cited: string, author: string): boolean {
 
 function looksTitlelessOrStub(cit: ParsedCitation): boolean {
   const t = (cit.title || '').trim();
-  if (t.length < 18) return true;
+  if (cit.titleless || t.length < 18) return true;
   const words = normalizeTitle(t).split(' ').filter((w) => w.length >= 3 && !/^\d+$/.test(w));
   if (words.length < 3) return true;
   // Common STEM title-less citation stubs: "J. Am. Chem. Soc. 136, 1234", "A&A, 567, A12", "Phys. Rev. B 89"
@@ -793,7 +812,9 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
   // Accept any official registry year (published-online, published-print, issued, OpenAlex, arXiv) — handles
   // real online-first vs print ±1 yr differences without accepting arbitrary ±1 yr corruptions on single-date papers.
   const validYears = new Set([...crYears, oaYear, arxivYear].filter((y): y is number => typeof y === 'number'));
-  const yearAgrees = !cit.year || validYears.size === 0 || validYears.has(cit.year);
+  const listedYear = !cit.year || validYears.size === 0 || validYears.has(cit.year);
+  // One year apart on the same DOI, title and author is an issue-year convention, not a different work.
+  const sameWork = Boolean(cit.doi) && resolvedDoi.toLowerCase() === cit.doi!.toLowerCase() && titleSim >= 85;
 
   const normCitedFirst = stripDiacritics(cit.firstAuthorLast || '').toLowerCase().replace(/[^a-z]/g, '');
   const rawWords = new Set(stripDiacritics(cit.raw).toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 2));
@@ -806,6 +827,8 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
       const last = stripDiacritics(a.split(/\s+/).pop() || '').toLowerCase().replace(/[^a-z]/g, '');
       return last.length >= 3 && rawWords.has(last);
     }));
+
+  const yearAgrees = listedYear || (sameWork && authorAgrees && [...validYears].some((y) => Math.abs(y - cit.year!) === 1));
 
   const flagged = Boolean(oa?.is_retracted || detectCrossrefRetraction(cr));
   const notice = flagged ? true : await hasRetractionNotice(resolvedDoi);
@@ -891,6 +914,23 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
       };
     }
 
+    // No printed title: nothing was "invented"; the DOI in the reference simply leads somewhere else.
+    if (cit.titleless) {
+      return {
+        citation: cit,
+        status: 'MISMATCH',
+        titleSimilarity: 0,
+        claimAlignment: null,
+        alignmentMethod: null,
+        alignmentBasis: null,
+        issues: [`The DOI leads to a different work ("${officialTitle}") and the author or year does not match. Check the DOI.`],
+        metadata,
+        apa7: '',
+        mla9: '',
+        bibtex: '',
+      };
+    }
+
     // Strong conflict: BOTH title (<45%) AND author disagree on the resolved DOI!
     return {
       citation: cit,
@@ -936,7 +976,7 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
       .slice(1)
       .filter((n) => !hasName(everyAuthor, n.split(/\s+/).pop() || n))
       // A record that spells a name in another script (Cyrillic, Arabic, CJK) cannot be compared with a Latin spelling.
-      .filter(() => !everyAuthor.some((a) => /[^\u0000-\u024f\u1e00-\u1eff\s.,'’\-]/.test(a)));
+      .filter(() => !everyAuthor.some((a) => /[^\P{L}\p{Script=Latin}]/u.test(a)));
     if (unknown.length) issues.push(`Author not on the record: ${unknown.slice(0, 3).join(', ')}.`);
   }
 

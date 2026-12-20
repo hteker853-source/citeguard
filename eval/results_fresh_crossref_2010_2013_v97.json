@@ -1,0 +1,1904 @@
+{
+ "metrics": {
+  "date": "2026-12-20T11:07:09.248Z",
+  "articles": 8,
+  "ref_checks": 160,
+  "completed": 111,
+  "unable": 49,
+  "cache_hits": 49,
+  "fresh_queries": 111,
+  "list_parse_exact": {
+   "k": 6,
+   "n": 8,
+   "rate": 75,
+   "ci95": [
+    40.9,
+    92.9
+   ]
+  },
+  "list_parse_total": {
+   "entries": 80,
+   "parsed": 76
+  },
+  "printed__with_id": {
+   "total": 56,
+   "completed": 31,
+   "unable": 25,
+   "verified": {
+    "k": 27,
+    "n": 31,
+    "rate": 87.1,
+    "ci95": [
+     71.1,
+     94.9
+    ]
+   },
+   "unverified_not_found": {
+    "k": 0,
+    "n": 31,
+    "rate": 0,
+    "ci95": [
+     0,
+     11
+    ]
+   },
+   "mismatch": {
+    "k": 4,
+    "n": 31,
+    "rate": 12.9,
+    "ci95": [
+     5.1,
+     28.9
+    ]
+   },
+   "wrongly_called_fabricated": {
+    "k": 0,
+    "n": 31,
+    "rate": 0,
+    "ci95": [
+     0,
+     11
+    ]
+   },
+   "parse_failed": {
+    "k": 0,
+    "n": 31,
+    "rate": 0,
+    "ci95": [
+     0,
+     11
+    ]
+   },
+   "retracted": 0
+  },
+  "printed__no_id": {
+   "total": 24,
+   "completed": 12,
+   "unable": 12,
+   "verified": {
+    "k": 4,
+    "n": 12,
+    "rate": 33.3,
+    "ci95": [
+     13.8,
+     60.9
+    ]
+   },
+   "unverified_not_found": {
+    "k": 0,
+    "n": 12,
+    "rate": 0,
+    "ci95": [
+     0,
+     24.3
+    ]
+   },
+   "mismatch": {
+    "k": 8,
+    "n": 12,
+    "rate": 66.7,
+    "ci95": [
+     39.1,
+     86.2
+    ]
+   },
+   "wrongly_called_fabricated": {
+    "k": 0,
+    "n": 12,
+    "rate": 0,
+    "ci95": [
+     0,
+     24.3
+    ]
+   },
+   "parse_failed": {
+    "k": 0,
+    "n": 12,
+    "rate": 0,
+    "ci95": [
+     0,
+     24.3
+    ]
+   },
+   "retracted": 0
+  },
+  "with_doi__with_id": {
+   "total": 56,
+   "completed": 56,
+   "unable": 0,
+   "verified": {
+    "k": 50,
+    "n": 56,
+    "rate": 89.3,
+    "ci95": [
+     78.5,
+     95
+    ]
+   },
+   "unverified_not_found": {
+    "k": 0,
+    "n": 56,
+    "rate": 0,
+    "ci95": [
+     0,
+     6.4
+    ]
+   },
+   "mismatch": {
+    "k": 6,
+    "n": 56,
+    "rate": 10.7,
+    "ci95": [
+     5,
+     21.5
+    ]
+   },
+   "wrongly_called_fabricated": {
+    "k": 0,
+    "n": 56,
+    "rate": 0,
+    "ci95": [
+     0,
+     6.4
+    ]
+   },
+   "parse_failed": {
+    "k": 0,
+    "n": 56,
+    "rate": 0,
+    "ci95": [
+     0,
+     6.4
+    ]
+   },
+   "retracted": 0
+  },
+  "with_doi__no_id": {
+   "total": 24,
+   "completed": 12,
+   "unable": 12,
+   "verified": {
+    "k": 4,
+    "n": 12,
+    "rate": 33.3,
+    "ci95": [
+     13.8,
+     60.9
+    ]
+   },
+   "unverified_not_found": {
+    "k": 0,
+    "n": 12,
+    "rate": 0,
+    "ci95": [
+     0,
+     24.3
+    ]
+   },
+   "mismatch": {
+    "k": 8,
+    "n": 12,
+    "rate": 66.7,
+    "ci95": [
+     39.1,
+     86.2
+    ]
+   },
+   "wrongly_called_fabricated": {
+    "k": 0,
+    "n": 12,
+    "rate": 0,
+    "ci95": [
+     0,
+     24.3
+    ]
+   },
+   "parse_failed": {
+    "k": 0,
+    "n": 12,
+    "rate": 0,
+    "ci95": [
+     0,
+     24.3
+    ]
+   },
+   "retracted": 0
+  }
+ },
+ "rows": [
+  {
+   "kind": "listparse",
+   "subject": "volcanology magma eruption",
+   "n": 10,
+   "parsed": 7
+  },
+  {
+   "kind": "ref",
+   "subject": "volcanology magma eruption",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "De Campos C, Perugini D, Ertel-Ingrisch W, Dingwell B, Poli G (2011) Enhancement of magma mixing efficiency by chaotic dynamics: an experimental study. Contrib Mineral Petrol.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "volcanology magma eruption",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "De Campos C, Perugini D, Ertel-Ingrisch W, Dingwell B, Poli G (2011) Enhancement of magma mixing efficiency by chaotic dynamics: an experimental study. Contrib Mineral Petrol. doi: 10.1007/s00410-010-0569-0",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "volcanology magma eruption",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Allard P (2010) A CO2-rich gas trigger of explosive paroxysms at Stromboli basaltic volcano, Italy. J Volcanol Geotherm Res 189:363–374",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "volcanology magma eruption",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Allard P (2010) A CO2-rich gas trigger of explosive paroxysms at Stromboli basaltic volcano, Italy. J Volcanol Geotherm Res 189:363–374 https://doi.org/10.1016/j.jvolgeores.2009.11.018",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "volcanology magma eruption",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Giordano D, Russell JK, Dingwell DB (2008) Viscosity of magmatic liquids: a model. Earth Planet Sci Lett 271:123–134",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "volcanology magma eruption",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Giordano D, Russell JK, Dingwell DB (2008) Viscosity of magmatic liquids: a model. Earth Planet Sci Lett 271:123–134 https://doi.org/10.1016/j.epsl.2008.03.038",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "volcanology magma eruption",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Corsaro RA, Miraglia L (2009a) Composizione dei vetri dei prodotti eruttati durante l’evento esplosivo parossistico avvenuto a Stromboli il 3 maggio 2009. Internal report no. UFVG2009/22, INGV, Sezione di Catania, Italy. http://www.ct.ingv.it/dmdocuments/RPTVGPTR20090513.pdf",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429. Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "volcanology magma eruption",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Corsaro RA, Miraglia L (2009a) Composizione dei vetri dei prodotti eruttati durante l’evento esplosivo parossistico avvenuto a Stromboli il 3 maggio 2009. Internal report no. UFVG2009/22, INGV, Sezione di Catania, Italy. http://www.ct.ingv.it/dmdocuments/RPTVGPTR20090513.pdf",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "volcanology magma eruption",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Andronico D (2009) Il parossismo eruttivo di Stromboli del 3 maggio 2009: osservazioni di campagna svolte nei giorni successivi. Internal report no. UFVG2009/20, INGV, Sezione di Catania, Italy. http://www.ct.ingv.it/dmdocuments/RPTVSTRCEN20090503.pdf",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "volcanology magma eruption",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Andronico D (2009) Il parossismo eruttivo di Stromboli del 3 maggio 2009: osservazioni di campagna svolte nei giorni successivi. Internal report no. UFVG2009/20, INGV, Sezione di Catania, Italy. http://www.ct.ingv.it/dmdocuments/RPTVSTRCEN20090503.pdf",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "volcanology magma eruption",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "D’Oriano C, Bertagnini A, Pompilio M (2011) Ash erupted during normal activity at Stromboli (Aeolian Islands, Italy) raises questions on how the feeding system works. Bull Volc.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "volcanology magma eruption",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "D’Oriano C, Bertagnini A, Pompilio M (2011) Ash erupted during normal activity at Stromboli (Aeolian Islands, Italy) raises questions on how the feeding system works. Bull Volc. doi: 10.1007/s00445-010-0425-0",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "volcanology magma eruption",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Barberi F, Rosi M, Sodi A (1993) Volcanic hazard assessment at Stromboli based on review of historical data. Acta Vulcanologica 3:173–187",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 1993, official registry records 2001.",
+    "Author not on the record: Rosi, Sodi."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "volcanology magma eruption",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Barberi F, Rosi M, Sodi A (1993) Volcanic hazard assessment at Stromboli based on review of historical data. Acta Vulcanologica 3:173–187",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 1993, official registry records 2001.",
+    "Author not on the record: Rosi, Sodi."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "volcanology magma eruption",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Huppert HE, Sparks RSJ, Turner JS (1984) Some effects of viscosity on the dynamics of replenished magma chambers. J Volcanol Geotherm Res 89:6857–6877",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "volcanology magma eruption",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Huppert HE, Sparks RSJ, Turner JS (1984) Some effects of viscosity on the dynamics of replenished magma chambers. J Volcanol Geotherm Res 89:6857–6877",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "volcanology magma eruption",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Bertagnini A, Métrich N, Francalanci L, Landi P, Tommasini S, Conticelli S (2008) Volcanology and magma geochemistry of the present-day activity: constraints on the feeding system. In: Calvari S, Inguaggiato S, Puglisi G, Ripepe M and Rosi M (eds) The Stromboli volcano: an integrated study of the 2002–2003 eruption. AGU, Washington, pp 19–37. , AGU Geophysical Monograph Series",
+   "status": "MISMATCH",
+   "issues": [
+    "Author not on the record: Métrich."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "volcanology magma eruption",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Bertagnini A, Métrich N, Francalanci L, Landi P, Tommasini S, Conticelli S (2008) Volcanology and magma geochemistry of the present-day activity: constraints on the feeding system. In: Calvari S, Inguaggiato S, Puglisi G, Ripepe M and Rosi M (eds) The Stromboli volcano: an integrated study of the 2002–2003 eruption. AGU, Washington, pp 19–37. doi:10.1029/182GM04 , AGU Geophysical Monograph Series",
+   "status": "MISMATCH",
+   "issues": [
+    "Author not on the record: Métrich."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "volcanology magma eruption",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Bertagnini A, Métrich N, Landi P, Rosi M (2003) Stromboli volcano (Aeolian Archipelago, Italy): an open window on the deep-feeding system of a steady state basaltic volcano. J Geophys Res 108(B7):2336.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "volcanology magma eruption",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Bertagnini A, Métrich N, Landi P, Rosi M (2003) Stromboli volcano (Aeolian Archipelago, Italy): an open window on the deep-feeding system of a steady state basaltic volcano. J Geophys Res 108(B7):2336. doi: 10.1029/2002JB002146",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "listparse",
+   "subject": "ophthalmology retina glaucoma",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "subject": "ophthalmology retina glaucoma",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Harbin TS, Podos SM, Kolker AE, Becker B. Visual field progression in open-angle glaucoma patients presenting with monocular field loss. Trans Sect Ophthalmol Am Acad Ophthalmol Otolaryngol 1976;81:253–257.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 1976, official registry records 2014.",
+    "Author mismatch: cited \"Harbin\", official authors start with \"P.J.G. Ernest\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "ophthalmology retina glaucoma",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Harbin TS, Podos SM, Kolker AE, Becker B. Visual field progression in open-angle glaucoma patients presenting with monocular field loss. Trans Sect Ophthalmol Am Acad Ophthalmol Otolaryngol 1976;81:253–257.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 1976, official registry records 2014.",
+    "Author mismatch: cited \"Harbin\", official authors start with \"P.J.G. Ernest\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "ophthalmology retina glaucoma",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Zeitz O, Galambos P, Wagenfeld L, et al. Glaucoma progression is associated with decreased blood flow velocities in the short posterior ciliary artery. Br J Ophthalmol 2006;90:1245–1248.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "ophthalmology retina glaucoma",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Zeitz O, Galambos P, Wagenfeld L, et al. Glaucoma progression is associated with decreased blood flow velocities in the short posterior ciliary artery. Br J Ophthalmol 2006;90:1245–1248. https://doi.org/10.1136/bjo.2006.093633",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "ophthalmology retina glaucoma",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Healey PR, Mitchell P. Optic disc size in open-angle glaucoma: The Blue Mountains Eye Study. Am J Ophthalmol 1999;128:515–517.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "ophthalmology retina glaucoma",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Healey PR, Mitchell P. Optic disc size in open-angle glaucoma: The Blue Mountains Eye Study. Am J Ophthalmol 1999;128:515–517. https://doi.org/10.1016/S0002-9394(99)00195-6",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "ophthalmology retina glaucoma",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Leske MC, Heijl A, Hyman L, et al. Predictors of long-term progression in the early manifest glaucoma trial. Ophthalmology 2007;114:1965–1972.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "ophthalmology retina glaucoma",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Leske MC, Heijl A, Hyman L, et al. Predictors of long-term progression in the early manifest glaucoma trial. Ophthalmology 2007;114:1965–1972. https://doi.org/10.1016/j.ophtha.2007.03.016",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "ophthalmology retina glaucoma",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Jonas JB, Xu L, Zhang L, Wang Y, Wang Y. Optic disk size in chronic glaucoma: The Beijing Eye Study. Am J Ophthalmol 2006;142:168–170.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "ophthalmology retina glaucoma",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Jonas JB, Xu L, Zhang L, Wang Y, Wang Y. Optic disk size in chronic glaucoma: The Beijing Eye Study. Am J Ophthalmol 2006;142:168–170. https://doi.org/10.1016/j.ajo.2006.01.068",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "ophthalmology retina glaucoma",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Mansour AM. Racial variation of optic disc size. Ophthalmic Res 1991;23:67–72.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "ophthalmology retina glaucoma",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Mansour AM. Racial variation of optic disc size. Ophthalmic Res 1991;23:67–72. https://doi.org/10.1159/000267091",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "ophthalmology retina glaucoma",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Poinoosawmy D, Fontana L, Wu JX, Bunce CW, Hitchings RA. Frequency of asymmetric visual field defects in normal-tension and high-tension glaucoma. Ophthalmology 1998;105:988–991.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "ophthalmology retina glaucoma",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Poinoosawmy D, Fontana L, Wu JX, Bunce CW, Hitchings RA. Frequency of asymmetric visual field defects in normal-tension and high-tension glaucoma. Ophthalmology 1998;105:988–991. https://doi.org/10.1016/S0161-6420(98)96049-3",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "ophthalmology retina glaucoma",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Fontana L, Armas R, Garway-Heath DF, Bunce CV, Poinoosawmy D, Hitchings RA. Clinical factors influencing the visual prognosis of the fellow eyes of normal tension glaucoma patients with unilateral field loss. Br J Ophthalmol 1999;83:1002–1005.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "ophthalmology retina glaucoma",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Fontana L, Armas R, Garway-Heath DF, Bunce CV, Poinoosawmy D, Hitchings RA. Clinical factors influencing the visual prognosis of the fellow eyes of normal tension glaucoma patients with unilateral field loss. Br J Ophthalmol 1999;83:1002–1005. https://doi.org/10.1136/bjo.83.9.1002",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "ophthalmology retina glaucoma",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Wang L, Damji KF, Munger R, et al. Increased disc size in glaucomatous eyes vs normal eyes in the Reykjavik Eye Study. Am J Ophthalmol 2003;135:226–228.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "ophthalmology retina glaucoma",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Wang L, Damji KF, Munger R, et al. Increased disc size in glaucomatous eyes vs normal eyes in the Reykjavik Eye Study. Am J Ophthalmol 2003;135:226–228. https://doi.org/10.1016/S0002-9394(02)01928-1",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "ophthalmology retina glaucoma",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Montgomery DM. Clinical disc biometry in early glaucoma. Ophthalmology 1993;100:52–56.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "ophthalmology retina glaucoma",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Montgomery DM. Clinical disc biometry in early glaucoma. Ophthalmology 1993;100:52–56. https://doi.org/10.1016/S0161-6420(13)31713-8",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "listparse",
+   "subject": "catalysis zeolite hydrogenation",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "subject": "catalysis zeolite hydrogenation",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Neri G, Rizzo G, De Luca L, Corigliano F, Arrigo I, Aricò AS, Donato A (2008) Appl Catal A 350:169",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "catalysis zeolite hydrogenation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Neri G, Rizzo G, De Luca L, Corigliano F, Arrigo I, Aricò AS, Donato A (2008) Appl Catal A 350:169 https://doi.org/10.1016/j.apcata.2008.08.014",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "catalysis zeolite hydrogenation",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Johnson CD, Worrall F (2007) J Mat Chem 17:476",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "catalysis zeolite hydrogenation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Johnson CD, Worrall F (2007) J Mat Chem 17:476 https://doi.org/10.1039/B610865B",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "catalysis zeolite hydrogenation",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Corigliano F, Arrigo I, Catalfamo P, Di Pasquale S, Primerano P (2004) Patent pending no. MI2004A 1766",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "catalysis zeolite hydrogenation",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Corigliano F, Arrigo I, Catalfamo P, Di Pasquale S, Primerano P (2004) Patent pending no. MI2004A 1766",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "catalysis zeolite hydrogenation",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Mäki-Arvela P, Hájek J, Salmi T, Murzin D (2005) Appl Catal A 292:1",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "catalysis zeolite hydrogenation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Mäki-Arvela P, Hájek J, Salmi T, Murzin D (2005) Appl Catal A 292:1 https://doi.org/10.1016/j.apcata.2005.05.045",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "catalysis zeolite hydrogenation",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Plomp AJ, Vuori H, Outi A, Krause I, De Jong KP, Bitter JH (2008) Appl Catal A 351:9",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "catalysis zeolite hydrogenation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Plomp AJ, Vuori H, Outi A, Krause I, De Jong KP, Bitter JH (2008) Appl Catal A 351:9 https://doi.org/10.1016/j.apcata.2008.08.018",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "catalysis zeolite hydrogenation",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Burriesci N, Crisafulli ML, Giordano N, Bart JCJ, Polizzotti G (1984) Zeolites 4:384",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "catalysis zeolite hydrogenation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Burriesci N, Crisafulli ML, Giordano N, Bart JCJ, Polizzotti G (1984) Zeolites 4:384 https://doi.org/10.1016/0144-2449(84)90016-2",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "catalysis zeolite hydrogenation",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Vu H, Gonçalves F, Philippe R, Lamouroux E, Corrias M, Kihn Y, Plee D, Kalck P, Serp P (2006) J Catal 240:18",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "catalysis zeolite hydrogenation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Vu H, Gonçalves F, Philippe R, Lamouroux E, Corrias M, Kihn Y, Plee D, Kalck P, Serp P (2006) J Catal 240:18 https://doi.org/10.1016/j.jcat.2006.03.003",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "catalysis zeolite hydrogenation",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Li H, Yang H, Li H (2007) J Catal 251:233",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "catalysis zeolite hydrogenation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Li H, Yang H, Li H (2007) J Catal 251:233 https://doi.org/10.1016/j.jcat.2007.07.022",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "catalysis zeolite hydrogenation",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Kuzugudenli OE (2004) Key Eng Mater 1427:264",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "catalysis zeolite hydrogenation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Kuzugudenli OE (2004) Key Eng Mater 1427:264 https://doi.org/10.4028/www.scientific.net/KEM.264-268.1427",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "catalysis zeolite hydrogenation",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Aiello R, Nostro A, Crea F, Colella C (1982) Zeolites 2:290",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "catalysis zeolite hydrogenation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Aiello R, Nostro A, Crea F, Colella C (1982) Zeolites 2:290 https://doi.org/10.1016/S0144-2449(82)80072-9",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "listparse",
+   "subject": "control theory nonlinear feedback",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "subject": "control theory nonlinear feedback",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "C. Qian. A homogeneous domination approach for global output feedback stabilization of a class of nonlinear systems. Proceedings of the American Control Conference. Piscataway: IEEE, 2005: 4708–4715.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "control theory nonlinear feedback",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "C. Qian. A homogeneous domination approach for global output feedback stabilization of a class of nonlinear systems. Proceedings of the American Control Conference. Piscataway: IEEE, 2005: 4708–4715.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "control theory nonlinear feedback",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "G. Ju, Y. Wu, W. Sun. Adaptive output feedback asymptotic stabilization of nonholonomic systems with uncertainties. Nonlinear Analysis: Theory, Methods & Applications, 2009, 71(11): 5106–5117.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "control theory nonlinear feedback",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "G. Ju, Y. Wu, W. Sun. Adaptive output feedback asymptotic stabilization of nonholonomic systems with uncertainties. Nonlinear Analysis: Theory, Methods & Applications, 2009, 71(11): 5106–5117. https://doi.org/10.1016/j.na.2009.03.088",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "control theory nonlinear feedback",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "V. Andrieu, L. Praly, A. Astolfi. Nonlinear output feedback design via domination and generalized weighted homogeneity. Proceedings of the IEEE Conference on Decision and Control. Piscataway: IEEE, 2006: 6391–6396.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "control theory nonlinear feedback",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "V. Andrieu, L. Praly, A. Astolfi. Nonlinear output feedback design via domination and generalized weighted homogeneity. Proceedings of the IEEE Conference on Decision and Control. Piscataway: IEEE, 2006: 6391–6396. https://doi.org/10.1109/CDC.2006.377553",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "control theory nonlinear feedback",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "G. Ju, Y. Wu, W. Sun. Output-feedback control for nonholonomic systems with linear growth condition. Journal of Systems Science and Complexity, 2011, 24(5): 862–874.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "control theory nonlinear feedback",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "G. Ju, Y. Wu, W. Sun. Output-feedback control for nonholonomic systems with linear growth condition. Journal of Systems Science and Complexity, 2011, 24(5): 862–874. https://doi.org/10.1007/s11424-011-8447-z",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "control theory nonlinear feedback",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "J. Li, C. Qian, M. T. Frye. A dual-observer design for global output feedback stabilization of nonlinear systems with low-order and highorder nonlinearities. International Journal of Robust and Nonlinear Control, 2009, 19(15): 1697–1720.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2009, official registry records 2007."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "control theory nonlinear feedback",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "J. Li, C. Qian, M. T. Frye. A dual-observer design for global output feedback stabilization of nonlinear systems with low-order and highorder nonlinearities. International Journal of Robust and Nonlinear Control, 2009, 19(15): 1697–1720. https://doi.org/10.1002/rnc.1401",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "control theory nonlinear feedback",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "S. S. Ge, Z. Wang, T. H. Lee. Adaptive stabilization of uncertain nonholonomic systems by state and output feedback. Automatica, 2003, 39(8): 1451–1460.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "control theory nonlinear feedback",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "S. S. Ge, Z. Wang, T. H. Lee. Adaptive stabilization of uncertain nonholonomic systems by state and output feedback. Automatica, 2003, 39(8): 1451–1460. https://doi.org/10.1016/S0005-1098(03)00119-5",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "control theory nonlinear feedback",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "X. Zheng, Y. Wu. Adaptive output feedback stabilization for nonholonomic systems with strong nonlinear drifts. Nonlinear Analysis: Theory, Methods & Applications, 2009, 70(2): 904–920.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "control theory nonlinear feedback",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "X. Zheng, Y. Wu. Adaptive output feedback stabilization for nonholonomic systems with strong nonlinear drifts. Nonlinear Analysis: Theory, Methods & Applications, 2009, 70(2): 904–920. https://doi.org/10.1016/j.na.2008.01.037",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "control theory nonlinear feedback",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Z. Xi, G. Feng, Z. Jiang, et al. Output feedback exponential stabilization of uncertain chained systems. Journal of Franklin Institute, 2007, 344(1): 36–57.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "control theory nonlinear feedback",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Z. Xi, G. Feng, Z. Jiang, et al. Output feedback exponential stabilization of uncertain chained systems. Journal of Franklin Institute, 2007, 344(1): 36–57. https://doi.org/10.1016/j.jfranklin.2005.10.002",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "control theory nonlinear feedback",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "J. Polendo, J. A. Franz, C. Qian. Homogeneous domination design using dual observers: a tool for global output feedback stabilization of nonlinear systems with polynomially growing unmeasurable states. Proceedings of the IEEE International Conference on Control and Automation. Piscataway: IEEE, 2007: 1507–1512.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "control theory nonlinear feedback",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "J. Polendo, J. A. Franz, C. Qian. Homogeneous domination design using dual observers: a tool for global output feedback stabilization of nonlinear systems with polynomially growing unmeasurable states. Proceedings of the IEEE International Conference on Control and Automation. Piscataway: IEEE, 2007: 1507–1512.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "control theory nonlinear feedback",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "J. Polendo, C. Qian. A dual observer method for the global stabilization of nonlinear systems with limited and uncertain information. Proceedings of the American Control Conference. Piscataway: IEEE, 2007: 2600–2605.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "control theory nonlinear feedback",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "J. Polendo, C. Qian. A dual observer method for the global stabilization of nonlinear systems with limited and uncertain information. Proceedings of the American Control Conference. Piscataway: IEEE, 2007: 2600–2605.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "listparse",
+   "subject": "meteorology monsoon cyclone",
+   "n": 10,
+   "parsed": 9
+  },
+  {
+   "kind": "ref",
+   "subject": "meteorology monsoon cyclone",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Betts AK, Jakob C (2002) Evaluation of the diurnal cycle of precipitation, surface thermodynamics, and surface fluxes in the ECMWF model using LBA data. J Geophys Res—Atmosphere 107(D20): 8045.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "meteorology monsoon cyclone",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Betts AK, Jakob C (2002) Evaluation of the diurnal cycle of precipitation, surface thermodynamics, and surface fluxes in the ECMWF model using LBA data. J Geophys Res—Atmosphere 107(D20): 8045. doi: 10.1029/2001JD000427",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "meteorology monsoon cyclone",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Charney JG (1975) Dynamics of deserts and drought in the Sahel. Q J R Meteorol Soc 101: 193–202",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "meteorology monsoon cyclone",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Charney JG (1975) Dynamics of deserts and drought in the Sahel. Q J R Meteorol Soc 101: 193–202 https://doi.org/10.1002/qj.49710142802",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "meteorology monsoon cyclone",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Couvreux F, Rio C, Guichard F, Lothon M, Canut G, Bouniol D, Gounou A (2012) Initiation of daytime local convection in a semi-arid region analysed with high-resolution simulations and AMMA observations. Q J R Meteorol Soc 138: 56–71.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "meteorology monsoon cyclone",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Couvreux F, Rio C, Guichard F, Lothon M, Canut G, Bouniol D, Gounou A (2012) Initiation of daytime local convection in a semi-arid region analysed with high-resolution simulations and AMMA observations. Q J R Meteorol Soc 138: 56–71. doi: 10.1002/qj.903",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "meteorology monsoon cyclone",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Gounou A (2011) The driving processes behind the diurnal cycles of the West African Monsoon. PhD thesis, Université Paul Sabatier, Toulouse III",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "meteorology monsoon cyclone",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Gounou A (2011) The driving processes behind the diurnal cycles of the West African Monsoon. PhD thesis, Université Paul Sabatier, Toulouse III",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "meteorology monsoon cyclone",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Boone A,de Rosnay P, Basalmo P, Beljaars A, Chopin F, Decharme B, Delire C, Ducharne A, Gascoin S, Grippa M, Guichard F, Gusev Y, Harris P, Jarlan L, Kergoat L, Mougin E, Nasonova O, Norgaard A, Orgeval T, Ottlé C, Poccard-Leclercq I, Polcher J, Sandholt I, Saux-Picart S, Taylor C, Xue Y (2009) The AMMA Land Surface Model Intercomparison Project. Bull Am Meteorol Soc 90(12): 1865–1880.",
+   "status": "MISMATCH",
+   "issues": [
+    "Author not on the record: Basalmo."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "meteorology monsoon cyclone",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Boone A,de Rosnay P, Basalmo P, Beljaars A, Chopin F, Decharme B, Delire C, Ducharne A, Gascoin S, Grippa M, Guichard F, Gusev Y, Harris P, Jarlan L, Kergoat L, Mougin E, Nasonova O, Norgaard A, Orgeval T, Ottlé C, Poccard-Leclercq I, Polcher J, Sandholt I, Saux-Picart S, Taylor C, Xue Y (2009) The AMMA Land Surface Model Intercomparison Project. Bull Am Meteorol Soc 90(12): 1865–1880. doi: 10.1175/2009BAMS2786.1",
+   "status": "MISMATCH",
+   "issues": [
+    "Author not on the record: Basalmo."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "meteorology monsoon cyclone",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Fink AH, Vincent DG, Ermert V (2006) Rainfall types in the West African Sudanian Zone during the Summer Monsoon 2002. Mon Weather Rev 134: 2143–2164",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "meteorology monsoon cyclone",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Fink AH, Vincent DG, Ermert V (2006) Rainfall types in the West African Sudanian Zone during the Summer Monsoon 2002. Mon Weather Rev 134: 2143–2164 https://doi.org/10.1175/MWR3182.1",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "meteorology monsoon cyclone",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Bouniol D, Couvreux F, Kamsu-Tamo PH, Leplay M, Guichard F, Favot F, O’Connor EJ (2012) Diurnal and seasonal cycles of cloud occurrences, types and radiative impact over West Africa. J Appl Meteorol.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "meteorology monsoon cyclone",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Bouniol D, Couvreux F, Kamsu-Tamo PH, Leplay M, Guichard F, Favot F, O’Connor EJ (2012) Diurnal and seasonal cycles of cloud occurrences, types and radiative impact over West Africa. J Appl Meteorol. doi: 10.1175/JAMC-D-11-051.1",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "meteorology monsoon cyclone",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Guichard F, Petch C, Redelsperger JL, Bechtold P, Chaboureau JP, Cheinet S, Grabowski W, Grenier H, Jones CG, Köhler M, Piriou JM, Tailleux R, Tomasini M (2004) Modelling the diurnal cycle of deep precipitating convection over land with cloud-resolving models and single-column models. Q J R Meteorol Soc 130: 3139–3172",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "meteorology monsoon cyclone",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Guichard F, Petch C, Redelsperger JL, Bechtold P, Chaboureau JP, Cheinet S, Grabowski W, Grenier H, Jones CG, Köhler M, Piriou JM, Tailleux R, Tomasini M (2004) Modelling the diurnal cycle of deep precipitating convection over land with cloud-resolving models and single-column models. Q J R Meteorol Soc 130: 3139–3172 https://doi.org/10.1256/qj.03.145",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "meteorology monsoon cyclone",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Goutorbe JP, Lebel T, Tinga A, Bessemoulin P, Brouwer J, Dolman A, Engman E, Gash J, Hoepffner M, Kabat P, Kerr Y, Monteny B, Prince S, Said F, Sellers P, Wallace J (1994) Hapex-Sahel: a large-scale study of land–atmosphere interactions in the semi-arid tropics. Ann Geophys 12: 53–64",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "meteorology monsoon cyclone",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Goutorbe JP, Lebel T, Tinga A, Bessemoulin P, Brouwer J, Dolman A, Engman E, Gash J, Hoepffner M, Kabat P, Kerr Y, Monteny B, Prince S, Said F, Sellers P, Wallace J (1994) Hapex-Sahel: a large-scale study of land–atmosphere interactions in the semi-arid tropics. Ann Geophys 12: 53–64 https://doi.org/10.1007/s00585-994-0053-0",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "meteorology monsoon cyclone",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Dolman AJ, Culf AD, Bessemoulin P (1997) Observations of boundary layer developments during the Hapex–Sahel intensive observation period. J Hydrol 188–189:998–1016",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"developments\" is not in the official title \"Observations of boundary layer development during the HAPEX-Sahel intensive observation period\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "meteorology monsoon cyclone",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Dolman AJ, Culf AD, Bessemoulin P (1997) Observations of boundary layer developments during the Hapex–Sahel intensive observation period. J Hydrol 188–189:998–1016 https://doi.org/10.1016/S0022-1694(96)03180-0",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"developments\" is not in the official title \"Observations of boundary layer development during the HAPEX-Sahel intensive observation period\"."
+   ]
+  },
+  {
+   "kind": "listparse",
+   "subject": "superconductivity cuprate lattice",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "subject": "superconductivity cuprate lattice",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Feature abstract: Towards a complete theory of high T c. Nat. Phys. 2, 138 (2006)",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "This reference prints no title and no DOI, so it cannot be checked automatically. Verify it by hand; this is not a sign of fabrication."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "superconductivity cuprate lattice",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Feature abstract: Towards a complete theory of high T c. Nat. Phys. 2, 138 (2006) https://doi.org/10.1038/nphys253",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"feature, abstract, nat, phys\" is not in the official title \"Towards a complete theory of high Tc\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "superconductivity cuprate lattice",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Li, Y., et al.: Hidden magnetic excitation in the pseudogap phase of a high-T c superconductor. Nature 468, 283 (2010)",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "This reference prints no title and no DOI, so it cannot be checked automatically. Verify it by hand; this is not a sign of fabrication."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "superconductivity cuprate lattice",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Li, Y., et al.: Hidden magnetic excitation in the pseudogap phase of a high-T c superconductor. Nature 468, 283 (2010) https://doi.org/10.1038/nature09477",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "superconductivity cuprate lattice",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Lee, B.S., Nasu, K.: Stationary localized modes in an anharmonic molecular crystal model. Phys. Lett. A 167, 205 (1992)",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "This reference prints no title and no DOI, so it cannot be checked automatically. Verify it by hand; this is not a sign of fabrication."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "superconductivity cuprate lattice",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Lee, B.S., Nasu, K.: Stationary localized modes in an anharmonic molecular crystal model. Phys. Lett. A 167, 205 (1992) https://doi.org/10.1016/0375-9601(92)90229-F",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "superconductivity cuprate lattice",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Pytte, E., Feder, J.: Theory of a structural phase transition in perovskite-type crystals. Phys. Rev. 187, 1077 (1969)",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "This reference prints no title and no DOI, so it cannot be checked automatically. Verify it by hand; this is not a sign of fabrication."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "superconductivity cuprate lattice",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Pytte, E., Feder, J.: Theory of a structural phase transition in perovskite-type crystals. Phys. Rev. 187, 1077 (1969) https://doi.org/10.1103/PhysRev.187.1077",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "superconductivity cuprate lattice",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Nishimoto, S., Jeckelmann, E., Scalapino, D.J.: Current-current correlations in the three-band model for two-leg CuO ladders: density-matrix renormalization group study. Phys. Rev. B 79, 205115 (2009)",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "This reference prints no title and no DOI, so it cannot be checked automatically. Verify it by hand; this is not a sign of fabrication."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "superconductivity cuprate lattice",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Nishimoto, S., Jeckelmann, E., Scalapino, D.J.: Current-current correlations in the three-band model for two-leg CuO ladders: density-matrix renormalization group study. Phys. Rev. B 79, 205115 (2009)",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "This reference prints no title and no DOI, so it cannot be checked automatically. Verify it by hand; this is not a sign of fabrication."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "superconductivity cuprate lattice",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Strassle, S., Graneli, B., Mali, M., Roos, J., Keller, H.: Absence of orbital currents in superconducting YBa2Cu4O8 using a Zeeman-perturbed nuclear-quadrupole-resonance technique. Phys. Rev. Lett. 106, 097003 (2011)",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "This reference prints no title and no DOI, so it cannot be checked automatically. Verify it by hand; this is not a sign of fabrication."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "superconductivity cuprate lattice",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Strassle, S., Graneli, B., Mali, M., Roos, J., Keller, H.: Absence of orbital currents in superconducting YBa2Cu4O8 using a Zeeman-perturbed nuclear-quadrupole-resonance technique. Phys. Rev. Lett. 106, 097003 (2011) https://doi.org/10.1103/PhysRevLett.106.097003",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "superconductivity cuprate lattice",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Greiter, M., Thomale, R.: No evidence for spontaneous orbital currents in numerical studies of three-band models for the CuO planes of high temperature superconductors. Phys. Rev. Lett. 99, 027005 (2007)",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "This reference prints no title and no DOI, so it cannot be checked automatically. Verify it by hand; this is not a sign of fabrication."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "superconductivity cuprate lattice",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Greiter, M., Thomale, R.: No evidence for spontaneous orbital currents in numerical studies of three-band models for the CuO planes of high temperature superconductors. Phys. Rev. Lett. 99, 027005 (2007) https://doi.org/10.1103/PhysRevLett.99.027005",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "superconductivity cuprate lattice",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Teh, C.G.R., Lee, B.S., Koo, W.K.: Exact modes in a non-linear crystal lattice. In: Chung, B.K., et al. (eds.) Yang-Baxter Systems, Non-linear Models and their Applications: Proc. APCTP-Nankai Symposium, Seoul, Korea, 20–23 October 1998, pp. 155–159. World Scientific, Singapore (2000)",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "This reference prints no title and no DOI, so it cannot be checked automatically. Verify it by hand; this is not a sign of fabrication."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "superconductivity cuprate lattice",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Teh, C.G.R., Lee, B.S., Koo, W.K.: Exact modes in a non-linear crystal lattice. In: Chung, B.K., et al. (eds.) Yang-Baxter Systems, Non-linear Models and their Applications: Proc. APCTP-Nankai Symposium, Seoul, Korea, 20–23 October 1998, pp. 155–159. World Scientific, Singapore (2000)",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "This reference prints no title and no DOI, so it cannot be checked automatically. Verify it by hand; this is not a sign of fabrication."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "superconductivity cuprate lattice",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Bussmann-Holder, A., Bishop, A.R., Batistic, I.: Phys. Rev. B 43, 13728 (1991)",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "This reference prints no title and no DOI, so it cannot be checked automatically. Verify it by hand; this is not a sign of fabrication."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "superconductivity cuprate lattice",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Bussmann-Holder, A., Bishop, A.R., Batistic, I.: Phys. Rev. B 43, 13728 (1991) https://doi.org/10.1103/PhysRevB.43.13728",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "superconductivity cuprate lattice",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Lee, P.A.: From high temperature superconductivity to quantum spin liquid: progress in strong correlation physics. Rep. Prog. Phys. 71, 012501 (2008)",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "This reference prints no title and no DOI, so it cannot be checked automatically. Verify it by hand; this is not a sign of fabrication."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "superconductivity cuprate lattice",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Lee, P.A.: From high temperature superconductivity to quantum spin liquid: progress in strong correlation physics. Rep. Prog. Phys. 71, 012501 (2008)",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "This reference prints no title and no DOI, so it cannot be checked automatically. Verify it by hand; this is not a sign of fabrication."
+   ]
+  },
+  {
+   "kind": "listparse",
+   "subject": "musicology harmony acoustics",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "subject": "musicology harmony acoustics",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Hart, C.W.M., Arnold, R. and Goodale, Jane C. (1988), The Tiwi of North Australia. 3rd ed.New York: Holt, Rhinehart and Winston.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 1988, official registry records 1961.",
+    "Author mismatch: cited \"Hart\", official authors start with \"Asen Balikci, C. W. M. Hart\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "musicology harmony acoustics",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Hart, C.W.M., Arnold, R. and Goodale, Jane C. (1988), The Tiwi of North Australia. 3rd ed.New York: Holt, Rhinehart and Winston.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 1988, official registry records 1961.",
+    "Author mismatch: cited \"Hart\", official authors start with \"Asen Balikci, C. W. M. Hart\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "musicology harmony acoustics",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Bell, Diane (2008), Kungun Ngarrindjeri Miminar Yunnan: Listen to the Ngarrindjeri Women Speaking. Melbourne: Spinifex Press.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2008, official registry records 2004.",
+    "Author mismatch: cited \"Bell\", official authors start with \"David Kirkby\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "musicology harmony acoustics",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Bell, Diane (2008), Kungun Ngarrindjeri Miminar Yunnan: Listen to the Ngarrindjeri Women Speaking. Melbourne: Spinifex Press.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2008, official registry records 2004.",
+    "Author mismatch: cited \"Bell\", official authors start with \"David Kirkby\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "musicology harmony acoustics",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Treloyn, Sally (2006), ‘Songs That Pull: Jadmi Junba from the Kimberley Region of Northwest Australia’. PhD thesis, University of Sydney.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "musicology harmony acoustics",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Treloyn, Sally (2006), ‘Songs That Pull: Jadmi Junba from the Kimberley Region of Northwest Australia’. PhD thesis, University of Sydney.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "musicology harmony acoustics",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Lee, Jennifer R. (1988), ‘Tiwi: A Language Struggling to Survive’. In: Work Papers of the Summer Institute of Linguistics, Australian Aborigines and Islanders Branch Australian Aborigines and IslandersB13, 75–96. Darwin, Summer Institute of Linguistics.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 1988, official registry records 2006.",
+    "Author not on the record: Jennifer."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "musicology harmony acoustics",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Lee, Jennifer R. (1988), ‘Tiwi: A Language Struggling to Survive’. In: Work Papers of the Summer Institute of Linguistics, Australian Aborigines and Islanders Branch Australian Aborigines and IslandersB13, 75–96. Darwin, Summer Institute of Linguistics.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 1988, official registry records 2006.",
+    "Author not on the record: Jennifer."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "musicology harmony acoustics",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Grau, Andreée (1983), ‘Dreaming, Dancing, Kinship: The Study of Yoi, the Dance of the Tiwi of Melville and Bathurst Islands, North Australia’, PhD thesis, The Queen’s University of Belfast.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "musicology harmony acoustics",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Grau, Andreée (1983), ‘Dreaming, Dancing, Kinship: The Study of Yoi, the Dance of the Tiwi of Melville and Bathurst Islands, North Australia’, PhD thesis, The Queen’s University of Belfast.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "musicology harmony acoustics",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Osborne, Charles R. (1989), Tiwi Chanted Verse. Unpublished Microfilm. University Microform International.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "musicology harmony acoustics",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Osborne, Charles R. (1989), Tiwi Chanted Verse. Unpublished Microfilm. University Microform International.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "musicology harmony acoustics",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Ritchie, Patrick H. (1934), North of the Never Never. Sydney: Angus and Robertson.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 1934, official registry records 1936.",
+    "Author mismatch: cited \"Ritchie\", official authors start with \"R. Lauriston Sharp\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "musicology harmony acoustics",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Ritchie, Patrick H. (1934), North of the Never Never. Sydney: Angus and Robertson.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 1934, official registry records 1936.",
+    "Author mismatch: cited \"Ritchie\", official authors start with \"R. Lauriston Sharp\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "musicology harmony acoustics",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Goodale, Jane C. (1970), ‘An Example of Ritual Change Among the Tiwi of Melville Island’, in Arnold R.Pilling, and Richard A.Waterman (eds), Diprotodon to Detribalization: Studies of Change among Australian Aborigines. East Lansing: Michigan State University Press, 350–366.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "musicology harmony acoustics",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Goodale, Jane C. (1970), ‘An Example of Ritual Change Among the Tiwi of Melville Island’, in Arnold R.Pilling, and Richard A.Waterman (eds), Diprotodon to Detribalization: Studies of Change among Australian Aborigines. East Lansing: Michigan State University Press, 350–366.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "musicology harmony acoustics",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Venbrux, Eric (1995), A Death in the Tiwi Islands. Conflict, Ritual and Social Life in an Australian Aboriginal Community. Cambridge: Cambridge University Press.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 1995, official registry records 1996.",
+    "Author mismatch: cited \"Venbrux\", official authors start with \"L. R. Hiatt, Eric Venbrux\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "musicology harmony acoustics",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Venbrux, Eric (1995), A Death in the Tiwi Islands. Conflict, Ritual and Social Life in an Australian Aboriginal Community. Cambridge: Cambridge University Press.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 1995, official registry records 1996.",
+    "Author mismatch: cited \"Venbrux\", official authors start with \"L. R. Hiatt, Eric Venbrux\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "musicology harmony acoustics",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Magowan, Fiona (2007), Melodies of Mourning: Music and Emotion in Northern Australia. Oxford: James Currey.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2007, official registry records 2008.",
+    "Author mismatch: cited \"Magowan\", official authors start with \"Sandy Toussaint\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "musicology harmony acoustics",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Magowan, Fiona (2007), Melodies of Mourning: Music and Emotion in Northern Australia. Oxford: James Currey.",
+   "status": "MISMATCH",
+   "issues": [
+    "Publication year mismatch: cited as 2007, official registry records 2008.",
+    "Author mismatch: cited \"Magowan\", official authors start with \"Sandy Toussaint\"."
+   ]
+  },
+  {
+   "kind": "listparse",
+   "subject": "immunology dendritic cytokine",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "subject": "immunology dendritic cytokine",
+   "variant": "printed",
+   "hasDoi": false,
+   "text": "Lu J, Wiedemann H, Timpl R, Reid KB: Similarity in structure between C1q and the collectins as judged by electron microscopy. Behring Inst Mitt. 1993, 6-16.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "immunology dendritic cytokine",
+   "variant": "with_doi",
+   "hasDoi": false,
+   "text": "Lu J, Wiedemann H, Timpl R, Reid KB: Similarity in structure between C1q and the collectins as judged by electron microscopy. Behring Inst Mitt. 1993, 6-16.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "immunology dendritic cytokine",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Chaka W, Verheul AF, Vaishnav VV, Cherniak R, Scharringa J, Verhoef J, Snippe H, Hoepelman AI: Induction of TNF-alpha in human peripheral blood mononuclear cells by the mannoprotein of Cryptococcus neoformans involves human mannose binding protein. J Immunol. 1997, 159: 2979-85.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "immunology dendritic cytokine",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Chaka W, Verheul AF, Vaishnav VV, Cherniak R, Scharringa J, Verhoef J, Snippe H, Hoepelman AI: Induction of TNF-alpha in human peripheral blood mononuclear cells by the mannoprotein of Cryptococcus neoformans involves human mannose binding protein. J Immunol. 1997, 159: 2979-85. https://doi.org/10.4049/jimmunol.159.6.2979",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "immunology dendritic cytokine",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Sheriff S, Chang CY, Ezekowitz RA: Human mannose-binding protein carbohydrate recognition domain trimerizes through a triple alpha-helical coiled-coil. Nat Struct Biol. 1994, 1: 789-94.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "immunology dendritic cytokine",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Sheriff S, Chang CY, Ezekowitz RA: Human mannose-binding protein carbohydrate recognition domain trimerizes through a triple alpha-helical coiled-coil. Nat Struct Biol. 1994, 1: 789-94. 10.1038/nsb1194-789.",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"alpha\" is not in the official title \"Human mannose-binding protein carbohydrate recognition domain trimerizes through a triple α-helical coiled-coil\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "immunology dendritic cytokine",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Banchereau J, Briere F, Caux C, Davoust J, Lebecque S, Liu YJ, Pulendran B, Palucka K: Immunobiology of dendritic cells. Annu Rev Immunol. 2000, 18: 767-811.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "immunology dendritic cytokine",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Banchereau J, Briere F, Caux C, Davoust J, Lebecque S, Liu YJ, Pulendran B, Palucka K: Immunobiology of dendritic cells. Annu Rev Immunol. 2000, 18: 767-811. 10.1146/annurev.immunol.18.1.767.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "immunology dendritic cytokine",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Banchereau J, Steinman RM: Dendritic cells and the control of immunity. Nature. 1998, 392: 245-52.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "immunology dendritic cytokine",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Banchereau J, Steinman RM: Dendritic cells and the control of immunity. Nature. 1998, 392: 245-52. 10.1038/32588.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "immunology dendritic cytokine",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Hakansson K, Lim NK, Hoppe HJ, Reid KB: Crystal structure of the trimeric alpha-helical coiled-coil and the three lectin domains of human lung surfactant protein D. Structure. 1999, 7: 255-64.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "immunology dendritic cytokine",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Hakansson K, Lim NK, Hoppe HJ, Reid KB: Crystal structure of the trimeric alpha-helical coiled-coil and the three lectin domains of human lung surfactant protein D. Structure. 1999, 7: 255-64. 10.1016/S0969-2126(99)80036-7.",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"alpha\" is not in the official title \"Crystal structure of the trimeric α-helical coiled-coil and the three lectin domains of human lung surfactant protein D\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "immunology dendritic cytokine",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Sallusto F, Cella M, Danieli C, Lanzavecchia A: Dendritic cells use macropinocytosis and the mannose receptor to concentrate macromolecules in the major histocompatibility complex class II compartment: downregulation by cytokines and bacterial products. J Exp Med. 1995, 182: 389-400.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "immunology dendritic cytokine",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Sallusto F, Cella M, Danieli C, Lanzavecchia A: Dendritic cells use macropinocytosis and the mannose receptor to concentrate macromolecules in the major histocompatibility complex class II compartment: downregulation by cytokines and bacterial products. J Exp Med. 1995, 182: 389-400. 10.1084/jem.182.2.389.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "immunology dendritic cytokine",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Brinker KG, Garner H, Wright JR: Surfactant protein A modulates the differentiation of murine bone marrow-derived dendritic cells. Am J Physiol Lung Cell Mol Physiol. 2003, 284: L232-41.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "immunology dendritic cytokine",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Brinker KG, Garner H, Wright JR: Surfactant protein A modulates the differentiation of murine bone marrow-derived dendritic cells. Am J Physiol Lung Cell Mol Physiol. 2003, 284: L232-41. https://doi.org/10.1152/ajplung.00187.2002",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "immunology dendritic cytokine",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Stamme C, Muller M, Hamann L, Gutsmann T, Seydel U: Surfactant protein a inhibits lipopolysaccharide-induced immune cell activation by preventing the interaction of lipopolysaccharide with lipopolysaccharide-binding protein. Am J Respir Cell Mol Biol. 2002, 27: 353-60.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "immunology dendritic cytokine",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Stamme C, Muller M, Hamann L, Gutsmann T, Seydel U: Surfactant protein a inhibits lipopolysaccharide-induced immune cell activation by preventing the interaction of lipopolysaccharide with lipopolysaccharide-binding protein. Am J Respir Cell Mol Biol. 2002, 27: 353-60. https://doi.org/10.1165/rcmb.4812",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "subject": "immunology dendritic cytokine",
+   "variant": "printed",
+   "hasDoi": true,
+   "text": "Svensson M, Stockinger B, Wick MJ: Bone marrow-derived dendritic cells can process bacteria for MHC-I and MHC-II presentation to T cells. J Immunol. 1997, 158: 4229-36.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "subject": "immunology dendritic cytokine",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Svensson M, Stockinger B, Wick MJ: Bone marrow-derived dendritic cells can process bacteria for MHC-I and MHC-II presentation to T cells. J Immunol. 1997, 158: 4229-36. https://doi.org/10.4049/jimmunol.158.9.4229",
+   "status": "VERIFIED",
+   "issues": []
+  }
+ ]
+}

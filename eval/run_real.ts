@@ -38,7 +38,8 @@ if (existsSync(outPath)) {
   try {
     const prev = JSON.parse(readFileSync(outPath, 'utf8'));
     for (const r of (prev.rows || [])) {
-      if (r.kind === 'listparse' || (r.status && r.status !== 'UNABLE_TO_VERIFY')) {
+      // KEEP_UNABLE=1 reuses service-limit rows too, to re-check only the answered ones after a code change.
+      if (r.kind === 'listparse' || (r.status && (process.env.KEEP_UNABLE === '1' || r.status !== 'UNABLE_TO_VERIFY'))) {
         cachedMap.set(rowKey(r), r);
       }
     }

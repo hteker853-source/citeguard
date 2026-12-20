@@ -7,6 +7,8 @@ export interface ParsedCitation {
   title: string;
   doi: string | null;
   claimSentence: string;
+  /** The reference prints no title (physics and chemistry styles). */
+  titleless?: boolean;
 }
 
 const DOI_RE = /\b(10\.\d{4,9}\/[-._;()/:<>#A-Za-z0-9]+)/i;
@@ -114,13 +116,14 @@ export function parseReference(raw0: string): { authors: string; year: number | 
       cleaned = after;
     }
   }
-  const raw = unglueInitials(cleaned);
+  const raw = unglueInitials(cleaned.replace(/<\/?(?:i|b|em|strong|sub|sup)>/gi, '').replace(/(\p{Ll})(?=\p{Lu}\.)/gu, '$1 '));
   // Remove URLs, DOIs, and arXiv IDs (e.g. arXiv:2008.12345 whose YYMM looks like year 2008!) before year/title parsing
   const noUrl = raw
     .replace(/https?:\/\/\S+/gi, '')
     .replace(/\bdoi:\s*\S+/gi, '')
     .replace(/\barxiv\s*(?:preprint\s*)?[:\s]+\d{4}\.\d{4,5}(?:v\d+)?\b/gi, '')
     .replace(DOI_RE, '')
+    .replace(/[([]?\s*(?:last\s+)?(?:accessed|retrieved|visited|cited)\s*(?:on\s+)?:?\s*(?:\d{1,2}[ ./-])?(?:\p{L}+\.?\s+)?(?:\d{1,2},?\s+)?(?:19|20)\d{2}[)\]]?/giu, '')
     .trim();
   const parenYear = noUrl.match(/\((?:[A-Za-z]+\.?\s+)?((?:19|20)\d{2})[a-z]?(?:,[^)]*)?\)/);
   // Ignore 4-digit page numbers (pp. 2008-2016) or volume/art numbers when extracting bare years
@@ -142,7 +145,8 @@ export function parseReference(raw0: string): { authors: string; year: number | 
   let authors = '';
   let rest = noUrl;
   let title = '';
-  let year: string | undefined = parenYear?.[1] ?? vancouverYear?.[1] ?? bareYears[bareYears.length - 1]?.[1];
+  const lettered = noUrl.match(/(?<![\w/.-])((?:19|20)\d{2})[a-d](?=[.,)\]:])/);
+  let year: string | undefined = parenYear?.[1] ?? vancouverYear?.[1] ?? lettered?.[1] ?? bareYears[bareYears.length - 1]?.[1];
 
   const vancouverRaw = noUrl.match(/^((?:[^.,;()]+ \p{Lu}{1,4})(?:, [^.,;()]+ \p{Lu}{1,4})*(?:, et al)?)\.\s+/u);
   // Guard against "Thomas G. Dietterich. Title." (single Given M. followed by Surname. Title.)
@@ -195,6 +199,20 @@ export function parseReference(raw0: string): { authors: string; year: number | 
     const m = rest.match(/^((?:\b(?:vs|cf|e\.g|i\.e|St|Dr|U\.S)\.|\d\.\d|\b\p{Lu}\.|[^.?!]){4,300}[?!]?)/u);
     title = m ? m[1] : rest.slice(0, 140);
   }
+  // Springer / BMC style: "Chaka W, Verheul AF: Title. Journal" and "Lee, B.S., Nasu, K.: Title. Journal".
+  const colon = noUrl.match(/^((?:(?:(?:de|van|von|der|da|di|le|la)\s+)*\p{Lu}[\p{L}'’\-]+(?:,\s*(?:\p{Lu}\.[\s-]*)+|\s+\p{Lu}{1,4}(?![\p{L}]))(?:,\s*(?:and\s+)?|\s+and\s+|\s*&\s*)?)+(?:,?\s*et al\.?,?)?)\s*:\s+(\p{Lu}.+)$/u);
+  if (colon) {
+    authors = colon[1];
+    title = colon[2].split(/(?<=[\p{Ll}\d)\]]{2})[.?]\s+/u)[0];
+  }
+  // "Title, in: Proceedings …" — the venue is not part of the title.
+  title = title.replace(/,\s*in:\s.*$/i, '').replace(/,\s+in\s+(?=(?:proc\b|proceedings|international|ieee|acm|\d{4}\s)).*$/i, '');
+  // Physics and chemistry styles print no title: what is left is the author list or a proceedings label.
+  if (/^(?:(?:\p{Lu}\.\s*){1,3}[\p{L}'’\-]+(?:,\s*(?:and\s+)?|\s+and\s+)){2,}/u.test(title) || /(?:,\s*(?:\p{Lu}\.\s*)+){2,}.*\bet al\b/u.test(title) || /,\s*eds?\.?$/i.test(title)) title = '';
+  // Nature style: "Surname, X. et al. J. Name 9, 81–88 (2016)." Only the journal follows "et al.".
+  if (/\bet al\.,?\s+(?:\p{Lu}\p{L}*\.?\s+(?:(?:of|&|and)\s+)?){1,6}\d+,\s*[A-Z]?\d+(?:\s*[–-]\s*\d+)?\s*\((?:19|20)\d{2}\)\.?\s*(?:https?:\S+)?$/u.test(raw.trim())) title = '';
+  // "Surname OE (2004) Key Eng Mater 1427:264": journal and page only.
+  if (/\((?:19|20)\d{2}[a-z]?\)\s+(?:\p{Lu}\p{L}*\.?\s+){1,6}\d+(?:[–-]\d+)?:\s*\d+(?:[–-]\d+)?\.?\s*(?:https?:\S+)?$/u.test(raw.trim())) title = '';
   const cleanTitle = title.replace(/,?\s*(?:19|20)\d{2}[a-z]?$/, '').replace(/[,.\s]+$/, '').trim();
   return { authors: authors.replace(/[.,\s]+$/, '').trim(), year: year ? parseInt(year, 10) : null, title: cleanTitle };
 }
@@ -280,6 +298,7 @@ export function extractCitations(fullText: string): ParsedCitation[] {
       firstAuthorLast,
       year,
       title: title || raw.slice(0, 90),
+      titleless: !title,
       doi,
       claimSentence,
     };

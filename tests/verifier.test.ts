@@ -417,3 +417,52 @@ test('verifier: "Noncausal" against "Non-Causal" is not a dropped negation', asy
     assert.equal(out.status, 'VERIFIED', out.issues.join('; '));
   } finally { restore(); }
 });
+
+test('parser: venue, access date, lettered year and title-less physics styles', () => {
+  const ref = (t: string) => extractCitations(`References\n${t}`)[0];
+  assert.equal(ref('M. Hernando, E. Gambao, A robot teleprogramming architecture, in: Proceedings 2003 IEEE/ASME Conference on Mechatronics, 2003, pp. 1113-1118.').title, 'A robot teleprogramming architecture');
+  assert.equal(ref('Henderson, J.A. 2009. Modeled vegetation zones of Washington. Available from https://example.org/x (accessed 6 April 2021).').year, 2009);
+  assert.equal(ref('Azuma, D.L., and Dunham, P.A. 2004a. Timber resource statistics for eastern Oregon, 1999. Resource Bulletin.').year, 2004);
+  assert.equal(ref('D. Kim, G. Sandi, J. R. Croy, K. G. Gallagher, and M. M. Thackeray, <i>J. Electrochem. Soc.</i>, <b>160</b>, A31 (2013). https://doi.org/10.1149/2.049301jes').titleless, true);
+  assert.equal(ref('Albrecht, S. et al. Energy Environ. Sci. 9, 81–88 (2016).').titleless, true);
+  assert.equal(ref('Smith, J. et al. Deep learning for graphs. Nature 9, 81–88 (2016).').titleless, false);
+});
+
+test('verifier: one year off is accepted only on the same DOI, title and author', async () => {
+  const restore = onlyCrossref({ DOI: '10.1000/yr', title: ['Coral reef recovery after mass bleaching'], author: [{ given: 'Ann', family: 'Williams' }], published: { 'date-parts': [[2017]] } });
+  try {
+    const near = await check('Williams, A. (2018). Coral reef recovery after mass bleaching. https://doi.org/10.1000/yr');
+    assert.equal(near.status, 'VERIFIED', near.issues.join('; '));
+    const far = await check('Williams, A. (2019). Coral reef recovery after mass bleaching. https://doi.org/10.1000/yr');
+    assert.equal(far.status, 'MISMATCH');
+  } finally { restore(); }
+});
+
+test('verifier: no title and no DOI is unverifiable, never "not found"', async () => {
+  const r = await check('S. Park, S. Kang, C. Johnson, K. Amine, and M. Thackeray, <i>Electrochem. Commun.</i>, <b>9</b>, 262 (2007).');
+  assert.equal(r.status, 'UNABLE_TO_VERIFY', r.issues.join('; '));
+});
+
+test('verifier: a typographic hyphen in a record name does not switch off the co-author check', async () => {
+  const restore = onlyCrossref({ DOI: '10.1000/hy', title: ['The effect of cholecystokinin on human taenia coli'], author: [{ given: 'E.\u2010H.', family: 'Egberts' }, { given: 'A.G.', family: 'Johnson' }], published: { 'date-parts': [[2009]] } });
+  try {
+    const r = await check('E.-H. Egberts and A. G. Okonkwo (2009). The effect of cholecystokinin on human taenia coli. https://doi.org/10.1000/hy');
+    assert.equal(r.status, 'MISMATCH');
+    assert.match(r.issues.join(' '), /Okonkwo/);
+  } finally { restore(); }
+});
+
+test('parser: colon-separated author list and journal-only references', () => {
+  const ref = (t: string) => extractCitations(`References\n${t}`)[0];
+  assert.equal(ref('Chaka W, Verheul AF, Hoepelman AI: Induction of TNF-alpha in human blood cells by the mannoprotein. Infect Immunol. 1997, 65: 272-7.').title, 'Induction of TNF-alpha in human blood cells by the mannoprotein');
+  assert.equal(ref('Lee, B.S., Nasu, K.: Stationary localized modes in an anharmonic crystal model. Phys. Lett. A 167, 205 (1992)').title, 'Stationary localized modes in an anharmonic crystal model');
+  assert.equal(ref('Kuzugudenli OE (2004) Key Eng Mater 1427:264 https://doi.org/10.4028/www.scientific.net/KEM.264-268.1427').titleless, true);
+});
+
+test('verifier: a title-less reference with a wrong DOI is a conflict, not a fabrication', async () => {
+  const restore = onlyCrossref({ DOI: '10.1000/nqx', title: ['Tower Royal'], author: [{ given: 'A', family: 'Someone' }], published: { 'date-parts': [[2008]] } });
+  try {
+    const r = await check('Leydig F (1949) Zeit Wissensch Zool 1:116-116. https://doi.org/10.1000/nqx');
+    assert.equal(r.status, 'MISMATCH', r.issues.join('; '));
+  } finally { restore(); }
+});

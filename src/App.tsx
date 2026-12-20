@@ -11,9 +11,9 @@ import { preloadLocalModel, getSemanticModelStatus, preloadNliModel, getNliStatu
 import { isContradiction } from './engine/verifier';
 import evaluation from '../eval/results_styles_test.json';
 import claimEval from '../eval/results_nli.json';
-import { metrics as c2018 } from '../eval/results_fresh_crossref_2018_2021_v94.json';
-import { metrics as c2014 } from '../eval/results_fresh_crossref_2014_2017_v94.json';
-import { metrics as c2010 } from '../eval/results_fresh_crossref_2010_2013_v94.json';
+import { metrics as c2018 } from '../eval/results_fresh_crossref_2018_2021_v97.json';
+import { metrics as c2014 } from '../eval/results_fresh_crossref_2014_2017_v97.json';
+import { metrics as c2010 } from '../eval/results_fresh_crossref_2010_2013_v97.json';
 
 const COHORTS = [['2018–2021', c2018], ['2014–2017', c2014], ['2010–2013', c2010]] as const;
 
@@ -561,7 +561,7 @@ export default function App() {
               One of the 100 "fabricated" references is a real book the model recalled correctly (Bishop, <em>Pattern Recognition and Machine Learning</em>); the tool correctly verified it and it is counted as a miss here. Two earlier real papers of this kind were removed as label errors before the final run (see the README). Corrupted references where only one co-author was changed are the weakest case.</p>
             <h2 className="mt-6 font-serif text-lg font-bold">Real-world bibliographies (three cohorts, re-measured)</h2>
             <p className="mt-1 text-sm text-[color:var(--muted)]">
-              Publisher-formatted synthetic tests are cleaner than real manuscripts. Three Crossref cohorts, measured with v9.4. Percentages are over completed checks only; “unchecked” rows hit a registry rate limit. Many real DOI references are reported as Conflicting and need a human look.
+              Publisher-formatted synthetic tests are cleaner than real manuscripts. Three Crossref cohorts, measured with v9.7; the parsing rules were developed on these lists, so they are not held out. Percentages are over completed checks only; “unchecked” rows hit a registry rate limit. Some real DOI references are still reported as Conflicting and need a human look.
             </p>
             <div className="mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="Real-world cohort results">
               <table className="w-full text-left text-sm">
