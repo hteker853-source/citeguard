@@ -1,7 +1,8 @@
 # CiteGuard — check every reference before you submit
 
 > **Flags fabricated, mismatched and retracted references while your full text stays in your browser.**
-**Demo video (2.5 min, live claim check and honest results on real bibliographies): https://youtu.be/xVFxJ7GdrZo**
+**Demo video (2:39, live claim check and honest results on real bibliographies): https://youtu.be/83D28GdAzr4**
+*(Note: the demo video was recorded on v9.10 showing 185/239 = 77.4% verified; live v9.13 closed four additional false-"Verified" bugs and measures 184/239 = 77.0% verified on the same held-out list and 47/47 on one-field corruptions, with 0 wrongly verified across all completed recall sets.)*
 
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-3730A3?style=flat-square)](https://hteker853-source.github.io/citeguard/)
