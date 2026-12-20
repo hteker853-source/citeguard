@@ -1,7 +1,7 @@
 # CiteGuard — check every reference before you submit
 
 > **Flags fabricated, mismatched and retracted references while your full text stays in your browser.**
-**Demo video (2.5 min, live claim check and honest results on real bibliographies): https://youtu.be/GztqQveo8Vg**
+**Demo video (2.5 min, live claim check and honest results on real bibliographies): https://youtu.be/hkUxfmXaKlg**
 
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-3730A3?style=flat-square)](https://hteker853-source.github.io/citeguard/)
