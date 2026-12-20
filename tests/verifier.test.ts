@@ -324,3 +324,45 @@ test('verifier: registry TimeoutError returns UNABLE_TO_VERIFY (never NOT_FOUND 
     resetRegistryState();
   }
 });
+
+const realWork = { DOI: '10.1000/real', title: ['Deep learning for protein structure'], author: [{ given: 'Jane', family: 'Smith' }], published: { 'date-parts': [[2015]] } };
+
+test('verifier: an invented DOI on a real title is not Verified', async () => {
+  resetRegistryState();
+  const restore = mockFetch((url) => {
+    if (url.includes('api.crossref.org/works?filter=updates:')) return { status: 200, body: { message: { items: [] } } };
+    if (url.includes('api.crossref.org/works?')) return { status: 200, body: { message: { items: [realWork] } } };
+    return { status: 404, body: {} };
+  });
+  try {
+    const [cit] = extractCitations('References\nSmith, J. (2015). Deep learning for protein structure. https://doi.org/10.9999/invented.123');
+    const out = await verifySingleCitation(cit);
+    assert.equal(out.status, 'MISMATCH', out.issues.join('; '));
+    assert.ok(out.issues.some((i) => i.startsWith('DOI mismatch')));
+  } finally {
+    restore();
+  }
+});
+
+test('verifier: an unanswered retraction-notice query is reported, not swallowed', async () => {
+  resetRegistryState();
+  const restore = mockFetch((url) => {
+    if (url.includes('api.crossref.org/works?filter=updates:')) return { status: 429, body: {} };
+    if (url.includes('api.crossref.org/works/10.1000')) return { status: 200, body: { message: { ...realWork, DOI: '10.1000/notice-429' } } };
+    return { status: 404, body: {} };
+  });
+  try {
+    const [cit] = extractCitations('References\nSmith, J. (2015). Deep learning for protein structure. https://doi.org/10.1000/notice-429');
+    const out = await verifySingleCitation(cit);
+    assert.equal(out.status, 'VERIFIED', out.issues.join('; '));
+    assert.ok(out.issues.some((i) => i.startsWith('Retraction notices could not be checked')));
+  } finally {
+    restore();
+  }
+});
+
+test('parser: SICI DOIs are kept whole, wrapping brackets are not', () => {
+  const sici = '10.1002/(SICI)1097-4636(199805)40:2<324::AID-JBM16>3.0.CO;2-#';
+  assert.equal(extractCitations(`References\nSmith, J. (1998). Porous implants in bone. https://doi.org/${sici}`)[0].doi, sici);
+  assert.equal(extractCitations('References\nSmith, J. (1998). Porous implants in bone <https://doi.org/10.1000/abc>.')[0].doi, '10.1000/abc');
+});

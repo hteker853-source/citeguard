@@ -9,12 +9,17 @@ export interface ParsedCitation {
   claimSentence: string;
 }
 
-const DOI_RE = /\b(10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+)\b/i;
+const DOI_RE = /\b(10\.\d{4,9}\/[-._;()/:<>#A-Za-z0-9]+)/i;
 const ARXIV_ID_RE = /\b(?:arxiv(?:\.org\/(?:abs|pdf)\/|[:\s]+))(\d{4}\.\d{4,5})(?:v\d+)?\b/i;
 
 function cleanDoi(raw: string | null): string | null {
   if (!raw) return null;
-  return raw.replace(/[.,;)\]]+$/, '').trim();
+  let doi = raw.replace(/[.,;:\]]+$/, '');
+  // Drop a closing bracket only when it closes something outside the DOI: "(doi:10.x/y)" or "<https://doi.org/10.x/y>".
+  for (const [open, close] of [['(', ')'], ['<', '>']]) {
+    while (doi.endsWith(close) && doi.split(close).length > doi.split(open).length) doi = doi.slice(0, -1).replace(/[.,;:]+$/, '');
+  }
+  return doi.trim();
 }
 
 const NUMBERED_RE = /^(\[\d{1,3}\]|\d{1,3}[.)]|\d{1,3}(?=\s+\p{Lu}))\s+/u;

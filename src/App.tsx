@@ -11,6 +11,11 @@ import { preloadLocalModel, getSemanticModelStatus, preloadNliModel, getNliStatu
 import { isContradiction } from './engine/verifier';
 import evaluation from '../eval/results_styles_test.json';
 import claimEval from '../eval/results_nli.json';
+import { metrics as c2018 } from '../eval/results_fresh_crossref_2018_2021_v94.json';
+import { metrics as c2014 } from '../eval/results_fresh_crossref_2014_2017_v94.json';
+import { metrics as c2010 } from '../eval/results_fresh_crossref_2010_2013_v94.json';
+
+const COHORTS = [['2018–2021', c2018], ['2014–2017', c2014], ['2010–2013', c2010]] as const;
 
 const STATUS: Record<VerificationStatus, { label: string; short: string; icon: React.ElementType }> = {
   VERIFIED: { label: 'Verified', short: 'Found and matches', icon: ShieldCheck },
@@ -99,6 +104,9 @@ export default function App() {
   const run = useRef(0);
   const loading = progress !== null;
   const started = results.length > 0 || loading;
+  // The example buttons disappear when a run starts, so move focus to the report instead of losing it.
+  const reportHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (started && (document.activeElement === document.body || !document.activeElement)) reportHeading.current?.focus(); }, [started]);
 
   useEffect(() => {
     const update = () => setOnline(navigator.onLine);
@@ -190,9 +198,11 @@ export default function App() {
     if (!fixed) return;
     const after = fixed.replace(/\n/g, ' ');
     const before = r.citation.raw;
-    if (text.includes(before)) {
-      setText(text.replace(before, after));
-      setUndoMap((prev) => ({ ...prev, [r.citation.id]: { before, after } }));
+    // The parser joins wrapped lines, so match the words with any whitespace between them.
+    const found = text.match(new RegExp(before.trim().split(/\s+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+')))?.[0];
+    if (found) {
+      setText(text.replace(found, () => after));
+      setUndoMap((prev) => ({ ...prev, [r.citation.id]: { before: found, after } }));
       setMessageTone('ok');
       setMessage('Replaced citation in your text. You can undo this change at any time.');
     } else {
@@ -212,7 +222,7 @@ export default function App() {
       setUndoMap((prev) => { const next = { ...prev }; delete next[id]; return next; });
       return;
     }
-    setText(text.replace(entry.after, entry.before));
+    setText(text.replace(entry.after, () => entry.before));
     setUndoMap((prev) => {
       const next = { ...prev };
       delete next[id];
@@ -301,7 +311,7 @@ export default function App() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-30 focus:rounded focus:bg-[color:var(--surface)] focus:px-3 focus:py-2">Skip to content</a>
       <header className="sticky top-0 z-20 border-b border-[color:var(--border)] bg-[color:var(--surface)]/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:px-6">
-          <button onClick={() => { setTab('verify'); reset(); }} className="flex items-center gap-2.5 rounded-lg text-left" aria-label="CiteGuard home">
+          <button onClick={() => setTab('verify')} className="flex items-center gap-2.5 rounded-lg text-left" aria-label="CiteGuard home">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-[color:var(--brand)] text-[color:var(--brand-ink)]"><ShieldCheck aria-hidden className="h-5 w-5" /></span>
             <span className="text-lg font-extrabold tracking-tight">CiteGuard</span>
           </button>
@@ -359,11 +369,10 @@ export default function App() {
             )}
 
             <div className={started ? 'grid gap-6 lg:grid-cols-12' : 'mx-auto max-w-3xl'}>
-              <section aria-labelledby="in-h" className={`no-print min-w-0 ${started ? 'order-2 lg:order-1 lg:col-span-4' : ''}`}><div className={started ? 'lg:sticky lg:top-20' : ''}>{inputCard}</div></section>
 
               {started && (
-                <section aria-labelledby="out-h" className="min-w-0 order-1 lg:order-2 lg:col-span-8">
-                  <h1 id="out-h" className="sr-only">Verification Report</h1>
+                <section aria-labelledby="out-h" className="min-w-0 lg:order-2 lg:col-span-8">
+                  <h1 id="out-h" ref={reportHeading} tabIndex={-1} className="sr-only">Verification Report</h1>
                   <p aria-live="polite" className="sr-only">{loading ? `Checked ${progress.done} of ${progress.total}` : `Finished: ${results.length} references checked`}</p>
 
                   {loading && (
@@ -384,8 +393,9 @@ export default function App() {
                         <Ring pct={pct} />
                         <div>
                           <div className="text-xs font-semibold uppercase tracking-wide text-[color:var(--muted)]">Reference health</div>
-                          <div className="text-lg font-extrabold">{counts.VERIFIED} of {checked || results.length} verified</div>
+                          <div className="text-lg font-extrabold">{counts.VERIFIED} of {checked || results.length} verified{counts.UNABLE_TO_VERIFY ? ` · ${counts.UNABLE_TO_VERIFY} unchecked` : ''}</div>
                           <div className="text-xs text-[color:var(--muted)]">{attention ? `${attention} need${attention === 1 ? 's' : ''} your attention` : 'Nothing needs attention'}</div>
+                          {unchecked.length > 0 && !loading && <button className="btn btn-primary mt-2" onClick={() => void checkAll(unchecked.map((r) => r.citation), results)}>Retry {unchecked.length} unchecked</button>}
                         </div>
                       </div>
                       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -435,7 +445,6 @@ export default function App() {
                       <button className="btn" disabled={loading || !fixable.length} onClick={() => { void navigator.clipboard.writeText(fixable.map((r) => r[format]).join('\n\n')); setCopied('all'); setTimeout(() => setCopied(''), 1800); }}>
                         {copied === 'all' ? <Check aria-hidden className="h-4 w-4" /> : <Copy aria-hidden className="h-4 w-4" />}{copied === 'all' ? 'Copied' : `Copy ${fixable.length} clean references`}
                       </button>
-                      {unchecked.length > 0 && !loading && <button className="btn btn-primary" onClick={() => void checkAll(unchecked.map((r) => r.citation), results)}>Retry {unchecked.length} unchecked</button>}
                     </div>
                   )}
 
@@ -448,11 +457,11 @@ export default function App() {
                         <li key={r.citation.id} style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }} className="card rise relative break-inside-avoid overflow-hidden p-4 pl-5">
                           <span className={`absolute inset-y-0 left-0 w-1.5 bar-${r.status}`} aria-hidden />
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="flex items-center gap-2">
+                            <h2 className="flex items-center gap-2 text-base font-normal">
                               <span className="text-xs font-bold text-[color:var(--muted)]">#{r.citation.id.replace(/\D/g, '') || i + 1}</span>
                               <span className={`badge s-${r.status}`}><Icon aria-hidden className="h-3.5 w-3.5" />{r.doiOnlyVerified ? 'Verified (DOI only — title not comparable)' : meta.label}</span>
                               <span className="hidden text-xs text-[color:var(--muted)] sm:inline">{r.doiOnlyVerified ? 'DOI resolved; author and year agree' : meta.short}</span>
-                            </span>
+                            </h2>
                             <span className="no-print flex flex-wrap items-center gap-3 text-xs font-semibold">
                               {m?.doi && <a href={doiUrl(m.doi)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[color:var(--brand)] underline">DOI<ExternalLink aria-hidden className="h-3 w-3" /></a>}
                               {m?.url && /^https?:\/\//i.test(m.url) && <a href={m.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[color:var(--brand)] underline">Registry record<ExternalLink aria-hidden className="h-3 w-3" /></a>}
@@ -521,6 +530,7 @@ export default function App() {
                   {!shown.length && !loading && <p className="card p-6 text-center text-sm text-[color:var(--muted)]">No references match this filter. <button className="font-semibold underline" onClick={() => { setFilter('ALL'); setQuery(''); }}>Clear filters</button></p>}
                 </section>
               )}
+              <section aria-labelledby="in-h" className={`no-print min-w-0 ${started ? 'lg:order-1 lg:col-span-4' : ''}`}><div className={started ? 'lg:sticky lg:top-20' : ''}>{inputCard}</div></section>
             </div>
           </div>
         )}
@@ -548,8 +558,21 @@ export default function App() {
               One of the 100 "fabricated" references is a real book the model recalled correctly (Bishop, <em>Pattern Recognition and Machine Learning</em>); the tool correctly verified it and it is counted as a miss here. Two earlier real papers of this kind were removed as label errors before the final run (see the README). Corrupted references where only one co-author was changed are the weakest case.</p>
             <h2 className="mt-6 font-serif text-lg font-bold">Real-world bibliographies (untouched cohorts)</h2>
             <p className="mt-1 text-sm text-[color:var(--muted)]">
-              Publisher-formatted synthetic tests are cleaner than real manuscripts. Across three untouched multi-discipline Crossref cohorts (2018–2021, 2014–2017, 2010–2013), v7/v8 achieved <strong>0.0% (0/160) false fabrication accusations</strong> and <strong>73.2% DOI-appended verification</strong> (2010–2013; full unified recall + real-cohort table in README and raw JSON under <code>eval/</code>).
+              Publisher-formatted synthetic tests are cleaner than real manuscripts. Three Crossref cohorts, measured with v9.4. Percentages are over completed checks only; “unchecked” rows hit a registry rate limit. Many real DOI references are reported as Conflicting and need a human look.
             </p>
+            <div className="mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="Real-world cohort results">
+              <table className="w-full text-left text-sm">
+                <thead><tr><th className="p-1">Cohort</th><th className="p-1">Completed / unchecked</th><th className="p-1">DOI added: verified</th><th className="p-1">DOI added: conflicting</th><th className="p-1">Wrongly “fabricated”</th></tr></thead>
+                <tbody>
+                  {COHORTS.map(([name, m]) => {
+                    const fake = m.printed__with_id.wrongly_called_fabricated.k + m.printed__no_id.wrongly_called_fabricated.k + m.with_doi__with_id.wrongly_called_fabricated.k + m.with_doi__no_id.wrongly_called_fabricated.k;
+                    return (
+                      <tr key={name}><th scope="row" className="p-1">{name}</th><td className="p-1">{m.completed} / {m.unable}</td><td className="p-1">{m.with_doi__with_id.verified.rate}%</td><td className="p-1">{m.with_doi__with_id.mismatch.rate}%</td><td className="p-1">{fake} of {m.completed}</td></tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
             <h2 className="mt-6 font-serif text-lg font-bold">Claim check (optional model)</h2>
             <p className="mt-1 text-sm text-[color:var(--muted)]">120 held-out pairs of a claim sentence and a paper. The check flags a sentence when a sentence of the abstract contradicts it. Thresholds were chosen on separate development pairs.</p>
             <ul className="mt-2 list-disc pl-5 text-sm">
@@ -566,7 +589,7 @@ export default function App() {
           <section role="tabpanel" id="panel-about" aria-labelledby="tab-about" className="space-y-3 card p-5 rise text-sm text-[color:var(--muted)]">
             <h1 className="font-serif text-2xl font-bold text-[color:var(--text)]">How it works, and where it stops</h1>
             <p>Each reference is looked up by DOI (including automatic arXiv ID → DataCite DOI resolution) or by title in <strong>Crossref, DataCite, OpenAlex, and Europe PMC</strong>. The record found is compared with what you cited: normalized title (including harmless UK/US spelling variants), author surnames, official publication years (published-online, published-print, issued), and retraction flags.</p>
-            <p><strong>Verified</strong> means the record matches; for title-less STEM citations whose DOI resolves and whose author and year agree, it is labelled <strong>Verified (DOI only — title not comparable)</strong>. <strong>Unverified (not in registries)</strong> means no matching record was found — <em>not</em> an accusation of fabrication. <strong>Conflicting metadata</strong> means a record exists, but title, author, year, or volume differs. <strong>Likely fabricated</strong> is reserved strictly for strong affirmative conflicts (an explicit DOI returning 404 across Crossref, DataCite and OpenAlex with no title match, or a resolved DOI where <em>both</em> title and author disagree). <strong>Retracted</strong> flags officially retracted works, and <strong>Could not check</strong> marks temporary network/rate-limit errors with retry.</p>
+            <p><strong>Verified</strong> means the record matches; for title-less STEM citations whose DOI resolves and whose author and year agree, it is labelled <strong>Verified (DOI only — title not comparable)</strong>. <strong>Unverified (not in registries)</strong> means no matching record was found — <em>not</em> an accusation of fabrication. <strong>Conflicting metadata</strong> means a record exists, but title, author, year, or volume differs. <strong>Likely fabricated</strong> is reserved strictly for strong affirmative conflicts (an explicit DOI returning 404 in Crossref and DataCite with no title match, or a resolved DOI where <em>both</em> title and author disagree). <strong>Retracted</strong> flags officially retracted works, and <strong>Could not verify</strong> marks temporary network/rate-limit errors with retry.</p>
             <p>The topic match shows whether the cited work is about the same subject as your sentence, nothing more. Always verify flagged items by hand before submitting.</p>
             <p>No paid or hosted language model is used. Two optional small models (all-MiniLM-L6-v2 for topic match, nli-deberta-v3-xsmall for the claim check) are downloaded once from jsDelivr / Hugging Face (which sees your IP address) and run locally in your browser; they never change a verdict.</p>
           </section>

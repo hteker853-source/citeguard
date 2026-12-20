@@ -403,7 +403,9 @@ async function searchEuropePmcByTitle(title: string, authorLast: string): Promis
         title: [candTitle],
         author: authorStr.split(/,\s*/).filter(Boolean).map((n) => {
           const parts = n.trim().split(/\s+/);
-          return { family: parts[0] || n, given: parts.slice(1).join(' ') };
+          let cut = parts.length;
+          while (cut > 1 && /^[\p{Lu}.\-]{1,4}$/u.test(parts[cut - 1])) cut--;
+          return { family: parts.slice(0, cut).join(' ') || n, given: parts.slice(cut).join(' ') };
         }),
         issued: it.pubYear ? { 'date-parts': [[Number(it.pubYear)]] } : undefined,
         DOI: it.doi || undefined,
@@ -469,13 +471,13 @@ export function detectCrossrefRetraction(cr: any): boolean {
 }
 
 /** Some publishers register the retraction notice without marking the original record, so ask for notices too. */
-async function hasRetractionNotice(doi: string): Promise<boolean> {
+async function hasRetractionNotice(doi: string): Promise<boolean | null> {
   if (!doi) return false;
   const key = `cr_upd_${doi.toLowerCase()}`;
   const c = getCached<boolean>(key);
   if (c.hit) return Boolean(c.value);
   const out = await fetchJsonSafe(`https://api.crossref.org/works?filter=updates:${encodeURIComponent(doi)}&rows=20`);
-  if (!out.ok) return false;
+  if (!out.ok) return out.notFound ? false : null; // null: the service did not answer
   const retracted = (out.data?.message?.items || []).some((item: any) =>
     (item['update-to'] || []).some((u: any) => u?.DOI?.toLowerCase() === doi.toLowerCase() && /^(retraction|withdrawal|removal)$/i.test(u?.type || ''))
   );
@@ -778,7 +780,9 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
       return last.length >= 3 && rawWords.has(last);
     }));
 
-  const isRetracted = Boolean(oa?.is_retracted || detectCrossrefRetraction(cr)) || (await hasRetractionNotice(resolvedDoi));
+  const flagged = Boolean(oa?.is_retracted || detectCrossrefRetraction(cr));
+  const notice = flagged ? true : await hasRetractionNotice(resolvedDoi);
+  const isRetracted = notice === true;
   const abstract = reconstructAbstract(oa?.abstract_inverted_index) || (typeof cr?.abstract === 'string' ? cr.abstract.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : '');
   const abstractAvailable = abstract.length >= 40;
 
@@ -881,6 +885,10 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
     issues.push('CRITICAL: This work is officially flagged as RETRACTED in scholarly registries (Crossref / OpenAlex).');
   }
 
+  if (cit.doi && doiConfirmed404ByRegistrars && resolvedDoi.toLowerCase() !== cit.doi.toLowerCase()) {
+    issues.push(`DOI mismatch: the cited DOI (${cit.doi}) returned 404 at Crossref and DataCite${resolvedDoi ? `; the work found by title has ${resolvedDoi}` : ''}.`);
+  }
+
   if (!yearAgrees) {
     issues.push(`Publication year mismatch: cited as ${cit.year}, official registry records ${officialYear}.`);
   }
@@ -931,6 +939,8 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
   let status: VerificationStatus = 'VERIFIED';
   if (isRetracted) status = 'RETRACTED';
   else if (issues.length > 0) status = 'MISMATCH';
+  // Added after the status is decided: an unanswered notice query is a caveat, not a conflict.
+  if (notice === null) issues.push('Retraction notices could not be checked (service limit or error). Retry before relying on this.');
 
   const metadata: VerifiedMetadata = {
     title: officialTitle,
