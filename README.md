@@ -52,7 +52,7 @@ Reports export as CSV, Markdown, JSON, print/PDF, or a BibTeX file of the verifi
 
 References are read in six styles (APA, IEEE, Vancouver, Harvard, MLA, Chicago) and BibTeX, from pasted text or PDF, DOCX, BibTeX, TXT and MD files. Before sending anything, the app lists the references it detected and exactly what will be sent.
 
-**What leaves your device:** your files and full text stay in the browser. For each reference only its title, first author and DOI are sent to Crossref, DataCite, OpenAlex, and Europe PMC (`api.crossref.org`, `api.datacite.org`, `api.openalex.org`, `www.ebi.ac.uk`).
+**What leaves your device:** your files and full text stay in the browser. For each reference only its title, first author and DOI are sent to Crossref, DataCite, OpenAlex, and Europe PMC, plus `doi.org` for a DOI those do not know (`api.crossref.org`, `api.datacite.org`, `api.openalex.org`, `www.ebi.ac.uk`).
 
 ## 3. Unified Evaluation Summary — Precision, Recall & Real Bibliographies (v9.4, 19 Dec 2026)
 
@@ -145,6 +145,8 @@ flowchart LR
 ```
 
 ## 5. Limits
+
+Journal names and page numbers are not compared, and the volume is only compared when written like `12(3)`.
 
 Books, reports, theses and very new papers are often missing from these registries. Crossref allows about one title search per second, so long lists take a while. Every flag is a prompt to check by hand, not a verdict.
 

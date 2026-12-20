@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "test": "npx esbuild tests/parser.test.ts --bundle --platform=node --format=esm --outfile=/tmp/ptest.mjs && npx esbuild tests/verifier.test.ts --bundle --platform=node --format=esm --outfile=/tmp/vtest.mjs && node --test /tmp/ptest.mjs /tmp/vtest.mjs"
   },

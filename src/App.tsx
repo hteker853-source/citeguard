@@ -39,6 +39,8 @@ function download(name: string, type: string, content: string) {
 // A leading =, +, - or @ would be run as a formula by spreadsheet programs.
 const csvCell = (v: unknown) => `"${String(v ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
 
+/** The parser joins wrapped lines, so match the words with any whitespace between them. */
+const findInText = (text: string, raw: string) => text.match(new RegExp(raw.trim().split(/\s+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+')))?.[0];
 const statusText = (r: VerificationResult) => r.doiOnlyVerified ? 'Verified (DOI only — title not comparable)' : STATUS[r.status].label;
 
 function toCsv(rs: VerificationResult[]) {
@@ -198,8 +200,7 @@ export default function App() {
     if (!fixed) return;
     const after = fixed.replace(/\n/g, ' ');
     const before = r.citation.raw;
-    // The parser joins wrapped lines, so match the words with any whitespace between them.
-    const found = text.match(new RegExp(before.trim().split(/\s+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+')))?.[0];
+    const found = findInText(text, before);
     if (found) {
       setText(text.replace(found, () => after));
       setUndoMap((prev) => ({ ...prev, [r.citation.id]: { before: found, after } }));
@@ -214,6 +215,7 @@ export default function App() {
     setTimeout(() => setCopied(''), 2200);
   }
   function undoFix(id: string) {
+    setTimeout(() => document.getElementById(`use-${id}`)?.focus(), 0);
     const entry = undoMap[id];
     if (!entry) return;
     if (!text.includes(entry.after)) {
@@ -371,7 +373,7 @@ export default function App() {
             <div className={started ? 'grid gap-6 lg:grid-cols-12' : 'mx-auto max-w-3xl'}>
 
               {started && (
-                <section aria-labelledby="out-h" className="min-w-0 lg:order-2 lg:col-span-8">
+                <section aria-labelledby="out-h" className="min-w-0 lg:col-span-8">
                   <h1 id="out-h" ref={reportHeading} tabIndex={-1} className="sr-only">Verification Report</h1>
                   <p aria-live="polite" className="sr-only">{loading ? `Checked ${progress.done} of ${progress.total}` : `Finished: ${results.length} references checked`}</p>
 
@@ -379,7 +381,7 @@ export default function App() {
                     <div className="card rise mb-4 p-4">
                       <div className="mb-2 flex items-center justify-between text-sm font-semibold">
                         <span className="flex items-center gap-2"><Loader2 aria-hidden className="h-4 w-4 animate-spin" />Checking {progress.done} of {progress.total}</span>
-                        <span className="text-xs font-medium text-[color:var(--muted)]">{eta ? `about ${eta}s left` : 'starting…'}</span>
+                        <span className="flex items-center gap-3 text-xs font-medium text-[color:var(--muted)]">{eta ? `about ${eta}s left` : 'starting…'}<button onClick={cancel} className="btn">Stop</button></span>
                       </div>
                       <div className="h-2.5 overflow-hidden rounded-full bg-[color:var(--surface-2)]" role="progressbar" aria-valuemin={0} aria-valuemax={progress.total} aria-valuenow={progress.done} aria-label="Verification progress">
                         <div className="h-full rounded-full bg-[color:var(--brand)] transition-all duration-500" style={{ width: `${(progress.done / progress.total) * 100}%` }} />
@@ -393,8 +395,8 @@ export default function App() {
                         <Ring pct={pct} />
                         <div>
                           <div className="text-xs font-semibold uppercase tracking-wide text-[color:var(--muted)]">Reference health</div>
-                          <div className="text-lg font-extrabold">{counts.VERIFIED} of {checked || results.length} verified{counts.UNABLE_TO_VERIFY ? ` · ${counts.UNABLE_TO_VERIFY} unchecked` : ''}</div>
-                          <div className="text-xs text-[color:var(--muted)]">{attention ? `${attention} need${attention === 1 ? 's' : ''} your attention` : 'Nothing needs attention'}</div>
+                          <div className="text-lg font-extrabold">{counts.VERIFIED} verified · {attention} flagged{counts.UNABLE_TO_VERIFY ? ` · ${counts.UNABLE_TO_VERIFY} unchecked` : ''}</div>
+                          <div className="text-xs text-[color:var(--muted)]">of {results.length} references</div>
                           {unchecked.length > 0 && !loading && <button className="btn btn-primary mt-2" onClick={() => void checkAll(unchecked.map((r) => r.citation), results)}>Retry {unchecked.length} unchecked</button>}
                         </div>
                       </div>
@@ -468,12 +470,12 @@ export default function App() {
                             </span>
                           </div>
                           <div className={m ? 'mt-2.5 grid gap-2 sm:grid-cols-2' : 'mt-2.5'}>
-                            <div className="rounded-xl border border-[color:var(--border)] p-3 text-sm">
+                            <div className="min-w-0 [overflow-wrap:anywhere] rounded-xl border border-[color:var(--border)] p-3 text-sm">
                               <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-[color:var(--muted)]">You cited</span>
                               <p className="break-words">{r.citation.raw}</p>
                             </div>
                             {m && (
-                              <div className="rounded-xl bg-[color:var(--surface-2)] p-3 text-sm">
+                              <div className="min-w-0 [overflow-wrap:anywhere] rounded-xl bg-[color:var(--surface-2)] p-3 text-sm">
                                 <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-[color:var(--muted)]">Registry says</span>
                                 <span className="font-semibold">{m.title}</span>
                                 <span className="mt-1 block text-xs text-[color:var(--muted)]">{m.authors.slice(0, 4).join(', ')}{m.authors.length > 4 ? ' et al.' : ''} · {m.year ?? 'n.d.'} · {m.venue || m.source}{m.citationCount !== null ? ` · cited ${m.citationCount}×` : ''}</span>
@@ -496,8 +498,8 @@ export default function App() {
                           )}
                           {r[format] && r.status !== 'RETRACTED' && (
                             <div className="no-print mt-3 flex flex-wrap gap-2">
-                              {r.status === 'MISMATCH' && text.includes(r.citation.raw) && pendingFix !== r.citation.id && (
-                                <button className="btn btn-primary" onClick={() => requestFix(r)}>{copied === 'fix-' + r.citation.id ? <Check aria-hidden className="h-4 w-4" /> : <Wand2 aria-hidden className="h-4 w-4" />}{copied === 'fix-' + r.citation.id ? 'Replaced in your text' : 'Use registry version'}</button>
+                              {r.status === 'MISMATCH' && findInText(text, r.citation.raw) && pendingFix !== r.citation.id && (
+                                <button id={`use-${r.citation.id}`} className="btn btn-primary" onClick={() => requestFix(r)}>{copied === 'fix-' + r.citation.id ? <Check aria-hidden className="h-4 w-4" /> : <Wand2 aria-hidden className="h-4 w-4" />}{copied === 'fix-' + r.citation.id ? 'Replaced in your text' : 'Use registry version'}</button>
                               )}
                               {pendingFix === r.citation.id && (
                                 <div className="w-full rounded-xl border border-[color:var(--border)] bg-[color:var(--surface-2)] p-3 text-xs">
@@ -505,13 +507,14 @@ export default function App() {
                                   <p className="mt-1 line-through opacity-75">{r.citation.raw}</p>
                                   <p className="mt-1 font-medium text-[color:var(--ok)]">{r[format].replace(/\n/g, ' ')}</p>
                                   <div className="mt-2 flex flex-wrap gap-2">
-                                    <button className="btn btn-primary" onClick={() => confirmFix(r)}><Check aria-hidden className="h-4 w-4" />Confirm replace</button>
+                                    <button autoFocus className="btn btn-primary" onClick={() => confirmFix(r)}><Check aria-hidden className="h-4 w-4" />Confirm replace</button>
                                     <button className="btn" onClick={() => setPendingFix(null)}>Cancel</button>
                                   </div>
                                 </div>
                               )}
                               {undoMap[r.citation.id] && (
-                                <button className="btn" onClick={() => undoFix(r.citation.id)}>Undo replacement</button>
+                                <><button autoFocus className="btn" onClick={() => undoFix(r.citation.id)}>Undo replacement</button>
+                                <p role="status" className="w-full text-xs font-semibold text-[color:var(--ok)]">Replaced in your text. This card still shows the earlier check: verify again to re-check.</p></>
                               )}
                               <button className="btn" onClick={() => { void navigator.clipboard.writeText(r[format]); setCopied(r.citation.id); setTimeout(() => setCopied(''), 1500); }}>
                                 {copied === r.citation.id ? <Check aria-hidden className="h-4 w-4" /> : <Copy aria-hidden className="h-4 w-4" />}{copied === r.citation.id ? 'Copied' : 'Copy citation'}
@@ -530,7 +533,7 @@ export default function App() {
                   {!shown.length && !loading && <p className="card p-6 text-center text-sm text-[color:var(--muted)]">No references match this filter. <button className="font-semibold underline" onClick={() => { setFilter('ALL'); setQuery(''); }}>Clear filters</button></p>}
                 </section>
               )}
-              <section aria-labelledby="in-h" className={`no-print min-w-0 ${started ? 'lg:order-1 lg:col-span-4' : ''}`}><div className={started ? 'lg:sticky lg:top-20' : ''}>{inputCard}</div></section>
+              <section aria-labelledby="in-h" className={`no-print min-w-0 ${started ? 'lg:col-span-4' : ''}`}><div className={started ? 'lg:sticky lg:top-20' : ''}>{inputCard}</div></section>
             </div>
           </div>
         )}
@@ -539,7 +542,7 @@ export default function App() {
           <section role="tabpanel" id="panel-evaluation" aria-labelledby="tab-evaluation" className="card p-5 rise">
             <h1 className="font-serif text-2xl font-bold">Held-out test results</h1>
             <p className="mt-1 text-sm text-[color:var(--muted)]">
-              {evaluation.metrics.items} references in six citation styles (APA, IEEE, Vancouver, Harvard, MLA, Chicago), drawn at random from Crossref and held out while the checks were developed (the test half was run twice; fixes in between were prompted by first-run failures, so treat the figures as optimistic; see the README history), through the same code as this page on {evaluation.date.slice(0, 10)}. Brackets show 95% Wilson confidence intervals.
+              {evaluation.metrics.items} references in six citation styles (APA, IEEE, Vancouver, Harvard, MLA, Chicago), drawn at random from Crossref and held out while the checks were developed (the test half was run twice; fixes in between were prompted by first-run failures, so treat the figures as optimistic; see the README history), with the code of {evaluation.date.slice(0, 10)}. Brackets show 95% Wilson confidence intervals.
             </p>
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {METRICS.map(([key, label, what]) => {
@@ -556,7 +559,7 @@ export default function App() {
             </div>
             <p className="mt-3 text-sm text-[color:var(--muted)]">
               One of the 100 "fabricated" references is a real book the model recalled correctly (Bishop, <em>Pattern Recognition and Machine Learning</em>); the tool correctly verified it and it is counted as a miss here. Two earlier real papers of this kind were removed as label errors before the final run (see the README). Corrupted references where only one co-author was changed are the weakest case.</p>
-            <h2 className="mt-6 font-serif text-lg font-bold">Real-world bibliographies (untouched cohorts)</h2>
+            <h2 className="mt-6 font-serif text-lg font-bold">Real-world bibliographies (three cohorts, re-measured)</h2>
             <p className="mt-1 text-sm text-[color:var(--muted)]">
               Publisher-formatted synthetic tests are cleaner than real manuscripts. Three Crossref cohorts, measured with v9.4. Percentages are over completed checks only; “unchecked” rows hit a registry rate limit. Many real DOI references are reported as Conflicting and need a human look.
             </p>
@@ -588,8 +591,8 @@ export default function App() {
         {tab === 'about' && (
           <section role="tabpanel" id="panel-about" aria-labelledby="tab-about" className="space-y-3 card p-5 rise text-sm text-[color:var(--muted)]">
             <h1 className="font-serif text-2xl font-bold text-[color:var(--text)]">How it works, and where it stops</h1>
-            <p>Each reference is looked up by DOI (including automatic arXiv ID → DataCite DOI resolution) or by title in <strong>Crossref, DataCite, OpenAlex, and Europe PMC</strong>. The record found is compared with what you cited: normalized title (including harmless UK/US spelling variants), author surnames, official publication years (published-online, published-print, issued), and retraction flags.</p>
-            <p><strong>Verified</strong> means the record matches; for title-less STEM citations whose DOI resolves and whose author and year agree, it is labelled <strong>Verified (DOI only — title not comparable)</strong>. <strong>Unverified (not in registries)</strong> means no matching record was found — <em>not</em> an accusation of fabrication. <strong>Conflicting metadata</strong> means a record exists, but title, author, year, or volume differs. <strong>Likely fabricated</strong> is reserved strictly for strong affirmative conflicts (an explicit DOI returning 404 in Crossref and DataCite with no title match, or a resolved DOI where <em>both</em> title and author disagree). <strong>Retracted</strong> flags officially retracted works, and <strong>Could not verify</strong> marks temporary network/rate-limit errors with retry.</p>
+            <p>Each reference is looked up by DOI (including automatic arXiv ID → DataCite DOI resolution) or by title in <strong>Crossref, DataCite, OpenAlex, and Europe PMC</strong> (a DOI unknown to Crossref and DataCite is also checked at doi.org). The record found is compared with what you cited: normalized title (including harmless UK/US spelling variants), author surnames, official publication years (published-online, published-print, issued), and retraction flags.</p>
+            <p><strong>Verified</strong> means the record matches; for title-less STEM citations whose DOI resolves and whose author and year agree, it is labelled <strong>Verified (DOI only — title not comparable)</strong>. <strong>Unverified (not in registries)</strong> means no matching record was found — <em>not</em> an accusation of fabrication. <strong>Conflicting metadata</strong> means a record exists, but title, author, year, or volume differs. <strong>Likely fabricated</strong> is reserved strictly for strong affirmative conflicts (an explicit DOI returning 404 in Crossref and DataCite with no title match, or a resolved DOI where <em>both</em> title and author disagree). Journal names and page numbers are not compared. <strong>Retracted</strong> flags officially retracted works, and <strong>Could not verify</strong> marks temporary network/rate-limit errors with retry.</p>
             <p>The topic match shows whether the cited work is about the same subject as your sentence, nothing more. Always verify flagged items by hand before submitting.</p>
             <p>No paid or hosted language model is used. Two optional small models (all-MiniLM-L6-v2 for topic match, nli-deberta-v3-xsmall for the claim check) are downloaded once from jsDelivr / Hugging Face (which sees your IP address) and run locally in your browser; they never change a verdict.</p>
           </section>

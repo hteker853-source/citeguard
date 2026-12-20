@@ -366,3 +366,46 @@ test('parser: SICI DOIs are kept whole, wrapping brackets are not', () => {
   assert.equal(extractCitations(`References\nSmith, J. (1998). Porous implants in bone. https://doi.org/${sici}`)[0].doi, sici);
   assert.equal(extractCitations('References\nSmith, J. (1998). Porous implants in bone <https://doi.org/10.1000/abc>.')[0].doi, '10.1000/abc');
 });
+
+/** Crossref answers by DOI with `work`; everything else is unknown. */
+function onlyCrossref(work: any, extra: (url: string) => { status: number; body: any } | null = () => null) {
+  resetRegistryState();
+  return mockFetch((url) => {
+    const e = extra(url);
+    if (e) return e;
+    if (url.includes('api.crossref.org/works?filter=updates:')) return { status: 200, body: { message: { items: [] } } };
+    if (url.includes('api.crossref.org/works/10.1000')) return { status: 200, body: { message: work } };
+    return { status: 404, body: {} };
+  });
+}
+const check = async (ref: string) => verifySingleCitation(extractCitations(`References\n${ref}`)[0]);
+
+test('verifier: dropping a negation from the official title is a mismatch', async () => {
+  const restore = onlyCrossref({ DOI: '10.1000/neg', title: ['Vaccines do not cause autism in children'], author: [{ given: 'Jane', family: 'Smith' }], published: { 'date-parts': [[2015]] } });
+  try {
+    const out = await check('Smith, J. (2015). Vaccines do cause autism in children. https://doi.org/10.1000/neg');
+    assert.equal(out.status, 'MISMATCH', out.issues.join('; '));
+  } finally { restore(); }
+});
+
+test('verifier: the deposit date is not a publication year, and a substring is not a surname', async () => {
+  const restore = onlyCrossref({ DOI: '10.1000/dep', title: ['Coral reef recovery after bleaching'], author: [{ given: 'Ann', family: 'Williams' }], published: { 'date-parts': [[1998]] }, created: { 'date-parts': [[2005]] } });
+  try {
+    const year = await check('Williams, A. (2005). Coral reef recovery after bleaching. https://doi.org/10.1000/dep');
+    assert.ok(year.issues.some((i) => i.startsWith('Publication year')), year.issues.join('; '));
+    const name = await check('Li, A. (1998). Coral reef recovery after bleaching. https://doi.org/10.1000/dep');
+    assert.ok(name.issues.some((i) => i.startsWith('Author mismatch')), name.issues.join('; '));
+  } finally { restore(); }
+});
+
+test('verifier: a DOI registered at another agency is not called fabricated', async () => {
+  const restore = onlyCrossref(null, (url) => url.includes('doi.org/api/handles/') ? { status: 200, body: { responseCode: 1 } } : url.includes('api.crossref.org/works/') ? { status: 404, body: {} } : url.includes('api.openalex.org') ? { status: 404, body: {} } : url.includes('europepmc') || url.includes('api.crossref.org/works?') ? { status: 200, body: {} } : null);
+  try {
+    const out = await check('Sato, K. (2015). A study registered with a Japanese agency. https://doi.org/10.11501/123456');
+    assert.equal(out.status, 'NOT_FOUND', out.issues.join('; '));
+  } finally { restore(); }
+});
+
+test('parser: a numbered "References:" heading is recognised', () => {
+  assert.equal(extractCitations('Intro text.\n5. References:\nSmith, J. (2015). Coral reef recovery after bleaching. Reefs, 3(1), 1-9.').length, 1);
+});

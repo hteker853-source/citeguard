@@ -20,6 +20,9 @@ export interface VerifiedMetadata {
   authors: string[];
   year: number | null;
   venue: string;
+  volume?: string;
+  issue?: string;
+  pages?: string;
   doi: string;
   url: string;
   isRetracted: boolean;
@@ -325,7 +328,7 @@ export function extraTitleWords(cited: string, official: string): string[] {
 
 async function searchCrossrefByTitle(title: string, authorLast: string): Promise<FetchOutcome<any>> {
   const q = `${title} ${authorLast}`.trim();
-  const key = `cr_q_${normalizeTitle(q).slice(0, 64)}`;
+  const key = `cr_q_${normalizeTitle(q)}`;
   const c = getCached<any>(key);
   if (c.hit) return c.value ? { ok: true, data: c.value } : { ok: false, notFound: true, error: 'cached miss' };
 
@@ -357,7 +360,7 @@ async function searchCrossrefByTitle(title: string, authorLast: string): Promise
 }
 
 async function searchCrossrefByTitleOnly(title: string, authorLast: string): Promise<FetchOutcome<any>> {
-  const key = `cr_t_${normalizeTitle(title).slice(0, 64)}`;
+  const key = `cr_t_${normalizeTitle(title)}`;
   const c = getCached<any>(key);
   if (c.hit) return c.value ? { ok: true, data: c.value } : { ok: false, notFound: true, error: 'cached miss' };
   const out = await fetchJsonSafe(`https://api.crossref.org/works?query.title=${encodeURIComponent(title)}&rows=5`);
@@ -380,7 +383,7 @@ async function searchCrossrefByTitleOnly(title: string, authorLast: string): Pro
 
 async function searchEuropePmcByTitle(title: string, authorLast: string): Promise<FetchOutcome<any>> {
   const q = `TITLE:"${title.slice(0, 120)}"${authorLast ? ` AND AUTH:${authorLast}` : ''}`;
-  const key = `epmc_q_${normalizeTitle(q).slice(0, 64)}`;
+  const key = `epmc_q_${normalizeTitle(q)}`;
   const c = getCached<any>(key);
   if (c.hit) return c.value ? { ok: true, data: c.value } : { ok: false, notFound: true, error: 'cached miss' };
   const out = await fetchJsonSafe(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(q)}&format=json&pageSize=5`);
@@ -419,8 +422,15 @@ async function searchEuropePmcByTitle(title: string, authorLast: string): Promis
   return matched ? { ok: true, data: matched } : { ok: false, notFound: true, error: 'no match' };
 }
 
+/** DOIs from other agencies (JaLC, mEDRA, KISTI…) 404 at Crossref and DataCite; ask the DOI system itself. null: no answer. */
+async function doiRegistered(doi: string): Promise<boolean | null> {
+  const out = await fetchJsonSafe(`https://doi.org/api/handles/${encodeURIComponent(doi)}`);
+  if (out.ok) return out.data?.responseCode === 1;
+  return out.notFound ? false : null;
+}
+
 async function fetchOpenAlex(doi: string | null, title: string): Promise<FetchOutcome<any>> {
-  const key = doi ? `oa_doi_${doi.toLowerCase()}` : `oa_t_${normalizeTitle(title).slice(0, 64)}`;
+  const key = doi ? `oa_doi_${doi.toLowerCase()}` : `oa_t_${normalizeTitle(title)}`;
   const c = getCached<any>(key);
   if (c.hit) return c.value ? { ok: true, data: c.value } : { ok: false, notFound: true, error: 'cached miss' };
 
@@ -512,12 +522,16 @@ export function listedSurnames(authors: string): string[] {
   return out;
 }
 
+const PARTICLE_RE = /^(van|von|de|der|den|del|della|da|di|dos|du|la|le|el|al|bin|ibn|ten|ter)$/i;
+
 function toApaAuthor(fullName: string): string {
   const parts = fullName.trim().split(/\s+/);
   if (parts.length === 1) return parts[0];
-  const last = parts[parts.length - 1];
+  let cut = parts.length - 1;
+  while (cut > 1 && PARTICLE_RE.test(parts[cut - 1])) cut--;
+  const last = parts.slice(cut).join(' ');
   const initials = parts
-    .slice(0, -1)
+    .slice(0, cut)
     .map((p) => `${p[0].toUpperCase()}.`)
     .join(' ');
   return `${last}, ${initials}`;
@@ -536,7 +550,7 @@ export function formatCitations(meta: VerifiedMetadata) {
   } else if (apaList.length > 20) {
     apaAuthors = `${apaList.slice(0, 19).join(', ')}, ... ${apaList[apaList.length - 1]}`;
   }
-  const apa7 = `${apaAuthors} (${yr}). ${meta.title}.${meta.venue ? ' ' + meta.venue + '.' : ''} ${meta.doi ? `https://doi.org/${meta.doi}` : meta.url}`.trim();
+  const apa7 = `${apaAuthors} (${yr}). ${meta.title}.${meta.venue ? ` ${meta.venue}${meta.volume ? `, ${meta.volume}${meta.issue ? `(${meta.issue})` : ''}` : ''}${meta.pages ? `, ${meta.pages}` : ''}.` : ''} ${meta.doi ? `https://doi.org/${meta.doi}` : meta.url}`.trim();
 
   // Valid MLA 9 author formatting
   const firstParts = authors[0].trim().split(/\s+/);
@@ -550,7 +564,7 @@ export function formatCitations(meta: VerifiedMetadata) {
       : authors.length === 2
       ? `${firstMla}, and ${authors[1]}`
       : `${firstMla}, et al.`;
-  const mla9 = `${mlaAuthors}. "${meta.title}." ${meta.venue ? meta.venue + ', ' : ''}${yr}${meta.doi ? `, https://doi.org/${meta.doi}` : ''}.`;
+  const mla9 = `${mlaAuthors}. "${meta.title}." ${meta.venue ? meta.venue + ', ' : ''}${meta.volume ? `vol. ${meta.volume}, ` : ''}${meta.issue ? `no. ${meta.issue}, ` : ''}${yr}${meta.pages ? `, pp. ${meta.pages}` : ''}${meta.doi ? `, https://doi.org/${meta.doi}` : ''}.`;
 
   const firstLast = stripDiacritics(firstParts[firstParts.length - 1] || 'ref')
     .toLowerCase()
@@ -584,7 +598,14 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
         errorDetails.push(`DataCite: ${dcOut.error}`);
       }
     }
-    if (!crOut.ok && crOut.notFound && dcNotFound) doiConfirmed404ByRegistrars = true;
+    if (!crOut.ok && crOut.notFound && dcNotFound) {
+      const registered = await doiRegistered(cit.doi);
+      if (registered === false) doiConfirmed404ByRegistrars = true;
+      else if (registered === null) {
+        hadTransientError = true;
+        errorDetails.push('doi.org: no answer');
+      }
+    }
     if (crOut.ok) cr = crOut.data;
     else if (!crOut.notFound) {
       hadTransientError = true;
@@ -711,7 +732,7 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
 
   // Enrich missing counterpart when one registry matched
   const resolvedDoi =
-    (cr?.DOI || (oa?.doi ? oa.doi.replace(/^https?:\/\/doi\.org\//i, '') : '') || cit.doi || '').trim();
+    (cr?.DOI || (oa?.doi ? oa.doi.replace(/^https?:\/\/doi\.org\//i, '') : '') || (doiConfirmed404ByRegistrars ? '' : cit.doi) || '').trim();
   if (!oa && resolvedDoi) {
     const oaExtra = await fetchOpenAlex(resolvedDoi, cit.title);
     if (oaExtra.ok) oa = oaExtra.data;
@@ -722,6 +743,13 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
   );
   const subtitle = plain(Array.isArray(cr?.subtitle) ? cr.subtitle[0] : '');
   const fullTitle = subtitle ? `${officialTitle}: ${subtitle}` : officialTitle;
+
+/** The cited surname must be a whole name (or run of names, "van der Berg", "Zhang Wei") of the first author. */
+function isSurnameOf(cited: string, author: string): boolean {
+  const words = stripDiacritics(author).toLowerCase().split(/[\s,.]+/).map((w) => w.replace(/[^a-z-]/g, '')).filter(Boolean);
+  const runs = words.flatMap((_, i) => words.slice(i).map((__, j) => words.slice(i, i + j + 1).join('').replace(/-/g, '')));
+  return runs.includes(cited) || words.some((w) => w.split('-').includes(cited));
+}
 
 function looksTitlelessOrStub(cit: ParsedCitation): boolean {
   const t = (cit.title || '').trim();
@@ -750,7 +778,6 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
     cr?.['published-print']?.['date-parts']?.[0]?.[0],
     cr?.['published-online']?.['date-parts']?.[0]?.[0],
     cr?.issued?.['date-parts']?.[0]?.[0],
-    cr?.created?.['date-parts']?.[0]?.[0],
   ].filter((y): y is number => typeof y === 'number');
   const crYear = crYears[0] || null;
   const oaYear: number | null = oa?.publication_year || null;
@@ -774,7 +801,7 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
   const authorAgrees =
     !officialAuthors.length ||
     normCitedFirst.length < 2 ||
-    officialAuthors.some((a) => stripDiacritics(a).toLowerCase().replace(/[^a-z]/g, '').includes(normCitedFirst)) ||
+    isSurnameOf(normCitedFirst, officialAuthors[0]) ||
     (isStub && officialAuthors.some((a) => {
       const last = stripDiacritics(a.split(/\s+/).pop() || '').toLowerCase().replace(/[^a-z]/g, '');
       return last.length >= 3 && rawWords.has(last);
@@ -791,6 +818,9 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
     authors: officialAuthors,
     year: officialYear,
     venue: officialVenue,
+    volume: cr?.volume || oa?.biblio?.volume || '',
+    issue: cr?.issue || oa?.biblio?.issue || '',
+    pages: cr?.page || [oa?.biblio?.first_page, oa?.biblio?.last_page].filter(Boolean).join('-'),
     doi: resolvedDoi,
     url: resolvedDoi ? `https://doi.org/${resolvedDoi}` : oa?.id || '',
     isRetracted,
@@ -918,6 +948,11 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
   // Balanced title conflict rule: tolerate omitted subtitles, diacritics, publisher suffixes, and benign stopwords,
   // while still catching substituted/invented content words and low overall token overlap (<70%).
   const extra = extraTitleWords(cit.title, fullTitle).filter((w) => !BENIGN_STOPWORDS.has(w));
+  const citedWords = new Set(normalizeTitle(cit.title).split(' '));
+  const dropped = normalizeTitle(officialTitle.split(/[:?]/)[0]).split(' ').filter((w) => ['not', 'no', 'never', 'without', 'non'].includes(w) && !citedWords.has(w));
+  if (dropped.length && titleSim >= 50 && !looksTitlelessOrStub(cit)) {
+    issues.push(`Title wording differs: the official title contains "${dropped[0]}", the cited one does not: "${fullTitle}".`);
+  }
   if (extra.length) {
     issues.push(`Title wording differs: "${extra.slice(0, 4).join(', ')}" is not in the official title "${fullTitle}".`);
   } else if (titleSim < 70) {

@@ -225,7 +225,7 @@ export function extractCitations(fullText: string): ParsedCitation[] {
   if (!normalized) return [];
 
   // Split around "References" / "Bibliography" / "Works Cited" if present
-  const refHeaderRe = /(?:^|\n)\s*(?:References|Bibliography|Works Cited|Kaynakça)\s*\n/i;
+  const refHeaderRe = /(?:^|\n)[ \t]*(?:\d{1,2}[.)]?[ \t]*)?(?:References|Bibliography|Works Cited|Kaynakça)[ \t]*:?[ \t]*\n/i;
   const parts = normalized.split(refHeaderRe);
   // Claims come from the text before the reference list; a bare list has no claims to check.
   const bodyText = parts.length > 1 ? parts[0] : '';

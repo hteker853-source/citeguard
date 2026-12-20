@@ -2,6 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
+html { scroll-padding-top: 7rem; } /* the sticky header must not cover the focused control */
+
 /* Design tokens: one set for light, one for dark. Contrast checked for WCAG 2.2 AA (text ≥ 4.5:1). */
 :root {
   --bg: #f6f7fb; --surface: #ffffff; --surface-2: #eef0f7; --text: #0f172a; --muted: #475569; --border: #d8dce8; --control: #737d96;
