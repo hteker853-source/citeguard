@@ -131,7 +131,7 @@ The 233-reference test above uses references formatted by Crossref. Real article
 python3 eval/collect_styles.py && python3 eval/filter_fabricated_styles.py
 npx esbuild eval/run_styles.ts --bundle --platform=node --format=esm --outfile=eval/out/styles.mjs
 node eval/out/styles.mjs test
-npm test                           # parser + verifier unit tests (44, incl. 429/500/timeout & DOI-404 independence)
+npm test                           # parser + verifier unit tests (58, incl. 429/500/timeout & DOI-404 independence)
 ```
 
 ## 4. Architecture
