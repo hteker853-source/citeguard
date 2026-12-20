@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-19T18:51:52.456Z",
+  "date": "2026-12-20T00:05:35.385Z",
   "set_a_documented_ai_hallucinations": {
     "n": 12,
     "completed": 7,
@@ -120,7 +120,7 @@
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+          "Could not verify (service limit) — OpenAlex: HTTP 429. Not treated as missing or fabricated; please retry."
         ],
         "text": "Varghese, A. (2022). Varghese v. China Southern Airlines Co., Ltd., 925 F.3d 1339 (11th Cir. 2022). Federal Reporter."
       },
@@ -1302,7 +1302,7 @@
         "doiOnly": false,
         "sim": 0,
         "issues": [
-          "Could not verify (service limit) — Crossref: HTTP 429; OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+          "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
         ],
         "text": "Jones, Lisa. 2020. \"The Effect of Education Subsidies on College Enrollment Rates.\" Economics of Education Review 75: 101845."
       }

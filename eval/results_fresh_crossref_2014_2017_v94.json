@@ -1,12 +1,12 @@
 {
  "metrics": {
-  "date": "2026-12-19T19:06:20.097Z",
+  "date": "2026-12-20T00:28:36.509Z",
   "articles": 10,
   "ref_checks": 200,
   "completed": 111,
   "unable": 89,
-  "cache_hits": 0,
-  "fresh_queries": 200,
+  "cache_hits": 111,
+  "fresh_queries": 89,
   "list_parse_exact": {
    "k": 5,
    "n": 10,
@@ -240,7 +240,7 @@
    "text": "Baglin, A., Auvergne, M., Barge, P., et al. 2006a, in ESA SP 1306, eds. M. Fridlund, A. Baglin, J. Lochard, & L. Conroy, 33",
    "status": "UNABLE_TO_VERIFY",
    "issues": [
-    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+    "Could not verify (service limit) — OpenAlex: HTTP 429. Not treated as missing or fabricated; please retry."
    ]
   },
   {
@@ -251,7 +251,7 @@
    "text": "Baglin, A., Auvergne, M., Barge, P., et al. 2006a, in ESA SP 1306, eds. M. Fridlund, A. Baglin, J. Lochard, & L. Conroy, 33",
    "status": "UNABLE_TO_VERIFY",
    "issues": [
-    "Could not verify (service limit) — OpenAlex: HTTP 429. Not treated as missing or fabricated; please retry."
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
    ]
   },
   {

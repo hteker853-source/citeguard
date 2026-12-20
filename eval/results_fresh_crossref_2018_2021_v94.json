@@ -1,12 +1,12 @@
 {
  "metrics": {
-  "date": "2026-12-19T19:23:38.573Z",
+  "date": "2026-12-20T00:19:07.613Z",
   "articles": 15,
   "ref_checks": 300,
   "completed": 145,
   "unable": 155,
-  "cache_hits": 0,
-  "fresh_queries": 300,
+  "cache_hits": 145,
+  "fresh_queries": 155,
   "list_parse_exact": {
    "k": 7,
    "n": 15,

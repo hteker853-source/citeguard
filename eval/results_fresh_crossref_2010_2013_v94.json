@@ -1,12 +1,12 @@
 {
  "metrics": {
-  "date": "2026-12-19T18:55:32.635Z",
+  "date": "2026-12-20T00:32:28.688Z",
   "articles": 8,
   "ref_checks": 160,
   "completed": 116,
   "unable": 44,
-  "cache_hits": 96,
-  "fresh_queries": 64,
+  "cache_hits": 116,
+  "fresh_queries": 44,
   "list_parse_exact": {
    "k": 6,
    "n": 8,
@@ -294,7 +294,7 @@
    "text": "Corsaro RA, Miraglia L (2009a) Composizione dei vetri dei prodotti eruttati durante l’evento esplosivo parossistico avvenuto a Stromboli il 3 maggio 2009. Internal report no. UFVG2009/22, INGV, Sezione di Catania, Italy. http://www.ct.ingv.it/dmdocuments/RPTVGPTR20090513.pdf",
    "status": "UNABLE_TO_VERIFY",
    "issues": [
-    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
+    "Could not verify (service limit) — OpenAlex: HTTP 429. Not treated as missing or fabricated; please retry."
    ]
   },
   {
@@ -305,7 +305,7 @@
    "text": "Corsaro RA, Miraglia L (2009a) Composizione dei vetri dei prodotti eruttati durante l’evento esplosivo parossistico avvenuto a Stromboli il 3 maggio 2009. Internal report no. UFVG2009/22, INGV, Sezione di Catania, Italy. http://www.ct.ingv.it/dmdocuments/RPTVGPTR20090513.pdf",
    "status": "UNABLE_TO_VERIFY",
    "issues": [
-    "Could not verify (service limit) — OpenAlex: HTTP 429. Not treated as missing or fabricated; please retry."
+    "Could not verify (service limit) — OpenAlex: HTTP 429 (service limit reached). Not treated as missing or fabricated; please retry."
    ]
   },
   {
