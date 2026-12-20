@@ -466,3 +466,8 @@ test('verifier: a title-less reference with a wrong DOI is a conflict, not a fab
     assert.equal(r.status, 'MISMATCH', r.issues.join('; '));
   } finally { restore(); }
 });
+
+test('parser: an entry ending in a web address does not swallow the next one', () => {
+  const list = 'References\nWorld Health Organization. (2020). Mental health atlas. https://www.who.int/publications/i/item/9789240036703\nSmith, J. (2019). Quantum error correction codes. Journal of Physics, 4(2), 1-9.\nOpenAI. (2023). GPT-4 technical report. Retrieved from https://openai.com/research/gpt-4\nDoe, A. (2021). Another study of things. Nature, 1, 2-3.';
+  assert.equal(extractCitations(list).length, 4);
+});

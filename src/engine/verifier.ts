@@ -1017,23 +1017,7 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
   // Added after the status is decided: an unanswered notice query is a caveat, not a conflict.
   if (notice === null) issues.push('Retraction notices could not be checked (service limit or error). Retry before relying on this.');
 
-  const metadata: VerifiedMetadata = {
-    title: officialTitle,
-    authors: officialAuthors,
-    year: officialYear,
-    venue: officialVenue,
-    doi: resolvedDoi,
-    url: resolvedDoi ? `https://doi.org/${resolvedDoi}` : oa?.id || '',
-    isRetracted,
-    citationCount: typeof oa?.cited_by_count === 'number' ? oa.cited_by_count : null,
-    abstract,
-    abstractAvailable,
-    source: cr?._source === 'Europe PMC'
-      ? 'Europe PMC'
-      : cr?._source === 'datacite'
-      ? (oa ? 'DataCite + OpenAlex' : 'DataCite')
-      : (cr && oa ? 'Crossref + OpenAlex' : cr ? 'Crossref' : 'OpenAlex'),
-  };
+  const metadata = buildMeta();
 
   const formatted = formatCitations(metadata);
 

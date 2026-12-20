@@ -248,7 +248,7 @@ export default function App() {
   const attention = counts.HALLUCINATED + counts.NOT_FOUND + counts.RETRACTED + counts.MISMATCH;
   const eta = progress && progress.done > 0 ? Math.max(1, Math.round(((Date.now() - progress.started) / progress.done) * (progress.total - progress.done) / 1000)) : null;
   const metrics = evaluation.metrics as unknown as Record<string, Rate>;
-  const fixable = results.filter((r) => r.metadata && r[format] && (r.status === 'MISMATCH' || r.status === 'VERIFIED'));
+  const fixable = results.filter((r) => r.metadata && r[format] && r.status === 'VERIFIED');
 
   const inputCard = (
     <div onDragOver={(e) => { e.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)}
@@ -445,7 +445,7 @@ export default function App() {
                       <button className="btn" disabled={loading} onClick={() => download('citeguard-verified.bib', 'text/plain', results.filter((r) => r.status === 'VERIFIED').map((r) => r.bibtex).join('\n\n'))}>Verified .bib</button>
                       <button className="btn" disabled={loading} onClick={() => window.print()}>Print / PDF</button>
                       <button className="btn" disabled={loading || !fixable.length} onClick={() => { void navigator.clipboard.writeText(fixable.map((r) => r[format]).join('\n\n')); setCopied('all'); setTimeout(() => setCopied(''), 1800); }}>
-                        {copied === 'all' ? <Check aria-hidden className="h-4 w-4" /> : <Copy aria-hidden className="h-4 w-4" />}{copied === 'all' ? 'Copied' : `Copy ${fixable.length} clean references`}
+                        {copied === 'all' ? <Check aria-hidden className="h-4 w-4" /> : <Copy aria-hidden className="h-4 w-4" />}{copied === 'all' ? 'Copied' : `Copy ${fixable.length} verified references`}
                       </button>
                     </div>
                   )}
