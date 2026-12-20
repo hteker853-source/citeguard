@@ -326,10 +326,11 @@ export function extraTitleWords(cited: string, official: string): string[] {
     .filter((w) => w.length > 1 && !words.has(w) && !(w.length >= 3 && joined.includes(w) && (w.length > 4 || BENIGN_STOPWORDS.has(w))));
 }
 
-async function searchCrossrefByTitle(title: string, authorLast: string): Promise<FetchOutcome<any>> {
+async function searchCrossrefByTitle(title: string, authorLast: string, citedYear: number | null, seen: Reissue[]): Promise<FetchOutcome<any>> {
   const q = `${title} ${authorLast}`.trim();
-  const key = `cr_q_${normalizeTitle(q)}`;
+  const key = `cr_q_${normalizeTitle(q)}_${citedYear ?? ''}`;
   const c = getCached<any>(key);
+  if (c.hit) seen.push(...(getCached<Reissue[]>(`${key}_r`).value || []));
   if (c.hit) return c.value ? { ok: true, data: c.value } : { ok: false, notFound: true, error: 'cached miss' };
 
   const out = await fetchJsonSafe(
@@ -341,6 +342,7 @@ async function searchCrossrefByTitle(title: string, authorLast: string): Promise
   let matched: any = null;
   let bestRank = 0;
   const shortTitle = normalizeTitle(title).split(' ').length <= 4;
+  const skipped: Reissue[] = [];
   for (const item of items) {
     if (/^(peer-review|component)$/.test(item.type || '')) continue;
     const candTitle = plain(Array.isArray(item.title) ? item.title[0] : item.title || '');
@@ -349,34 +351,61 @@ async function searchCrossrefByTitle(title: string, authorLast: string): Promise
     const sameAuthor = hasName(authorNames(item), authorLast);
     // A short title ("Deep learning") matches many works, so it only counts together with the author.
     if (sim < 0.58 || (shortTitle && !sameAuthor)) continue;
+    if (isLaterReissue(item, citedYear) && isSameWork(item, title, authorLast)) { skipped.push({ doi: item.DOI, year: issuedYear(item)! }); continue; }
     const rank = sim + (sameAuthor ? 0.5 : 0) + (item.type === 'reference-entry' ? -0.2 : 0);
     if (rank > bestRank) {
       bestRank = rank;
       matched = item;
     }
   }
+  seen.push(...skipped);
+  setCached(`${key}_r`, skipped);
   setCached(key, matched);
   return matched ? { ok: true, data: matched } : { ok: false, notFound: true, error: 'no match' };
 }
 
-async function searchCrossrefByTitleOnly(title: string, authorLast: string): Promise<FetchOutcome<any>> {
-  const key = `cr_t_${normalizeTitle(title)}`;
+const issuedYear = (rec: any): number | null => rec?.issued?.['date-parts']?.[0]?.[0] ?? null;
+
+/**
+ * A "posted content" record dated two or more years after the year the work is otherwise known by is a later
+ * re-posting with its own DOI, not the publication that was cited.
+ */
+export function isLaterReissue(rec: any, knownYear: number | null | undefined): boolean {
+  const y = issuedYear(rec);
+  return rec?.type === 'posted-content' && typeof knownYear === 'number' && y !== null && y - knownYear >= 2;
+}
+
+type Reissue = { doi: string; year: number };
+
+/** Re-postings are only recognised for the same work: same first author and a near-identical title. */
+function isSameWork(rec: any, title: string, authorLast: string): boolean {
+  const recTitle = plain(Array.isArray(rec?.title) ? rec.title[0] : rec?.title || '');
+  return titleScore(title, recTitle) >= 0.9 && (!authorLast || hasName(authorNames(rec).slice(0, 1), authorLast));
+}
+
+async function searchCrossrefByTitleOnly(title: string, authorLast: string, citedYear: number | null, seen: Reissue[]): Promise<FetchOutcome<any>> {
+  const key = `cr_t_${normalizeTitle(title)}_${citedYear ?? ''}`;
   const c = getCached<any>(key);
+  if (c.hit) seen.push(...(getCached<Reissue[]>(`${key}_r`).value || []));
   if (c.hit) return c.value ? { ok: true, data: c.value } : { ok: false, notFound: true, error: 'cached miss' };
   const out = await fetchJsonSafe(`https://api.crossref.org/works?query.title=${encodeURIComponent(title)}&rows=5`);
   if (!out.ok) return out;
   const items = out.data?.message?.items || [];
   let matched: any = null;
   let bestRank = 0;
+  const skipped: Reissue[] = [];
   for (const item of items) {
     if (/^(peer-review|component)$/.test(item.type || '')) continue;
     const candTitle = plain(Array.isArray(item.title) ? item.title[0] : item.title || '');
     const sim = titleScore(title, candTitle);
     const sameAuthor = !authorLast || hasName(authorNames(item), authorLast);
     if (sim < 0.72 || !sameAuthor) continue;
+    if (isLaterReissue(item, citedYear) && isSameWork(item, title, authorLast)) { skipped.push({ doi: item.DOI, year: issuedYear(item)! }); continue; }
     const rank = sim + (sameAuthor ? 0.4 : 0);
     if (rank > bestRank) { bestRank = rank; matched = item; }
   }
+  seen.push(...skipped);
+  setCached(`${key}_r`, skipped);
   setCached(key, matched);
   return matched ? { ok: true, data: matched } : { ok: false, notFound: true, error: 'no match' };
 }
@@ -514,7 +543,7 @@ export function listedSurnames(authors: string): string[] {
   pieces.forEach((piece, i) => {
     // "Surname, Given M. M.": the second piece is the given name of the surname before it.
     if (i > 0 && /^\p{Lu}\p{Ll}+(?:\s+\p{Lu}\.)+$/u.test(piece) && /^\p{Lu}[\p{L}'’\-]+$/u.test(pieces[i - 1])) return;
-    const trailing = piece.match(/^(.+?)\s+(?:\p{Lu}(?:[-.]?\p{Lu}){0,3}\p{Ll}?|\p{Lu}\s+\p{Lu}(?:\s+\p{Lu})?)$/u); // Vancouver "Smith JA", "Flemming H-C", "Ghosh P K"
+    const trailing = piece.match(/^(.+?)\s+(?:\p{Lu}(?:[-.]?\p{Lu}){1,3}\p{Ll}?|\p{Lu}|\p{Lu}\s+\p{Lu}(?:\s+\p{Lu})?)$/u); // Vancouver "Smith JA", "Flemming H-C", "Ghosh P K"
     const tokens = piece.split(/\s+/).filter((t) => !/^(?:\p{Lu}\.?|\p{Lu}[-]\p{Lu}|\d+)$/u.test(t));
     const surname = (trailing ? trailing[1] : tokens[tokens.length - 1] || '').trim();
     if (!surname || surname.length < 2 || /^\d+$/.test(surname) || /^(jr|sr|eds?|in|vol|no|pp?)$/i.test(surname)) return;
@@ -647,8 +676,9 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
   // 2. No DOI (or DOI unknown): Unmetered registries FIRST (Crossref bibliographic -> Crossref title -> Europe PMC).
   // OpenAlex is ONLY used as a last fallback when all three unmetered registries miss!
   let openAlexUnavailable = false;
+  const reissues: Reissue[] = [];
   if (!cr && !oa) {
-    const crSearch = await searchCrossrefByTitle(cit.title, cit.firstAuthorLast);
+    const crSearch = await searchCrossrefByTitle(cit.title, cit.firstAuthorLast, cit.year, reissues);
     if (crSearch.ok) cr = crSearch.data;
     else {
       if (!crSearch.notFound) {
@@ -656,7 +686,7 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
         errorDetails.push(`Crossref: ${crSearch.error}`);
       }
       if (cit.title.length >= 12) {
-        const crTitle = await searchCrossrefByTitleOnly(cit.title, cit.firstAuthorLast);
+        const crTitle = await searchCrossrefByTitleOnly(cit.title, cit.firstAuthorLast, cit.year, reissues);
         if (crTitle.ok) cr = crTitle.data;
         else {
           if (!crTitle.notFound) {
@@ -682,6 +712,48 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
         }
       }
     }
+  }
+
+  // A DOI we found ourselves (not one the author cited) must not point at a later re-posting of the work.
+  if (!cit.doi && (cr?.DOI || oa?.doi)) {
+    const doi = String(cr?.DOI || oa.doi).replace(/^https?:\/\/doi\.org\//i, '');
+    let rec = cr;
+    if (!rec) {
+      const out = await fetchCrossrefByDoi(doi);
+      if (out.ok) rec = out.data;
+    }
+    if (!oa) {
+      const out = await fetchOpenAlex(doi, cit.title);
+      if (out.ok) oa = out.data;
+    }
+    const known = [cit.year, oa?.publication_year].filter((y): y is number => typeof y === 'number');
+    if (known.length && isLaterReissue(rec, Math.min(...known)) && isSameWork(rec, cit.title, cit.firstAuthorLast)) {
+      reissues.push({ doi, year: issuedYear(rec)! });
+      cr = null;
+      oa = null;
+    }
+  }
+  // With the re-posting set aside, a merely similar title by someone else is not a match either.
+  if (!cit.doi && reissues.length && cr && cit.firstAuthorLast && !hasName(authorNames(cr).slice(0, 1), cit.firstAuthorLast)) {
+    cr = null;
+    oa = null;
+  }
+  if (!cr && !oa && !cit.doi && reissues.length) {
+    return {
+      citation: cit,
+      status: 'UNABLE_TO_VERIFY',
+      titleSimilarity: 0,
+      claimAlignment: null,
+      alignmentMethod: null,
+      alignmentBasis: null,
+      issues: [
+        `Only a later re-posting of this title was found (DOI ${reissues[0].doi}, dated ${reissues[0].year}). It is not the original publication, so no DOI was added. Check the original by hand; this is not a sign of fabrication.`,
+      ],
+      metadata: null,
+      apa7: '',
+      mla9: '',
+      bibtex: '',
+    };
   }
 
   // 3. Explicit DOI confirmed 404 by BOTH authoritative DOI registrars (Crossref + DataCite) with no title match -> HALLUCINATED
@@ -816,6 +888,7 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
   const arxivYear = arxivYearMatch ? 2000 + parseInt(arxivYearMatch[1], 10) : null;
   // Accept any official registry year (published-online, published-print, issued, OpenAlex, arXiv) — handles
   // real online-first vs print ±1 yr differences without accepting arbitrary ±1 yr corruptions on single-date papers.
+  const reposted = Boolean(cit.doi) && isLaterReissue(cr, Math.min(...[cit.year, oaYear].filter((y): y is number => typeof y === 'number')));
   const validYears = new Set([...crYears, oaYear, arxivYear].filter((y): y is number => typeof y === 'number'));
   const listedYear = !cit.year || validYears.size === 0 || validYears.has(cit.year);
   // One year apart on the same DOI, title and author is an issue-year convention, not a different work.
@@ -886,7 +959,7 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
     }
 
     // Check whether the described work exists under a different DOI
-    const found = cit.doi && !looksTitlelessOrStub(cit) ? await searchCrossrefByTitle(cit.title, cit.firstAuthorLast) : null;
+    const found = cit.doi && !looksTitlelessOrStub(cit) ? await searchCrossrefByTitle(cit.title, cit.firstAuthorLast, cit.year, []) : null;
     if (found?.ok && found.data?.DOI && titleScore(cit.title, plain(found.data.title?.[0])) >= 0.85 && hasName(authorNames(found.data), cit.firstAuthorLast)) {
       const better = await verifySingleCitation({ ...cit, doi: found.data.DOI });
       if (better.status !== 'HALLUCINATED') {
@@ -962,6 +1035,10 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
 
   if (cit.doi && doiConfirmed404ByRegistrars && resolvedDoi.toLowerCase() !== cit.doi.toLowerCase()) {
     issues.push(`DOI mismatch: the cited DOI (${cit.doi}) returned 404 at Crossref and DataCite${resolvedDoi ? `; the work found by title has ${resolvedDoi}` : ''}.`);
+  }
+
+  if (reposted) {
+    issues.push(`This DOI is a later re-posting (dated ${issuedYear(cr)}), not the original publication. Cite the original.`);
   }
 
   if (!yearAgrees) {

@@ -471,3 +471,83 @@ test('parser: an entry ending in a web address does not swallow the next one', (
   const list = 'References\nWorld Health Organization. (2020). Mental health atlas. https://www.who.int/publications/i/item/9789240036703\nSmith, J. (2019). Quantum error correction codes. Journal of Physics, 4(2), 1-9.\nOpenAI. (2023). GPT-4 technical report. Retrieved from https://openai.com/research/gpt-4\nDoe, A. (2021). Another study of things. Nature, 1, 2-3.';
   assert.equal(extractCitations(list).length, 4);
 });
+
+test('verifier: a two-letter surname is checked as a name, not skipped as initials', async () => {
+  resetRegistryState();
+  const restore = mockFetch((url) => {
+    if (url.includes('api.crossref.org/works/10.1000')) {
+      return { status: 200, body: { message: { DOI: '10.1000/wu', title: ['Deep learning'], author: [{ given: 'Yann', family: 'LeCun' }], issued: { 'date-parts': [[2015]] } } } };
+    }
+    if (url.includes('api.crossref.org/works?filter=updates:')) return { status: 200, body: { message: { items: [] } } };
+    return { status: 404, body: {} };
+  });
+  try {
+    for (const name of ['Q. Wu', 'X. Li', 'J. Xu']) {
+      const [cit] = extractCitations(`References\n[1] ${name}, "Deep learning," Nature, vol. 521, pp. 436-444, 2015, doi: 10.1000/wu.`);
+      assert.equal(cit.firstAuthorLast, name.split(' ')[1]);
+      const out = await verifySingleCitation(cit);
+      assert.equal(out.status, 'MISMATCH', `${name}: ${out.issues.join('; ')}`);
+      assert.ok(out.issues.some((i) => i.startsWith('Author mismatch')));
+    }
+  } finally {
+    restore();
+  }
+});
+
+const REPOST = { DOI: '10.1000/repost', type: 'posted-content', title: ['Attention Is All You Need'], author: [{ given: 'Ashish', family: 'Vaswani' }], issued: { 'date-parts': [[2025]] } };
+const OTHER = { DOI: '10.1000/chapter', type: 'book-chapter', title: ['Is Attention All You Need?'], author: [{ given: 'Patrick', family: 'Mineault' }], issued: { 'date-parts': [[2025]] } };
+
+function repostRegistry(url: string) {
+  if (url.includes('api.crossref.org/works?filter=updates:')) return { status: 200, body: { message: { items: [] } } };
+  if (url.includes('api.crossref.org/works?query')) return { status: 200, body: { message: { items: [REPOST, OTHER] } } };
+  if (url.includes('api.crossref.org/works/10.1000%2Frepost')) return { status: 200, body: { message: REPOST } };
+  if (url.includes('api.openalex.org/works/https://doi.org/10.1000%2Frepost')) return { status: 200, body: { doi: 'https://doi.org/10.1000/repost', display_name: 'Attention Is All You Need', publication_year: 2017, authorships: [{ author: { display_name: 'Ashish Vaswani' } }] } };
+  return { status: 404, body: {} };
+}
+
+test('verifier: a later re-posting DOI is never offered for the original publication', async () => {
+  resetRegistryState();
+  const restore = mockFetch(repostRegistry);
+  try {
+    for (const year of [' (2017).', '']) {
+      const [cit] = extractCitations(`References\nVaswani, A., & Shazeer, N.${year} Attention is all you need. Advances in Neural Information Processing Systems, 30.`);
+      const out = await verifySingleCitation(cit);
+      assert.equal(out.status, 'UNABLE_TO_VERIFY', out.issues.join('; '));
+      assert.equal(out.metadata, null);
+      assert.ok(out.issues[0].includes('later re-posting'));
+    }
+  } finally {
+    restore();
+  }
+});
+
+test('verifier: citing the re-posting DOI with the original year is flagged', async () => {
+  resetRegistryState();
+  const restore = mockFetch(repostRegistry);
+  try {
+    const [cit] = extractCitations('References\nVaswani, A. (2017). Attention is all you need. https://doi.org/10.1000/repost');
+    const out = await verifySingleCitation(cit);
+    assert.equal(out.status, 'MISMATCH', out.issues.join('; '));
+    assert.ok(out.issues.some((i) => i.includes('later re-posting')));
+  } finally {
+    restore();
+  }
+});
+
+test('verifier: a later preprint by someone else with a similar title is not called a re-posting', async () => {
+  resetRegistryState();
+  const other = { DOI: '10.1000/other', type: 'posted-content', title: ['Financial Inclusion and Economic Growth: Does Banking Breadth Matter?'], author: [{ given: 'Ana', family: 'Ruiz' }], issued: { 'date-parts': [[2025]] } };
+  const restore = mockFetch((url) => {
+    if (url.includes('api.crossref.org/works?filter=updates:')) return { status: 200, body: { message: { items: [] } } };
+    if (url.includes('api.crossref.org/works?query')) return { status: 200, body: { message: { items: [other] } } };
+    return { status: 404, body: {} };
+  });
+  try {
+    const [cit] = extractCitations('References\nBrown, L., & Davis, C. (2020). Financial inclusion and economic growth: Evidence from microfinance programs. Journal of Money, Credit and Banking, 52(3), 567-592.');
+    const out = await verifySingleCitation(cit);
+    assert.equal(out.status, 'MISMATCH', out.issues.join('; '));
+    assert.ok(!out.issues.some((i) => i.includes('re-posting')));
+  } finally {
+    restore();
+  }
+});

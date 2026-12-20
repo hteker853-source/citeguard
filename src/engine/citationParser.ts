@@ -80,7 +80,7 @@ function isBibliographyLine(l: string): boolean {
 function surnameOf(authors: string): string {
   let first = (authors.split(/[,&;]|\s+and\s+|\s+et al\b/i)[0] || '').trim().replace(/\.$/, '');
   // Strip trailing Vancouver/hyphenated/spaced initials: "Flemming H-C", "Ghosh P K", "Smith JA", "Smith VYu"
-  const vancouver = first.match(/^(.+?)\s+(?:\p{Lu}(?:[-.]?\p{Lu}){0,3}\p{Ll}?|\p{Lu}\s+\p{Lu}(?:\s+\p{Lu})?)$/u);
+  const vancouver = first.match(/^(.+?)\s+(?:\p{Lu}(?:[-.]?\p{Lu}){1,3}\p{Ll}?|\p{Lu}|\p{Lu}\s+\p{Lu}(?:\s+\p{Lu})?)$/u);
   if (vancouver && vancouver[1].length >= 2) first = vancouver[1].trim();
   // Strip trailing 4-digit year if glued into author block
   first = first.replace(/\s+(?:19|20)\d{2}[a-z]?$/, '').trim();
