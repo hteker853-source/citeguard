@@ -241,7 +241,7 @@ export default function App() {
   }, [results, filter, query, sort]);
   const unchecked = results.filter((r) => r.status === 'UNABLE_TO_VERIFY');
   const checked = results.length - unchecked.length;
-  const pct = checked ? Math.round((counts.VERIFIED / checked) * 100) : 0;
+  const pct = results.length ? Math.round((counts.VERIFIED / results.length) * 100) : 0;
   const attention = counts.HALLUCINATED + counts.NOT_FOUND + counts.RETRACTED + counts.MISMATCH;
   const eta = progress && progress.done > 0 ? Math.max(1, Math.round(((Date.now() - progress.started) / progress.done) * (progress.total - progress.done) / 1000)) : null;
   const metrics = evaluation.metrics as unknown as Record<string, Rate>;
@@ -558,7 +558,7 @@ export default function App() {
               One of the 100 "fabricated" references is a real book the model recalled correctly (Bishop, <em>Pattern Recognition and Machine Learning</em>); the tool correctly verified it and it is counted as a miss here. Two earlier real papers of this kind were removed as label errors before the final run (see the README). Corrupted references where only one co-author was changed are the weakest case.</p>
             <h2 className="mt-6 font-serif text-lg font-bold">Held-out list: real references with a DOI</h2>
             <p className="mt-1 text-sm text-[color:var(--muted)]">
-              240 references from 24 articles in 12 disciplines, collected after the code was frozen and run once. This is the only verified rate we report for real reference lists; the other lists were used while the rules were written.
+              240 references from 24 articles in 12 disciplines, collected after the code was frozen and run once. For the 139 whose printed text had no DOI, the test script appended it. This is the only verified rate we report for real reference lists; the other lists were used while the rules were written.
             </p>
             <ul className="mt-2 list-disc pl-5 text-sm">
               <li>Verified: <strong>{HELD.verified.rate}%</strong> ({HELD.verified.k} of {HELD.verified.n}, 95% CI {HELD.verified.ci95[0]}–{HELD.verified.ci95[1]}%)</li>

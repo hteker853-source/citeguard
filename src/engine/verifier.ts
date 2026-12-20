@@ -526,7 +526,10 @@ export function listedSurnames(authors: string): string[] {
 
 const PARTICLE_RE = /^(van|von|de|der|den|del|della|da|di|dos|du|la|le|el|al|bin|ibn|ten|ter)$/i;
 
+const ORG_RE = /\b(organi[sz]ation|association|institute|society|committee|consortium|university|ministry|agency|council|foundation|group|network|collaboration|department|commission|centers?|centres?)\b/i;
+
 function toApaAuthor(fullName: string): string {
+  if (ORG_RE.test(fullName)) return fullName.trim();
   const parts = fullName.trim().split(/\s+/);
   if (parts.length === 1) return parts[0];
   let cut = parts.length - 1;
@@ -556,9 +559,11 @@ export function formatCitations(meta: VerifiedMetadata) {
 
   // Valid MLA 9 author formatting
   const firstParts = authors[0].trim().split(/\s+/);
+  let mlaCut = firstParts.length - 1;
+  while (mlaCut > 1 && PARTICLE_RE.test(firstParts[mlaCut - 1])) mlaCut--;
   const firstMla =
-    firstParts.length > 1
-      ? `${firstParts[firstParts.length - 1]}, ${firstParts.slice(0, -1).join(' ')}`
+    firstParts.length > 1 && !ORG_RE.test(authors[0])
+      ? `${firstParts.slice(mlaCut).join(' ')}, ${firstParts.slice(0, mlaCut).join(' ')}`
       : authors[0];
   const mlaAuthors =
     authors.length === 1

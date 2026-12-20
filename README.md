@@ -65,7 +65,7 @@ Percentages are over completed checks. Checks that hit a registry service limit 
 | (b2) five targeted corruption types | 15 (15) | 15/15 | 0 |
 | (c) LLM-invented citations | 40 (16) | 16/16 | 0 |
 
-**Held-out list (collected after the code was frozen at `b969f4b`, run once):** 240 DOI-bearing references from 24 articles in 12 disciplines, none seen before. Verified: **77.0% (184/239, 95% CI 71.2–81.9%)**; Conflicting: 54/239; called fabricated: 1/239; not completed: 1.
+**Held-out list (collected after the code was frozen at `b969f4b`, run once):** 240 DOI-bearing references from 24 articles in 12 disciplines, none seen before; where the printed text had no DOI (139 of 240) the script appended it. Verified: **77.0% (184/239, 95% CI 71.2–81.9%)**; Conflicting: 54/239; called fabricated: 1/239; not completed: 1.
 
 **The other real-reference lists are not held-out tests.** The parsing and year rules were developed on them, so we do not report a verified rate from them or from the synthetic set. The held-out file is `eval/results_heldout_v98.json`, built by `eval/collect_heldout_v98.py`.
 
@@ -98,31 +98,17 @@ v9.7 changes: access dates and HTML tags are ignored, "Surname AB: Title" lists 
 
 It never changes a reference's status. The topic-match percentage shown on each card compares your sentence with the abstract; it detects wrong sources (40/40 on test pairs) but not reversed findings (1/40).
 
-## Real bibliographies — fresh runs, reported as measured (17 Dec 2026)
+## Earlier development runs
 
-The 233-reference test above uses references formatted by Crossref. Real article bibliographies are harder, and the first runs on them went badly. Both runs are single runs on untouched cohorts; nothing here was tuned on the numbers before they were taken.
+Runs on PMC, arXiv and Crossref reference lists were used to find and fix parsing errors, so they are not tests and no rate is quoted from them here. Their raw results are kept in `eval/results_real_*.json` and `eval/results_fresh_crossref_*.json`.
 
-| Cohort | Articles / references | Verified | Unverified (not in registries) | Conflicting metadata | Wrongly called "fabricated" | List split exactly right |
-|---|---|---|---|---|---|---|
-| PMC open-access articles (code `cefbd13`, untouched) | 50 / 1000 (500 printed + 500 with DOI added) | DOI: 35 % (138/394) · no DOI: 6.6 % (7/106) | *(merged with fabricated in old code)* | 38 % / 15 % | DOI: 27 % · no DOI: 78 % *(old merged label)* | 24 of 50 articles |
-| arXiv papers (code `e611165`, untouched) | 33 / 660 | DOI: 16.5 % (19/115) · no DOI: 30.7 % (66/215) | *(merged in old code)* | 22 % / 16 % | 62 % / 53 % *(old merged label)* | 12 of 33 articles |
-| arXiv papers (post-hoc v4, 18 Dec — 5 root-cause fixes + polite pool + DataCite arXiv DOI) | 33 / 660 | DOI: 40.0 % (46/115) · no DOI: 49.3 % (106/215) | *(merged in v4)* | 22.6 % / 16.7 % | 37.4 % / 34.0 % *(old merged label)* | 12 of 33 → **23 of 33** (305/330 entries, post-hoc splitter fix) |
-| **Fresh untouched 2018–2021 Crossref multi-discipline cohort (v5, 18 Dec — 3-state verdict separation, ZERO code tuning)** | 15 / 300 (150 printed + 150 DOI-appended; 15 disciplines) | Printed w/ DOI: 50.0 % (30/60) · DOI-appended: 53.3 % (32/60) · Printed no DOI: 2.2 % (2/90) | Printed w/ DOI: 10.0 % (6/60) · Printed no DOI: 90.0 % (81/90) | Printed w/ DOI: 40.0 % (24/60) · Printed no DOI: 7.8 % (7/90) | Printed: 0.0 % (0/150) · DOI-appended: 8.3 % (5/60) | 7 of 15 articles (124/150 entries, 82.7 %) |
-| **Brand-new untouched 2014–2017 Crossref multi-discipline cohort (v6, 18 Dec — relaxed conflict rules)** | 10 / 200 (100 printed + 100 DOI-appended; 10 disciplines) | Printed w/ DOI: 47.8 % (22/46) · DOI-appended: 50.0 % (23/46) · Printed no DOI: 13.0 % (7/54) | Printed w/ DOI: 41.3 % (19/46) · DOI-appended: 0.0 % (0/46) · Printed no DOI: 64.8 % (35/54) | Printed w/ DOI: 10.9 % (5/46) · DOI-appended: 8.7 % (4/46) · Printed no DOI: 18.5 % (10/54) | Printed w/ DOI: 0.0 % (0/46) · Printed no DOI: 3.7 % (2/54) · DOI-appended: 41.3 % (19/46, title-less STEM) | 5 of 10 articles (86/100 entries, 86.0 %) |
-| **Live re-measurement 2010–2013 Crossref multi-discipline cohort (v9, 19 Dec — strict v8 anti-corruption balance + unmetered Crossref `query.title` & Europe PMC fallback + `applyFix` confirm/undo)** | **8 / 160** (80 printed + 80 DOI-appended; `unable: 0`) | **DOI-appended: 57.1 % (32/56) · Printed w/ DOI: 44.6 % (25/56) · Printed no DOI: 20.8 % (5/24)** | **DOI-appended: 0.0 % (0/56) · Printed w/ DOI: 25.0 % (14/56) · Printed no DOI: 37.5 % (9/24)** | **DOI-appended: 42.9 % (24/56) · Printed w/ DOI: 30.4 % (17/56) · Printed no DOI: 41.7 % (10/24)** | **0.0 % ACROSS ALL 160 CHECKS (0/160)** | **6 of 8 articles (75.0 %, 76/80 entries = 95.0 %)** |
-| **Brand-new untouched 2010–2013 Crossref multi-discipline cohort (v7, 18 Dec — DOI-only verified for title-less refs + strong title+author conflict for fabricated, ZERO code tuning)** | **8 / 160** (80 printed + 80 DOI-appended; 8 brand-new disciplines) | **DOI-appended: 73.2 % (41/56) · Printed w/ DOI: 48.2 % (27/56) · Printed no DOI: 20.8 % (5/24)** | **DOI-appended: 0.0 % (0/56) · Printed w/ DOI: 39.3 % (22/56) · Printed no DOI: 45.8 % (11/24)** | **DOI-appended: 26.8 % (15/56) · Printed w/ DOI: 12.5 % (7/56) · Printed no DOI: 33.3 % (8/24)** | **0.0 % ACROSS ALL 160 CHECKS (0/56 DOI-appended · 0/56 printed w/ DOI · 0/24 printed no DOI)** | **6 of 8 articles (75.0 %, 76/80 entries = 95.0 %)** |
-
-**Brand-new untouched 2010–2013 cohort note (18 Dec 2026):** After generalizing two rules from the error classes above — (1) labelling title-less / unparseable-title citations whose DOI resolves and whose author + year agree as **Verified (by DOI only — title not comparable)** rather than fabricated, and (2) reserving **Likely fabricated** strictly for strong conflicts where **both title and author** disagree (or a confirmed 404 DOI across Crossref/DataCite/OpenAlex) — we evaluated on a **brand-new untouched 2010–2013 cohort** across 8 completely new disciplines (volcanology, ophthalmology, catalysis, control theory, meteorology, superconductivity, musicology, immunology; `eval/collect_fresh_2010_2013.py`) with **zero code changes afterward** (`eval/results_fresh_crossref_2010_2013.json`):
-- **Wrongly called fabricated (`HALLUCINATED`): `0 / 160` (`0.0%`)** across printed DOI-bearing, printed non-DOI, AND DOI-appended real references!
-- **DOI-appended verification jumped to `73.2%` (41/56)**; **printed DOI-bearing Conflicting stayed low at `12.5%` (7/56)**; **exact list splitting reached `75.0%` (6/8 articles, 76/80 = `95.0%` entries parsed)**. Raw results: `eval/results_real_pmc.json`, `eval/results_real_arxiv.json`, `eval/results_real_arxiv_v4.json`, `eval/results_fresh_crossref_2018_2021.json`, `eval/results_fresh_crossref_2014_2017.json`, `eval/results_fresh_crossref_2010_2013.json`.
-
-**Caveats.** Test references come from Crossref metadata formatted by Crossref, so scanned or hand-typed lists with typos are not measured. OpenAlex title search was over its daily budget, so results use Crossref search plus DOI lookups. The earlier 283-reference APA-only set (`eval/results_test.json`) was seen by an independent reviewer and is kept for history only. Everything under `eval/` reproduces the numbers:
+**Caveats.** Test references come from Crossref metadata, so scanned or hand-typed lists with typos are not measured. In the held-out run, 139 of the 240 reference texts did not print a DOI and the test script appended the registry's DOI to them (`eval/run_real.ts`).
 
 ```bash
 python3 eval/collect_styles.py && python3 eval/filter_fabricated_styles.py
 npx esbuild eval/run_styles.ts --bundle --platform=node --format=esm --outfile=eval/out/styles.mjs
 node eval/out/styles.mjs test
-npm test                           # parser + verifier unit tests (59, incl. 429/500/timeout & DOI-404 independence)
+npm test                           # parser + verifier unit tests (61, incl. 429/500/timeout & DOI-404 independence)
 ```
 
 ## 4. Architecture

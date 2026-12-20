@@ -58,7 +58,7 @@ export function splitReferenceEntries(section: string): string[] {
       ? NUMBERED_RE.test(line)
       : (complete && looksLikeStart(line)) || (hasYear && /(doi\.org\/\S+|10\.\d{4,9}\/\S+)\.?>?$/i.test(prev))
         // An entry that ends in a web address is finished too ("… (2020). Title. https://www.who.int/x").
-        || (/(?:https?:\/\/|www\.)\S+[^\s/_-]>?$/i.test(prev) && looksLikeStart(line));
+        || (/(?:https?:\/\/|www\.)\S+[^\s_-]>?$/i.test(prev) && looksLikeStart(line));
     if (!open || startsEntry) entries.push(line);
     else entries[entries.length - 1] += /(doi\.org\/\S*|10\.\d{4,9}\/\S*)[/._-]$/i.test(prev) ? line : ` ${line}`;
     open = true;

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { extractCitations } from '../src/engine/citationParser';
-import { extraTitleWords, listedSurnames } from '../src/engine/verifier';
+import { splitReferenceEntries, extractCitations } from '../src/engine/citationParser';
+import { extraTitleWords, listedSurnames, formatCitations } from '../src/engine/verifier';
 
 const FIRST = 'Keller, R. (2019). A study of the slow river bank. Journal of Water.';
 for (const second of [
@@ -89,3 +89,14 @@ for (const [name, text, year, title] of real) {
     assert.equal(p.title, title);
   });
 }
+
+test('a URL ending in "/" does not swallow the next reference', () => {
+  const out = splitReferenceEntries('World Health Organization. (2021). Guidance. https://www.who.int/publications/\nSmith, J. (2020). A second paper about something. Journal, 1, 2.');
+  assert.equal(out.length, 2);
+});
+
+test('organisation names and name particles survive citation export', () => {
+  const meta = (a: string) => ({ authors: [a], year: 2021, title: 'T', venue: '', doi: '10.1/x', url: '' }) as any;
+  assert.ok(formatCitations(meta('World Health Organization')).apa7.startsWith('World Health Organization (2021)'));
+  assert.ok(formatCitations(meta('Jan van der Berg')).mla9.startsWith('van der Berg, Jan.'));
+});
