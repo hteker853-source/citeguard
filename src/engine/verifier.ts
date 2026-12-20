@@ -90,7 +90,7 @@ function setCached(key: string, val: any) {
 }
 
 export function stripDiacritics(s: string): string {
-  return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[‐-―−]/g, '-').replace(/[‘’]/g, "'");
+  return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[‐-―−]/g, '-').replace(/[‘’]/g, "'");
 }
 
 const UK_US_MAP: Record<string, string> = {
@@ -265,8 +265,12 @@ function authorNames(cr: any): string[] {
 }
 
 const hasName = (names: string[], surname: string) => {
+  // Whole words only (or a run of them, "van der Berg"): "Li" must not match "Oliver".
   const want = compact(surname);
-  return Boolean(want) && names.some((n) => compact(n).includes(want));
+  return Boolean(want) && names.some((n) => {
+    const words = normalizeTitle(n).split(' ').filter(Boolean);
+    return words.some((_, i) => words.slice(i).some((__, j) => words.slice(i, i + j + 1).join('') === want));
+  });
 };
 
 /** Title similarity that tolerates omitted subtitles, publisher suffixes, and punctuation/diacritic deltas. */
@@ -530,11 +534,25 @@ async function hasRetractionNotice(doi: string): Promise<boolean | null> {
  * because they may be given names or mononyms.
  */
 export function listedSurnames(authors: string): string[] {
-  const cleanedAuthors = authors.replace(/\b(?:19|20)\d{2}[a-z]?\b/g, ' ').replace(/\bet al\.?/gi, ' ');
-  const apa = [...cleanedAuthors.matchAll(/(\p{L}[\p{L}'’\- ]*?),\s*(?:\p{Lu}\.[\s-]*)+/gu)]
+  const cleanedAuthors = authors.replace(/\b(?:19|20)\d{2}[a-z]?\b/g, ' ').replace(/\bet al\.?/gi, ' ').trim();
+  const apaMatches = [...cleanedAuthors.matchAll(/(\p{L}[\p{L}'’\- ]*?),\s*(?:\p{Lu}(?:\.|(?=\s|$))[\s-]*)+/gu)];
+  const apa = apaMatches
     .map((m) => m[1].replace(/^(?:and|&)\s+/, '').trim())
-    .filter((n) => n.length > 1 && !/^(jr|sr|eds?)$/i.test(n) && !/^\d+$/.test(n));
-  if (apa.length > 1) return apa;
+    .filter((n) => n.replace(/[^\p{L}]/gu, '').length > 1 && !/^(jr|sr|eds?)$/i.test(n) && !/^\d+$/.test(n));
+  if (apa.length >= 2) {
+    // Capture any trailing last author after the last APA match (e.g., ", & Ren" without initials)
+    const lastMatch = apaMatches[apaMatches.length - 1];
+    const tail = cleanedAuthors.slice((lastMatch.index ?? 0) + lastMatch[0].length).replace(/^[\s,;.&]+|\s+and\s+/gi, ' ').trim();
+    if (tail && !tail.includes(',')) {
+      const tailTokens = tail.split(/\s+/).filter((t) => !/^(?:and|&|\p{Lu}\.?|\d+)$/u.test(t));
+      const tailSurname = tailTokens[tailTokens.length - 1]?.replace(/[.,;]+$/, '').trim() || '';
+      if (tailSurname.replace(/[^\p{L}]/gu, '').length > 1 && !/^(jr|sr|eds?)$/i.test(tailSurname) && !apa.includes(tailSurname)) {
+        apa.push(tailSurname);
+      }
+    }
+    return apa;
+  }
+  if (apa.length === 1 && /^\s*\p{L}[\p{L}'’\- ]*,\s*(?:\p{Lu}\.?[\s-]*)+\s*$/u.test(cleanedAuthors)) return apa;
   const pieces = cleanedAuthors
     .split(/\s*,\s*(?:and\s+|&\s*)?|\s+and\s+|\s*&\s*/)
     .map((x) => x.trim())
@@ -545,8 +563,8 @@ export function listedSurnames(authors: string): string[] {
     if (i > 0 && /^\p{Lu}\p{Ll}+(?:\s+\p{Lu}\.)+$/u.test(piece) && /^\p{Lu}[\p{L}'’\-]+$/u.test(pieces[i - 1])) return;
     const trailing = piece.match(/^(.+?)\s+(?:\p{Lu}(?:[-.]?\p{Lu}){1,3}\p{Ll}?|\p{Lu}|\p{Lu}\s+\p{Lu}(?:\s+\p{Lu})?)$/u); // Vancouver "Smith JA", "Flemming H-C", "Ghosh P K"
     const tokens = piece.split(/\s+/).filter((t) => !/^(?:\p{Lu}\.?|\p{Lu}[-]\p{Lu}|\d+)$/u.test(t));
-    const surname = (trailing ? trailing[1] : tokens[tokens.length - 1] || '').trim();
-    if (!surname || surname.length < 2 || /^\d+$/.test(surname) || /^(jr|sr|eds?|in|vol|no|pp?)$/i.test(surname)) return;
+    const surname = (trailing ? trailing[1] : tokens[tokens.length - 1] || '').replace(/[.,;]+$/, '').trim();
+    if (!surname || surname.replace(/[^\p{L}]/gu, '').length < 2 || /^\d+$/.test(surname) || /^(jr|sr|eds?|in|vol|no|pp?)$/i.test(surname)) return;
     if (i === 0) out.push(surname);
     else if (piece.split(/\s+/).length >= 2) out.push(surname);
   });
@@ -636,6 +654,7 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
 
   // 1. If a DOI was provided, query OpenAlex & Crossref directly by DOI first (never overwrite a valid DOI!)
   let doiConfirmed404ByRegistrars = false;
+  let citedDoiRecordSeen = false;
   if (cit.doi) {
     let [crOut, oaOut] = await Promise.all([
       fetchCrossrefByDoi(cit.doi),
@@ -664,6 +683,7 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
       hadTransientError = true;
       errorDetails.push(`Crossref: ${crOut.error}`);
     }
+    citedDoiRecordSeen = crOut.ok || oaOut.ok;
     if (oaOut.ok) oa = oaOut.data;
     else if (!oaOut.notFound && !doiConfirmed404ByRegistrars) {
       // If Crossref+DataCite already confirmed the explicit DOI does not exist (both 404),
@@ -829,6 +849,22 @@ export async function verifySingleCitation(cit: ParsedCitation): Promise<Verific
   // Enrich missing counterpart when one registry matched
   const resolvedDoi =
     (cr?.DOI || (oa?.doi ? oa.doi.replace(/^https?:\/\/doi\.org\//i, '') : '') || (doiConfirmed404ByRegistrars ? '' : cit.doi) || '').trim();
+  const doiSwapped = Boolean(cit.doi && resolvedDoi && resolvedDoi.toLowerCase() !== cit.doi.toLowerCase());
+  if (cit.doi && !citedDoiRecordSeen && !doiConfirmed404ByRegistrars && hadTransientError) {
+    return {
+      citation: cit,
+      status: 'UNABLE_TO_VERIFY',
+      titleSimilarity: 0,
+      claimAlignment: null,
+      alignmentMethod: null,
+      alignmentBasis: null,
+      issues: [`Could not verify (service limit) — the cited DOI (${cit.doi}) could not be looked up: ${errorDetails.join('; ')}. Please retry.`],
+      metadata: null,
+      apa7: '',
+      mla9: '',
+      bibtex: '',
+    };
+  }
   if (!oa && resolvedDoi) {
     const oaExtra = await fetchOpenAlex(resolvedDoi, cit.title);
     if (oaExtra.ok) oa = oaExtra.data;
@@ -897,14 +933,14 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
   const normCitedFirst = stripDiacritics(cit.firstAuthorLast || '').toLowerCase().replace(/[^a-z]/g, '');
   const rawWords = new Set(stripDiacritics(cit.raw).toLowerCase().split(/[^a-z]+/).filter((w) => w.length >= 2));
   const isStub = looksTitlelessOrStub(cit);
+  // Only fall back to raw-text author scanning for genuinely titleless/unmatched stubs (titleSim < 45):
+  // a short real title like "Deep learning" (titleSim >= 45) must strictly match the official first author.
+  const firstOfficialLast = stripDiacritics((officialAuthors[0] || '').split(/\s+/).pop() || '').toLowerCase().replace(/[^a-z]/g, '');
   const authorAgrees =
     !officialAuthors.length ||
     normCitedFirst.length < 2 ||
     isSurnameOf(normCitedFirst, officialAuthors[0]) ||
-    (isStub && officialAuthors.some((a) => {
-      const last = stripDiacritics(a.split(/\s+/).pop() || '').toLowerCase().replace(/[^a-z]/g, '');
-      return last.length >= 3 && rawWords.has(last);
-    }));
+    (isStub && titleSim < 45 && firstOfficialLast.length >= 3 && rawWords.has(firstOfficialLast));
 
   const yearAgrees = listedYear || (sameWork && authorAgrees && [...validYears].some((y) => Math.abs(y - cit.year!) === 1));
 
@@ -1037,6 +1073,10 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
     issues.push(`DOI mismatch: the cited DOI (${cit.doi}) returned 404 at Crossref and DataCite${resolvedDoi ? `; the work found by title has ${resolvedDoi}` : ''}.`);
   }
 
+  if (doiSwapped && !doiConfirmed404ByRegistrars) {
+    issues.push(`DOI differs: cited ${cit.doi}, but the record found by title has ${resolvedDoi}. The cited DOI was not confirmed.`);
+  }
+
   if (reposted) {
     issues.push(`This DOI is a later re-posting (dated ${issuedYear(cr)}), not the original publication. Cite the original.`);
   }
@@ -1051,19 +1091,20 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
     );
   }
 
-  // Co-authors listed in "Surname, X." form must all be on the record.
+  // Listed authors (including the first if not already flagged above, and the last) must all be on the record.
   const everyAuthor = [...crAuthors, ...oaAuthors];
   if (everyAuthor.length) {
+    const startIdx = cit.firstAuthorLast && !authorAgrees ? 1 : 0;
     const unknown = listedSurnames(cit.authors)
-      .slice(1)
+      .slice(startIdx)
       .filter((n) => !hasName(everyAuthor, n.split(/\s+/).pop() || n))
       // A record that spells a name in another script (Cyrillic, Arabic, CJK) cannot be compared with a Latin spelling.
       .filter(() => !everyAuthor.some((a) => /[^\P{L}\p{Script=Latin}]/u.test(a)));
     if (unknown.length) issues.push(`Author not on the record: ${unknown.slice(0, 3).join(', ')}.`);
   }
 
-  const citedVolume = cit.raw.match(/,\s*(\d{1,4})\s*\(\d{1,4}(?:[-–]\d+)?\)\s*[,:.]/)?.[1];
-  if (citedVolume && cr?.volume && /^\d+$/.test(cr.volume) && cr.volume !== citedVolume) {
+  const citedVolume = cit.raw.match(/,\s*(\d{1,4})\s*\(\d{1,4}(?:[-–]\d+)?\)\s*[,:.]/)?.[1] || cit.raw.match(/\bvol\.\s*(\d{1,4})\b/i)?.[1];
+  if (citedVolume && cr?.volume && /^\d+$/.test(cr.volume) && parseInt(cr.volume, 10) !== parseInt(citedVolume, 10)) {
     issues.push(`Volume mismatch: cited ${citedVolume}, registry records ${cr.volume}.`);
   }
 

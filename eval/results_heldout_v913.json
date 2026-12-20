@@ -1,0 +1,2861 @@
+{
+ "metrics": {
+  "date": "2026-12-20T18:46:18.622Z",
+  "articles": 24,
+  "ref_checks": 240,
+  "completed": 239,
+  "unable": 1,
+  "cache_hits": 0,
+  "fresh_queries": 240,
+  "list_parse_exact": {
+   "k": 19,
+   "n": 24,
+   "rate": 79.2,
+   "ci95": [
+    59.5,
+    90.8
+   ]
+  },
+  "list_parse_total": {
+   "entries": 240,
+   "parsed": 230
+  },
+  "printed__with_id": {
+   "total": 0,
+   "completed": 0,
+   "unable": 0,
+   "verified": null,
+   "unverified_not_found": null,
+   "mismatch": null,
+   "wrongly_called_fabricated": null,
+   "parse_failed": null,
+   "retracted": 0
+  },
+  "printed__no_id": {
+   "total": 0,
+   "completed": 0,
+   "unable": 0,
+   "verified": null,
+   "unverified_not_found": null,
+   "mismatch": null,
+   "wrongly_called_fabricated": null,
+   "parse_failed": null,
+   "retracted": 0
+  },
+  "with_doi__with_id": {
+   "total": 240,
+   "completed": 239,
+   "unable": 1,
+   "verified": {
+    "k": 184,
+    "n": 239,
+    "rate": 77,
+    "ci95": [
+     71.2,
+     81.9
+    ]
+   },
+   "unverified_not_found": {
+    "k": 0,
+    "n": 239,
+    "rate": 0,
+    "ci95": [
+     0,
+     1.6
+    ]
+   },
+   "mismatch": {
+    "k": 54,
+    "n": 239,
+    "rate": 22.6,
+    "ci95": [
+     17.7,
+     28.3
+    ]
+   },
+   "wrongly_called_fabricated": {
+    "k": 1,
+    "n": 239,
+    "rate": 0.4,
+    "ci95": [
+     0.1,
+     2.3
+    ]
+   },
+   "parse_failed": {
+    "k": 0,
+    "n": 239,
+    "rate": 0,
+    "ci95": [
+     0,
+     1.6
+    ]
+   },
+   "retracted": 0
+  },
+  "with_doi__no_id": {
+   "total": 0,
+   "completed": 0,
+   "unable": 0,
+   "verified": null,
+   "unverified_not_found": null,
+   "mismatch": null,
+   "wrongly_called_fabricated": null,
+   "parse_failed": null,
+   "retracted": 0
+  }
+ },
+ "rows": [
+  {
+   "kind": "listparse",
+   "id": "10.3390/hydrology11110195",
+   "subject": "hydrology groundwater recharge",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "id": "10.3390/hydrology11110195",
+   "subject": "hydrology groundwater recharge",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Clark, B., DeFries, R., and Krishnaswamy, J. (2021). India’s Commitments to Increase Tree and Forest Cover: Consequences for Water Supply and Agriculture Production within the Central Indian Highlands. Water, 13. https://doi.org/10.3390/w13070959",
+   "status": "VERIFIED",
+   "issues": [
+    "Retraction notices could not be checked (service limit or error). Retry before relying on this."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.3390/hydrology11110195",
+   "subject": "hydrology groundwater recharge",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Healy, R.W. (2010). Estimating Groundwater Recharge, Cambridge University Press. https://doi.org/10.1017/CBO9780511780745",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"cambridge, university, press\" is not in the official title \"Estimating Groundwater Recharge\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.3390/hydrology11110195",
+   "subject": "hydrology groundwater recharge",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Chinnasamy, P., and Srivastava, A. (2021). Revival of Traditional Cascade Tanks for Achieving Climate Resilience in Drylands of South India. Front. Water, 3. https://doi.org/10.3389/frwa.2021.639637",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.3390/hydrology11110195",
+   "subject": "hydrology groundwater recharge",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Panagopoulos, Y., and Dimitriou, E. (2020). A Large-Scale Nature-Based Solution in Agriculture for Sustainable Water Management: The Lake Karla Case. Sustainability, 12. https://doi.org/10.3390/su12176761",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.3390/hydrology11110195",
+   "subject": "hydrology groundwater recharge",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Ritchie, H., Eisma, J.A., and Parker, A. (2021). Sand Dams as a Potential Solution to Rural Water Security in Drylands: Existing Research and Future Opportunities. Front. Water, 3. https://doi.org/10.3389/frwa.2021.651954",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.3390/hydrology11110195",
+   "subject": "hydrology groundwater recharge",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Kristanto, Y., Tarigan, S., June, T., Wahjunie, E.D., and Sulistyantara, B. (2022). Water Regulation Ecosystem Services of Multifunctional Landscape Dominated by Monoculture Plantations. Land, 11. https://doi.org/10.3390/land11060818",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.3390/hydrology11110195",
+   "subject": "hydrology groundwater recharge",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Carrera-Hernández, J.J., Mendoza, C.A., Devito, K.J., Petrone, R.M., and Smerdon, B.D. (2011). Effects of Aspen Harvesting on Groundwater Recharge and Water Table Dynamics in a Subhumid Climate. Water Resour. Res., 47. https://doi.org/10.1029/2010WR009684",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.3390/hydrology11110195",
+   "subject": "hydrology groundwater recharge",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Mattos, T.S., de Oliveira, P.T.S., Lucas, M.C., and Wendland, E. (2019). Groundwater Recharge Decrease Replacing Pasture by Eucalyptus Plantation. Water, 11. https://doi.org/10.3390/w11061213",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.3390/hydrology11110195",
+   "subject": "hydrology groundwater recharge",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Liu, M., Nie, Z., Cao, L., Wang, L., and Lu, H. (2024). Nature-Based Solutions for the Restoration of Groundwater Level and Groundwater-Dependent Ecosystems in a Typical Inland Region in China. Water, 16. https://doi.org/10.3390/w16010033",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.3390/hydrology11110195",
+   "subject": "hydrology groundwater recharge",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Yifru, B.A., Kim, M.G., Lee, J.W., Kim, I.H., Chang, S.W., and Chung, I.M. (2021). Water Storage in Dry Riverbeds of Arid and Semi-arid Regions: Overview, Challenges, and Prospects of Sand Dam Technology. Sustainability, 13. https://doi.org/10.3390/su13115905",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "listparse",
+   "id": "10.5194/hess-27-3601-2023",
+   "subject": "hydrology groundwater recharge",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "id": "10.5194/hess-27-3601-2023",
+   "subject": "hydrology groundwater recharge",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Al-Shammary, A. A. G., Zouzani, A. Z., Kaynak, A., Khoo, A. Y., Norton, M., and Gates, W.: Soil bulk estimation methods: A review, Pedosphere, 28, 581–596, 10.1016/S1002-0160(18)60034-7, 2018.",
+   "status": "MISMATCH",
+   "issues": [
+    "Author not on the record: Zouzani.",
+    "Title wording differs: \"pedosphere, 28, 581, 596\" is not in the official title \"Soil Bulk Density Estimation Methods: A Review\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.5194/hess-27-3601-2023",
+   "subject": "hydrology groundwater recharge",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Kool, D., Agam, N., Lazarovitch, N., Heitman, J. L., Sauer, T. J., and Ben-Gal, A.: A review of approaches for evapotranspiration partitioning, Agr. Forest Meteorol., 184, 56–70, 2014. https://doi.org/10.1016/j.agrformet.2013.09.003",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"agr\" is not in the official title \"A review of approaches for evapotranspiration partitioning\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.5194/hess-27-3601-2023",
+   "subject": "hydrology groundwater recharge",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Beyer, M., Koeniger, P., and Himmelsbach, T.: Constraining water uptake depths in semi-arid environments using stable water isotopes Results & Discussion, Zenodo [data set], 10.5281/zenodo.56159, 2016.",
+   "status": "HALLUCINATED",
+   "issues": [
+    "Strong DOI/record conflict: registry resolves to an unrelated work (\"MixSIAR: v3.1.5\", 0% title overlap) and author/year do not match.",
+    "Common LLM hallucination pattern: real DOI attached to a fabricated title and author. Excluded from verified exports."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.5194/hess-27-3601-2023",
+   "subject": "hydrology groundwater recharge",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Millington, R. J. and Quirk, J. P.: Permeability of porous solids, Trans. Int. Congr. Soil Sci., 7, 97–106, 1961. https://doi.org/10.1039/tf9615701200",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"trans\" is not in the official title \"Permeability of porous solids\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.5194/hess-27-3601-2023",
+   "subject": "hydrology groundwater recharge",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Goni, I., Taylor, R., Favreau, G., Shamsudduha, M., Nazoumou, Y., and Ngouno Ngatcha, B.: Groundwater recharge from heavy rainfall in the southwestern Lake Chad Basin: evidence from isotopic observations, Hydrolog. Sci. J., 66, 1359–1371, 10.1080/02626667.2021.1937630, 2021.",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"sci, 66, 1359, 1371\" is not in the official title \"Groundwater recharge from heavy rainfall in the southwestern Lake Chad Basin: evidence from isotopic observations\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.5194/hess-27-3601-2023",
+   "subject": "hydrology groundwater recharge",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Lloyd, J. W.: A review of aridity and groundwater, Hydrol. Process., 1, 63–78, 1986. https://doi.org/10.1002/hyp.3360010107",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"hydrol\" is not in the official title \"A review of aridity and groundwater\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.5194/hess-27-3601-2023",
+   "subject": "hydrology groundwater recharge",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Tewolde, D. O., Koeniger, P., Beyer, M., Neukum, C., Gröschke, M., Ronnelngar, M., Rieckh, H., and Vassolo, S.: Soil water balance in the Lake Chad Basin using stable water isotope and chloride of soil profiles, Isot. Environ. Health Stud. 55, 459–477, 10.1080/10256016.2019.1647194, 2019.",
+   "status": "MISMATCH",
+   "issues": [
+    "Author not on the record: Ronnelngar.",
+    "Title wording differs: \"isot\" is not in the official title \"Soil water balance in the Lake Chad Basin using stable water isotopes and chloride of soil profiles\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.5194/hess-27-3601-2023",
+   "subject": "hydrology groundwater recharge",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Tong, G. D., Liu, H. L., and Li, F. H.: Evaluation of dual crop coefficient approach on evapotranspiration calculation of cherry trees, Int. J. Agricult. Biol. Eng., 9, 29–39, 10.3965/j.ijabe.20160903.1886, 2016.",
+   "status": "UNABLE_TO_VERIFY",
+   "issues": [
+    "Could not verify (service limit) — OpenAlex: HTTP 429. Not treated as missing or fabricated; please retry."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.5194/hess-27-3601-2023",
+   "subject": "hydrology groundwater recharge",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Bouchez, C., Deschamps, P., Goncalves, J., Hamelin, B., Nour, A. M., Vallet-Coulomb, C., and Sylvestre, F.: Water transit time and active recharge in the Sahel inferred by bomb-produced 36Cl. Nature, Sci. Rep., 9, 7465, 10.1038/s41598-019-43514-x, 2019.",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"nature, sci\" is not in the official title \"Water transit time and active recharge in the Sahel inferred by bomb-produced 36Cl\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.5194/hess-27-3601-2023",
+   "subject": "hydrology groundwater recharge",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Groh, J., Stumpp, C., Lücke, A., Pütz, T., Vanderborght, J., and Vereecken, H.: Inverse estimation of soil hydraulic and transport parameters of layered soils from water stable isotopes and lysimeter data, Vadose Zone J., 17, 170168, 10.2136/vzj2017.09.0168, 2018.",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"isotopes, vadose, zone, 17\" is not in the official title \"Inverse Estimation of Soil Hydraulic and Transport Parameters of Layered Soils from Water Stable Isotope and Lysimeter Data\"."
+   ]
+  },
+  {
+   "kind": "listparse",
+   "id": "10.1515/jhsl-2024-0033",
+   "subject": "sociolinguistics dialect variation",
+   "n": 10,
+   "parsed": 8
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jhsl-2024-0033",
+   "subject": "sociolinguistics dialect variation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Boschetto, Luca. 2011. Writing the vernacular at the merchant court of Florence. In William Robins (ed.), Textual cultures of medieval Italy: Essays from the 41st conference on editorial problems, 217–262. Toronto: University of Toronto Press. https://doi.org/10.3138/9781442694606-011",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jhsl-2024-0033",
+   "subject": "sociolinguistics dialect variation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Brown, Joshua. 2013. Language variation in fifteenth-century Milan: Evidence of koineization in the letters (1397–1402) of the Milanese merchant Giovanni da Pessano. Italian Studies 68(1). 57–77. https://doi.org/10.1179/0075163412z.00000000033.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jhsl-2024-0033",
+   "subject": "sociolinguistics dialect variation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Colombo, Michele. 2016. Passione trivulziana. Armonia evangelica volgarizzata in milanese antico. Edizione critica e commentata, analisi linguistica e glossario. Berlin: Mouton de Gruyter. https://doi.org/10.1515/9783110480283",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jhsl-2024-0033",
+   "subject": "sociolinguistics dialect variation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Rutten, Gijsbert & Marijke J. van der Wal. 2012. Functions of epistolary formulae in Dutch letters from the seventeenth and eighteenth centuries. Journal of Historical Pragmatics 13(2). 173–201. https://doi.org/10.1075/jhp.13.2.01rut.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jhsl-2024-0033",
+   "subject": "sociolinguistics dialect variation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Brown, Joshua. 2017b. Multilingual merchants: The trade network of the 14th century Tuscan merchant Francesco di Marco Datini. In Esther-Miriam Wagner, Bettina Beinhoff & Ben Outhwaite (eds.), Merchants of innovation. The languages of traders, 235–251. Berlin: De Gruyter Mouton. https://doi.org/10.1515/9781501503542-011",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jhsl-2024-0033",
+   "subject": "sociolinguistics dialect variation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Brown, Joshua. 2020. Language history from below. Standardization and koineization in Renaissance Italy. Journal of Historical Sociolinguistics 6(1). 1–28. https://doi.org/10.1515/jhsl-2018-0017.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jhsl-2024-0033",
+   "subject": "sociolinguistics dialect variation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Brown, Joshua. 2017a. Early evidence for Tuscanisation in the letters of Milanese merchants in the Datini archive, Prato, 1396–1402. Milan: Istituto Lombardo Accademia di Scienze e Lettere. https://doi.org/10.4081/memo.2017.313",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jhsl-2024-0033",
+   "subject": "sociolinguistics dialect variation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Serra, Eleonora. 2019. New speaker paradigm and historical sociolinguistics: Dynamics between Florentines and learners in early modern Italy. Journal of Historical Sociolinguistics 5(1). 1–30. https://doi.org/10.1515/jhsl-2018-0004.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jhsl-2024-0033",
+   "subject": "sociolinguistics dialect variation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Brown, Joshua. 2018. Il contatto linguistico nel medioevo lombardo. Revista de Filología Románica 35. 103–118. https://doi.org/10.5209/rfrm.61688.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jhsl-2024-0033",
+   "subject": "sociolinguistics dialect variation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Wagner, Esther-Miriam & Bettina Beinhoff. 2017. Merchants of innovation: The languages of traders. In Esther-Miriam Wagner, Bettina Beinhoff & Ben Outhwaite (eds.), Merchants of innovation. The languages of traders, 3–16. Berlin: De Gruyter Mouton. https://doi.org/10.1515/9781501503542-001",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "listparse",
+   "id": "10.1515/jhsl-2018-0024",
+   "subject": "sociolinguistics dialect variation",
+   "n": 10,
+   "parsed": 9
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jhsl-2018-0024",
+   "subject": "sociolinguistics dialect variation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Crowley, Tony. 2012. Scouse: A social and cultural history. Liverpool: Liverpool UP. https://doi.org/10.5949/9781846317781",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jhsl-2018-0024",
+   "subject": "sociolinguistics dialect variation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Agha, Asif. 2007. Language and social relations. Cambridge: Cambridge UP. https://doi.org/10.1017/CBO9780511618284",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jhsl-2018-0024",
+   "subject": "sociolinguistics dialect variation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Villa, Laura & Rik Vosters (eds.). 2015. The historical sociolinguistics of spelling. Written Language & Literacy 18(2). 201–326. https://doi.org/10.1075/wll.18.2.01vil",
+   "status": "MISMATCH",
+   "issues": [
+    "Conflicting title: cited \"The historical sociolinguistics of spelling\" (0% overlap) differs from registry title \"Language ideological debates over orthography in European linguistic history\", though author matches."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jhsl-2018-0024",
+   "subject": "sociolinguistics dialect variation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Picone, Michael. 2014. Literary dialect and the linguistic reconstruction of nineteenth-century Louisiana. American Speech 89(2). 143–169. https://doi.org/10.1215/00031283-2772050",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"louisiana\" is not in the official title \"Literary Dialect and the Linguistic Reconstruction of Nineteenth-Century Lousiana\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jhsl-2018-0024",
+   "subject": "sociolinguistics dialect variation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Beal, Joan. 2009. Enregisterment, commodification, and historical context: “Geordie” versus “Sheffieldish”. American Speech 84(2). 138–156. https://doi.org/10.1215/00031283-2009-012",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jhsl-2018-0024",
+   "subject": "sociolinguistics dialect variation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Eckert, Penelope. 2008. Variation and the indexical field. Journal of Sociolinguistics 12(4). 453–476. https://doi.org/10.1111/j.1467-9841.2008.00374.x",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jhsl-2018-0024",
+   "subject": "sociolinguistics dialect variation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Honeybone, Patrick & Kevin Watson. 2013. Salience and the sociolinguistics of Scouse spelling: Exploring the phonology of the contemporary humorous localised dialect literature of Liverpool. English World-Wide 34(3). 305–340. https://doi.org/10.1075/eww.34.3.03hon",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jhsl-2018-0024",
+   "subject": "sociolinguistics dialect variation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Agha, Asif. 2005. Voice, footing, enregisterment. Journal of Linguistic Anthropology 15(1). 38–59. https://doi.org/10.1525/jlin.2005.15.1.38",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jhsl-2018-0024",
+   "subject": "sociolinguistics dialect variation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Milner, George 1874. The Lancashire dialect considered as a vehicle for poetry. Transactions of the Manchester literary club. Session 1874-1875 (Vol. 1). 20–34. https://doi.org/10.1136/bmj.1.679.34-c",
+   "status": "MISMATCH",
+   "issues": [
+    "Conflicting title: cited \"The Lancashire dialect considered as a vehicle for poetry\" (0% overlap) differs from registry title \"George Burt\", though author matches."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jhsl-2018-0024",
+   "subject": "sociolinguistics dialect variation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Edney, Sue. 2011. Printed voices: Dialect and diversity in mid-nineteenth-century Lancashire. In Shelley Trower (ed.), Place, writing, and voice in oral history, 59–82. NY: Palgrave. https://doi.org/10.1057/9780230339774_4",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "listparse",
+   "id": "10.1016/j.triboint.2024.110018",
+   "subject": "tribology lubricant wear",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "id": "10.1016/j.triboint.2024.110018",
+   "subject": "tribology lubricant wear",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "E.A. Bardasz, V.A. Carrick, H.F. George, M.M. Graf, R.E. Kornbrekke, S.B. Pocinki, Understanding soot mediated oil thickening through designed experimentation part 4: Mack T-8 test, SAE Technical Papers (1997). https://doi.org/10.4271/971693.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1016/j.triboint.2024.110018",
+   "subject": "tribology lubricant wear",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "ASTM International, Standard Test Method for Apparent Viscosity of Engine Oils and Base Stocks Between-10 °C and-35 °C Using Cold-Cranking Simulator D5293, (2020). https://doi.org/10.1520/D5293–20.",
+   "status": "MISMATCH",
+   "issues": [
+    "Author mismatch: cited \"International\", official authors start with \"D02 Committee\".",
+    "Author not on the record: Oils."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1016/j.triboint.2024.110018",
+   "subject": "tribology lubricant wear",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "ASTM International, Standard Test Method for Base Number of Petroleum Products by Potentiometric Perchloric Acid Titration D2896, (2021). https://doi.org/10.1520/D2896–21.",
+   "status": "MISMATCH",
+   "issues": [
+    "Author mismatch: cited \"International\", official authors start with \"D02 Committee\".",
+    "Title wording differs: \"astm, international, standard\" is not in the official title \"Test Method for Base Number of Petroleum Products by Potentiometric Perchloric Acid Titration\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1016/j.triboint.2024.110018",
+   "subject": "tribology lubricant wear",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "ASTM International, Standard Test Method for Evaluation of Diesel Engine Oils in T-8 Diesel Engine D5967, (2021). https://doi.org/10.1520/D5967–21.",
+   "status": "MISMATCH",
+   "issues": [
+    "Author mismatch: cited \"International\", official authors start with \"D02 Committee\".",
+    "Title wording differs: \"astm, international, standard\" is not in the official title \"Test Method for Evaluation of Diesel Engine Oils in T-8 Diesel Engine\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1016/j.triboint.2024.110018",
+   "subject": "tribology lubricant wear",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "I. Nagai, H. Endo, H. Nakamura, H. Yano, Soot and Valve Train Wear in Passenger Car Diesel Engines, SAE Technical Papers (1983). https://doi.org/10.4271/831757.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1016/j.triboint.2024.110018",
+   "subject": "tribology lubricant wear",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "M.T. Devlin, W.Y. Lam, T.F. McDonnell, Critical Oil Physical Properties that Control the Fuel Economy Performance of General Motors Vehicles, in: 1998. https://doi.org/10.4271/982503.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1016/j.triboint.2024.110018",
+   "subject": "tribology lubricant wear",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "K. Akiyama, K. Masunaga, K. Kado, T. Yoshioka, Cylinder Wear Mechanism in an EGR-Equipped Diesel Engine and Wear Protection by the Engine Oil, SAE Technical Papers (1987). https://doi.org/10.4271/872158.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1016/j.triboint.2024.110018",
+   "subject": "tribology lubricant wear",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "ASTM International, Standard Test Method for Base Number Determination by Potentiometric Hydrochloric Acid Titration D4739, (2017). https://doi.org/10.1520/D4739–17.",
+   "status": "MISMATCH",
+   "issues": [
+    "Author mismatch: cited \"International\", official authors start with \"D02 Committee\".",
+    "Title wording differs: \"astm, international, standard\" is not in the official title \"Test Method for Base Number Determination by Potentiometric Hydrochloric Acid Titration\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1016/j.triboint.2024.110018",
+   "subject": "tribology lubricant wear",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "ASTM International, Standard Test Method for Kinematic Viscosity of Transparent and Opaque Liquids (and Calculation of Dynamic Viscosity) D445, (2021). https://doi.org/10.1520/D0445–21E02.",
+   "status": "MISMATCH",
+   "issues": [
+    "Author mismatch: cited \"International\", official authors start with \"D02 Committee\".",
+    "Author not on the record: Transparent."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1016/j.triboint.2024.110018",
+   "subject": "tribology lubricant wear",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "F.G. Rounds, Carbon: Cause of Diesel Engine Wear?, in: SAE Transactions, 1977: pp. 2870–2881. https://doi.org/10.4271/770829.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "listparse",
+   "id": "10.1007/s12666-023-03011-2",
+   "subject": "tribology lubricant wear",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s12666-023-03011-2",
+   "subject": "tribology lubricant wear",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Barrios C C, Domínguez-Sáez A, Martín C, and Álvarez P, Fuel 117 (2014) 618. https://doi.org/10.1016/J.FUEL.2013.09.037",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s12666-023-03011-2",
+   "subject": "tribology lubricant wear",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Gulzar M, Masjuki H H, Varman M, Kalam M A, Zulkifli N W M, Mufti R A, Liaquat A M, Zahid R, and Arslan A, Energy 111 (2016) 713. https://doi.org/10.1016/j.energy.2016.05.132",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s12666-023-03011-2",
+   "subject": "tribology lubricant wear",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Dong W P, Davis E J, Butler D L, and Stout K J, Tribol Int 28 (1995) 453. https://doi.org/10.1016/0301-679X(95)00010-2",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s12666-023-03011-2",
+   "subject": "tribology lubricant wear",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Agarwal A K, Gupta J G, and Dhar A, Prog Energy Combust Sci 61 (2017) 113. https://doi.org/10.1016/j.pecs.2017.03.002",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s12666-023-03011-2",
+   "subject": "tribology lubricant wear",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Fazal M A, Haseeb A S M A, and Masjuki H H, Fuel Process Technol 91 (2010) 1308. https://doi.org/10.1016/j.fuproc.2010.04.016",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s12666-023-03011-2",
+   "subject": "tribology lubricant wear",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Fazal M A, Haseeb A S M A, and Masjuki H H, Energy 40 (2012) 76. https://doi.org/10.1016/j.energy.2012.02.026",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s12666-023-03011-2",
+   "subject": "tribology lubricant wear",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Agarwal A K, Prog Energy Combust Sci 33 (2007) 233. https://doi.org/10.1016/j.pecs.2006.08.003",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s12666-023-03011-2",
+   "subject": "tribology lubricant wear",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Thornton M J, Alleman T L, Luecke J, and McCormick R L, SAE Int J Fuels Lubr 2 (2009) 781. https://doi.org/10.4271/2009-01-1790",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s12666-023-03011-2",
+   "subject": "tribology lubricant wear",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Agarwal D, Kumar L, and Agarwal A K, Renew. Energy 33 (2008) 1147. https://doi.org/10.1016/j.renene.2007.06.017",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s12666-023-03011-2",
+   "subject": "tribology lubricant wear",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Fazal M A, Haseeb A S M A, and Masjuki H H, Energy Convers Manag 67 (2013) 251. https://doi.org/10.1016/J.ENCONMAN.2012.12.002",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "listparse",
+   "id": "10.1051/e3sconf/202125901006",
+   "subject": "entomology pollinator decline",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "id": "10.1051/e3sconf/202125901006",
+   "subject": "entomology pollinator decline",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Gonthier D.J., Proceedings: Biological Sciences. 281(1791), 1–8 (2014) https://doi.org/10.1098/rspb.2014.1358",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1051/e3sconf/202125901006",
+   "subject": "entomology pollinator decline",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Yachi S. and Loreau M., PNAS. 96, 1463–1468 (1999) https://doi.org/10.1073/pnas.96.4.1463",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1051/e3sconf/202125901006",
+   "subject": "entomology pollinator decline",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Blaaw B.R. and Isaacs R., Journal of Applied Ecology. 51(4), 890–898 (2014) https://doi.org/10.1111/1365-2664.12257",
+   "status": "MISMATCH",
+   "issues": [
+    "The DOI leads to a different work (\"Flower plantings increase wild bee abundance and the pollination services provided to a pollination‐dependent crop\") and the author or year does not match. Check the DOI."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1051/e3sconf/202125901006",
+   "subject": "entomology pollinator decline",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Chesson P., Theoretical Population Biology. 58, 211–237 (2000) https://doi.org/10.1006/tpbi.2000.1486",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1051/e3sconf/202125901006",
+   "subject": "entomology pollinator decline",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Hoehn P., Tscharntke T., Tylianakis J.M. and Steffan-Dewenter I., Proceedings of the Royal Society B. 275, 2283–2291 (2008) https://doi.org/10.1098/rspb.2008.0405",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1051/e3sconf/202125901006",
+   "subject": "entomology pollinator decline",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Roulston T.H. and Goodell K., Annual Reviews of Entomology. 21(8), 293–312 (2011) https://doi.org/10.1146/annurev-ento-120709-144802",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1051/e3sconf/202125901006",
+   "subject": "entomology pollinator decline",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Hanula J.L. et al. Forest Ecology and Management. 348, 142–152 (2015) https://doi.org/10.1016/j.foreco.2015.03.044",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1051/e3sconf/202125901006",
+   "subject": "entomology pollinator decline",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Landis D.A., Basic and Applied Ecology. 18, 1–12 (2017) https://doi.org/10.1016/j.baae.2016.07.005",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1051/e3sconf/202125901006",
+   "subject": "entomology pollinator decline",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Rasmont P. and Isrbyt S.. Annales de la Société Entomologique de France. 48, 275–280 (2012) https://doi.org/10.1080/00379271.2012.10697776",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1051/e3sconf/202125901006",
+   "subject": "entomology pollinator decline",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Schepher J., et al. Ecology Letters. 16(7), 912–920 (2013) https://doi.org/10.1111/ele.12128",
+   "status": "MISMATCH",
+   "issues": [
+    "The DOI leads to a different work (\"Environmental factors driving the effectiveness of European agri‐environmental measures in mitigating pollinator loss – a meta‐analysis\") and the author or year does not match. Check the DOI."
+   ]
+  },
+  {
+   "kind": "listparse",
+   "id": "10.55446/ije.2023.1541",
+   "subject": "entomology pollinator decline",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "id": "10.55446/ije.2023.1541",
+   "subject": "entomology pollinator decline",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Garibaldi L A, Dewenter I S, Winfree R, Aizen M A, Bommarco R, Cunningham S A, Kremen C, Carvalheiro L G, Harder L D, Afik O. 2013. Wild pollinators enhance fruit set of crops regardless of honey bee abundance. Science 339(6127): 1608-1611. https://doi.org/10.1126/science.1230200",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"garibaldi, dewenter, winfree, aizen\" is not in the official title \"Wild Pollinators Enhance Fruit Set of Crops Regardless of Honey Bee Abundance\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.55446/ije.2023.1541",
+   "subject": "entomology pollinator decline",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Ibarra N H D, Rands S. 2021. Pollination: Influencing bee behaviour with caffeine. Current Biology 31(18): R1090-R1092. https://doi.org/10.1016/j.cub.2021.07.073",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"ibarra, rands, 2021, current\" is not in the official title \"Pollination: Influencing bee behaviour with caffeine\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.55446/ije.2023.1541",
+   "subject": "entomology pollinator decline",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Ollerton J. 2017. Pollinator diversity: distribution, ecological function, and conservation. Annual Review of Ecology, Evolution and Systematics 48(1): 353-376. https://doi.org/10.1146/annurev-ecolsys-110316-022919",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"ollerton, 2017\" is not in the official title \"Pollinator Diversity: Distribution, Ecological Function, and Conservation\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.55446/ije.2023.1541",
+   "subject": "entomology pollinator decline",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Kasina J M, Mburu J, Kraemer M, Mueller K H. 2009. Economic benefit of crop pollination by bees: a case of Kakamega small-holder farming in western Kenya. Journal of Economic Entomology 102(2): 467-473. https://doi.org/10.1603/029.102.0201",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"kasina, mburu, kraemer, mueller\" is not in the official title \"Economic Benefit of Crop Pollination by Bees: A Case of Kakamega Small-Holder Farming in Western Kenya\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.55446/ije.2023.1541",
+   "subject": "entomology pollinator decline",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Dymond K, Diez C, Potts S G, Howlett B G, Willcox B K, Garratt M P. 2021. The role of insect pollinators in avocado production: A global review. Journal of Applied Entomology 145(5): 369-383. https://doi.org/10.1111/jen.12869",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"dymond, diez, potts, howlett\" is not in the official title \"The role of insect pollinators in avocado production: A global review\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.55446/ije.2023.1541",
+   "subject": "entomology pollinator decline",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Divija S D, Jayanthi P K, Varun Y B, Kumar P S, Krishnarao G, Nisarga G S. 2022. Diversity, abundance and foraging behaviour of insect pollinators in Radish (Raphanus raphanistrum sub sp. sativus L.). Journal of Asia-Pacific Entomology 25(2): 101909. https://doi.org/10.1016/j.aspen.2022.101909",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"divija, jayanthi, varun, kumar\" is not in the official title \"Diversity, abundance and foraging behaviour of insect pollinators in Radish (Raphanus raphanistrum subsp. sativus L.)\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.55446/ije.2023.1541",
+   "subject": "entomology pollinator decline",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Karuppaiah V, Soumia P S, Wagh P D. 2018. Diversity and foraging behaviour of insect pollinators in onion. Indian Journal of Entomology 80(4): 1366-1369. https://doi.org/10.5958/0974-8172.2018.00312.7",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"karuppaiah, soumia, wagh, 2018\" is not in the official title \"Diversity and foraging behaviour of insect pollinators in onion\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.55446/ije.2023.1541",
+   "subject": "entomology pollinator decline",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Vadde A, Saini S, Kaushik H D, Yadav S. 2018. Species Richness and Abundance of Major Insect Pollinators on Aonla (Phyllanthus emblica L.). International Journal of Current Microbiology and Applied Sciences 7(8): 1256-1263. https://doi.org/10.20546/ijcmas.2018.708.142",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"vadde, saini, kaushik, yadav\" is not in the official title \"Species Richness and Abundance of Major Insect Pollinators on Aonla, (Phyllanthus emblica L.)\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.55446/ije.2023.1541",
+   "subject": "entomology pollinator decline",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Mohanty P, Khuntia A, Behera P. 2023. Foraging activity of Indian honey bee (Apis cerana indica F.) in winter season in Odisha condition. The Pharma Innovation Journal 12(2): 203-210. https://doi.org/10.22271/tpi.2023.v12.i2c.18447",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"mohanty, khuntia, behera, 2023\" is not in the official title \"Foraging activity of Indian honey bee (Apis cerana indica F.) in winter season in Odisha condition\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.55446/ije.2023.1541",
+   "subject": "entomology pollinator decline",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Kataria, Apoorva I S, Edgaonkar A. 2023. Forest insect pollination ecosystem services and climate change: A review. Journal of Entomology and Zoology Studies 11(4): 19-24. https://doi.org/10.22271/j.ento.2023.v11.i4a.9210",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "listparse",
+   "id": "10.1515/jbnst-2022-0070",
+   "subject": "labour economics minimum wage",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jbnst-2022-0070",
+   "subject": "labour economics minimum wage",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Bosch, G. (2018). The making of the German minimum wage: a case study of institutional change. Ind. Relat. J. 49: 19–33, https://doi.org/10.1111/irj.12200.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jbnst-2022-0070",
+   "subject": "labour economics minimum wage",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Bachmann, R., Düring, W., Frings, H., Höckel, L., and Florez, F. (2017). Minijobs nach Einführung des Mindestlohns - Eine Bestandsaufnahme. Z. Wirtsch. 66: 209–237, https://doi.org/10.1515/zfwp-2017-0014.",
+   "status": "MISMATCH",
+   "issues": [
+    "Author not on the record: Düring, Florez.",
+    "Retraction notices could not be checked (service limit or error). Retry before relying on this."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jbnst-2022-0070",
+   "subject": "labour economics minimum wage",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Cengiz, D., Dube, A., Lindner, A., and Zipperer, B. (2019). The effect of minimum wages on low-wage jobs. Q. J. Econ. 134: 1405–1454, https://doi.org/10.1093/qje/qjz014.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jbnst-2022-0070",
+   "subject": "labour economics minimum wage",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Hirsch, B., Kaufman, B., and Zelenska, T. (2015). Minimum wage channels of adjustment. Ind. Relat. 54: 199–239, https://doi.org/10.1111/irel.12091.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jbnst-2022-0070",
+   "subject": "labour economics minimum wage",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Phelan, B. (2019). Hedonic-based labor supply substitution and the ripple effect of minimum wages. J. Labor Econ. 37: 905–947, https://doi.org/10.1086/702651.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jbnst-2022-0070",
+   "subject": "labour economics minimum wage",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Kohaut, S. and Ellguth, P. (2022). Tarifbindung und betriebliche Interessenvertretung : Ergebnisse aus dem IAB-Betriebspanel 2021. WSI-Mitteilungen 75: 328–336, https://doi.org/10.5771/0342-300x-2022-4-328.",
+   "status": "MISMATCH",
+   "issues": [
+    "Author mismatch: cited \"Kohaut\", official authors start with \"PETER ELLGUTH, SUSANNE KOHAUT\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jbnst-2022-0070",
+   "subject": "labour economics minimum wage",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Dütsch, M. and Himmelreicher, R. (2020). Characteristics contributing to low- and minimum-wage labour in Germany. J. Econ. Stat. 240: 161–200, https://doi.org/10.1515/jbnst-2018-0076.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jbnst-2022-0070",
+   "subject": "labour economics minimum wage",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Lester, R. (1960). Employment effects of minimum wages. Ind. Labor Relat. Rev. 13: 254–264, https://doi.org/10.2307/2519990.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jbnst-2022-0070",
+   "subject": "labour economics minimum wage",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Dustmann, C., Lindner, A., Schönberg, U., Umkehrer, M., and vom Berge, P. (2022). Reallocation effects of the minimum wage. Q. J. Econ. 137: 267–328, https://doi.org/10.1093/qje/qjab028.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1515/jbnst-2022-0070",
+   "subject": "labour economics minimum wage",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Card, D., Cardoso, A., Heining, J., and Kline, P. (2018). Firms and labor market inequality: Evidence and some theory. J. Labor Econ. 36: 13–70, https://doi.org/10.1086/694153.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "listparse",
+   "id": "10.1007/s41027-022-00375-9",
+   "subject": "labour economics minimum wage",
+   "n": 10,
+   "parsed": 7
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s41027-022-00375-9",
+   "subject": "labour economics minimum wage",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Ahmed, F.Z., A. Greenleaf, and A. Sacks. 2014. The paradox of export growth in areas of weak governance: The case of the ready made garment sector in Bangladesh. World Development 56: 258–271. https://doi.org/10.1016/j.worlddev.2013.11.001",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s41027-022-00375-9",
+   "subject": "labour economics minimum wage",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Kabir, H., M. Maple, K. Usher, and M.S. Islam. 2019a. Health vulnerabilities of readymade garment (RMG) workers: A systematic review. BMC Public Health 19 (1): 1–20. https://doi.org/10.1186/s12889-019-6388-y",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s41027-022-00375-9",
+   "subject": "labour economics minimum wage",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Ryan, G.W., and B.H. Russel. 2003. Techniques to identify themes in qualitative data. Field Methods 15 (1): 85–109. https://doi.org/10.1177/1525822X02239569",
+   "status": "MISMATCH",
+   "issues": [
+    "Author not on the record: Russel.",
+    "Title wording differs: \"qualitative, data\" is not in the official title \"Techniques to Identify Themes\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s41027-022-00375-9",
+   "subject": "labour economics minimum wage",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Kabir, H., M. Maple, M.S. Islam, and K. Usher. 2022. A qualitative study of the working conditions in the readymade garment industry and the impact on workers health and wellbeing. Environmental and Occupational Health Practice. https://doi.org/10.1539/eohp.2021-0020-OHW.",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s41027-022-00375-9",
+   "subject": "labour economics minimum wage",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Ahmed, N., and D. Nathan. 2016. Improving wages and working conditions in the Bangladesh garment sector: The role of horizontal and vertical relations. In Labour in global value chains in Asia, ed. D. Nathan, M. Tewari, and S. Sarkar, 51–77. Cambridge: Cambridge University Press. https://doi.org/10.1017/9781316217382.005",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s41027-022-00375-9",
+   "subject": "labour economics minimum wage",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Sharma, A.N. 2017. Debate on universal basic income is needed: Introduction to the symposium issue. Indian Journal of Human Development 11: 139–140. https://doi.org/10.1177/0973703017745930",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s41027-022-00375-9",
+   "subject": "labour economics minimum wage",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Kabir, H., M. Maple, M.S. Islam, and K. Usher. 2021b. Prevalence of suicide thoughts and behaviours among female garment workers who survived the Rana Plaza collapse: An in-depth inquiry. International Journal of Environmental Research and Public Health 18 (12): 6326. https://doi.org/10.3390/ijerph18126326",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s41027-022-00375-9",
+   "subject": "labour economics minimum wage",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Naved, R.T., M.A. Mamun, K. Parvin, S. Willan, A. Gibbs, M. Yu, and R. Jewkes. 2018. Magnitude and correlates of intimate partner violence against female garment workers from selected factories in Bangladesh. PLoS ONE 13 (11): e0204725. https://doi.org/10.1371/journal.pone.0204725",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s41027-022-00375-9",
+   "subject": "labour economics minimum wage",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Kabir, H., M. Maple, and K. Usher. 2021a. The impact of COVID-19 on Bangladeshi readymade garment (RMG) workers. Journal of Public Health 43 (1): 47–52. https://doi.org/10.1093/pubmed/fdaa126",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s41027-022-00375-9",
+   "subject": "labour economics minimum wage",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Salway, S., S. Jesmin, and S. Rahman. 2005. Women’s employment in urban Bangladesh: A challenge to gender identity? Development and Change 36 (2): 317–349. https://doi.org/10.1111/j.0012-155X.2005.00413.x",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "listparse",
+   "id": "10.1186/s12912-019-0346-y",
+   "subject": "nursing pressure ulcer prevention",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "id": "10.1186/s12912-019-0346-y",
+   "subject": "nursing pressure ulcer prevention",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Gedamu H, Hailu M, Amano A. Prevalence and associated factors of pressure ulcer among hospitalized patients at Felegehiwot referral hospital, Bahir Dar, Ethiopia. Advances in Nursing. 2014;2014. https://doi.org/10.1155/2014/767358",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1186/s12912-019-0346-y",
+   "subject": "nursing pressure ulcer prevention",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Feng H, Li G, Xu C, Ju C. Educational campaign to increase knowledge of pressure ulcers. Br J Nurs. 2016;25(12):S30–5. https://doi.org/10.12968/bjon.2016.25.12.S30",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1186/s12912-019-0346-y",
+   "subject": "nursing pressure ulcer prevention",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Baharestani M, Black J, Carville K, Clark M, Cuddigan J, Dealey C, Defloor T, Harding K, Lahmann N, Lubbers M, Lyder C, Ohura T, Orsted H, Reger S, Romanelli M, Sanada H. Dilemmas in measuring and using pressure ulcer prevalence and incidence: an international consensus. Int Wound J. 2009;6:97–104. https://doi.org/10.1111/j.1742-481X.2009.00593.x",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1186/s12912-019-0346-y",
+   "subject": "nursing pressure ulcer prevention",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Pancorbo-Hidalgo P, García-Fernández F, López-Medina I, López-Ortega J. Pressure ulcer care in Spain: Nurses’ knowledge and clinical practice. J Adv Nurs. 2007;58(4):327–238. https://doi.org/10.1111/j.1365-2648.2007.04236.x",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1186/s12912-019-0346-y",
+   "subject": "nursing pressure ulcer prevention",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Qaddumi J, Khawaldeh A. Pressure ulcer prevention knowledge among Jordanian nurses: a cross-sectional study. BMC nursing. 2014;13(1):6. https://doi.org/10.1186/1472-6955-13-6",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1186/s12912-019-0346-y",
+   "subject": "nursing pressure ulcer prevention",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Beeckman D, Defloor T, Schoonhoven L, Vanderwee K. Knowledge and attitudes of nurses on pressure ulcer prevention: a cross-sectional multicenter study in Belgian hospitals. Worldviews Evid-Based Nurs. 2011;8:166–76. https://doi.org/10.1111/j.1741-6787.2011.00217.x",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1186/s12912-019-0346-y",
+   "subject": "nursing pressure ulcer prevention",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Dealey C, Posnett J, Walker A. The cost of pressure ulcers in the United Kingdom. J Wound Care. 2012;21(6):261–2, 264, 266. https://doi.org/10.12968/jowc.2012.21.6.261",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1186/s12912-019-0346-y",
+   "subject": "nursing pressure ulcer prevention",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Li Z, Zhou X, Cao J, et al. Nurses’ knowledge and attitudes regarding major immobility complications among bedridden patients: A prospective multicentre study. J Clin Nurs. 2018;27:1969–80. https://doi.org/10.1111/jocn.14339 .",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1186/s12912-019-0346-y",
+   "subject": "nursing pressure ulcer prevention",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Tirgari B, Mirshekari L, Forouzi MA. Pressure Injury Prevention: Knowledge and Attitudes of Iranian Intensive Care Nurses. Adv Skin Wound Care. 2018;31(4):1–8. https://doi.org/10.1097/01.ASW.0000530848.50085.ef",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1186/s12912-019-0346-y",
+   "subject": "nursing pressure ulcer prevention",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Usher K, Woods C, Brown J, Power T, Lea J, Hutchinson M, Mather C, Miller A, Saunders A, Mills J, Zhao L, Yates K, Bodak M, Southern J, Jackson D. Australian nursing students' knowledge and attitudes towards pressure injury prevention: A cross sectional study. Int J Nurs Stud. 2018;81:14–20. https://doi.org/10.1016/j.ijnurstu.2018.01.015",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "listparse",
+   "id": "10.1186/s42490-023-00074-6",
+   "subject": "nursing pressure ulcer prevention",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "id": "10.1186/s42490-023-00074-6",
+   "subject": "nursing pressure ulcer prevention",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Reenalda J, van Geffen P, Nederhand M, Jannink M, Ijzerman M, Rietman H. Analysis of healthy sitting behavior: Interface pressure distribution and subcutaneous tissue oxygenation. J Rehabil Res Dev. 2009;46(5). https://doi.org/10.1682/JRRD.2008.12.0164",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1186/s42490-023-00074-6",
+   "subject": "nursing pressure ulcer prevention",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Verbunt M, Bartneck C. Sensing senses: Tactile feedback for the prevention of Decubitus ulcers. Applied Psychophysiology Biofeedback. 2010;35(3). https://doi.org/10.1007/s10484-009-9124-z",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1186/s42490-023-00074-6",
+   "subject": "nursing pressure ulcer prevention",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Vijayalakshmi A, Jose D v. An Iot Application to Monitor the Variation in Pressure to Prevent the Risk of Pressure Ulcers in Elderly. In: Proceedings 2018 3rd International Conference on Computational Systems and Information Technology for Sustainable Solutions, CSITSS 2018. ; 2018. https://doi.org/10.1109/CSITSS.2018.8768731",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1186/s42490-023-00074-6",
+   "subject": "nursing pressure ulcer prevention",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Bader DL. The recovery characteristics of soft tissue following repeated loading. J Rehabil Res Dev. 1990;27(2). https://doi.org/10.1682/jrrd.1990.04.0141",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1186/s42490-023-00074-6",
+   "subject": "nursing pressure ulcer prevention",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Yip M, da He D, Winokur E, Balderrama AG, Sheridan R, Ma H. A flexible pressure monitoring system for pressure ulcer prevention. In: Proceedings of the 31st Annual International Conference of the IEEE Engineering in Medicine and Biology Society: Engineering the Future of Biomedicine, EMBC 2009. ; 2009. https://doi.org/10.1109/IEMBS.2009.5333964",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1186/s42490-023-00074-6",
+   "subject": "nursing pressure ulcer prevention",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Reswick JB, Rogers JE. Experience at Rancho Los Amigos Hospital With Devices and Techniques to Prevent Pressure Sores. In: Bed Sore Biomechanics. ; 1976. https://doi.org/10.1007/978-1-349-02492-6_38",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1186/s42490-023-00074-6",
+   "subject": "nursing pressure ulcer prevention",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Gefen A, Gefen N, Linder-Ganz E, Margulies SS. In vivo muscle stiffening under bone compression promotes deep pressure sores. J Biomech Eng. 2005;127(3). https://doi.org/10.1115/1.1894386",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1186/s42490-023-00074-6",
+   "subject": "nursing pressure ulcer prevention",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Black J, Baharestani MM, Cuddigan J, et al. National Pressure Ulcer Advisory Panel’s updated pressure ulcer staging system. Adv Skin Wound Care. 2007;20(5). https://doi.org/10.1097/01.ASW.0000269314.23015.e9",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1186/s42490-023-00074-6",
+   "subject": "nursing pressure ulcer prevention",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Portnoy S, Vuillerme N, Payan Y, Gefen A. Clinically oriented real-time monitoring of the individual’s risk for deep tissue injury. Med Biol Eng Comput. 2011;49(4). https://doi.org/10.1007/s11517-011-0754-y",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1186/s42490-023-00074-6",
+   "subject": "nursing pressure ulcer prevention",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Gefen A, van Nierop B, Bader DL, Oomens CW. Strain-time cell-death threshold for skeletal muscle in a tissue-engineered model system for deep tissue injury. J Biomech. 2008;41(9). https://doi.org/10.1016/j.jbiomech.2008.03.039",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "listparse",
+   "id": "10.1007/s10511-024-09824-3",
+   "subject": "astrophysics exoplanet transit",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s10511-024-09824-3",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "J. R. Barnes, C. A. Haswell, D. Staab, et al., Mon. Not. Roy. Astron. Soc. 462, 1012 (2016). https://doi.org/10.1093/mnras/stw1713",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s10511-024-09824-3",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "I. S. Savanov and E. S. Dmitrienko, Astron. Lett. 46, 177 (2020). https://doi.org/10.1134/S1063773720030044",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s10511-024-09824-3",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "G. W. Henry and J. N. Winn, Astron. J. 135, 68 (2008). https://doi.org/10.1088/0004-6256/135/1/68",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s10511-024-09824-3",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "H. W. Newton, Vistas in Astronomy 1, 666 (1955). https://doi.org/10.1016/0083-6656(55)90081-7",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s10511-024-09824-3",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "A. Leonardo dos Santos, et al., Astron. J. 166, 89 (2023). https://doi.org/10.3847/1538-3881/ace445",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s10511-024-09824-3",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "I. S. Savanov, Astrophysics 62, 177 (2019). https://doi.org/10.1007/s10511-019-09572-9",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s10511-024-09824-3",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "E. Cristo, E. E. Borges, N. C. Santos, et al., Astron. Astrophys. 682, A28 (2024). https://doi.org/10.1051/0004-6361/202346366",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s10511-024-09824-3",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "I. S. Narrett, B. V. Rackham, and J. de Wit, Astron. J. 167, 107 (2024). https://doi.org/10.3847/1538-3881/ad1f6c",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s10511-024-09824-3",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "I. S. Savanov and V. I. Shematovich, Astrophys. Bull. 76, 450 (2021). https://doi.org/10.1134/S199034132104012X",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s10511-024-09824-3",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Y. A. Nagovitsyn and A. A. Pevtsov, Astrophys. J. 906, 27 (2021). https://doi.org/10.3847/1538-4357/abc82d",
+   "status": "VERIFIED",
+   "issues": [
+    "Verified by DOI only (title was not printed or could not be parsed from the citation text; author and year agree)."
+   ]
+  },
+  {
+   "kind": "listparse",
+   "id": "10.21105/joss.06898",
+   "subject": "astrophysics exoplanet transit",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "id": "10.21105/joss.06898",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Feinstein, A. D., Radica, M., Welbanks, L., Murray, C. A., Ohno, K., Coulombe, L.-P., Espinoza, N., Bean, J. L., Teske, J. K., Benneke, B., Line, M. R., Rustamkulov, Z., Saba, A., Tsiaras, A., Barstow, J. K., Fortney, J. J., Gao, P., Knutson, H. A., MacDonald, R. J., … Zhang, X. (2023). Early Release Science of the exoplanet WASP-39b with JWST NIRISS. Nature, 614(7949), 670–675. https://doi.org/10.1038/s41586-022-05674-1",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.21105/joss.06898",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Espinoza, N., Kossakowski, D., & Brahm, R. (2019). juliet: a versatile modelling tool for transiting and non-transiting exoplanetary systems. Monthly Notices of the Royal Astronomical Society, 490(2), 2262–2283. https://doi.org/10.1093/mnras/stz2688",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.21105/joss.06898",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Albert, L., Lafrenière, D., René, Doyon, Artigau, É., Volk, K., Goudfrooij, P., Martel, A. R., Radica, M., Rowe, J., Espinoza, N., Roy, A., Filippazzo, J. C., Darveau-Bernier, A., Talens, G. J., Sivaramakrishnan, A., Willott, C. J., Fullerton, A. W., LaMassa, S., Hutchings, J. B., … Kaltenegger, L. (2023). The Near Infrared Imager and Slitless Spectrograph for the James Webb Space Telescope. III. Single Object Slitless Spectroscopy. Publications of the Astronomical Society of the Pacific, 135(1049), 075001. https://doi.org/10.1088/1538-3873/acd7a3",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.21105/joss.06898",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Bell, T., Ahrer, E.-M., Brande, J., Carter, A., Feinstein, A. D., Caloca, G., Mansfield, M., Zieba, S., Piaulet, C., Benneke, B., Filippazzo, J., May, E., Roy, P.-A., Kreidberg, L., & Stevenson, K. (2022). Eureka!: An End-to-End Pipeline for JWST Time-Series Observations. Journal of Open Source Software, 7(79), 4503. https://doi.org/10.21105/joss.04503",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.21105/joss.06898",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Espinoza, N. (2022). TransitSpectroscopy (Version 0.3.11). Zenodo. https://doi.org/10.5281/zenodo.6960924",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"version\" is not in the official title \"TransitSpectroscopy\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.21105/joss.06898",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Lim, O., Benneke, B., Doyon, R., MacDonald, R. J., Piaulet, C., Artigau, É., Coulombe, L.-P., Radica, M., L’Heureux, A., Albert, L., Rackham, B. V., de Wit, J., Salhi, S., Roy, P.-A., Flagg, L., Fournier-Tondreau, M., Taylor, J., Cook, N. J., Lafrenière, D., … Darveau-Bernier, A. (2023). Atmospheric Reconnaissance of TRAPPIST-1 b with JWST/NIRISS: Evidence for Strong Stellar Contamination in the Transmission Spectra. The Astrophysical Journal Letters, 955(1), L22. https://doi.org/10.3847/2041-8213/acf7c4",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.21105/joss.06898",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Radica, M., Welbanks, L., Espinoza, N., Taylor, J., Coulombe, L.-P., Feinstein, A. D., Goyal, J., Scarsdale, N., Albert, L., Baghel, P., Bean, J. L., Blecic, J., Lafrenière, D., MacDonald, R. J., Zamyatina, M., Allart1, R., Artigau, É., Batalha, N. E., Cook, N. J., … Volk, K. (2023). Awesome SOSS: transmission spectroscopy of WASP-96b with NIRISS/SOSS. Monthly Notices of the Royal Astronomical Society, 524(1), 835–856. https://doi.org/10.1093/mnras/stad1762",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.21105/joss.06898",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Foreman-Mackey, D., Luger, R., Agol, E., Barclay, T., Bouma, L. G., Brandt, T. D., Czekala, I., David, T. J., Dong, J., Gilbert, E. A., Gordon, T. A., Hedges, C., Hey, D. R., Morris, B. M., Price-Whelan, A. M., & Savel, A. B. (2021). exoplanet: Gradient-based probabilistic inference for exoplanet data & other astronomical time series. The Journal of Open Source Software, 6(62), 3285. https://doi.org/10.21105/joss.03285",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.21105/joss.06898",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Grant, D., Valentine, D. E., & Wakeford, H. R. (2023). Exo-TiC/ExoTiC-MIRI: ExoTiC-MIRI v1.0.0 (Version v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.8211207",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.21105/joss.06898",
+   "subject": "astrophysics exoplanet transit",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Radica, M. (2024). Radicamc/exoUPRF: exoUPRF v1.0.0 (Version v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.12628066",
+   "status": "MISMATCH",
+   "issues": [
+    "This DOI is a later re-posting (dated 2026), not the original publication. Cite the original.",
+    "Publication year mismatch: cited as 2024, official registry records 2026."
+   ]
+  },
+  {
+   "kind": "listparse",
+   "id": "10.1007/s13197-019-03866-8",
+   "subject": "food science fermentation lactobacillus",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13197-019-03866-8",
+   "subject": "food science fermentation lactobacillus",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Lu Z, Breidt F, Fleming HP, Altermann E, Klaenhammer TR (2003) Isolation and characterization of a Lactobacillus plantarum bacteriophage, øJL-1, from a cucumber fermentation. Int J Food Microbiol 84:225–235 https://doi.org/10.1016/S0168-1605(03)00111-9",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"øjl\" is not in the official title \"Isolation and characterization of a Lactobacillus plantarum bacteriophage, ΦJL-1, from a cucumber fermentation\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13197-019-03866-8",
+   "subject": "food science fermentation lactobacillus",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Franco W, Perez-Dıaz IM, Johanningsmeier SD, McFeeters RF (2012) Characteristics of spoilage-associated secondary cucumber fermentation. J Appl Environ Microbiol 78:1273–1284 https://doi.org/10.1128/AEM.06605-11",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13197-019-03866-8",
+   "subject": "food science fermentation lactobacillus",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Xiong T, Li J, Liang F, Wang Y, Guan Q, Xie M (2016) Effects of salt concentration on Chinese sauerkraut fermentation. LWT Food Sci Technol 69:169–174 https://doi.org/10.1016/j.lwt.2015.12.057",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13197-019-03866-8",
+   "subject": "food science fermentation lactobacillus",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Doeun D, Davaatsere M, Chung MS (2017) Biogenic amines in foods. Food Sci Biotechnol 26:1463–1474 https://doi.org/10.1007/s10068-017-0239-3",
+   "status": "MISMATCH",
+   "issues": [
+    "Author not on the record: Davaatsere."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13197-019-03866-8",
+   "subject": "food science fermentation lactobacillus",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Solem C, Dehli T, Jensen PR (2013) Rewiring Lactococcus lactis for ethanol production. Appl Environ Microbiol 79:2512–2520 https://doi.org/10.1128/AEM.03623-12",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13197-019-03866-8",
+   "subject": "food science fermentation lactobacillus",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Tamang J, Tamang B, Schillinger U, Guigas C, Holzapfel WH (2009) Functional properties of lactic acid bacteria isolated from ethnic fermented vegetables of the Himalayas. Int J Food Microbiol 135:28–33 https://doi.org/10.1016/j.ijfoodmicro.2009.07.016",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13197-019-03866-8",
+   "subject": "food science fermentation lactobacillus",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Nout MJR (1994) Fermented foods and food safety. Food Res Int 27:291–298 https://doi.org/10.1016/0963-9969(94)90097-3",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13197-019-03866-8",
+   "subject": "food science fermentation lactobacillus",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Liu Q, Wu J, Lim ZY, Aggarwal A, Yang H, Wang S (2017) Evaluation of the metabolic response of Escherichia coli to electrolysed water by 1H NMR spectroscopy. LWT Food Sci Technol 79:428–436 https://doi.org/10.1016/j.lwt.2017.01.066",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13197-019-03866-8",
+   "subject": "food science fermentation lactobacillus",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Rabie MA, Siliha H, El-Saidy S, El-Badawy AA, Malcata FX (2011) Reduced biogenic amines contents is sauerkraut via addition of selected lactic acid bacteria. Food Chem 129:1778–1782 https://doi.org/10.1016/j.foodchem.2011.05.106",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"amines, is\" is not in the official title \"Reduced biogenic amine contents in sauerkraut via addition of selected lactic acid bacteria\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13197-019-03866-8",
+   "subject": "food science fermentation lactobacillus",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Tsuji A, Okada S, Hols P, Satoha E (2013) Metabolic engineering of Lactobacillus plantarum for succinic acid production through activation of the reductive branch of the tricarboxylic acid cycle. Enzym Microb Technol 53:97–103 https://doi.org/10.1016/j.enzmictec.2013.04.008",
+   "status": "MISMATCH",
+   "issues": [
+    "Author not on the record: Satoha."
+   ]
+  },
+  {
+   "kind": "listparse",
+   "id": "10.1007/s13197-024-06062-5",
+   "subject": "food science fermentation lactobacillus",
+   "n": 10,
+   "parsed": 9
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13197-024-06062-5",
+   "subject": "food science fermentation lactobacillus",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Wang YX, Jing LJ, Zhao SH, Liu LJ, Li CZ, Lu ZY, Li ZJ (2022) Inhibitory effect of lactic acid Bacteria on Salmonella. Asian Agricultural Res 14(05). https://doi.org/10.22004/ag.econ.333599",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13197-024-06062-5",
+   "subject": "food science fermentation lactobacillus",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Chen YL, Wang YL, Chen JX, Tang H, Wang C, Li ZJ, Xiao Y (2020b) Bioprocessing of soybeans (Glycine max L) bysolid-state fermentation with Eurotium cristatum YL-1 improves total phenolic content, isoflavone aglycones, and antioxidant activity. RSC Adv 10:16928 https://doi.org/10.1039/C9RA10344A",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13197-024-06062-5",
+   "subject": "food science fermentation lactobacillus",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Earle RR, Gadela VR (2023) Optimization and characterization of self-nanoemulsifying drug delivery system of iloperidone using box-behnken design and desirability function. Ann Pharm Fr 81(1):40–52. https://doi.org/10.1016/j.pharma.2022.08.008",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13197-024-06062-5",
+   "subject": "food science fermentation lactobacillus",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Wang HK, Ng YK, Koh E, Yao L, Chien AS, Lin HX, Lee YK (2015) RNA-Seq reveals transcriptomic interactions of Bacillus subtilis natto and Bifidobacterium animalis subsp. lactis in whole soybean solid-state co-fermentation. Food Microbiol 51:25–32. https://doi.org/10.1016/j.fm.2015.04.012",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13197-024-06062-5",
+   "subject": "food science fermentation lactobacillus",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Dong MZ, An JY, Wang LT, Fan XH, Lv MJ, Zhu YW, Chang YH, Meng D, Yang Q, Fu YJ (2020) Development of fermented chestnut with Bacillus natto: functional and sensory properties. Food Res Int 130:108941. https://doi.org/10.1016/j.foodres.2019.10894",
+   "status": "MISMATCH",
+   "issues": [
+    "DOI mismatch: the cited DOI (10.1016/j.foodres.2019.10894) returned 404 at Crossref and DataCite; the work found by title has 10.1016/j.foodres.2019.108941."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13197-024-06062-5",
+   "subject": "food science fermentation lactobacillus",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Xiao Y, Huang Y, Chen Y, Fan Z, Chen R, He C, Li Z, Wang Y (2021) Effects of solid-state fermentation with Eurotium cristatum YL-1 on the Nutritio2021nal value, total phenolics, isoflavones, antioxidant activity, and volatile Organic compounds of black soybeans. Agronomy 11:1029. https://doi.org/10.3390/agronomy11061029",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"nutritio2021nal\" is not in the official title \"Effects of Solid-State Fermentation with Eurotium cristatum YL-1 on the Nutritional Value, Total Phenolics, Isoflavones, Antioxidant Activity, and Volatile Organic Compounds of Black Soybeans\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13197-024-06062-5",
+   "subject": "food science fermentation lactobacillus",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Hwang CE, Kim SC, Kim DH, Lee HY, Suh HK, Cho KM, Lee JH (2021) Enhancement of isoflavone aglycone, amino acid, and CLA contents in fermented soybean yogurts using different strains: screening of antioxidant and digestive enzyme inhibition properties. Food Chem 340:128199. https://doi.org/10.1016/j.foodchem.2020.128199",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13197-024-06062-5",
+   "subject": "food science fermentation lactobacillus",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Hsia CH, Shen MC, Lin JS, Wen YK, Hwang KL, Cham TM, Yang NC (2009) Nattokinase decreases plasma levels of fibrinogen, factor VII, and factor VIII in human subjects. Nutr Res 29(3):190–196. https://doi.org/10.1016/j.nutres.2009.01.009",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13197-024-06062-5",
+   "subject": "food science fermentation lactobacillus",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Ma X, Li M, Zhang J, Jin S, Wang R (2021) Recognition and selective extraction of poly-γ-glutamic acid based on molecular imprinting technology. Int J Biol Macromol 172:1–9. https://doi.org/10.1016/j.ijbiomac.2020.12.180",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13197-024-06062-5",
+   "subject": "food science fermentation lactobacillus",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Civille GV, Oftedal KN (2012) Sensory evaluation techniques- make good for you taste good. Physiol Behav 107(4):598–605. https://doi.org/10.1016/j.physbeh.2012.04.015",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "listparse",
+   "id": "10.3390/su12198131",
+   "subject": "urban planning walkability",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "id": "10.3390/su12198131",
+   "subject": "urban planning walkability",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Batty, M. (2008). Cities as Complex Systems. Scaling, Interactions, Networks, Dynamics and Urban Morphologies. Encyclopedia of Complexity and Systems Science, Springer. https://doi.org/10.1007/978-0-387-30440-3_69",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.3390/su12198131",
+   "subject": "urban planning walkability",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Abastante, F., Lami, I.M., and Lombardi, P. (2017). An integrated participative spatial decision support system for smart energy urban scenarios: A financial and economic approach. Buildings, 7. https://doi.org/10.3390/buildings7040103",
+   "status": "VERIFIED",
+   "issues": [
+    "Retraction notices could not be checked (service limit or error). Retry before relying on this."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.3390/su12198131",
+   "subject": "urban planning walkability",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Brunetta, G., and Caldarice, O. (2019). Putting Resilience into Practice. The Spatial Planning Response to Urban Risks. Urban Resilience for Risk and Adaptation Governance, Springer. https://doi.org/10.1007/978-3-319-76944-8",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"putting\" is not in the official title \"Urban Resilience for Risk and Adaptation Governance: Theory and Practice\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.3390/su12198131",
+   "subject": "urban planning walkability",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Porębska, A., Rizzi, P., Otsuki, S., and Shirotsuki, M. (2019). Walkability and Resilience: A Qualitative Approach to Design for Risk Reduction. Sustainability, 11. https://doi.org/10.3390/su11102878",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.3390/su12198131",
+   "subject": "urban planning walkability",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Gerring, J. (2006). Case Study Research: Principles and Practices, Cambridge University Press. https://doi.org/10.1017/CBO9780511803123",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"cambridge, university, press\" is not in the official title \"Case Study Research: Principles and Practices\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.3390/su12198131",
+   "subject": "urban planning walkability",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Masoumzadeh, S., and Pendar, H. (2019). Walking as a medium of comprehending contextual assets of historical urban fabrics. Urban Res. Pract., 1–23. https://doi.org/10.1080/17535069.2019.1652931",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.3390/su12198131",
+   "subject": "urban planning walkability",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Boeing, G. (2019). The morphology and circuity of walkable and drivable street networks. The Mathematics of Urban Morphology, Springer. https://doi.org/10.31235/osf.io/edj2s",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.3390/su12198131",
+   "subject": "urban planning walkability",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Geertman, S., Toppen, F., and Stillwell, J. (2013). Supporting planning processes by the use of dynamic visualization. Planning Support Systems for Sustainable Urban Development, Springer. https://doi.org/10.1007/978-3-642-37533-0",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"supporting, processes, use, dynamic\" is not in the official title \"Planning Support Systems for Sustainable Urban Development\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.3390/su12198131",
+   "subject": "urban planning walkability",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Moayedi, F., Zakaria, R., Bigah, Y., Mustafar, M., Puan, O.C., Zin, I.S., and Klufallah, M.M. (2013). Conceptualising the indicators of walkability for sustainable transportation. J. Teknol., 65. https://doi.org/10.11113/jt.v65.2151",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.3390/su12198131",
+   "subject": "urban planning walkability",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Pensa, S., Masala, E., Lami, I.M., and Rosa, A. (2015). Seeing is knowing: Data exploration as a support to planning. Civil Engineering, Thomas Telford Ltd.. Special Issue on Visualisation. https://doi.org/10.1680/cien.13.00017",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "listparse",
+   "id": "10.17645/up.8790",
+   "subject": "urban planning walkability",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "id": "10.17645/up.8790",
+   "subject": "urban planning walkability",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Mitra, R. (2013). Independent mobility and mode choice for school transportation: A review and framework for future research. Transport Reviews, 33(1), 21–43. https://doi.org/10.1080/01441647.2012.743490",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.17645/up.8790",
+   "subject": "urban planning walkability",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Lee, J. (2020). Urban form, children’s active travel to/from school, and travel related physical activity. International Review for Spatial Planning and Sustainable Development, 8(1), 21–38. https://doi.org/10.14246/IRSPSD.8.1_21",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.17645/up.8790",
+   "subject": "urban planning walkability",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Masoumi, H., van Rooijen, M., & Sierpiński, G. (2020). Children’s independent mobility to school in seven European countries: A multinomial logit model. International Journal of Environmental Research and Public Health, 17(23), 1–20. https://doi.org/10.3390/ijerph17239149",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.17645/up.8790",
+   "subject": "urban planning walkability",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Fusco, C., Moola, F., Faulkner, G., Buliung, R., & Richichi, V. (2012). Toward an understanding of children’s perceptions of their transport geographies: (Non) active school travel and visual representations of the built environment. Journal of Transport Geography, 20(1), 62–70. https://doi.org/10.1016/j.jtrangeo.2011.07.001",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.17645/up.8790",
+   "subject": "urban planning walkability",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Kunaratnam, V., Schwartz, N., Howard, A., Mitra, R., Saunders, N., Cloutier, M. S., Macpherson, A., Fuselli, P., & Rothman, L. (2022). Equity, walkability, and active school transportation in Toronto, Canada: A cross-sectional study. Transportation Research Part D: Transport and Environment, 108, Article 103336. https://doi.org/10.1016/j.trd.2022.103336",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.17645/up.8790",
+   "subject": "urban planning walkability",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Ikeda, E., Mavoa, S., Cavadino, A., Carroll, P., Hinckson, E., Witten, K., & Smith, M. (2020). Keeping kids safe for active travel to school: A mixed method examination of school policies and practices and children’s school travel behaviour. Travel Behaviour and Society, 21, 57–68. https://doi.org/10.1016/J.TBS.2020.05.008",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.17645/up.8790",
+   "subject": "urban planning walkability",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Vincent, J. M., Miller, R., & Dillon, L. (2017). School siting and walkability: Experience and policy implications in California. California Journal of Politics and Policy, 9(3). https://doi.org/10.5070/p2cjpp9336923",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.17645/up.8790",
+   "subject": "urban planning walkability",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Cottagiri, S. A., De Groh, M., Srugo, S. A., Jiang, Y., Hamilton, H. A., Ross, N. A., & Villeneuve, P. J. (2021). Are school-based measures of walkability and greenness associated with modes of commuting to school? Findings from a student survey in Ontario, Canada. Canadian Journal of Public Health, 112, 331–341. https://doi.org/10.17269/s41997-020-00440-0",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.17645/up.8790",
+   "subject": "urban planning walkability",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Shaaban, K., & Abdur-Rouf, K. (2019). Development, validation, and application of School Audit Tool (SAT): An effective instrument for assessing traffic safety and operation around schools. Sustainability, 11(22). https://doi.org/10.3390/su11226438",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.17645/up.8790",
+   "subject": "urban planning walkability",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Rybarczyk, G., Ozbil, A., Yesiltepe, D., & Argin, G. (2023). Walking alone or walking together: A spatial evaluation of children’s travel behavior to school. Environment and Planning B: Urban Analytics and City Science, 50(9), 2560–2578. https://doi.org/10.1177/23998083231161612",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "listparse",
+   "id": "10.4028/p-dc7wkh",
+   "subject": "polymer biodegradable packaging",
+   "n": 10,
+   "parsed": 7
+  },
+  {
+   "kind": "ref",
+   "id": "10.4028/p-dc7wkh",
+   "subject": "polymer biodegradable packaging",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "S. Alavi, S. Thomas, K. Sandeep, N. Kalarikkal, J. Varghese, and S. Yaragalla, Polymers for packaging applications: CRC Press, 2014. https://doi.org/10.1201/b17388",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"crc, press\" is not in the official title \"Polymers for Packaging Applications\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.4028/p-dc7wkh",
+   "subject": "polymer biodegradable packaging",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "O. Horodytska, F. Valdés, and A. Fullana, \"Plastic flexible films waste management–A state of art review,\" Waste Management, 2018. https://doi.org/10.1016/j.wasman.2018.04.023",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.4028/p-dc7wkh",
+   "subject": "polymer biodegradable packaging",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "K. Numata, H. Abe, and T. Iwata, \"Biodegradability of poly (hydroxyalkanoate) materials,\" Materials, vol. 2, no. 3, pp.1104-1126, 2009. https://doi.org/10.3390/ma2031104",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.4028/p-dc7wkh",
+   "subject": "polymer biodegradable packaging",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "R. Geyer, J. R. Jambeck, and K. L. Law, \"Production, use, and fate of all plastics ever made,\" Science Advances, vol. 3, no. 7, pp. e1700782, 2017. https://doi.org/10.1126/sciadv.1700782",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.4028/p-dc7wkh",
+   "subject": "polymer biodegradable packaging",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "L. Xie, H. Xu, J.-B. Chen, Z.-J. Zhang, B. S. Hsiao, G.-J. Zhong, J. Chen, and Z.-M. Li, \"From nanofibrillar to nanolaminar poly (butylene succinate): paving the way to robust barrier and mechanical properties for full-biodegradable poly (lactic acid) films,\" ACS applied materials & interfaces, vol. 7, no. 15, pp.8023-8032, 2015. https://doi.org/10.1021/acsami.5b00294",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.4028/p-dc7wkh",
+   "subject": "polymer biodegradable packaging",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "S. S. Nair, J. Zhu, Y. Deng, and A. J. Ragauskas, \"High performance green barriers based on nanocellulose,\" Sustainable Chemical Processes, vol. 2, no. 1, p.23, 2014. https://doi.org/10.1186/s40508-014-0023-0",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.4028/p-dc7wkh",
+   "subject": "polymer biodegradable packaging",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "F. A. dos Santos, G. C. Iulianelli, and M. I. B. Tavares, \"The Use of Cellulose Nanofillers in Obtaining Polymer Nanocomposites: Properties, Processing, and Applications,\" Materials Sciences and Applications, vol. 7, no. 05, p.257, 2016. https://doi.org/10.4236/msa.2016.75026",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.4028/p-dc7wkh",
+   "subject": "polymer biodegradable packaging",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "M. W. Yuan, Y. Y. Qin, J. Y. Yang, Y. Wu, M. L. Yuan, and H. L. Li, \"Preparation and Characterization of Poly (L-Lactide-Co-ε-Caprolactone) Copolymer for Food Packaging Application.\" pp.231-234. https://doi.org/10.4028/www.scientific.net/amr.779-780.231",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.4028/p-dc7wkh",
+   "subject": "polymer biodegradable packaging",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "K. Chavalitpanya, and S. Phattanarudee, \"Poly (lactic acid)/polycaprolactone blends compatibilized with block copolymer,\" Energy Procedia, vol. 34, pp.542-548, 2013. https://doi.org/10.1016/j.egypro.2013.06.783",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.4028/p-dc7wkh",
+   "subject": "polymer biodegradable packaging",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Y.-F. Shih, and T.-M. Wu, \"Enzymatic degradation kinetics of poly (butylene succinate) nanocomposites,\" Journal of polymer research, vol. 16, no. 2, pp.109-115, 2009. https://doi.org/10.1007/s10965-008-9208-0",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "listparse",
+   "id": "10.1007/s13726-024-01365-y",
+   "subject": "polymer biodegradable packaging",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13726-024-01365-y",
+   "subject": "polymer biodegradable packaging",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Amir M, Bano N, Zaheer MR, Haq T (2022) Impact of biodegradable packaging materials on food quality: A sustainable approach. In: Biodegradable Materials and Their Applications, Wiley, 627–652 https://doi.org/10.1002/9781119905301.ch22",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13726-024-01365-y",
+   "subject": "polymer biodegradable packaging",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Silva F, Dourado F, Gama M, Poças F (2020) Nanocellulose bio-based composites for food packaging. Nanomaterials 10:2041 https://doi.org/10.3390/nano10102041",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13726-024-01365-y",
+   "subject": "polymer biodegradable packaging",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Oliver-Ortega H, Tresserras J, Julián F, Alcalà M, Bala A, Espinach FX, Méndez JA (2021) Nanocomposites materials of PLA reinforced with nanoclays using a masterbatch technology: a study of the mechanical performance and its sustainability. Polymers 13:2133 https://doi.org/10.3390/polym13132133",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13726-024-01365-y",
+   "subject": "polymer biodegradable packaging",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Ibrahim NI, Shahar FS, Sultan MTH, Shah AUM, Safri SNA, Yazik MHM (2021) Overview of bioplastic introduction and its applications in product packaging. Coatings 11:11423 https://doi.org/10.3390/coatings11111423",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13726-024-01365-y",
+   "subject": "polymer biodegradable packaging",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Kong J, Han C, Yu Y, Dong L (2018) Production and characterization of sustainable poly(lactic acid)/functionalized-eggshell composites plasticized by epoxidized soybean oil. J Mater Sci 53:11755–11768 https://doi.org/10.1007/s10853-018-2656-y",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13726-024-01365-y",
+   "subject": "polymer biodegradable packaging",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Ahankari S, Subhedar A, Bhadauria SS, Dufresne A (2021) Nanocellulose in food packaging: a review. Carbohydr Polym 254:117479 https://doi.org/10.1016/j.carbpol.2020.117479",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13726-024-01365-y",
+   "subject": "polymer biodegradable packaging",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Sabet M, Soleimani H, Hosseini S (2020) Graphene impact of the LDPE characteristics. Polym Bull 77:4705–4722 https://doi.org/10.1007/s00289-019-02759-2",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13726-024-01365-y",
+   "subject": "polymer biodegradable packaging",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Hubbe MA, Lavoine N, Lucia LA, Dou C (2020) Formulating bioplastic composites for biodegradability, recycling, and performance: a review. BioResources 16:1–63 https://doi.org/10.15376/biores.16.1.Hubbe",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13726-024-01365-y",
+   "subject": "polymer biodegradable packaging",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Nazrin A, Sapuan SM, Zuhri MYM, Ilyas RA, Syafiq R, Sherwani SFK (2020) Nanocellulose reinforced thermoplastic starch (TPS), polylactic acid (PLA), and polybutylene succinate (PBS) for food packaging applications. Front Chem 8:213 https://doi.org/10.3389/fchem.2020.00213",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s13726-024-01365-y",
+   "subject": "polymer biodegradable packaging",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Farias NC, Crespo JS, Gately NM, Major I, Pezzoli R, Devine DM (2023) Designing sustainable polymer blends: tailoring mechanical properties and degradation behavior in PHB/PLA/PCL blends in a seawater environment. Polymers 15:2874–2888 https://doi.org/10.3390/polym15132874",
+   "status": "MISMATCH",
+   "issues": [
+    "Author mismatch: cited \"Farias\", official authors start with \"Leonardo G. Engler, Naiara C. Farias\"."
+   ]
+  },
+  {
+   "kind": "listparse",
+   "id": "10.5926/jjep.69.229",
+   "subject": "educational psychology self-regulation",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "id": "10.5926/jjep.69.229",
+   "subject": "educational psychology self-regulation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "外山美樹・湯 立・長峯聖人・黒住 嶺・三和秀平・相川 充 (2018). 制御焦点がパフォーマンスに及ぼす影響―学習性無力感パラダイムを用いた実験的検討 教育心理学研究, 66(4), 287-299. https://doi.org/10.5926/jjep.66.287",
+   "status": "MISMATCH",
+   "issues": [
+    "Conflicting title: cited \"制御焦点がパフォーマンスに及ぼす影響―学習性無力感パラダイムを用いた実験的検討 教育心理学研究, 66(4), 287-299\" (0% overlap) differs from registry title \"Regulatory Focus and Task Performance:\", though author matches."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.5926/jjep.69.229",
+   "subject": "educational psychology self-regulation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Orvell, A., Kross, E., &amp; Gelman, S. A. (2019). Lessons learned: Young children&apos;s use of generic-you to make meaning from negative experiences. <i>Journal of Experimental Psychology: General</i>, 148(1), 184-191. https://doi.org/10.1037/xge0000445",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"apos\" is not in the official title \"Lessons learned: Young children’s use of generic-you to make meaning from negative experiences.\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.5926/jjep.69.229",
+   "subject": "educational psychology self-regulation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Gainsburg, I., &amp; Kross, E. (2020). Distanced self-talk changes how people conceptualize the self. <i>Journal of Experimental Social Psychology</i>, 88, 103969. https://doi.org/10.1016/j.jesp.2020.103969",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.5926/jjep.69.229",
+   "subject": "educational psychology self-regulation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Hofmann, W., Schmeichel, B. J., &amp; Baddeley, A. D. (2012). Executive functions and self-regulation. <i>Trends in Cognitive Sciences</i>, 16(3), 174-180. https://doi.org/10.1016/j.tics.2012.01.006",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.5926/jjep.69.229",
+   "subject": "educational psychology self-regulation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Kross, E., &amp; Ayduk, O. (2008). Facilitating adaptive emotional analysis: Distinguishing distanced-analysis of depressive experiences from immersed-analysis and distraction. <i>Personality and Social Psychology Bulletin</i>, 34(7), 924-938. https://doi.org/10.1177/0146167208315938",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.5926/jjep.69.229",
+   "subject": "educational psychology self-regulation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Hong, J., &amp; Lee, A. Y. (2008). Be fit and be strong: Mastering self-regulation through regulatory fit. <i>Journal of Consumer Research</i>, 34(5), 682-695. https://doi.org/10.1086/521902",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.5926/jjep.69.229",
+   "subject": "educational psychology self-regulation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Orvell, A., Ayduk, Ö., Moser, J. S., Gelman, S. A., &amp; Kross, E. (2019). Linguistic shifts: A relatively effortless route to emotion regulation? <i>Current Directions in Psychological Science</i>, 28(6), 567-573. https://doi.org/10.1177/0963721419861411",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.5926/jjep.69.229",
+   "subject": "educational psychology self-regulation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Ayduk, Ö., &amp; Kross, E. (2010). From a distance: Implications of spontaneous self-distancing for adaptive self-reflection. <i>Journal of Personality and Social Psychology</i>, 98(5), 809-829. https://doi.org/10.1037/a0019205",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.5926/jjep.69.229",
+   "subject": "educational psychology self-regulation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Higgins, E. T., Friedman, R. S., Harlow, R. E., Idson, L. C., Ayduk, O. N., &amp; Taylor, A. (2001). Achievement orientations from subjective histories of success: Promotion pride versus prevention pride. <i>European Journal of Social Psychology</i>, 31(1), 3-23. https://doi.org/10.1002/ejsp.27",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.5926/jjep.69.229",
+   "subject": "educational psychology self-regulation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "有冨公教・外山美樹・沢宮容子 (2013). セルフトークが運動パフォーマンスに及ぼす影響 スポーツ心理学研究, 40(2), 153-163. https://doi.org/10.4146/jjspopsy.2013-1219",
+   "status": "MISMATCH",
+   "issues": [
+    "Conflicting title: cited \"セルフトークが運動パフォーマンスに及ぼす影響 スポーツ心理学研究, 40(2), 153-163\" (0% overlap) differs from registry title \"Effect of Self-talk on Motor Performance\", though author matches."
+   ]
+  },
+  {
+   "kind": "listparse",
+   "id": "10.1007/s10648-023-09800-x",
+   "subject": "educational psychology self-regulation",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s10648-023-09800-x",
+   "subject": "educational psychology self-regulation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Puustinen, M., & Pulkkinen, L. (2001). Models of self-regulated learning: A review. Scandinavian Journal of Educational Research, 45, 269–286. https://doi.org/10.1080/00313830120074206",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s10648-023-09800-x",
+   "subject": "educational psychology self-regulation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Greeno, J. G., & Engeström, Y. (2014). Learning in activity. In The Cambridge Handbook of the Learning Sciences (2nd ed., pp. 128–149). Cambridge University Press. https://doi.org/10.1017/CBO9781139519526.009",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s10648-023-09800-x",
+   "subject": "educational psychology self-regulation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Alexander, P. A. (2008). Why this and why now? Introduction to the special issue on metacognition, self-regulation, and self-regulated learning. Educational Psychology Review, 20(4), 369–372. https://doi.org/10.1007/s10648-008-9089-0",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s10648-023-09800-x",
+   "subject": "educational psychology self-regulation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Bjork, R. A., Dunlosky, J., & Kornell, N. (2013). Self-regulated learning: Beliefs, techniques, and illusions. Annual Review of Psychology, 64(1), 417–444. https://doi.org/10.1146/annurev-psych-113011-143823",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s10648-023-09800-x",
+   "subject": "educational psychology self-regulation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "De Bruin, A. B., & van Gog, T. (2012). Improving self-monitoring and self-regulation: From cognitive psychology to the classroom. Learning and Instruction, 22(4), 245–252. https://doi.org/10.1016/j.learninstruc.2012.01.003",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s10648-023-09800-x",
+   "subject": "educational psychology self-regulation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Hacker, D. J., Dunlosky, J., & Graesser, A. C. (Eds.). (1998). Metacognition in educational theory and practice. Erlbaum. https://doi.org/10.4324/9781410602350",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s10648-023-09800-x",
+   "subject": "educational psychology self-regulation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Bol, L., Campbell, K. D., Perez, T., & Yen, C. J. (2016). The effects of self-regulated learning training on community college students’ metacognition and achievement in developmental math courses. Community College Journal of Research and Practice, 40(6), 480–495. https://doi.org/10.1080/10668926.2015.1068718",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s10648-023-09800-x",
+   "subject": "educational psychology self-regulation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Moos, D. C., & Azevedo, R. (2008). Self-regulated learning with hypermedia: The role of prior domain knowledge. Contemporary Educational Psychology, 33(2), 270–298. https://doi.org/10.1016/j.cedpsych.2007.03.001",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s10648-023-09800-x",
+   "subject": "educational psychology self-regulation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Pintrich, P. R., Smith, D. A., Garcia, T., & McKeachie, W. J. (1993). Reliability and predictive validity of the Motivated Strategies for Learning Questionnaire (MSLQ). Educational and Psychological Measurement, 53(3), 801–813. https://doi.org/10.1177/0013164493053003024",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.1007/s10648-023-09800-x",
+   "subject": "educational psychology self-regulation",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "Bernacki, M. L., Byrnes, J. P., & Cromley, J. G. (2012). The effects of achievement goals and self-regulated learning behaviors on reading comprehension in technology-enhanced learning environments. Contemporary Educational Psychology, 37(2), 148–161. https://doi.org/10.1016/j.cedpsych.2011.12.001",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "listparse",
+   "id": "10.15406/jdvar.2023.12.00331",
+   "subject": "veterinary mastitis dairy",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "id": "10.15406/jdvar.2023.12.00331",
+   "subject": "veterinary mastitis dairy",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "8. Hiitiö H, Vakkamäki J, Simojoki H, et al. Prevalence of subclinical mastitis in Finnish dairy cows: changes during recent decades and impact of cow and herd factors. Acta Veterinaria Scandinavica. 2017;59(1):1-14. https://doi.org/10.1186/s13028-017-0288-x",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.15406/jdvar.2023.12.00331",
+   "subject": "veterinary mastitis dairy",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "2. Abrahmsén M, Persson Y, Kanyima BM, et al. Prevalence of subclinical mastitis in dairy farms in urban and peri-urban areas of Kampala, Uganda. Tropical animal health and production. 2014;46:99-105. https://doi.org/10.1007/s11250-013-0455-7",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.15406/jdvar.2023.12.00331",
+   "subject": "veterinary mastitis dairy",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "4. Argaw k, Tolosa T. Prevalence of sub clinical mastitis in small holder dairy farms in Selale, North Shewa Zone, Central Ethiopia. Inter J Vet Med. 2008;5(1):21-23. https://doi.org/10.5580/b2c",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"inter, vet, med\" is not in the official title \"Prevalence of sub clinical mastitis in small holder dairy farms in Selale, North Shewa Zone, Central Ethiopia\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.15406/jdvar.2023.12.00331",
+   "subject": "veterinary mastitis dairy",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "6. Chen X, Chen Y, Zhang W, et al. Prevalence of subclinical mastitis among dairy cattle and associated risks factors in China during 2012-2021: A systematic review and meta-analysis. Research in veterinary science. 2022;148:65-73. https://doi.org/10.1016/j.rvsc.2022.04.007",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.15406/jdvar.2023.12.00331",
+   "subject": "veterinary mastitis dairy",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "9. Hogan JS, Smith KL, Hoblet KH. Field survey of clinical mastitis in low somatic cell count herds. Int J Dairy Sci. 1989;72:1547-1553. https://doi.org/10.3168/jds.S0022-0302(89)79266-3",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.15406/jdvar.2023.12.00331",
+   "subject": "veterinary mastitis dairy",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "22. Pankey JW, Drechsler PA, Wilkman EE. Mastitis prevalence in primigravid heifers at parturition. Int J Dairy Sci. 1991;74:1550-1552. https://doi.org/10.3168/jds.S0022-0302(91)78316-1",
+   "status": "MISMATCH",
+   "issues": [
+    "Author not on the record: Wilkman."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.15406/jdvar.2023.12.00331",
+   "subject": "veterinary mastitis dairy",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "19. Kumar R, Goswami M, Pathak V, et al. Quality improvement of poultry slaughterhouse byproducts based pet food with incorporation of fiber-rich vegetable powder. Explor Anim Med Res. 2023;13(1):54-61. https://doi.org/10.52635/eamr/13.1.54-61",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.15406/jdvar.2023.12.00331",
+   "subject": "veterinary mastitis dairy",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "20. Kumar R, Goswami M, Pathak V, et al. Utilization of poultry slaughter by products to develop cost effective dried pet food. Animal Nutrition and Feed Technology. 2023;23(1):165-174. https://doi.org/10.5958/0974-181X.2023.00015.X",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.15406/jdvar.2023.12.00331",
+   "subject": "veterinary mastitis dairy",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "24. Sarkar SC, Parvin MS, Rahman AK, et al. Prevalence and risk factors of subclinical mastitis in lactating dairy cows in north and south regions of Bangladesh. Trop Anim Health Prod. 2013;45:1171-1176. https://doi.org/10.1007/s11250-012-0342-7",
+   "status": "MISMATCH",
+   "issues": [
+    "Author mismatch: cited \"Sarkar\", official authors start with \"Swapan Chandra Sarker, Mst. Sonia Parvin\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.15406/jdvar.2023.12.00331",
+   "subject": "veterinary mastitis dairy",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "11. Jia L, Wang J, Luoreng Z, et al. Progress in expression pattern and molecular regulation mechanism of lncRNA in bovine mastitis. Animals. 2022;12(9):1059. https://doi.org/10.3390/ani12091059",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "listparse",
+   "id": "10.15406/jdvar.2020.09.00302",
+   "subject": "veterinary mastitis dairy",
+   "n": 10,
+   "parsed": 10
+  },
+  {
+   "kind": "ref",
+   "id": "10.15406/jdvar.2020.09.00302",
+   "subject": "veterinary mastitis dairy",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "13. Bramis G, Gelasakis A, Kiossis E et al. Predisposing factors and control of bacterial mastitis in dairy ewes. Journal of the Hellenic Veterinary Medical Society. 2018;67(4):211-222. https://doi.org/10.12681/jhvms.15641",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.15406/jdvar.2020.09.00302",
+   "subject": "veterinary mastitis dairy",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "17. Vršková M, Tančin V, Kirchnerová K, Sláma P. Evaluation of daily milk production in tsigai ewes by somatic cell count. Potravinarstvo Slovak Journal of Food Sciences. 2015;9: 206-210. https://doi.org/10.5219/439",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"daily, production, ewes\" is not in the official title \"Evaluation of milk yield in tsigaiewes by somatic cell count\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.15406/jdvar.2020.09.00302",
+   "subject": "veterinary mastitis dairy",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "16. Bergonier D, Berthelot X. New advances in epizootiology and control of ewe mastitis. Livest. Prod. Sci. 2003;79:1-16. https://doi.org/10.1016/S0301-6226(02)00145-8",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.15406/jdvar.2020.09.00302",
+   "subject": "veterinary mastitis dairy",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "7. Oravcová M, Tvarožková K, Tančin V, et al. Milk yield and somatic cells in dairy ewes with respect to their mutual relations. Potravinarstvo Slovak Journal of Food Sciences. 2020;14:224-229. https://doi.org/10.5219/1309",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.15406/jdvar.2020.09.00302",
+   "subject": "veterinary mastitis dairy",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "6. Pyörälä S. Indicators of inflammation in the diagnosis of mastitis. Veterinary Research. 2003;34(5):565-578. https://doi.org/10.1051/vetres:2003026",
+   "status": "MISMATCH",
+   "issues": [
+    "Author mismatch: cited \"Pyörälä\", official authors start with \"Satu Py�r�l�\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.15406/jdvar.2020.09.00302",
+   "subject": "veterinary mastitis dairy",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "5. Contreras A, Sierra D, Sánchez A, et al. Mastitis in small ruminants. Small Ruminant Research. 2007;68(1):145-153. https://doi.org/10.1016/j.smallrumres.2006.09.011",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.15406/jdvar.2020.09.00302",
+   "subject": "veterinary mastitis dairy",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "3. Idriss SH, Tančin V, Foltýs V, et al. Relationship between mastitis causative pathogens and somatic cell count in milk of dairy cows. Potravinarstvo Slovak Journal of Food Sciences. 2013;7(1):207¬¬. https://doi.org/10.5219/304",
+   "status": "MISMATCH",
+   "issues": [
+    "Title wording differs: \"milk\" is not in the official title \"Relationship between mastitis causative pathogens and somatic cell counts in dairy cows\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.15406/jdvar.2020.09.00302",
+   "subject": "veterinary mastitis dairy",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "11. Fthenakis GC California. Mastitis Test and Whiteside Test in diagnosis of subclinical mastitis of dairy ewes. Small Ruminant Research. 1995;16(3):271-276. https://doi.org/10.1016/0921-4488(95)00638-2",
+   "status": "MISMATCH",
+   "issues": [
+    "Author mismatch: cited \"California\", official authors start with \"G.C. Fthenakis\"."
+   ]
+  },
+  {
+   "kind": "ref",
+   "id": "10.15406/jdvar.2020.09.00302",
+   "subject": "veterinary mastitis dairy",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "15. Abebe R, Hatiya H, Abera M, et al. Bovine mastitis: prevalence, risk factors and isolation of Staphylococcus aureus in dairy herds at Hawassa milk shed, South Ethiopia. BMC Vet Res. 2016;12(1):270. https://doi.org/10.1186/s12917-016-0905-3",
+   "status": "VERIFIED",
+   "issues": []
+  },
+  {
+   "kind": "ref",
+   "id": "10.15406/jdvar.2020.09.00302",
+   "subject": "veterinary mastitis dairy",
+   "variant": "with_doi",
+   "hasDoi": true,
+   "text": "8. Fox LK. Prevalence, incidence and risk factors of heifer mastitis. Vet Microbiol. 2009;134:82-88. https://doi.org/10.1016/j.vetmic.2008.09.005",
+   "status": "VERIFIED",
+   "issues": []
+  }
+ ]
+}

@@ -551,3 +551,133 @@ test('verifier: a later preprint by someone else with a similar title is not cal
     restore();
   }
 });
+
+test('verifier: fabricated first author on a short-titled paper is flagged, never verified', async () => {
+  resetRegistryState();
+  const deepLearning = {
+    DOI: '10.1038/nature14539',
+    title: ['Deep learning'],
+    author: [{ given: 'Yann', family: 'LeCun' }, { given: 'Yoshua', family: 'Bengio' }, { given: 'Geoffrey', family: 'Hinton' }],
+    issued: { 'date-parts': [[2015]] },
+    volume: '521',
+  };
+  const restore = mockFetch((url) => {
+    if (url.includes('api.crossref.org/works/10.1038')) return { status: 200, body: { message: deepLearning } };
+    if (url.includes('api.crossref.org/works?query')) return { status: 200, body: { message: { items: [deepLearning] } } };
+    if (url.includes('api.crossref.org/works?filter=updates:')) return { status: 200, body: { message: { items: [] } } };
+    return { status: 404, body: {} };
+  });
+  try {
+    const withDoi = extractCitations('References\nNg, A., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature, 521(7553), 436-444. https://doi.org/10.1038/nature14539')[0];
+    const outDoi = await verifySingleCitation(withDoi);
+    assert.equal(outDoi.status, 'MISMATCH', outDoi.issues.join('; '));
+    assert.ok(outDoi.issues.some((i) => i.startsWith('Author mismatch:')), outDoi.issues.join('; '));
+
+    const noDoi = extractCitations('References\nNg, A., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature, 521(7553), 436-444.')[0];
+    const outNoDoi = await verifySingleCitation(noDoi);
+    assert.ok(outNoDoi.status === 'MISMATCH' || outNoDoi.status === 'NOT_FOUND', `expected MISMATCH or NOT_FOUND, got ${outNoDoi.status}: ${outNoDoi.issues.join('; ')}`);
+
+    const real = extractCitations('References\nLeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature, 521(7553), 436-444. https://doi.org/10.1038/nature14539')[0];
+    const outReal = await verifySingleCitation(real);
+    assert.equal(outReal.status, 'VERIFIED', outReal.issues.join('; '));
+  } finally {
+    restore();
+  }
+});
+
+test('verifier: short co-author name does not match inside a longer name and last author is always checked', async () => {
+  resetRegistryState();
+  const restore = mockFetch((url) => {
+    if (url.includes('api.crossref.org/works/10.1000')) {
+      return {
+        status: 200,
+        body: {
+          message: {
+            DOI: '10.1000/co',
+            title: ['Glacier mass balance in the eastern Alps'],
+            author: [
+              { given: 'Anna', family: 'Berger' },
+              { given: 'Oliver', family: 'Renner' },
+              { given: 'Kaan', family: 'Yılmaz' },
+              { given: 'Jan', family: 'van der Berg' },
+            ],
+            issued: { 'date-parts': [[2019]] },
+          },
+        },
+      };
+    }
+    if (url.includes('api.crossref.org/works?filter=updates:')) return { status: 200, body: { message: { items: [] } } };
+    return { status: 404, body: {} };
+  });
+  try {
+    const ref = (authors: string) => extractCitations(`References\n${authors} (2019). Glacier mass balance in the eastern Alps. https://doi.org/10.1000/co`)[0];
+    // Short names "Li" (inside "Oliver") and "Ren" (inside "Renner"), including last author with and without trailing dot
+    const bad1 = await verifySingleCitation(ref('Berger, A., Li, X., & Ren, S.'));
+    assert.equal(bad1.status, 'MISMATCH', bad1.issues.join('; '));
+    assert.ok(bad1.issues.some((i) => i.includes('Li') && i.includes('Ren')), bad1.issues.join('; '));
+
+    const badLastNoDot = await verifySingleCitation(ref('Berger, A., Renner, O., & Ren, S'));
+    assert.equal(badLastNoDot.status, 'MISMATCH', badLastNoDot.issues.join('; '));
+    assert.ok(badLastNoDot.issues.some((i) => i.includes('Ren')), badLastNoDot.issues.join('; '));
+
+    const badLastNoInitial = await verifySingleCitation(ref('Berger, A., Renner, O., & Fakename'));
+    assert.equal(badLastNoInitial.status, 'MISMATCH', badLastNoInitial.issues.join('; '));
+    assert.ok(badLastNoInitial.issues.some((i) => i.includes('Fakename')), badLastNoInitial.issues.join('; '));
+
+    const good = await verifySingleCitation(ref('Berger, A., Renner, O., Yilmaz, K., & van der Berg, J.'));
+    assert.equal(good.status, 'VERIFIED', good.issues.join('; '));
+  } finally {
+    restore();
+  }
+});
+
+const SWAP = { DOI: '10.1000/real', title: ['Glacier mass balance in the eastern Alps'], author: [{ given: 'Anna', family: 'Berger' }], issued: { 'date-parts': [[2019]] }, volume: '07' };
+
+test('verifier: a cited DOI is never silently replaced when registries fail or disagree', async () => {
+  const cited = 'References\nBerger, A. (2019). Glacier mass balance in the eastern Alps. https://doi.org/10.1000/wrong';
+  for (const [doiStatus, registered, expected] of [
+    [429, false, 'UNABLE_TO_VERIFY'],
+    [503, false, 'UNABLE_TO_VERIFY'],
+    [404, true, 'MISMATCH'],
+  ] as const) {
+    resetRegistryState();
+    const restore = mockFetch((url) => {
+      if (url.includes('filter=updates:')) return { status: 200, body: { message: { items: [] } } };
+      if (url.includes('api.crossref.org/works?query')) return { status: 200, body: { message: { items: [SWAP] } } };
+      if (url.includes('doi.org/api/handles/')) return { status: registered ? 200 : 404, body: { responseCode: registered ? 1 : 100 } };
+      if (url.includes('wrong')) return { status: url.includes('datacite') ? 404 : doiStatus, body: {} };
+      return { status: 404, body: {} };
+    });
+    try {
+      const out = await verifySingleCitation(extractCitations(cited)[0]);
+      assert.equal(out.status, expected, out.issues.join('; '));
+    } finally {
+      restore();
+    }
+  }
+});
+
+test('verifier: IEEE volume mismatch is flagged while leading-zero volume and single APA author pass', async () => {
+  resetRegistryState();
+  const restore = mockFetch((url) => {
+    if (url.includes('api.crossref.org/works/10.1000')) return { status: 200, body: { message: SWAP } };
+    if (url.includes('filter=updates:')) return { status: 200, body: { message: { items: [] } } };
+    return { status: 404, body: {} };
+  });
+  try {
+    const [badVol] = extractCitations('References\n[1] A. Berger, "Glacier mass balance in the eastern Alps," J. Glaciol., vol. 999, no. 1, 2019, doi: 10.1000/real.');
+    const outBad = await verifySingleCitation(badVol);
+    assert.equal(outBad.status, 'MISMATCH', outBad.issues.join('; '));
+    assert.ok(outBad.issues.some((i) => i.startsWith('Volume mismatch')));
+
+    const [goodVol] = extractCitations('References\n[1] A. Berger, "Glacier mass balance in the eastern Alps," J. Glaciol., vol. 7, no. 1, 2019, doi: 10.1000/real.');
+    const outGood = await verifySingleCitation(goodVol);
+    assert.equal(outGood.status, 'VERIFIED', outGood.issues.join('; '));
+
+    const [singleApa] = extractCitations('References\nBerger, A. B. (2019). Glacier mass balance in the eastern Alps. https://doi.org/10.1000/real');
+    const outApa = await verifySingleCitation(singleApa);
+    assert.equal(outApa.status, 'VERIFIED', outApa.issues.join('; '));
+  } finally {
+    restore();
+  }
+});

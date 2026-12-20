@@ -54,20 +54,20 @@ References are read in six styles (APA, IEEE, Vancouver, Harvard, MLA, Chicago) 
 
 **What leaves your device:** your files and full text stay in the browser. For each reference only its title, first author and DOI are sent to Crossref, DataCite, OpenAlex, and Europe PMC, plus `doi.org` for a DOI those do not know (`api.crossref.org`, `api.datacite.org`, `api.openalex.org`, `www.ebi.ac.uk`).
 
-## 3. Evaluation — held-out list and recall (v9.10, 20 Dec 2026)
+## 3. Evaluation — held-out list and recall (v9.13, 20 Dec 2026)
 
 Percentages are over completed checks. Checks that hit a registry service limit are `UNABLE_TO_VERIFY` and are counted separately, never as fabricated.
 
-| Set (`eval/results_recall_v97.json`) | n (completed) | Caught | Wrongly verified |
+| Set (`eval/results_recall_v913.json`) | n (completed) | Caught | Wrongly verified |
 |---|---:|---:|---:|
 | (a) fake-DOI probes written by us | 12 (7) | 7/7 | 0 |
-| (b1) one-field corruptions of real citations | 48 (47) | 46/47 | 1 |
+| (b1) one-field corruptions of real citations | 48 (47) | 47/47 | 0 |
 | (b2) five targeted corruption types | 15 (15) | 15/15 | 0 |
 | (c) LLM-invented citations | 40 (16) | 16/16 | 0 |
 
-**Held-out list (collected on 20 Dec after a code freeze; run again, unchanged, after two false-"Verified" bugs found in a review were fixed):** 240 DOI-bearing references from 24 articles in 12 disciplines, none seen before; where the printed text had no DOI (139 of 240) the script appended it. Verified: **77.4% (185/239, 95% CI 71.7–82.3%)**; Conflicting: 53/239; called fabricated: 1/239; not completed: 1.
+**Held-out list (collected on 20 Dec after a code freeze; run again, unchanged, after false-"Verified" bugs found in reviews were fixed):** 240 DOI-bearing references from 24 articles in 12 disciplines, none seen before; where the printed text had no DOI (139 of 240) the script appended it. Verified: **77.0% (184/239, 95% CI 71.2–81.9%)**; Conflicting: 54/239; called fabricated: 1/239; not completed: 1.
 
-**The other real-reference lists are not held-out tests.** The parsing and year rules were developed on them, so we do not report a verified rate from them or from the synthetic set. A later re-posting of a paper under its own DOI ("posted content", same first author and title, two or more years newer) is not offered as the original; if no registry year for the original is available and the reference prints no year, this cannot be detected. The held-out file is `eval/results_heldout_v910.json`, built by `eval/collect_heldout_v98.py`.
+**The other real-reference lists are not held-out tests.** The parsing and year rules were developed on them, so we do not report a verified rate from them or from the synthetic set. A later re-posting of a paper under its own DOI ("posted content", same first author and title, two or more years newer) is not offered as the original; if no registry year for the original is available and the reference prints no year, this cannot be detected. The held-out file is `eval/results_heldout_v913.json`, built by `eval/collect_heldout_v98.py`.
 
 v9.7 changes: access dates and HTML tags are ignored, "Surname AB: Title" lists and conference names are kept out of the title, references that print no title are checked by DOI only (or reported as unverifiable), and a one-year difference is accepted only when the cited DOI, the title and the first author all match. Ordinary spelling differences between a printed reference and the registry still show as **Conflicting** with a "Registry says" comparison for a human to judge.
 
@@ -108,7 +108,7 @@ Runs on PMC, arXiv and Crossref reference lists were used to find and fix parsin
 python3 eval/collect_styles.py && python3 eval/filter_fabricated_styles.py
 npx esbuild eval/run_styles.ts --bundle --platform=node --format=esm --outfile=eval/out/styles.mjs
 node eval/out/styles.mjs test
-npm test                           # parser + verifier unit tests (65, incl. 429/500/timeout & DOI-404 independence)
+npm test                           # parser + verifier unit tests (69, incl. 429/500/timeout, DOI-404, short-title author & co-author guards)
 ```
 
 ## 4. Architecture
@@ -126,9 +126,13 @@ flowchart LR
     T --> R
 ```
 
-## 5. Limits
+## 5. Limits & known false-"Verified" cases
 
-Journal names and page numbers are not compared, and the volume is only compared when written like `12(3)`.
+- **Journal / venue names, page ranges, and issue numbers are not compared.** A citation with a wrong journal name, wrong page range, or wrong issue number can still be marked **Verified** if its DOI/title, authors, year, and volume match.
+- **Volume numbers** are compared only when written as `12(3)` or `vol. 12`; other formats (such as `Nature 521, 436`) are not compared.
+- **Non-Latin registry records:** when the registry spells authors in Cyrillic, Arabic, or CJK, Latin co-author surnames cannot be compared automatically.
+- **Title-less DOI-only references:** references that print no title are checked by DOI, first author, and year only, and are explicitly labelled *Verified (DOI only — title not comparable)*.
+- **Closed in v9.13 (regression-tested):** fabricated first author on a short-titled paper, short co-author surname matching inside a longer name, unchecked last author in a list, and silent DOI replacement when a registry service does not respond.
 
 Books, reports, theses and very new papers are often missing from these registries. Crossref allows about one title search per second, so long lists take a while. Every flag is a prompt to check by hand, not a verdict.
 
