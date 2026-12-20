@@ -11,11 +11,9 @@ import { preloadLocalModel, getSemanticModelStatus, preloadNliModel, getNliStatu
 import { isContradiction } from './engine/verifier';
 import evaluation from '../eval/results_styles_test.json';
 import claimEval from '../eval/results_nli.json';
-import { metrics as c2018 } from '../eval/results_fresh_crossref_2018_2021_v97.json';
-import { metrics as c2014 } from '../eval/results_fresh_crossref_2014_2017_v97.json';
-import { metrics as c2010 } from '../eval/results_fresh_crossref_2010_2013_v97.json';
+import { metrics as heldout } from '../eval/results_heldout_v98.json';
 
-const COHORTS = [['2018–2021', c2018], ['2014–2017', c2014], ['2010–2013', c2010]] as const;
+const HELD = heldout.with_doi__with_id;
 
 const STATUS: Record<VerificationStatus, { label: string; short: string; icon: React.ElementType }> = {
   VERIFIED: { label: 'Verified', short: 'Found and matches', icon: ShieldCheck },
@@ -56,7 +54,6 @@ function toMarkdown(rs: VerificationResult[]) {
 
 type Rate = { k: number; n: number; rate: number; ci95: number[] } | null;
 const METRICS: [string, string, string][] = [
-  ['real_verified', 'Real references verified', 'Real references from random Crossref works, in six citation styles, marked Verified.'],
   ['real_wrongly_called_missing', 'False alarms: real called missing', 'Real references reported as not found or fabricated (lower is better).'],
   ['corrupted_flagged', 'Corrupted references flagged', 'Real works with a changed year, first author, co-author or one title word that were not marked Verified.'],
   ['retracted_detected', 'Retracted works detected', 'Retracted papers marked Retracted.'],
@@ -540,9 +537,9 @@ export default function App() {
 
         {tab === 'evaluation' && (
           <section role="tabpanel" id="panel-evaluation" aria-labelledby="tab-evaluation" className="card p-5 rise">
-            <h1 className="font-serif text-2xl font-bold">Held-out test results</h1>
+            <h1 className="font-serif text-2xl font-bold">Test results</h1>
             <p className="mt-1 text-sm text-[color:var(--muted)]">
-              {evaluation.metrics.items} references in six citation styles (APA, IEEE, Vancouver, Harvard, MLA, Chicago), drawn at random from Crossref and held out while the checks were developed (the test half was run twice; fixes in between were prompted by first-run failures, so treat the figures as optimistic; see the README history), with the code of {evaluation.date.slice(0, 10)}. Brackets show 95% Wilson confidence intervals.
+              {evaluation.metrics.items} references in six citation styles (APA, IEEE, Vancouver, Harvard, MLA, Chicago), drawn at random from Crossref; this synthetic set is for catch rates only (the test half was run twice; fixes in between were prompted by first-run failures, so treat the figures as optimistic; see the README history), with the code of {evaluation.date.slice(0, 10)}. Brackets show 95% Wilson confidence intervals.
             </p>
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {METRICS.map(([key, label, what]) => {
@@ -559,23 +556,15 @@ export default function App() {
             </div>
             <p className="mt-3 text-sm text-[color:var(--muted)]">
               One of the 100 "fabricated" references is a real book the model recalled correctly (Bishop, <em>Pattern Recognition and Machine Learning</em>); the tool correctly verified it and it is counted as a miss here. Two earlier real papers of this kind were removed as label errors before the final run (see the README). Corrupted references where only one co-author was changed are the weakest case.</p>
-            <h2 className="mt-6 font-serif text-lg font-bold">Real-world bibliographies (three cohorts, re-measured)</h2>
+            <h2 className="mt-6 font-serif text-lg font-bold">Held-out list: real references with a DOI</h2>
             <p className="mt-1 text-sm text-[color:var(--muted)]">
-              Publisher-formatted synthetic tests are cleaner than real manuscripts. Three Crossref cohorts, measured with v9.7; the parsing rules were developed on these lists, so they are not held out. Percentages are over completed checks only; “unchecked” rows hit a registry rate limit. Some real DOI references are still reported as Conflicting and need a human look.
+              240 references from 24 articles in 12 disciplines, collected after the code was frozen and run once. This is the only verified rate we report for real reference lists; the other lists were used while the rules were written.
             </p>
-            <div className="mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="Real-world cohort results">
-              <table className="w-full text-left text-sm">
-                <thead><tr><th className="p-1">Cohort</th><th className="p-1">Completed / unchecked</th><th className="p-1">DOI added: verified</th><th className="p-1">DOI added: conflicting</th><th className="p-1">Wrongly “fabricated”</th></tr></thead>
-                <tbody>
-                  {COHORTS.map(([name, m]) => {
-                    const fake = m.printed__with_id.wrongly_called_fabricated.k + m.printed__no_id.wrongly_called_fabricated.k + m.with_doi__with_id.wrongly_called_fabricated.k + m.with_doi__no_id.wrongly_called_fabricated.k;
-                    return (
-                      <tr key={name}><th scope="row" className="p-1">{name}</th><td className="p-1">{m.completed} / {m.unable}</td><td className="p-1">{m.with_doi__with_id.verified.rate}%</td><td className="p-1">{m.with_doi__with_id.mismatch.rate}%</td><td className="p-1">{fake} of {m.completed}</td></tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+            <ul className="mt-2 list-disc pl-5 text-sm">
+              <li>Verified: <strong>{HELD.verified.rate}%</strong> ({HELD.verified.k} of {HELD.verified.n}, 95% CI {HELD.verified.ci95[0]}–{HELD.verified.ci95[1]}%)</li>
+              <li>Conflicting, needs a human look: {HELD.mismatch.k} of {HELD.mismatch.n}</li>
+              <li>Called fabricated: {HELD.wrongly_called_fabricated.k} of {HELD.wrongly_called_fabricated.n}</li>
+            </ul>
             <h2 className="mt-6 font-serif text-lg font-bold">Claim check (optional model)</h2>
             <p className="mt-1 text-sm text-[color:var(--muted)]">120 held-out pairs of a claim sentence and a paper. The check flags a sentence when a sentence of the abstract contradicts it. Thresholds were chosen on separate development pairs.</p>
             <ul className="mt-2 list-disc pl-5 text-sm">

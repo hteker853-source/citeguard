@@ -54,7 +54,7 @@ References are read in six styles (APA, IEEE, Vancouver, Harvard, MLA, Chicago) 
 
 **What leaves your device:** your files and full text stay in the browser. For each reference only its title, first author and DOI are sent to Crossref, DataCite, OpenAlex, and Europe PMC, plus `doi.org` for a DOI those do not know (`api.crossref.org`, `api.datacite.org`, `api.openalex.org`, `www.ebi.ac.uk`).
 
-## 3. Evaluation — recall and real bibliographies (v9.7, 20 Dec 2026)
+## 3. Evaluation — held-out list and recall (v9.8, 20 Dec 2026)
 
 Percentages are over completed checks. Checks that hit a registry service limit are `UNABLE_TO_VERIFY` and are counted separately, never as fabricated.
 
@@ -65,17 +65,9 @@ Percentages are over completed checks. Checks that hit a registry service limit 
 | (b2) five targeted corruption types | 15 (15) | 15/15 | 0 |
 | (c) LLM-invented citations | 40 (16) | 16/16 | 0 |
 
-| Real Crossref reference lists | Checks (completed / unable) | Verified | Conflicting, DOI appended |
-|---|---:|---|---:|
-| 2010–2013 (`eval/results_fresh_crossref_2010_2013_v97.json`) | 160 (111 / 49) | DOI appended 89.3% (50/56) · printed DOI 87.1% (27/31) · no DOI 33.3% (4/12) | 10.7% (6/56) |
-| 2014–2017 (`eval/results_fresh_crossref_2014_2017_v97.json`) | 200 (112 / 88) | DOI appended 78.3% (36/46) · printed DOI 71.4% (20/28) · no DOI 42.1% (8/19) | 19.6% (9/46) |
-| 2018–2021 (`eval/results_fresh_crossref_2018_2021_v97.json`) | 300 (145 / 155) | DOI appended 85.0% (51/60) · printed DOI 75.4% (43/57) · no DOI 7.1% (1/14) | 15.0% (9/60) |
+**Held-out list (collected after the code was frozen at `b969f4b`, run once):** 240 DOI-bearing references from 24 articles in 12 disciplines, none seen before. Verified: **77.0% (184/239, 95% CI 71.2–81.9%)**; Conflicting: 54/239; called fabricated: 1/239; not completed: 1.
 
-DOI-appended real references verified: **84.6% (137/162)**, up from 58.6% (95/162) in v9.4; printed-DOI references: **77.6% (90/116)**. Real references called fabricated: **1 of 368** completed checks.
-
-The one real reference called fabricated is an 1849 citation whose DOI, as printed in the source list, resolves to an unrelated journal note.
-
-**These real-list figures are optimistic.** The v9.7 parser and year rules were developed on these same three cohorts, so they are not held out. Lines that were unable to complete for service limits were carried over from the same-day run before the last parser change; answered lines were re-checked with the final code.
+**The other real-reference lists are not held-out tests.** The parsing and year rules were developed on them, so we do not report a verified rate from them or from the synthetic set. The held-out file is `eval/results_heldout_v98.json`, built by `eval/collect_heldout_v98.py`.
 
 v9.7 changes: access dates and HTML tags are ignored, "Surname AB: Title" lists and conference names are kept out of the title, references that print no title are checked by DOI only (or reported as unverifiable), and a one-year difference is accepted only when the cited DOI, the title and the first author all match. Ordinary spelling differences between a printed reference and the registry still show as **Conflicting** with a "Registry says" comparison for a human to judge.
 
@@ -85,7 +77,6 @@ v9.7 changes: access dates and HTML tags are ignored, "Surname AB: Title" lists 
 
 | Held-out test | Result | 95% CI |
 |---|---|---|
-| Real references marked Verified | 60/60 (100%) | 94.0–100 |
 | Real references wrongly called missing | 0/60 | 0–6.0 |
 | Corrupted references not marked Verified | 46/48 (95.8%) | 86.0–98.8 |
 | …by kind: year 12/12, first author 12/12, one title word 12/12, co-author 10/12 | | |
@@ -131,7 +122,7 @@ The 233-reference test above uses references formatted by Crossref. Real article
 python3 eval/collect_styles.py && python3 eval/filter_fabricated_styles.py
 npx esbuild eval/run_styles.ts --bundle --platform=node --format=esm --outfile=eval/out/styles.mjs
 node eval/out/styles.mjs test
-npm test                           # parser + verifier unit tests (58, incl. 429/500/timeout & DOI-404 independence)
+npm test                           # parser + verifier unit tests (59, incl. 429/500/timeout & DOI-404 independence)
 ```
 
 ## 4. Architecture

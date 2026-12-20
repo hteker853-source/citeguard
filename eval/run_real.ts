@@ -27,7 +27,7 @@ for (const a of bibs) {
   const listA = refs.map((r: any) => r.text).join('\n');
   const parsedCount = extractCitations(`References\n${listA}`).length;
   jobs.push({ kind: 'listparse', id: a.pmcid || a.arxiv, subject: a.subject || a.category, n: refs.length, parsed: parsedCount });
-  for (const r of refs) for (const variant of ['printed', 'with_doi']) {
+  for (const r of refs) for (const variant of (process.env.ONLY_DOI === '1' ? (r.doi ? ['with_doi'] : []) : ['printed', 'with_doi'])) {
     jobs.push({ kind: 'ref', id: a.pmcid || a.arxiv, subject: a.subject || a.category, variant, hasDoi: !!(r.doi || r.arxiv_id), text: variant === 'printed' ? stripDoi(r.text) : (r.doi && !/10\.\d{4,9}\//.test(r.text) ? `${r.text} https://doi.org/${r.doi}` : r.text) });
   }
 }
