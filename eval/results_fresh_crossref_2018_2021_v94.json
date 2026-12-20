@@ -1,12 +1,12 @@
 {
  "metrics": {
-  "date": "2026-12-20T00:19:07.613Z",
+  "date": "2026-12-20T04:23:37.592Z",
   "articles": 15,
   "ref_checks": 300,
   "completed": 145,
   "unable": 155,
-  "cache_hits": 145,
-  "fresh_queries": 155,
+  "cache_hits": 0,
+  "fresh_queries": 300,
   "list_parse_exact": {
    "k": 7,
    "n": 15,
@@ -76,12 +76,12 @@
    "completed": 14,
    "unable": 76,
    "verified": {
-    "k": 2,
+    "k": 1,
     "n": 14,
-    "rate": 14.3,
+    "rate": 7.1,
     "ci95": [
-     4,
-     39.9
+     1.3,
+     31.5
     ]
    },
    "unverified_not_found": {
@@ -94,12 +94,12 @@
     ]
    },
    "mismatch": {
-    "k": 12,
+    "k": 13,
     "n": 14,
-    "rate": 85.7,
+    "rate": 92.9,
     "ci95": [
-     60.1,
-     96
+     68.5,
+     98.7
     ]
    },
    "wrongly_called_fabricated": {
@@ -178,12 +178,12 @@
    "completed": 14,
    "unable": 76,
    "verified": {
-    "k": 2,
+    "k": 1,
     "n": 14,
-    "rate": 14.3,
+    "rate": 7.1,
     "ci95": [
-     4,
-     39.9
+     1.3,
+     31.5
     ]
    },
    "unverified_not_found": {
@@ -196,12 +196,12 @@
     ]
    },
    "mismatch": {
-    "k": 12,
+    "k": 13,
     "n": 14,
-    "rate": 85.7,
+    "rate": 92.9,
     "ci95": [
-     60.1,
-     96
+     68.5,
+     98.7
     ]
    },
    "wrongly_called_fabricated": {
@@ -886,7 +886,7 @@
    "status": "MISMATCH",
    "issues": [
     "Publication year mismatch: cited as 2012, official registry records 1996.",
-    "Author not on the record: Bruinsma."
+    "Author mismatch: cited \"Alexandratos\", official authors start with \"Vernon W. Ruttan, Nikos Alexandratos\"."
    ]
   },
   {
@@ -898,7 +898,7 @@
    "status": "MISMATCH",
    "issues": [
     "Publication year mismatch: cited as 2012, official registry records 1996.",
-    "Author not on the record: Bruinsma."
+    "Author mismatch: cited \"Alexandratos\", official authors start with \"Vernon W. Ruttan, Nikos Alexandratos\"."
    ]
   },
   {
@@ -1491,7 +1491,6 @@
    "text": "J. Kikuchi, K. Takeo, K. Kosuge, Teleoperation system via computer network for dynamic environment, in: Proceedings. 1998 IEEE International Conference on Robotics and Automation (Cat. No.98CH36146), Vol. 4, 1998, pp. 3534–3539.",
    "status": "MISMATCH",
    "issues": [
-    "Publication year mismatch: cited as 1998, official registry records 2002.",
     "Title wording differs: \"proceedings\" is not in the official title \"Teleoperation system via computer network for dynamic environment\"."
    ]
   },
@@ -1503,7 +1502,6 @@
    "text": "J. Kikuchi, K. Takeo, K. Kosuge, Teleoperation system via computer network for dynamic environment, in: Proceedings. 1998 IEEE International Conference on Robotics and Automation (Cat. No.98CH36146), Vol. 4, 1998, pp. 3534–3539. https://doi.org/10.1109/ROBOT.1998.680988",
    "status": "MISMATCH",
    "issues": [
-    "Publication year mismatch: cited as 1998, official registry records 2002.",
     "Title wording differs: \"proceedings\" is not in the official title \"Teleoperation system via computer network for dynamic environment\"."
    ]
   },
@@ -1515,7 +1513,6 @@
    "text": "M. Hernando, E. Gambao, A robot teleprogramming architecture, in: Proceedings 2003 IEEE/ASME International Conference on Advanced Intelligent Mechatronics (AIM 2003), Vol. 2, 2003, pp. 1113–1118.",
    "status": "MISMATCH",
    "issues": [
-    "Publication year mismatch: cited as 2003, official registry records 2004.",
     "Title wording differs: \"proceedings, 2003, ieee, asme\" is not in the official title \"A robot teleprogramming architecture\"."
    ]
   },
@@ -1527,7 +1524,6 @@
    "text": "M. Hernando, E. Gambao, A robot teleprogramming architecture, in: Proceedings 2003 IEEE/ASME International Conference on Advanced Intelligent Mechatronics (AIM 2003), Vol. 2, 2003, pp. 1113–1118. https://doi.org/10.1109/AIM.2003.1225498",
    "status": "MISMATCH",
    "issues": [
-    "Publication year mismatch: cited as 2003, official registry records 2004.",
     "Title wording differs: \"proceedings, 2003, ieee, asme\" is not in the official title \"A robot teleprogramming architecture\"."
    ]
   },
@@ -1561,7 +1557,6 @@
    "text": "A.K. Bejczy, W.S. Kim, S.C. Venema, The phantom robot: predictive displays for teleoperation with time delay, in: Proceedings., IEEE International Conference on Robotics and Automation, Vol. 1, 1990, pp. 546–551.",
    "status": "MISMATCH",
    "issues": [
-    "Publication year mismatch: cited as 1990, official registry records 2002.",
     "Title wording differs: \"proceedings\" is not in the official title \"The phantom robot: predictive displays for teleoperation with time delay\"."
    ]
   },
@@ -1573,7 +1568,6 @@
    "text": "A.K. Bejczy, W.S. Kim, S.C. Venema, The phantom robot: predictive displays for teleoperation with time delay, in: Proceedings., IEEE International Conference on Robotics and Automation, Vol. 1, 1990, pp. 546–551. https://doi.org/10.1109/ROBOT.1990.126037",
    "status": "MISMATCH",
    "issues": [
-    "Publication year mismatch: cited as 1990, official registry records 2002.",
     "Title wording differs: \"proceedings\" is not in the official title \"The phantom robot: predictive displays for teleoperation with time delay\"."
    ]
   },
@@ -1695,7 +1689,6 @@
    "text": "K. Brady, T. Tarn, Internet-based teleoperation, in: Proceedings 2001 ICRA. IEEE International Conference on Robotics and Automation (Cat. No.01CH37164), Vol. 1, 2001, pp. 644–649.",
    "status": "MISMATCH",
    "issues": [
-    "Publication year mismatch: cited as 2001, official registry records 2002.",
     "Title wording differs: \"proceedings, 2001, icra\" is not in the official title \"Internet-based teleoperation\"."
    ]
   },
@@ -1707,7 +1700,6 @@
    "text": "K. Brady, T. Tarn, Internet-based teleoperation, in: Proceedings 2001 ICRA. IEEE International Conference on Robotics and Automation (Cat. No.01CH37164), Vol. 1, 2001, pp. 644–649. https://doi.org/10.1109/ROBOT.2001.932623",
    "status": "MISMATCH",
    "issues": [
-    "Publication year mismatch: cited as 2001, official registry records 2002.",
     "Title wording differs: \"proceedings, 2001, icra\" is not in the official title \"Internet-based teleoperation\"."
    ]
   },
@@ -1815,7 +1807,6 @@
    "text": "ISO3382-1. Acoustics – measurement of room acoustic parameters – part 1: performance spaces. Standard ISO/TC 43/SC 2 3382-1:2009. Geneva: ISO, 2009. https://www.iso.org/standard/40979.html",
    "status": "MISMATCH",
    "issues": [
-    "Publication year mismatch: cited as 2009, official registry records 2013.",
     "Title wording differs: \"part\" is not in the official title \"Acoustics. Measurement of room acoustic parameters: Performance spaces\"."
    ]
   },
@@ -1827,7 +1818,6 @@
    "text": "ISO3382-1. Acoustics – measurement of room acoustic parameters – part 1: performance spaces. Standard ISO/TC 43/SC 2 3382-1:2009. Geneva: ISO, 2009. https://www.iso.org/standard/40979.html",
    "status": "MISMATCH",
    "issues": [
-    "Publication year mismatch: cited as 2009, official registry records 2013.",
     "Title wording differs: \"part\" is not in the official title \"Acoustics. Measurement of room acoustic parameters: Performance spaces\"."
    ]
   },
@@ -1905,7 +1895,6 @@
    "text": "ISO3382-3. Acoustics – measurement of room acoustic parameters – part 3: open plan offices. Standard ISO/TC 43/SC 2 3382-3:2012. Geneva: ISO, 2012. https://www.iso.org/standard/46520.html",
    "status": "MISMATCH",
    "issues": [
-    "Publication year mismatch: cited as 2012, official registry records 2022.",
     "Title wording differs: \"part\" is not in the official title \"Acoustics. Measurement of room acoustic parameters: Open plan offices\"."
    ]
   },
@@ -1917,7 +1906,6 @@
    "text": "ISO3382-3. Acoustics – measurement of room acoustic parameters – part 3: open plan offices. Standard ISO/TC 43/SC 2 3382-3:2012. Geneva: ISO, 2012. https://www.iso.org/standard/46520.html",
    "status": "MISMATCH",
    "issues": [
-    "Publication year mismatch: cited as 2012, official registry records 2022.",
     "Title wording differs: \"part\" is not in the official title \"Acoustics. Measurement of room acoustic parameters: Open plan offices\"."
    ]
   },
@@ -2378,8 +2366,10 @@
    "variant": "printed",
    "hasDoi": false,
    "text": "Molnar C. Interpretable machine learning. n.d.",
-   "status": "VERIFIED",
-   "issues": []
+   "status": "MISMATCH",
+   "issues": [
+    "Author mismatch: cited \"Molnar\", official authors start with \"Giuseppe Casalicchio, Christoph Molnar\"."
+   ]
   },
   {
    "kind": "ref",
@@ -2387,8 +2377,10 @@
    "variant": "with_doi",
    "hasDoi": false,
    "text": "Molnar C. Interpretable machine learning. n.d.",
-   "status": "VERIFIED",
-   "issues": []
+   "status": "MISMATCH",
+   "issues": [
+    "Author mismatch: cited \"Molnar\", official authors start with \"Giuseppe Casalicchio, Christoph Molnar\"."
+   ]
   },
   {
    "kind": "listparse",
@@ -2876,7 +2868,7 @@
    "status": "MISMATCH",
    "issues": [
     "Publication year mismatch: cited as 2010, official registry records 2011.",
-    "Title wording differs: \"ghosh, 2010\" is not in the official title \"Effect of land configuration on water economy, crop yield and profitability under rice (Oryza sativa) -based cropping systems in north-east India\"."
+    "Author mismatch: cited \"Ghosh\", official authors start with \"R SAHA, P K GHOSH\"."
    ]
   },
   {

@@ -409,3 +409,11 @@ test('verifier: a DOI registered at another agency is not called fabricated', as
 test('parser: a numbered "References:" heading is recognised', () => {
   assert.equal(extractCitations('Intro text.\n5. References:\nSmith, J. (2015). Coral reef recovery after bleaching. Reefs, 3(1), 1-9.').length, 1);
 });
+
+test('verifier: "Noncausal" against "Non-Causal" is not a dropped negation', async () => {
+  const restore = onlyCrossref({ DOI: '10.1000/nonc', title: ['Local Explosion Modelling by Non-Causal Process'], author: [{ given: 'Jean', family: 'Martin' }], published: { 'date-parts': [[2016]] } });
+  try {
+    const out = await check('Martin, J. (2016). Local Explosion Modelling by Noncausal Process. https://doi.org/10.1000/nonc');
+    assert.equal(out.status, 'VERIFIED', out.issues.join('; '));
+  } finally { restore(); }
+});

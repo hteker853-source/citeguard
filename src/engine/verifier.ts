@@ -949,7 +949,7 @@ function looksTitlelessOrStub(cit: ParsedCitation): boolean {
   // while still catching substituted/invented content words and low overall token overlap (<70%).
   const extra = extraTitleWords(cit.title, fullTitle).filter((w) => !BENIGN_STOPWORDS.has(w));
   const citedWords = new Set(normalizeTitle(cit.title).split(' '));
-  const dropped = normalizeTitle(officialTitle.split(/[:?]/)[0]).split(' ').filter((w) => ['not', 'no', 'never', 'without', 'non'].includes(w) && !citedWords.has(w));
+  const dropped = normalizeTitle(officialTitle.split(/[:?]/)[0]).split(' ').filter((w) => ['not', 'no', 'never', 'without'].includes(w) && !citedWords.has(w));
   if (dropped.length && titleSim >= 50 && !looksTitlelessOrStub(cit)) {
     issues.push(`Title wording differs: the official title contains "${dropped[0]}", the cited one does not: "${fullTitle}".`);
   }

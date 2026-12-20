@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-20T00:05:35.385Z",
+  "date": "2026-12-20T04:10:55.460Z",
   "set_a_documented_ai_hallucinations": {
     "n": 12,
     "completed": 7,
@@ -832,7 +832,8 @@
         "doiOnly": false,
         "sim": 100,
         "issues": [
-          "Publication year mismatch: cited as 2020, official registry records 2016."
+          "Publication year mismatch: cited as 2020, official registry records 2016.",
+          "Retraction notices could not be checked (service limit or error). Retry before relying on this."
         ],
         "text": "He, K., Zhang, X., Ren, S., & Sun, J. (2020). Deep Residual Learning for Image Recognition. CVPR. https://doi.org/10.1109/CVPR.2016.90"
       },
@@ -1099,6 +1100,7 @@
         "doiOnly": false,
         "sim": 100,
         "issues": [
+          "DOI mismatch: the cited DOI (10.1109/TNNLS.2020.3024453) returned 404 at Crossref and DataCite; the work found by title has 10.2174/9789815238488124020005.",
           "Publication year mismatch: cited as 2021, official registry records 2024.",
           "Author mismatch: cited \"Li\", official authors start with \"Shahina Anjum, Sunil Kumar Yadav\".",
           "Author not on the record: Zhang.",
@@ -1154,7 +1156,6 @@
         "doiOnly": false,
         "sim": 100,
         "issues": [
-          "Publication year mismatch: cited as 2005, official registry records 2013.",
           "Title wording differs: \"strategic\" is not in the official title \"Network Formation\"."
         ],
         "text": "Jackson, M. O., & Yariv, L. (2005). Strategic network formation. Games and Economic Behavior, 52(2), 307-334."

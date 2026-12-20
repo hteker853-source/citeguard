@@ -1,12 +1,12 @@
 {
  "metrics": {
-  "date": "2026-12-20T00:28:36.509Z",
+  "date": "2026-12-20T04:56:28.499Z",
   "articles": 10,
   "ref_checks": 200,
   "completed": 111,
   "unable": 89,
-  "cache_hits": 111,
-  "fresh_queries": 89,
+  "cache_hits": 75,
+  "fresh_queries": 125,
   "list_parse_exact": {
    "k": 5,
    "n": 10,
@@ -715,7 +715,7 @@
    "status": "MISMATCH",
    "issues": [
     "Publication year mismatch: cited as 2011, official registry records 2018.",
-    "Author not on the record: White, Espinosa, Kow."
+    "Author mismatch: cited \"Belz\", official authors start with \"Simon Mille, Anja Belz\"."
    ]
   },
   {
@@ -727,7 +727,7 @@
    "status": "MISMATCH",
    "issues": [
     "Publication year mismatch: cited as 2011, official registry records 2018.",
-    "Author not on the record: White, Espinosa, Kow."
+    "Author mismatch: cited \"Belz\", official authors start with \"Simon Mille, Anja Belz\"."
    ]
   },
   {

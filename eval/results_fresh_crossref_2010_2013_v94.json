@@ -1,12 +1,12 @@
 {
  "metrics": {
-  "date": "2026-12-20T00:32:28.688Z",
+  "date": "2026-12-20T04:38:52.272Z",
   "articles": 8,
   "ref_checks": 160,
   "completed": 116,
   "unable": 44,
-  "cache_hits": 116,
-  "fresh_queries": 44,
+  "cache_hits": 0,
+  "fresh_queries": 160,
   "list_parse_exact": {
    "k": 6,
    "n": 8,
@@ -444,8 +444,8 @@
    "text": "Harbin TS, Podos SM, Kolker AE, Becker B. Visual field progression in open-angle glaucoma patients presenting with monocular field loss. Trans Sect Ophthalmol Am Acad Ophthalmol Otolaryngol 1976;81:253–257.",
    "status": "MISMATCH",
    "issues": [
-    "Publication year mismatch: cited as 1976, official registry records 2021.",
-    "Author mismatch: cited \"Harbin\", official authors start with \"P.J.G. Ernest\"."
+    "Author mismatch: cited \"Harbin\", official authors start with \"P.J.G. Ernest\".",
+    "Author not on the record: Podos, Kolker, Becker."
    ]
   },
   {
@@ -456,8 +456,8 @@
    "text": "Harbin TS, Podos SM, Kolker AE, Becker B. Visual field progression in open-angle glaucoma patients presenting with monocular field loss. Trans Sect Ophthalmol Am Acad Ophthalmol Otolaryngol 1976;81:253–257.",
    "status": "MISMATCH",
    "issues": [
-    "Publication year mismatch: cited as 1976, official registry records 2021.",
-    "Author mismatch: cited \"Harbin\", official authors start with \"P.J.G. Ernest\"."
+    "Author mismatch: cited \"Harbin\", official authors start with \"P.J.G. Ernest\".",
+    "Author not on the record: Podos, Kolker, Becker."
    ]
   },
   {
@@ -1490,7 +1490,8 @@
    "text": "Hart, C.W.M., Arnold, R. and Goodale, Jane C. (1988), The Tiwi of North Australia. 3rd ed.New York: Holt, Rhinehart and Winston.",
    "status": "MISMATCH",
    "issues": [
-    "Publication year mismatch: cited as 1988, official registry records 1961."
+    "Publication year mismatch: cited as 1988, official registry records 1961.",
+    "Author mismatch: cited \"Hart\", official authors start with \"Asen Balikci, C. W. M. Hart\"."
    ]
   },
   {
@@ -1501,7 +1502,8 @@
    "text": "Hart, C.W.M., Arnold, R. and Goodale, Jane C. (1988), The Tiwi of North Australia. 3rd ed.New York: Holt, Rhinehart and Winston.",
    "status": "MISMATCH",
    "issues": [
-    "Publication year mismatch: cited as 1988, official registry records 1961."
+    "Publication year mismatch: cited as 1988, official registry records 1961.",
+    "Author mismatch: cited \"Hart\", official authors start with \"Asen Balikci, C. W. M. Hart\"."
    ]
   },
   {
@@ -1672,7 +1674,8 @@
    "text": "Venbrux, Eric (1995), A Death in the Tiwi Islands. Conflict, Ritual and Social Life in an Australian Aboriginal Community. Cambridge: Cambridge University Press.",
    "status": "MISMATCH",
    "issues": [
-    "Publication year mismatch: cited as 1995, official registry records 1996."
+    "Publication year mismatch: cited as 1995, official registry records 1996.",
+    "Author mismatch: cited \"Venbrux\", official authors start with \"L. R. Hiatt, Eric Venbrux\"."
    ]
   },
   {
@@ -1683,7 +1686,8 @@
    "text": "Venbrux, Eric (1995), A Death in the Tiwi Islands. Conflict, Ritual and Social Life in an Australian Aboriginal Community. Cambridge: Cambridge University Press.",
    "status": "MISMATCH",
    "issues": [
-    "Publication year mismatch: cited as 1995, official registry records 1996."
+    "Publication year mismatch: cited as 1995, official registry records 1996.",
+    "Author mismatch: cited \"Venbrux\", official authors start with \"L. R. Hiatt, Eric Venbrux\"."
    ]
   },
   {
